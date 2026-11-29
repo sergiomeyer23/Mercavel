@@ -120,6 +120,21 @@
   ]
  },
  {
+  "produto": "saponaceo-ype-multiuso-cremoso-lavanda-300ml-aca4ab",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896098904350",
+    "nome": "Saponáceo Ypê Multiuso Cremoso Lavanda 300ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569890",
+    "nome": "Saponáceo Cremoso Ype 300ml Lavanda"
+   }
+  ]
+ },
+ {
   "produto": "inseticida-aerossol-raid-multi-insetos-aqua-protection-420ml-2146af",
   "itens": [
    {
@@ -206,21 +221,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568385",
     "nome": "Detergente Líquido YPÊ 500ml Clear Care"
-   }
-  ]
- },
- {
-  "produto": "saponaceo-ype-multiuso-cremoso-lavanda-300ml-aca4ab",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896098904350",
-    "nome": "Saponáceo Ypê Multiuso Cremoso Lavanda 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569890",
-    "nome": "Saponáceo Cremoso Ype 300ml Lavanda"
    }
   ]
  },
@@ -685,6 +685,21 @@
   ]
  },
  {
+  "produto": "mistura-para-bolo-apti-cenoura-400g-b924a7",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896327511502",
+    "nome": "Mistura para Bolo Apti Cenoura 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6940",
+    "nome": "Mistura Bolo Apti 400g Cenoura"
+   }
+  ]
+ },
+ {
   "produto": "mistura-para-bolo-apti-baunilha-400g-6e5de0",
   "itens": [
    {
@@ -1010,6 +1025,21 @@
   ]
  },
  {
+  "produto": "macarrao-instantaneo-nissin-talharim-carne-com-tomate-99g-df6fd9",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891079000410",
+    "nome": "Macarrão Instantâneo Nissin Talharim Carne com Tomate 99g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891079011973",
+    "nome": "Macarrão Instantâneo Carne com Tomate Nissin Talharim Pacote 99g"
+   }
+  ]
+ },
+ {
   "produto": "macarrao-instantaneo-nissin-lamen-legumes-85g-054058",
   "itens": [
    {
@@ -1090,17 +1120,17 @@
   ]
  },
  {
-  "produto": "macarrao-instantaneo-nissin-talharim-carne-com-tomate-99g-df6fd9",
+  "produto": "macarrao-com-ovos-barilla-espaguete-8-500g-7bfe65",
   "itens": [
    {
-    "mercado": "muffato",
-    "ean": "7891079000410",
-    "nome": "Macarrão Instantâneo Nissin Talharim Carne com Tomate 99g"
+    "mercado": "atacadao",
+    "ean": "7898951850064",
+    "nome": "Macarrão com Ovos Barilla Espaguete 8 500g"
    },
    {
-    "mercado": "festval",
-    "ean": "7891079011973",
-    "nome": "Macarrão Instantâneo Carne com Tomate Nissin Talharim Pacote 99g"
+    "mercado": "irani",
+    "ean": "mf-irani-569173",
+    "nome": "Macarrão c/Ovos Barilla 500g Espaguete N8"
    }
   ]
  },
@@ -1116,21 +1146,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569174",
     "nome": "Macarrão Barilla C/Ovos 500g Penne"
-   }
-  ]
- },
- {
-  "produto": "macarrao-com-ovos-barilla-espaguete-8-500g-7bfe65",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7898951850064",
-    "nome": "Macarrão com Ovos Barilla Espaguete 8 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569173",
-    "nome": "Macarrão c/Ovos Barilla 500g Espaguete N8"
    }
   ]
  },
@@ -1575,6 +1590,41 @@
   ]
  },
  {
+  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-f430f3",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896102503814",
+    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7896102593051",
+    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568893",
+    "nome": "Molho de Tomate Heinz 240g Tradicional"
+   }
+  ]
+ },
+ {
+  "produto": "molho-de-tomate-heinz-bolonhesa-sache-240g-5de85e",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896102592603",
+    "nome": "Molho de Tomate Heinz Bolonhesa Sachê 240g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568796",
+    "nome": "Molho de Tomate Quero 240g Sachê Bolonhesa"
+   }
+  ]
+ },
+ {
   "produto": "milho-verde-fugini-170g-29d662",
   "itens": [
    {
@@ -1610,21 +1660,6 @@
   ]
  },
  {
-  "produto": "milho-e-ervilha-predilecta-dueto-170g-fcc2f0",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896292348073",
-    "nome": "Milho e Ervilha Predilecta Dueto 170g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-5062",
-    "nome": "Dueto Predilecta Lata 170g Milho e Ervilha"
-   }
-  ]
- },
- {
   "produto": "extrato-de-tomate-quero-130g-104a97",
   "itens": [
    {
@@ -1651,36 +1686,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5811",
     "nome": "Goiabada Oliveira 300g"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102593051",
-    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568893",
-    "nome": "Molho de Tomate Heinz 240g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-heinz-bolonhesa-sache-240g-5de85e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102592603",
-    "nome": "Molho de Tomate Heinz Bolonhesa Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568796",
-    "nome": "Molho de Tomate Quero 240g Sachê Bolonhesa"
    }
   ]
  },
@@ -1986,6 +1991,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-8930",
     "nome": "Bolinho Ana Maria 35g Chocolate"
+   }
+  ]
+ },
+ {
+  "produto": "pao-de-alho-zinho-tradicional-300g-8122e4",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898337980248",
+    "nome": "Pão de Alho Zinho Tradicional 300g"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7898337980064",
+    "nome": "Pão de Alho Zinho Bolinha Tradicional 300g"
    }
   ]
  },
@@ -2355,6 +2375,51 @@
   ]
  },
  {
+  "produto": "aperitivo-aperol-garrafa-750ml-c0a33c",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891136057012",
+    "nome": "Aperitivo Aperol Garrafa 750ml"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7896010006292",
+    "nome": "Aperitivo Aperol Garrafa 750ml"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-budweiser-zero-alcool-long-neck-330ml-d235c1",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891991298421",
+    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891991298445",
+    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
+   }
+  ]
+ },
+ {
+  "produto": "espumante-salton-series-rose-brut-750ml-85618f",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896023012372",
+    "nome": "Espumante Salton Series Rosé Brut 750ml"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7896023083938",
+    "nome": "Espumante Salton Brut Rosé 750ml"
+   }
+  ]
+ },
+ {
   "produto": "suco-tampico-frutas-citricas-2l-947e10",
   "itens": [
    {
@@ -2375,32 +2440,17 @@
   ]
  },
  {
-  "produto": "cerveja-budweiser-zero-alcool-long-neck-330ml-d235c1",
+  "produto": "cerveja-unfiltered-lata-eisenbahn-350ml-86f9b7",
   "itens": [
    {
-    "mercado": "muffato",
-    "ean": "7891991298421",
-    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
+    "mercado": "festval",
+    "ean": "7898367984384",
+    "nome": "Cerveja Unfiltered Lata Eisenbahn 350ml"
    },
    {
-    "mercado": "festval",
-    "ean": "7891991298445",
-    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
-   }
-  ]
- },
- {
-  "produto": "aperitivo-aperol-garrafa-750ml-c0a33c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891136057012",
-    "nome": "Aperitivo Aperol Garrafa 750ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896010006292",
-    "nome": "Aperitivo Aperol Garrafa 750ml"
+    "mercado": "atacadao",
+    "ean": "7898367984377",
+    "nome": "Cerveja Eisenbahn Unfiltered 350ml"
    }
   ]
  },
@@ -2435,17 +2485,17 @@
   ]
  },
  {
-  "produto": "cerveja-unfiltered-lata-eisenbahn-350ml-86f9b7",
+  "produto": "espumante-garibaldi-moscatel-branco-sem-alcool-750ml-33d618",
   "itens": [
    {
-    "mercado": "festval",
-    "ean": "7898367984384",
-    "nome": "Cerveja Unfiltered Lata Eisenbahn 350ml"
+    "mercado": "muffato",
+    "ean": "7896034303148",
+    "nome": "Espumante Garibaldi Moscatel Branco Sem Álcool 750ml"
    },
    {
-    "mercado": "atacadao",
-    "ean": "7898367984377",
-    "nome": "Cerveja Eisenbahn Unfiltered 350ml"
+    "mercado": "irani",
+    "ean": "mf-irani-568918",
+    "nome": "Espumante Moscatel Garibaldi Branco 750ml"
    }
   ]
  },
@@ -2760,21 +2810,6 @@
   ]
  },
  {
-  "produto": "creme-dental-colgate-total-12-whitening-180g-f261f3",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7509546670744",
-    "nome": "Creme Dental Colgate Total 12 Whitening 180g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570136",
-    "nome": "Creme Dental Colgate Total 12 180g"
-   }
-  ]
- },
- {
   "produto": "hidratante-corporal-monange-iogurte-com-aveia-200ml-81e5e1",
   "itens": [
    {
@@ -2846,21 +2881,6 @@
     "mercado": "atacadao",
     "ean": "7896104992748",
     "nome": "Absorvente Dia e Noite Mili Suave com Abas 32 un"
-   }
-  ]
- },
- {
-  "produto": "sabonete-liquido-nivea-creme-care-frasco-250ml-056c95",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "4005900095268",
-    "nome": "Sabonete Líquido Nivea Creme Care Frasco 250ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-594177",
-    "nome": "Sabonete Líquido Nivea 250ml Creme Care"
    }
   ]
  },
@@ -3075,6 +3095,21 @@
   ]
  },
  {
+  "produto": "sabonete-liquido-oleo-de-banho-nivea-200ml-985bc7",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "4005808808281",
+    "nome": "Sabonete Líquido Óleo de Banho Nivea 200ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594185",
+    "nome": "Sabonete Líquido Nivea 200ml Óleo de Banho"
+   }
+  ]
+ },
+ {
   "produto": "esmalte-cremoso-po-de-arroz-risque-8ml-d4cfbc",
   "itens": [
    {
@@ -3120,171 +3155,6 @@
   ]
  },
  {
-  "produto": "shampoo-elseve-200ml-cachos-longo-dos-sonhos-10d0c2",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571520",
-    "nome": "Shampoo Elseve 200ml Cachos Longo Dos Sonhos"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3710",
-    "nome": "Shampoo Elseve 200ml Longo Dos Sonhos"
-   }
-  ]
- },
- {
-  "produto": "condicionador-elseve-200ml-hidra-hialuronico-52de02",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571518",
-    "nome": "Condicionador ELSEVE 200ml Hidra Hialurônico"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-14167",
-    "nome": "Condicionador Elseve 200ml Hidra Hialuronico"
-   }
-  ]
- },
- {
-  "produto": "shampoo-elseve-200ml-glycolic-gloss-ba78d1",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571521",
-    "nome": "Shampoo Elseve 200ml Glycolic Gloss"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-9175",
-    "nome": "Shampoo Elseve 200ml Glycolic Gloss"
-   }
-  ]
- },
- {
-  "produto": "condicionador-elseve-200ml-liso-dos-sonhos-a861db",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571570",
-    "nome": "Condicionador ELSEVE 200ml Liso Dos Sonhos"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-2308",
-    "nome": "Condicionador Elseve 200ml Liso Dos Sonhos"
-   }
-  ]
- },
- {
-  "produto": "condicionador-elseve-200ml-glycolic-gloss-343525",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571519",
-    "nome": "Condicionador ELSEVE 200ml Glycolic Gloss"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12742",
-    "nome": "Condicionador Elseve 200ml Glycolic Sela Gloss"
-   }
-  ]
- },
- {
-  "produto": "shampoo-elseve-200ml-pure-hialuronico-6c6178",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-596276",
-    "nome": "Shampoo Elseve 200ml Pure Hialurônico"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3703",
-    "nome": "Shampoo Elseve 200ml Pure Hialuronico"
-   }
-  ]
- },
- {
-  "produto": "condicionador-elseve-200ml-pure-hialuronico-4d09e9",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-596282",
-    "nome": "Condicionador Elseve 200ml Pure Hialurônico"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-8453",
-    "nome": "Condicionador Elseve 200ml Pure Hialuronico"
-   }
-  ]
- },
- {
-  "produto": "shampoo-naturre-power-men-3-em-1-300ml-8253a9",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7897414600079",
-    "nome": "Shampoo Naturrê Power Men 3 em 1 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569182",
-    "nome": "Shampoo Naturre Saloon 300ml Power Men"
-   }
-  ]
- },
- {
-  "produto": "shampoo-naturre-oleo-de-coco-300ml-1cc4fc",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7897414601601",
-    "nome": "Shampoo Naturrê Óleo de Coco 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569554",
-    "nome": "Shampoo Naturre 300ml Oleo De Coco"
-   }
-  ]
- },
- {
-  "produto": "shampoo-naturre-saloon-blond-matizador-300ml-0602e5",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7897414601144",
-    "nome": "Shampoo Naturrê Saloon Blond Matizador 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569183",
-    "nome": "Shampoo Naturre Saloon 300ml Blond"
-   }
-  ]
- },
- {
-  "produto": "shampoo-naturre-leite-de-cabra-300ml-eb1209",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7897414600741",
-    "nome": "Shampoo Naturrê Leite de Cabra 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568898",
-    "nome": "Shampoo Naturre 300ml Leite De Cabra"
-   }
-  ]
- },
- {
   "produto": "mascara-capilar-seda-liso-perfeito-300g-bc423b",
   "itens": [
    {
@@ -3296,6 +3166,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-1034",
     "nome": "Mascara Capilar Seda 300g Liso Perfeito"
+   }
+  ]
+ },
+ {
+  "produto": "mascara-capilar-seda-brilho-ceramidas-300g-36445c",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891150101661",
+    "nome": "Máscara Capilar Seda Brilho Ceramidas 300g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8379",
+    "nome": "Mascara Capilar Seda 300g Brilho Ceramidas"
    }
   ]
  },
@@ -3401,6 +3286,66 @@
     "mercado": "riviera",
     "ean": "mf-riviera-7704",
     "nome": "Enxaguante Colgate Plax 250ml Classic"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-naturre-oleo-de-coco-300ml-1cc4fc",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7897414601601",
+    "nome": "Shampoo Naturrê Óleo de Coco 300ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569554",
+    "nome": "Shampoo Naturre 300ml Oleo De Coco"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-naturre-power-men-3-em-1-300ml-8253a9",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7897414600079",
+    "nome": "Shampoo Naturrê Power Men 3 em 1 300ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569182",
+    "nome": "Shampoo Naturre Saloon 300ml Power Men"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-naturre-saloon-blond-matizador-300ml-0602e5",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7897414601144",
+    "nome": "Shampoo Naturrê Saloon Blond Matizador 300ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569183",
+    "nome": "Shampoo Naturre Saloon 300ml Blond"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-naturre-leite-de-cabra-300ml-eb1209",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7897414600741",
+    "nome": "Shampoo Naturrê Leite de Cabra 300ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568898",
+    "nome": "Shampoo Naturre 300ml Leite De Cabra"
    }
   ]
  },
@@ -3765,21 +3710,6 @@
   ]
  },
  {
-  "produto": "pimentao-misto-bertolin-500g-bb5442",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580297",
-    "nome": "Pimentão Misto Bertolin 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569995",
-    "nome": "Pimentão Misto Bertolin 500g"
-   }
-  ]
- },
- {
   "produto": "uva-passa-escura-sem-semente-la-violetera-200g-06f8f6",
   "itens": [
    {
@@ -4055,21 +3985,6 @@
   ]
  },
  {
-  "produto": "cafe-gourmet-3-coracoes-espirito-santo-250g-e0f907",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896045115341",
-    "nome": "Café Gourmet 3 Corações Espírito Santo 250g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-588905",
-    "nome": "Café 3 Corações 250g Gourmet Espirito Santo"
-   }
-  ]
- },
- {
   "produto": "cafe-3-coracoes-descafeinado-vacuo-250g-b4a514",
   "itens": [
    {
@@ -4131,36 +4046,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-10454",
     "nome": "Erva Mate Terra Mate 1kg Pacote"
-   }
-  ]
- },
- {
-  "produto": "mortadela-fatiada-defumada-sadia-soltissimo-200g-4d0a95",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891515431587",
-    "nome": "Mortadela Fatiada Defumada Sadia Soltíssimo 200g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891515536619",
-    "nome": "Mortadela Defumada Sadia Fatiada 200g"
-   }
-  ]
- },
- {
-  "produto": "apresuntado-perdigao-fatiado-200g-58cdc8",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891515435134",
-    "nome": "Apresuntado Perdigão Fatiado 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570090",
-    "nome": "Apresuntado Perdigao 200g Fatiado"
    }
   ]
  },
@@ -4950,21 +4835,6 @@
   ]
  },
  {
-  "produto": "leite-em-po-aurora-integral-400g-587835",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891164027704",
-    "nome": "Leite em Pó Aurora Integral 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-631",
-    "nome": "Leite Po Aurora Integral 400g+Pacote"
-   }
-  ]
- },
- {
   "produto": "chocolate-nestle-charge-40g-7bcdf5",
   "itens": [
    {
@@ -5750,6 +5620,21 @@
   ]
  },
  {
+  "produto": "macarrao-de-semola-todeschini-pena-500g-a8692c",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022206031",
+    "nome": "Macarrão de Sêmola Todeschini Pena 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569523",
+    "nome": "Macarrão Sêmola Todeschini 500g Pena"
+   }
+  ]
+ },
+ {
   "produto": "macarrao-de-semola-todeschini-parafuso-500g-86c5b0",
   "itens": [
    {
@@ -5766,21 +5651,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-14037",
     "nome": "Macarrao Todeschini Semola 500g Parafuso"
-   }
-  ]
- },
- {
-  "produto": "macarrao-de-semola-todeschini-pena-500g-a8692c",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896022206031",
-    "nome": "Macarrão de Sêmola Todeschini Pena 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569523",
-    "nome": "Macarrão Sêmola Todeschini 500g Pena"
    }
   ]
  },
@@ -6170,6 +6040,36 @@
   ]
  },
  {
+  "produto": "iogurte-grego-carolina-flocos-450g-ab83dc",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896691105031",
+    "nome": "Iogurte Grego Carolina Flocos 450g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4829",
+    "nome": "Iogurte Carolina Grego 450g Flocos"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-com-pedacos-carolina-acai-e-morango-450g-71a5b8",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896691104669",
+    "nome": "Iogurte com Pedaços Carolina Açaí e Morango 450g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2453",
+    "nome": "Iogurte Carolina Pedacos 450g Açai C/ Morango"
+   }
+  ]
+ },
+ {
   "produto": "iogurte-com-pedacos-carolina-morango-450g-75f039",
   "itens": [
    {
@@ -6200,21 +6100,6 @@
   ]
  },
  {
-  "produto": "iogurte-grego-carolina-flocos-450g-ab83dc",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691105031",
-    "nome": "Iogurte Grego Carolina Flocos 450g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4829",
-    "nome": "Iogurte Carolina Grego 450g Flocos"
-   }
-  ]
- },
- {
   "produto": "iogurte-com-pedacos-carolina-abacaxi-e-coco-450g-2c1883",
   "itens": [
    {
@@ -6226,21 +6111,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-10434",
     "nome": "Iogurte Carolina Pedacos 450g Abacaxi C/ Coco"
-   }
-  ]
- },
- {
-  "produto": "iogurte-com-pedacos-carolina-acai-e-morango-450g-71a5b8",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691104669",
-    "nome": "Iogurte com Pedaços Carolina Açaí e Morango 450g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-2453",
-    "nome": "Iogurte Carolina Pedacos 450g Açai C/ Morango"
    }
   ]
  },
@@ -6346,21 +6216,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-3219",
     "nome": "Bebida Lactea Carolina Bandeja 360g Morango"
-   }
-  ]
- },
- {
-  "produto": "iogurte-carolina-mel-800g-517132",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691105222",
-    "nome": "Iogurte Carolina Mel 800g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-42",
-    "nome": "Iogurte Carolina Garrafa 800g Mel"
    }
   ]
  },
@@ -6880,17 +6735,107 @@
   ]
  },
  {
-  "produto": "cha-matte-leao-granel-250g-79468b",
+  "produto": "shampoo-elseve-200ml-cachos-longo-dos-sonhos-10d0c2",
   "itens": [
    {
     "mercado": "irani",
-    "ean": "mf-irani-568803",
-    "nome": "Chá Matte Leao Granel 250g"
+    "ean": "mf-irani-571520",
+    "nome": "Shampoo Elseve 200ml Cachos Longo Dos Sonhos"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-10645",
-    "nome": "Cha Matte Leao Granel 250g Natural Granel"
+    "ean": "mf-riviera-3710",
+    "nome": "Shampoo Elseve 200ml Longo Dos Sonhos"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-elseve-200ml-hidra-hialuronico-52de02",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571518",
+    "nome": "Condicionador ELSEVE 200ml Hidra Hialurônico"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-14167",
+    "nome": "Condicionador Elseve 200ml Hidra Hialuronico"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-elseve-200ml-glycolic-gloss-ba78d1",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571521",
+    "nome": "Shampoo Elseve 200ml Glycolic Gloss"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9175",
+    "nome": "Shampoo Elseve 200ml Glycolic Gloss"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-elseve-200ml-liso-dos-sonhos-a861db",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571570",
+    "nome": "Condicionador ELSEVE 200ml Liso Dos Sonhos"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2308",
+    "nome": "Condicionador Elseve 200ml Liso Dos Sonhos"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-elseve-200ml-glycolic-gloss-343525",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571519",
+    "nome": "Condicionador ELSEVE 200ml Glycolic Gloss"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12742",
+    "nome": "Condicionador Elseve 200ml Glycolic Sela Gloss"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-elseve-200ml-pure-hialuronico-6c6178",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-596276",
+    "nome": "Shampoo Elseve 200ml Pure Hialurônico"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3703",
+    "nome": "Shampoo Elseve 200ml Pure Hialuronico"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-elseve-200ml-pure-hialuronico-4d09e9",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-596282",
+    "nome": "Condicionador Elseve 200ml Pure Hialurônico"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8453",
+    "nome": "Condicionador Elseve 200ml Pure Hialuronico"
    }
   ]
  },
