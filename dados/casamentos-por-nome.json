@@ -90,6 +90,21 @@
   ]
  },
  {
+  "produto": "limpador-multiuso-flores-folhas-uau-perfumes-500ml-2e9654",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891242451551",
+    "nome": "Limpador Multiuso Flores & Folhas Uau Perfumes 500ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4838",
+    "nome": "Multiuso Uau Perfumes 500ml Flores e Folhas"
+   }
+  ]
+ },
+ {
   "produto": "desinfetante-ype-bak-floral-2l-337a55",
   "itens": [
    {
@@ -116,6 +131,36 @@
     "mercado": "irani",
     "ean": "mf-irani-587234",
     "nome": "Alvejante Liquido Ypê 2l Flores de Primavera"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-de-roupas-ype-2l-rosa-ternura-ce1176",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599310",
+    "nome": "Amaciante de Roupas Ypê 2L Rosa Ternura"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-525",
+    "nome": "Amaciante Ype 2 Litros Rosa Ternura"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-de-roupas-ype-2l-azul-intenso-d22210",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599314",
+    "nome": "Amaciante de Roupas Ypê 2l Azul Intenso"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13892",
+    "nome": "Amaciante Ype 2 Litros Azul Intenso"
    }
   ]
  },
@@ -150,6 +195,21 @@
   ]
  },
  {
+  "produto": "limpador-perfumado-facille-lavanda-1l-972b77",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7897938903601",
+    "nome": "Limpador Perfumado Facille Lavanda 1L"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4166",
+    "nome": "Limpador Perfumado Facille 1l Lavanda Viva"
+   }
+  ]
+ },
+ {
   "produto": "tira-manchas-vanish-karpex-500ml-para-tapetes-e-cortinas-e575b6",
   "itens": [
    {
@@ -161,6 +221,66 @@
     "mercado": "festval",
     "ean": "7891035200038",
     "nome": "Tira Manchas Vanish Karpex 500ml para tapetes e cortinas"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-girando-sol-2l-rosa-9bde21",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585791",
+    "nome": "Amaciante Girando Sol 2l Rosa"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10664",
+    "nome": "Amaciante Girando Sol 2lt Rosa"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-girando-sol-2l-azul-db9e3f",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585792",
+    "nome": "Amaciante Girando Sol 2l Azul"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8467",
+    "nome": "Amaciante Girando Sol 2lt Azul"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-girando-sol-2l-hipoalergenico-ffd6e0",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585796",
+    "nome": "Amaciante Girando Sol 2l Hipoalergênico"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-5858",
+    "nome": "Amaciante Girando Sol 2 Litros Hipoalergenico"
+   }
+  ]
+ },
+ {
+  "produto": "cera-liquida-ingleza-750ml-vermelha-5dafad",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568034",
+    "nome": "Cera Líquida Ingleza 750ml Vermelha"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4040",
+    "nome": "Cera Ingleza Maxx Liquida 750ml Vermelha"
    }
   ]
  },
@@ -236,6 +356,51 @@
     "mercado": "irani",
     "ean": "mf-irani-569101",
     "nome": "Requeijão Cremoso Tirol 180g Tradicional"
+   }
+  ]
+ },
+ {
+  "produto": "sopao-maggi-200g-carne-c-legumes-026e85",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568030",
+    "nome": "Sopão Maggi 200g Carne C/Legumes"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13903",
+    "nome": "Sopao Maggi 200g Carne Com Legumes"
+   }
+  ]
+ },
+ {
+  "produto": "creme-de-leite-nestle-200g-tp-978769",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568275",
+    "nome": "Creme de Leite Nestlé 200g Tp"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-106",
+    "nome": "Creme Leite Nestle Tp 200g"
+   }
+  ]
+ },
+ {
+  "produto": "sopao-maggi-200g-galinha-caipira-262f8a",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568523",
+    "nome": "Sopao Maggi 200g Galinha Caipira"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6662",
+    "nome": "Sopao Maggi 200g Galinha Caipira"
    }
   ]
  },
@@ -320,47 +485,17 @@
   ]
  },
  {
-  "produto": "sopao-maggi-200g-carne-c-legumes-026e85",
+  "produto": "mortadela-bologna-perdigao-fatiada-200g-f8d097",
   "itens": [
    {
-    "mercado": "irani",
-    "ean": "mf-irani-568030",
-    "nome": "Sopão Maggi 200g Carne C/Legumes"
+    "mercado": "atacadao",
+    "ean": "7891515775636",
+    "nome": "Mortadela Bologna Perdigão Fatiada 200g"
    },
    {
-    "mercado": "riviera",
-    "ean": "mf-riviera-13903",
-    "nome": "Sopao Maggi 200g Carne Com Legumes"
-   }
-  ]
- },
- {
-  "produto": "creme-de-leite-nestle-200g-tp-978769",
-  "itens": [
-   {
     "mercado": "irani",
-    "ean": "mf-irani-568275",
-    "nome": "Creme de Leite Nestlé 200g Tp"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-106",
-    "nome": "Creme Leite Nestle Tp 200g"
-   }
-  ]
- },
- {
-  "produto": "sopao-maggi-200g-galinha-caipira-262f8a",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568523",
-    "nome": "Sopao Maggi 200g Galinha Caipira"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6662",
-    "nome": "Sopao Maggi 200g Galinha Caipira"
+    "ean": "mf-irani-569253",
+    "nome": "Mortadela Bologna Ouro Perdigão 200g Fatiada"
    }
   ]
  },
@@ -606,21 +741,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4140",
     "nome": "Mistura Bolo Apti 400g Chocolate"
-   }
-  ]
- },
- {
-  "produto": "mistura-para-bolo-apti-cenoura-400g-b924a7",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896327511502",
-    "nome": "Mistura para Bolo Apti Cenoura 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6940",
-    "nome": "Mistura Bolo Apti 400g Cenoura"
    }
   ]
  },
@@ -950,21 +1070,6 @@
   ]
  },
  {
-  "produto": "macarrao-instantaneo-nissin-talharim-carne-com-tomate-99g-df6fd9",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891079000410",
-    "nome": "Macarrão Instantâneo Nissin Talharim Carne com Tomate 99g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891079011973",
-    "nome": "Macarrão Instantâneo Carne com Tomate Nissin Talharim Pacote 99g"
-   }
-  ]
- },
- {
   "produto": "macarrao-instantaneo-nissin-lamen-legumes-85g-054058",
   "itens": [
    {
@@ -1045,6 +1150,21 @@
   ]
  },
  {
+  "produto": "macarrao-instantaneo-nissin-talharim-carne-com-tomate-99g-df6fd9",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891079000410",
+    "nome": "Macarrão Instantâneo Nissin Talharim Carne com Tomate 99g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891079011973",
+    "nome": "Macarrão Instantâneo Carne com Tomate Nissin Talharim Pacote 99g"
+   }
+  ]
+ },
+ {
   "produto": "macarrao-com-ovos-barilla-espaguete-8-500g-7bfe65",
   "itens": [
    {
@@ -1105,6 +1225,21 @@
   ]
  },
  {
+  "produto": "massa-tapioca-1kg-pinduca-ae136d",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569211",
+    "nome": "Massa Tapioca 1kg Pinduca"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3406",
+    "nome": "Massa Tapioca Pinduca 1kg"
+   }
+  ]
+ },
+ {
   "produto": "polvilho-azedo-pinduca-500g-578b24",
   "itens": [
    {
@@ -1146,21 +1281,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568744",
     "nome": "Feijão Branco Pinduca 500g"
-   }
-  ]
- },
- {
-  "produto": "massa-tapioca-1kg-pinduca-ae136d",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569211",
-    "nome": "Massa Tapioca 1kg Pinduca"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3406",
-    "nome": "Massa Tapioca Pinduca 1kg"
    }
   ]
  },
@@ -1251,6 +1371,21 @@
     "mercado": "irani",
     "ean": "mf-irani-568515",
     "nome": "Goiabada Predilecta 300g"
+   }
+  ]
+ },
+ {
+  "produto": "leite-em-po-integral-ccgl-instantaneo-400g-ca1156",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898929966100",
+    "nome": "Leite em Pó Integral CCGL Instantâneo 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9557",
+    "nome": "Leite Po Integral Ccgl 400g Sache"
    }
   ]
  },
@@ -1515,41 +1650,6 @@
   ]
  },
  {
-  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-f430f3",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896102503814",
-    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896102593051",
-    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568893",
-    "nome": "Molho de Tomate Heinz 240g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-heinz-bolonhesa-sache-240g-5de85e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102592603",
-    "nome": "Molho de Tomate Heinz Bolonhesa Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568796",
-    "nome": "Molho de Tomate Quero 240g Sachê Bolonhesa"
-   }
-  ]
- },
- {
   "produto": "milho-verde-fugini-170g-29d662",
   "itens": [
    {
@@ -1600,6 +1700,21 @@
   ]
  },
  {
+  "produto": "extrato-de-tomate-quero-130g-104a97",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896102502183",
+    "nome": "Extrato de Tomate Quero 130g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7896102515718",
+    "nome": "Extrato de Tomate Quero Caixa 130g"
+   }
+  ]
+ },
+ {
   "produto": "goiabada-oliveira-300g-c755bb",
   "itens": [
    {
@@ -1615,17 +1730,32 @@
   ]
  },
  {
-  "produto": "extrato-de-tomate-quero-130g-104a97",
+  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
   "itens": [
    {
-    "mercado": "muffato",
-    "ean": "7896102502183",
-    "nome": "Extrato de Tomate Quero 130g"
+    "mercado": "festval",
+    "ean": "7896102593051",
+    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
    },
    {
+    "mercado": "irani",
+    "ean": "mf-irani-568893",
+    "nome": "Molho de Tomate Heinz 240g Tradicional"
+   }
+  ]
+ },
+ {
+  "produto": "molho-de-tomate-heinz-bolonhesa-sache-240g-5de85e",
+  "itens": [
+   {
     "mercado": "festval",
-    "ean": "7896102515718",
-    "nome": "Extrato de Tomate Quero Caixa 130g"
+    "ean": "7896102592603",
+    "nome": "Molho de Tomate Heinz Bolonhesa Sachê 240g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568796",
+    "nome": "Molho de Tomate Quero 240g Sachê Bolonhesa"
    }
   ]
  },
@@ -1735,21 +1865,6 @@
   ]
  },
  {
-  "produto": "molho-de-shoyu-sakura-cereja-suave-1l-a63cc8",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896007801091",
-    "nome": "Molho de Shoyu Sakura Cereja Suave 1L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568639",
-    "nome": "Shoyu Cereja Suave 1L"
-   }
-  ]
- },
- {
   "produto": "canjica-vapza-cozida-no-vapor-500g-1b6f64",
   "itens": [
    {
@@ -1761,6 +1876,21 @@
     "mercado": "festval",
     "ean": "7897122600682",
     "nome": "Canjica Cozida no Vapor Vapza 500g"
+   }
+  ]
+ },
+ {
+  "produto": "molho-de-shoyu-sakura-cereja-suave-1l-a63cc8",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896007801091",
+    "nome": "Molho de Shoyu Sakura Cereja Suave 1L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568639",
+    "nome": "Shoyu Cereja Suave 1L"
    }
   ]
  },
@@ -1871,6 +2001,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5320",
     "nome": "Aji Sal Churrasco 500g"
+   }
+  ]
+ },
+ {
+  "produto": "pao-de-forma-seven-boys-450g-a02e7d",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891193010074",
+    "nome": "Pão de Forma Seven Boys 450g"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "67620914",
+    "nome": "Pão de Forma Seven Boys 450g"
    }
   ]
  },
@@ -2315,6 +2460,26 @@
   ]
  },
  {
+  "produto": "suco-tampico-frutas-citricas-2l-947e10",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "95188878572",
+    "nome": "Suco Tampico Frutas Cítricas 2l"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568665",
+    "nome": "Suco Tampico Plus 2l Frutas Citricas"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6866",
+    "nome": "Suco Tampico 2 Litros Frutas Citricas"
+   }
+  ]
+ },
+ {
   "produto": "cerveja-budweiser-zero-alcool-long-neck-330ml-d235c1",
   "itens": [
    {
@@ -2341,26 +2506,6 @@
     "mercado": "atacadao",
     "ean": "7896023083938",
     "nome": "Espumante Salton Brut Rosé 750ml"
-   }
-  ]
- },
- {
-  "produto": "suco-tampico-frutas-citricas-2l-947e10",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "95188878572",
-    "nome": "Suco Tampico Frutas Cítricas 2l"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568665",
-    "nome": "Suco Tampico Plus 2l Frutas Citricas"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6866",
-    "nome": "Suco Tampico 2 Litros Frutas Citricas"
    }
   ]
  },
@@ -2500,6 +2645,21 @@
   ]
  },
  {
+  "produto": "racao-pedigree-sache-filhote-100g-frango-ao-molho-130d35",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585402",
+    "nome": "Ração Pedigree Sachê Filhote 100g Frango ao Molho"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8943",
+    "nome": "Sache Pedigree Filhote 100g Frango Ao Molho"
+   }
+  ]
+ },
+ {
   "produto": "lasanha-perdigao-bolonhesa-1kg-d1483b",
   "itens": [
    {
@@ -2545,6 +2705,36 @@
   ]
  },
  {
+  "produto": "file-de-frango-sadia-parmegiana-500g-ca7dee",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7893000492394",
+    "nome": "Filé de Frango Sadia Parmegiana 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591974",
+    "nome": "Filé de Frango Sadia 500g Parmegiana"
+   }
+  ]
+ },
+ {
+  "produto": "polpa-de-fruta-polpanorte-abacaxi-com-hortela-100g-c69c37",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898181470520",
+    "nome": "Polpa de Fruta Polpanorte Abacaxi com Hortelã 100g"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7898181470155",
+    "nome": "Polpa de Fruta Polpanorte Cong Abacaxi com hortelã 100g"
+   }
+  ]
+ },
+ {
   "produto": "pao-de-queijo-forno-de-minas-coquetel-congelado-820g-07c548",
   "itens": [
    {
@@ -2561,21 +2751,6 @@
     "mercado": "irani",
     "ean": "mf-irani-591879",
     "nome": "Pão de Queijo Forno De Minas 820g Coquetel"
-   }
-  ]
- },
- {
-  "produto": "polpa-de-fruta-polpanorte-abacaxi-com-hortela-100g-c69c37",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898181470520",
-    "nome": "Polpa de Fruta Polpanorte Abacaxi com Hortelã 100g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7898181470155",
-    "nome": "Polpa de Fruta Polpanorte Cong Abacaxi com hortelã 100g"
    }
   ]
  },
@@ -2640,21 +2815,6 @@
   ]
  },
  {
-  "produto": "lasanha-calabresa-sadia-pacote-600g-8038ff",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891515476229",
-    "nome": "Lasanha calabresa Sadia pacote 600g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591994",
-    "nome": "Lasanha de Calabresa Sadia 600g"
-   }
-  ]
- },
- {
   "produto": "folhados-forno-de-minas-frango-240g-489606",
   "itens": [
    {
@@ -2666,6 +2826,21 @@
     "mercado": "irani",
     "ean": "mf-irani-599974",
     "nome": "Folhados Forno De Minas 240g Frango"
+   }
+  ]
+ },
+ {
+  "produto": "lasanha-calabresa-sadia-pacote-600g-8038ff",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891515476229",
+    "nome": "Lasanha calabresa Sadia pacote 600g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591994",
+    "nome": "Lasanha de Calabresa Sadia 600g"
    }
   ]
  },
@@ -2990,36 +3165,6 @@
   ]
  },
  {
-  "produto": "hidratante-nivea-firmador-q10-200ml-209350",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "4005808311286",
-    "nome": "Hidratante Nivea Firmador Q10 200ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593730",
-    "nome": "Hidratante Nivea 200ml Q10 Vitamina Firmador"
-   }
-  ]
- },
- {
-  "produto": "sabonete-liquido-oleo-de-banho-nivea-200ml-985bc7",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "4005808808281",
-    "nome": "Sabonete Líquido Óleo de Banho Nivea 200ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-594185",
-    "nome": "Sabonete Líquido Nivea 200ml Óleo de Banho"
-   }
-  ]
- },
- {
   "produto": "esmalte-cremoso-po-de-arroz-risque-8ml-d4cfbc",
   "itens": [
    {
@@ -3065,6 +3210,51 @@
   ]
  },
  {
+  "produto": "hidratante-nivea-firmador-q10-200ml-209350",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "4005808311286",
+    "nome": "Hidratante Nivea Firmador Q10 200ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-593730",
+    "nome": "Hidratante Nivea 200ml Q10 Vitamina Firmador"
+   }
+  ]
+ },
+ {
+  "produto": "sabonete-liquido-oleo-de-banho-nivea-200ml-985bc7",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "4005808808281",
+    "nome": "Sabonete Líquido Óleo de Banho Nivea 200ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594185",
+    "nome": "Sabonete Líquido Nivea 200ml Óleo de Banho"
+   }
+  ]
+ },
+ {
+  "produto": "mascara-capilar-seda-toque-de-seda-300g-7c1e01",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891150101579",
+    "nome": "Máscara Capilar Seda Toque de Seda 300g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6562",
+    "nome": "Mascara Capilar Seda 300g Toque De Seda"
+   }
+  ]
+ },
+ {
   "produto": "mascara-capilar-seda-liso-perfeito-300g-bc423b",
   "itens": [
    {
@@ -3095,17 +3285,17 @@
   ]
  },
  {
-  "produto": "mascara-capilar-seda-toque-de-seda-300g-7c1e01",
+  "produto": "mascara-capilar-seda-colageno-e-vitamina-c-300g-c10801",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7891150101579",
-    "nome": "Máscara Capilar Seda Toque de Seda 300g"
+    "ean": "7891150080119",
+    "nome": "Máscara Capilar Seda Colágeno e Vitamina C 300g"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-6562",
-    "nome": "Mascara Capilar Seda 300g Toque De Seda"
+    "ean": "mf-riviera-13086",
+    "nome": "Mascara Capilar Seda 300g Colageno Vitamina c"
    }
   ]
  },
@@ -3275,21 +3465,6 @@
   ]
  },
  {
-  "produto": "file-de-frango-sadia-parmegiana-500g-ca7dee",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7893000492394",
-    "nome": "Filé de Frango Sadia Parmegiana 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591974",
-    "nome": "Filé de Frango Sadia 500g Parmegiana"
-   }
-  ]
- },
- {
   "produto": "nivea-sabonete-facial-em-gel-purificante-efeito-matte-150g-a6c517",
   "itens": [
    {
@@ -3440,21 +3615,6 @@
   ]
  },
  {
-  "produto": "shampoo-seda-cachos-definidos-325ml-bb8477",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891150037595",
-    "nome": "Shampoo Seda Cachos Definidos 325ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-8390",
-    "nome": "Shampoo Seda 325ml Cachos Definidos"
-   }
-  ]
- },
- {
   "produto": "shampoo-seda-liso-perfeito-325ml-9438a0",
   "itens": [
    {
@@ -3466,6 +3626,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-13885",
     "nome": "Shampoo Seda 325ml Liso Perfeito"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-seda-cachos-definidos-325ml-bb8477",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891150037595",
+    "nome": "Shampoo Seda Cachos Definidos 325ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8390",
+    "nome": "Shampoo Seda 325ml Cachos Definidos"
    }
   ]
  },
@@ -3975,6 +4150,21 @@
   ]
  },
  {
+  "produto": "erva-mate-terra-mate-1kg-pacote-8d4f30",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567934",
+    "nome": "Erva-Mate Terra Mate 1kg Pacote"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10454",
+    "nome": "Erva Mate Terra Mate 1kg Pacote"
+   }
+  ]
+ },
+ {
   "produto": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
   "itens": [
    {
@@ -3985,7 +4175,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-6257",
-    "nome": "Chocolate Lacta 80g Ao Leite"
+    "nome": "Chocolate Lacta 80g+Ao Leite"
    }
   ]
  },
@@ -4095,21 +4285,6 @@
   ]
  },
  {
-  "produto": "bala-tubes-morango-fini-15g-c84afa",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898591459511",
-    "nome": "Bala Tubes Morango Fini 15g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569223",
-    "nome": "Bala Gelatina Fini 15g Tubes Morango"
-   }
-  ]
- },
- {
   "produto": "extrato-de-tomate-concentrado-fugini-sache-300g-69b87d",
   "itens": [
    {
@@ -4140,6 +4315,36 @@
   ]
  },
  {
+  "produto": "bala-tubes-morango-fini-15g-c84afa",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898591459511",
+    "nome": "Bala Tubes Morango Fini 15g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569223",
+    "nome": "Bala Gelatina Fini 15g Tubes Morango"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-cookies-bauducco-chocolate-100g-7179e3",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891962054490",
+    "nome": "Biscoito Cookies Bauducco Chocolate 100g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3616",
+    "nome": "Biscoito Cookies Bauducco 100g Chocolate"
+   }
+  ]
+ },
+ {
   "produto": "doce-de-leite-borrazopolis-160g-7f3940",
   "itens": [
    {
@@ -4151,6 +4356,21 @@
     "mercado": "irani",
     "ean": "mf-irani-571528",
     "nome": "Doce Leite Borrazopolis 160g"
+   }
+  ]
+ },
+ {
+  "produto": "pimenta-do-reino-preta-moida-geriba-40g-5c6a9d",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567814",
+    "nome": "Pimenta do Reino Preta Moída Geriba 40g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12408",
+    "nome": "Pimenta Preta Moida Geriba 40g Pimenta Preta"
    }
   ]
  },
@@ -4226,6 +4446,11 @@
     "mercado": "irani",
     "ean": "mf-irani-568449",
     "nome": "Feijão Preto Itasa 1kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13245",
+    "nome": "Feijao Preto Itasa 1kg Tipo 1"
    }
   ]
  },
@@ -4241,6 +4466,26 @@
     "mercado": "irani",
     "ean": "mf-irani-568438",
     "nome": "Feijão carioca Itasa 1kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12103",
+    "nome": "Feijao Carioca Itasa 1kg Tipo 1"
+   }
+  ]
+ },
+ {
+  "produto": "arroz-branco-itasa-1-kg-bfc12e",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568569",
+    "nome": "Arroz branco Itasa 1 kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9820",
+    "nome": "Arroz Itasa Branco 1kg Tipo 1"
    }
   ]
  },
@@ -4365,66 +4610,6 @@
   ]
  },
  {
-  "produto": "lentilha-geriba-500g-aa5cb9",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567816",
-    "nome": "Lentilha Geriba 500g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7281",
-    "nome": "Lentilha Geriba 500g"
-   }
-  ]
- },
- {
-  "produto": "polvilho-azedo-geriba-500g-019020",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567818",
-    "nome": "Polvilho Azedo Geriba 500g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4865",
-    "nome": "Polvilho Geriba Azedo 500g Azedo"
-   }
-  ]
- },
- {
-  "produto": "canjica-branca-geriba-500g-532cd6",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567808",
-    "nome": "Canjica Branca Geriba 500g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7428",
-    "nome": "Canjica Branca Geriba 500g"
-   }
-  ]
- },
- {
-  "produto": "canjica-amarela-geriba-500g-09dd5f",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567807",
-    "nome": "Canjica Amarela Geriba 500g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4708",
-    "nome": "Canjica Geriba Amarela 500g"
-   }
-  ]
- },
- {
   "produto": "pipoca-tradicional-zaeli-500g-cd4d0e",
   "itens": [
    {
@@ -4471,6 +4656,156 @@
     "mercado": "riviera",
     "ean": "mf-riviera-6869",
     "nome": "Canjica Amarela Zaeli 500g"
+   }
+  ]
+ },
+ {
+  "produto": "semente-girassol-geriba-500g-e2f604",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567821",
+    "nome": "Semente Girassol Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7444",
+    "nome": "Semente Girassol Geriba 500g"
+   }
+  ]
+ },
+ {
+  "produto": "mistura-para-papagaio-e-arara-500g-geriba-83338c",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568881",
+    "nome": "Mistura Para Papagaio e Arara 500g Geriba"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4739",
+    "nome": "Mistura Geriba Papagaio e Arara 500g"
+   }
+  ]
+ },
+ {
+  "produto": "painco-geriba-500g-c704d2",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568027",
+    "nome": "Painço Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-940",
+    "nome": "Painco Geriba 500g"
+   }
+  ]
+ },
+ {
+  "produto": "lentilha-geriba-500g-aa5cb9",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567816",
+    "nome": "Lentilha Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7281",
+    "nome": "Lentilha Geriba 500g"
+   }
+  ]
+ },
+ {
+  "produto": "sagu-geriba-500g-fa9b2d",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567820",
+    "nome": "Sagu Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8021",
+    "nome": "Sagu Geriba 500g Sagu"
+   }
+  ]
+ },
+ {
+  "produto": "pipoca-nacional-geriba-500g-409ffd",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567817",
+    "nome": "Pipoca Nacional Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7949",
+    "nome": "Pipoca Geriba Nacional 500g Nacional"
+   }
+  ]
+ },
+ {
+  "produto": "polvilho-azedo-geriba-500g-019020",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567818",
+    "nome": "Polvilho Azedo Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4865",
+    "nome": "Polvilho Geriba Azedo 500g Azedo"
+   }
+  ]
+ },
+ {
+  "produto": "polvilho-doce-geriba-500g-4a9bdd",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567819",
+    "nome": "Polvilho Doce Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8047",
+    "nome": "Polvilho Geriba Doce 500g Doce"
+   }
+  ]
+ },
+ {
+  "produto": "canjica-branca-geriba-500g-532cd6",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567808",
+    "nome": "Canjica Branca Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7428",
+    "nome": "Canjica Branca Geriba 500g"
+   }
+  ]
+ },
+ {
+  "produto": "canjica-amarela-geriba-500g-09dd5f",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567807",
+    "nome": "Canjica Amarela Geriba 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4708",
+    "nome": "Canjica Geriba Amarela 500g"
    }
   ]
  },
@@ -4681,6 +5016,11 @@
     "mercado": "irani",
     "ean": "mf-irani-568156",
     "nome": "Arroz Rampinelli 5kg Parboilizado"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10624",
+    "nome": "Arroz Rampinelli Parboilizado 5kg Tipo 1"
    }
   ]
  },
@@ -4696,6 +5036,21 @@
     "mercado": "irani",
     "ean": "mf-irani-569237",
     "nome": "Arroz Rampinelli 5kg"
+   }
+  ]
+ },
+ {
+  "produto": "leite-em-po-aurora-integral-400g-587835",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891164027704",
+    "nome": "Leite em Pó Aurora Integral 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-631",
+    "nome": "Leite Po Aurora Integral 400g Pacote"
    }
   ]
  },
@@ -4825,6 +5180,21 @@
   ]
  },
  {
+  "produto": "cafe-coamo-tradicional-500g-99eda9",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896279600392",
+    "nome": "Café Coamo Tradicional 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570559",
+    "nome": "Cafe Coamo 500g Tradicional Pacote"
+   }
+  ]
+ },
+ {
   "produto": "cafe-melitta-500g-extra-forte-17d053",
   "itens": [
    {
@@ -4851,21 +5221,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4546",
     "nome": "Cafe Bom Jesus Vacuo 500g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "cafe-coamo-tradicional-500g-99eda9",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896279600392",
-    "nome": "Café Coamo Tradicional 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570559",
-    "nome": "Cafe Coamo 500g Tradicional Pacote"
    }
   ]
  },
@@ -4900,7 +5255,22 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-1750",
-    "nome": "Arroz Sabor Sul Parboilizado 5kg Tipo 1"
+    "nome": "Arroz Sabor Sul Parboilizado 5kg+Tipo 1"
+   }
+  ]
+ },
+ {
+  "produto": "feijao-vermelho-sabor-sul-tipo-1-1kg-f7d5c3",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896735115132",
+    "nome": "Feijão Vermelho Sabor Sul Tipo 1 1kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571292",
+    "nome": "Feijão Vermelho Sabor Sul 1kg"
    }
   ]
  },
@@ -5030,21 +5400,6 @@
   ]
  },
  {
-  "produto": "biscoito-ninfa-agua-e-sal-350g-59b297",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896111421888",
-    "nome": "Biscoito Ninfa Água e Sal 350g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-319",
-    "nome": "Biscoito Ninfa 350 g Agua e Sal"
-   }
-  ]
- },
- {
   "produto": "biscoito-ninfa-cream-cracker-350g-e4aefb",
   "itens": [
    {
@@ -5075,6 +5430,46 @@
   ]
  },
  {
+  "produto": "biscoito-bauducco-chocolate-335g-bb203a",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891962068022",
+    "nome": "Biscoito Bauducco Chocolate 335g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570801",
+    "nome": "Biscoito Bauducco 335g Chocolate"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15096",
+    "nome": "Biscoito Bauducco Chocolate 335g Pacote"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-bauducco-gotas-de-chocolate-335g-04ac18",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891962068046",
+    "nome": "Biscoito Bauducco Gotas de Chocolate 335g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570803",
+    "nome": "Biscoito Bauducco 335g Gotas De Chocolate"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15479",
+    "nome": "Biscoito Bauducco Gotas De Chocolate 335g Pacote"
+   }
+  ]
+ },
+ {
   "produto": "biscoito-wafer-isabela-chocolate-branco-100g-f3af77",
   "itens": [
    {
@@ -5101,41 +5496,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-2652",
     "nome": "Biscoito Passatempo 130g Morango"
-   }
-  ]
- },
- {
-  "produto": "biscoito-bauducco-gotas-de-chocolate-335g-04ac18",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891962068046",
-    "nome": "Biscoito Bauducco Gotas de Chocolate 335g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570803",
-    "nome": "Biscoito Bauducco 335g Gotas De Chocolate"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-15479",
-    "nome": "Biscoito Bauducco Gotas De Chocolate 335g Pacote"
-   }
-  ]
- },
- {
-  "produto": "biscoito-bauducco-335g-chocolate-dcac69",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570801",
-    "nome": "Biscoito Bauducco 335g Chocolate"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-15096",
-    "nome": "Biscoito Bauducco Chocolate 335g Pacote"
    }
   ]
  },
@@ -5225,7 +5585,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-11504",
-    "nome": "Biscoito Isabela 350g Agua e Sal"
+    "nome": "Biscoito Isabela 350g+Agua e Sal"
    }
   ]
  },
@@ -5350,17 +5710,32 @@
   ]
  },
  {
-  "produto": "biscoito-cookies-bauducco-chocolate-100g-7179e3",
+  "produto": "polenta-sinha-500g-c7e86c",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7891962054490",
-    "nome": "Biscoito Cookies Bauducco Chocolate 100g"
+    "ean": "7892300022614",
+    "nome": "Polenta Sinhá 500g"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-3616",
-    "nome": "Biscoito Cookies Bauducco 100g Chocolate"
+    "ean": "mf-riviera-12784",
+    "nome": "Polenta Sinha 500g"
+   }
+  ]
+ },
+ {
+  "produto": "farinha-de-trigo-coamo-tipo-1-1kg-2a2aad",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896279600354",
+    "nome": "Farinha de Trigo Coamo Tipo 1 1kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13376",
+    "nome": "Farinha Trigo Coamo 1kg Pacote"
    }
   ]
  },
@@ -5425,21 +5800,6 @@
   ]
  },
  {
-  "produto": "macarrao-de-semola-isabela-espaguete-400g-6d96d1",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896022087081",
-    "nome": "Macarrão de Sêmola Isabela Espaguete 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-2533",
-    "nome": "Macarrao Isabela Semola 400g Espaguete"
-   }
-  ]
- },
- {
   "produto": "macarrao-de-semola-isabela-parafuso-400g-f0b574",
   "itens": [
    {
@@ -5451,6 +5811,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-3040",
     "nome": "Macarrao Isabela Semola 400g Parafuso"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-de-semola-isabela-espaguete-400g-6d96d1",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022087081",
+    "nome": "Macarrão de Sêmola Isabela Espaguete 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2533",
+    "nome": "Macarrao Isabela Semola 400g Espaguete"
    }
   ]
  },
@@ -5576,11 +5951,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568291",
     "nome": "Óleo Soja Coamo 900ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-465",
-    "nome": "Oleo De Soja Coamo 900ml"
    }
   ]
  },
@@ -5755,21 +6125,6 @@
   ]
  },
  {
-  "produto": "bebida-lactea-carolina-morango-1-25kg-f0c191",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691104331",
-    "nome": "Bebida Láctea Carolina Morango 1,25kg"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3511",
-    "nome": "Bebida Lactea Carolina 1250g Morango"
-   }
-  ]
- },
- {
   "produto": "bebida-lactea-carolina-salada-de-frutas-1-25kg-c60c5b",
   "itens": [
    {
@@ -5781,6 +6136,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-11093",
     "nome": "Bebida Lactea Carolina 1250g Salada De Frutas"
+   }
+  ]
+ },
+ {
+  "produto": "bebida-lactea-carolina-morango-1-25kg-f0c191",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896691104331",
+    "nome": "Bebida Láctea Carolina Morango 1,25kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3511",
+    "nome": "Bebida Lactea Carolina 1250g Morango"
    }
   ]
  },
@@ -5875,17 +6245,17 @@
   ]
  },
  {
-  "produto": "iogurte-com-pedacos-carolina-acai-e-morango-450g-71a5b8",
+  "produto": "iogurte-com-pedacos-carolina-abacaxi-e-coco-450g-2c1883",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7896691104669",
-    "nome": "Iogurte com Pedaços Carolina Açaí e Morango 450g"
+    "ean": "7896691104232",
+    "nome": "Iogurte com Pedaços Carolina Abacaxi e Coco 450g"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-2453",
-    "nome": "Iogurte Carolina Pedacos 450g Açai C/ Morango"
+    "ean": "mf-riviera-10434",
+    "nome": "Iogurte Carolina Pedacos 450g Abacaxi C/ Coco"
    }
   ]
  },
@@ -5920,32 +6290,17 @@
   ]
  },
  {
-  "produto": "iogurte-com-pedacos-carolina-abacaxi-e-coco-450g-2c1883",
+  "produto": "iogurte-com-pedacos-carolina-acai-e-morango-450g-71a5b8",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7896691104232",
-    "nome": "Iogurte com Pedaços Carolina Abacaxi e Coco 450g"
+    "ean": "7896691104669",
+    "nome": "Iogurte com Pedaços Carolina Açaí e Morango 450g"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-10434",
-    "nome": "Iogurte Carolina Pedacos 450g Abacaxi C/ Coco"
-   }
-  ]
- },
- {
-  "produto": "iogurte-grego-carolina-abacaxi-e-coco-450g-f17559",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691105192",
-    "nome": "Iogurte Grego Carolina Abacaxi e Coco 450g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-366",
-    "nome": "Iogurte Carolina Grego 450g Abacaxi e Coco"
+    "ean": "mf-riviera-2453",
+    "nome": "Iogurte Carolina Pedacos 450g Açai C/ Morango"
    }
   ]
  },
@@ -5976,6 +6331,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-24",
     "nome": "Iogurte Carolina Pedacos 450g Frutas Vermelhas"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-grego-carolina-abacaxi-e-coco-450g-f17559",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896691105192",
+    "nome": "Iogurte Grego Carolina Abacaxi e Coco 450g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-366",
+    "nome": "Iogurte Carolina Grego 450g Abacaxi e Coco"
    }
   ]
  },
@@ -6070,21 +6440,6 @@
   ]
  },
  {
-  "produto": "lasanha-perdigao-bolonhesa-350g-bc479d",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891515644826",
-    "nome": "Lasanha Perdigão Bolonhesa 350g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591891",
-    "nome": "Lasanha Bolonhesa Perdigão 350g"
-   }
-  ]
- },
- {
   "produto": "pizza-perdigao-brasileira-460g-58a2dc",
   "itens": [
    {
@@ -6111,6 +6466,21 @@
     "mercado": "irani",
     "ean": "mf-irani-585990",
     "nome": "Pizza Perdigão 460g Napolitana"
+   }
+  ]
+ },
+ {
+  "produto": "lasanha-perdigao-bolonhesa-350g-bc479d",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891515644826",
+    "nome": "Lasanha Perdigão Bolonhesa 350g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591891",
+    "nome": "Lasanha Bolonhesa Perdigão 350g"
    }
   ]
  },
@@ -6200,7 +6570,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-11864",
-    "nome": "Suco Tampico 450ml+Frutas Citricas"
+    "nome": "Suco Tampico 450ml Frutas Citricas"
    }
   ]
  },
@@ -6251,6 +6621,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4995",
     "nome": "Vinho Sangue De Boi T.Suave 750ml Tinto Suave"
+   }
+  ]
+ },
+ {
+  "produto": "torrada-bauducco-tradicional-284g-e60361",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891962053233",
+    "nome": "Torrada Bauducco Tradicional 284g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569877",
+    "nome": "Torrada Bauducco 284g Tradicional"
    }
   ]
  },
@@ -6416,6 +6801,26 @@
     "mercado": "irani",
     "ean": "mf-irani-568385",
     "nome": "Detergente Líquido YPÊ 500ml Clear Care"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12303",
+    "nome": "Detergente Ype 500ml Clear Care"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-ype-500ml-capim-limao-25fa98",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569641",
+    "nome": "Detergente Líquido YPÊ 500ml Capim-Limão"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-228",
+    "nome": "Detergente Ype 500ml Capim Limao"
    }
   ]
  },
@@ -6461,6 +6866,216 @@
     "mercado": "irani",
     "ean": "mf-irani-568715",
     "nome": "Saponáceo em Pó Sapólio 300g Clássico"
+   }
+  ]
+ },
+ {
+  "produto": "lava-roupas-em-po-amacitel-toque-de-poesia-1-6kg-e64efc",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896040708739",
+    "nome": "Lava Roupas em Pó Amacitel Toque de Poesia 1,6kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15437",
+    "nome": "Lava Roupas Em Pó Amacitel 1,6kg Toque De Poesia"
+   }
+  ]
+ },
+ {
+  "produto": "lava-roupas-em-po-amacitel-alegres-encantos-1-6kg-11e653",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896040708715",
+    "nome": "Lava Roupas em Pó Amacitel Alegres Encantos 1,6kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15436",
+    "nome": "Lava Roupas Em Pó Amacitel 1,6kg Alegres Encantos"
+   }
+  ]
+ },
+ {
+  "produto": "sabao-em-po-surf-sache-800g-cuidado-do-coco-015bc4",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570581",
+    "nome": "Sabão em Pó Surf Sachê 800g Cuidado Do Coco"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-11580",
+    "nome": "Sabao Em Po Surf 800g Cuidado De Coco"
+   }
+  ]
+ },
+ {
+  "produto": "sabao-em-po-surf-5-em-1-sache-800g-lavanda-2418be",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570580",
+    "nome": "Sabão em Pó Surf 5 em 1 Sachê 800g Lavanda"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-5194",
+    "nome": "Sabao Em Po Surf 800g Lavanda"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-limpol-500ml-coco-c21455",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567893",
+    "nome": "Detergente Líquido Limpol 500ml Coco"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-380",
+    "nome": "Detergente Limpol 500ml Coco"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-limpol-500ml-maca-d2ad3e",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567892",
+    "nome": "Detergente Líquido Limpol 500ml Maçã"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-284",
+    "nome": "Detergente Limpol 500ml Maca"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-limpol-500ml-limao-e1145a",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567802",
+    "nome": "Detergente Líquido Limpol 500ml Limão"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6566",
+    "nome": "Detergente Limpol 500ml Limao"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-limpol-500ml-cristal-2e76fc",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568105",
+    "nome": "Detergente Líquido Limpol 500ml Cristal"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-1717",
+    "nome": "Detergente Limpol 500ml Cristal"
+   }
+  ]
+ },
+ {
+  "produto": "anil-colman-liquido-200ml-b09f37",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567806",
+    "nome": "Anil Colman Líquido 200ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8880",
+    "nome": "Anil Liquido Colman 200ml"
+   }
+  ]
+ },
+ {
+  "produto": "sabao-po-tixan-ype-1-6kg-caixa-primavera-azul-5f5144",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570527",
+    "nome": "Sabão Pó Tixan Ypê 1,6kg Caixa Primavera Azul"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-888",
+    "nome": "Sabao Po Tixan Ype Primavera 1.6kg Cx 1.6kg"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-mon-bijou-1-7l-vermelho-protecao-f0a496",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570830",
+    "nome": "Amaciante Mon Bijou 1,7l Vermelho + Proteção"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2287",
+    "nome": "Amaciante Mon Bijou 1,7l + Proteção/Vermelho"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-mon-bijou-1-7l-azul-mais-perfume-61f418",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570829",
+    "nome": "Amaciante Mon Bijou 1,7l Azul Mais Perfume"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6253",
+    "nome": "Amaciante Mon Bijou 1,7l +perfume/Azul"
+   }
+  ]
+ },
+ {
+  "produto": "odorizador-ambiente-glade-360ml-lavanda-8a6c47",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-587887",
+    "nome": "Odorizador Ambiente GLADE 360ml Lavanda"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6033",
+    "nome": "Odorizador Ambiente Glade 360ml Lavanda"
+   }
+  ]
+ },
+ {
+  "produto": "oleo-de-peroba-king-100ml-lavanda-5fec68",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594395",
+    "nome": "Óleo de Peroba King 100ml Lavanda"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10244",
+    "nome": "Oleo Peroba King 100ml Lavanda"
    }
   ]
  },
@@ -6720,6 +7335,21 @@
   ]
  },
  {
+  "produto": "racao-whiskas-sache-85g-filhotes-carne-cb6db8",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585980",
+    "nome": "Racao Whiskas Sache 85g Filhotes+Carne"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-14138",
+    "nome": "Sache Whiskas Filhotes 85g Carne"
+   }
+  ]
+ },
+ {
   "produto": "cha-matte-leao-40g-c-25-pessego-352472",
   "itens": [
    {
@@ -6730,7 +7360,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-11490",
-    "nome": "Cha Matte Leao 25 Saq. 40g Pessego"
+    "nome": "Cha Matte Leao 25 Saq. 40g+Pessego"
    }
   ]
  },
@@ -6745,7 +7375,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-1459",
-    "nome": "Cha Matte Leao 25 Saq. 40g Laranja"
+    "nome": "Cha Matte Leao 25 Saq. 40g+Laranja"
    }
   ]
  },
@@ -7480,7 +8110,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-13837",
-    "nome": "Refresco Trink Parati 15g Maracuja"
+    "nome": "Refresco Trink Parati 15g+Maracuja"
    }
   ]
  },
@@ -7495,7 +8125,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-9307",
-    "nome": "Refresco Trink Parati 15g Laranja"
+    "nome": "Refresco Trink Parati 15g+Laranja"
    }
   ]
  },
@@ -7510,7 +8140,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-10800",
-    "nome": "Refresco Trink Parati 15g Laranja Bahia"
+    "nome": "Refresco Trink Parati 15g+Laranja Bahia"
    }
   ]
  },
@@ -7525,7 +8155,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-6368",
-    "nome": "Refresco Trink Parati 15g Guarana"
+    "nome": "Refresco Trink Parati 15g+Guarana"
    }
   ]
  },
@@ -7540,7 +8170,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-10251",
-    "nome": "Refresco Trink Parati 15g Morango"
+    "nome": "Refresco Trink Parati 15g+Morango"
    }
   ]
  },
@@ -7555,7 +8185,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-704",
-    "nome": "Refresco Trink Parati 15g Limao"
+    "nome": "Refresco Trink Parati 15g+Limao"
    }
   ]
  },
@@ -7570,7 +8200,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-417",
-    "nome": "Refresco Trink Parati 15g Tangerina"
+    "nome": "Refresco Trink Parati 15g+Tangerina"
    }
   ]
  },
@@ -7585,7 +8215,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-7715",
-    "nome": "Refresco Trink Parati 15g Abacaxi"
+    "nome": "Refresco Trink Parati 15g+Abacaxi"
    }
   ]
  },
@@ -7600,7 +8230,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-7047",
-    "nome": "Refresco Trink Parati 15g Abacaxi C/Hortela"
+    "nome": "Refresco Trink Parati 15g+Abacaxi C Hortela"
    }
   ]
  },
@@ -7615,22 +8245,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-463",
-    "nome": "Refresco Trink Parati 15g Limonada Suica"
-   }
-  ]
- },
- {
-  "produto": "refresco-trink-15g-manga-f0b37f",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570963",
-    "nome": "Refresco Trink 15g Manga"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3196",
-    "nome": "Refresco Trink Parati 15g Manga"
+    "nome": "Refresco Trink Parati 15g+Limonada Suica"
    }
   ]
  },
@@ -7645,7 +8260,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-5816",
-    "nome": "Refresco Trink Parati 15g Uva"
+    "nome": "Refresco Trink Parati 15g+Uva"
    }
   ]
  },
@@ -7950,21 +8565,6 @@
   ]
  },
  {
-  "produto": "pimenta-do-reino-preta-moida-geriba-40g-5c6a9d",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567814",
-    "nome": "Pimenta do Reino Preta Moída Geriba 40g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12408",
-    "nome": "Pimenta Preta Moida Geriba 40g Pimenta Preta"
-   }
-  ]
- },
- {
   "produto": "louro-em-folha-geriba-5g-20a018",
   "itens": [
    {
@@ -8025,6 +8625,21 @@
   ]
  },
  {
+  "produto": "fuba-mimoso-sinha-1-kg-fino-22c0ae",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567924",
+    "nome": "Fubá Mimoso Sinhá 1 kg Fino"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12211",
+    "nome": "Fuba Sinha Fino 1kg"
+   }
+  ]
+ },
+ {
   "produto": "caldo-knorr-57g-galinha-5884c5",
   "itens": [
    {
@@ -8066,6 +8681,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-8675",
     "nome": "Caldo Knorr 57g Costela"
+   }
+  ]
+ },
+ {
+  "produto": "oleo-soja-liza-900ml-pet-322d18",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568240",
+    "nome": "Óleo Soja Liza 900ml Pet"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-8550",
+    "nome": "Oleo De Soja Liza 900ml Emb Pet"
    }
   ]
  },
@@ -8445,6 +9075,21 @@
   ]
  },
  {
+  "produto": "polvilho-doce-beija-flor-500g-32b82e",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569295",
+    "nome": "Polvilho Doce Beija Flor 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10413",
+    "nome": "Polvilho Doce Beija Flor 500 g"
+   }
+  ]
+ },
+ {
   "produto": "creme-vono-chef-53g-queijo-8e1a42",
   "itens": [
    {
@@ -8530,7 +9175,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-8912",
-    "nome": "Biscoito Trakinas Recheado 126g Chocolate"
+    "nome": "Biscoito Trakinas Recheado 126g+Chocolate"
    }
   ]
  },
@@ -8545,7 +9190,7 @@
    {
     "mercado": "riviera",
     "ean": "mf-riviera-3584",
-    "nome": "Biscoito Trakinas Recheado 126g Morango"
+    "nome": "Biscoito Trakinas Recheado 126g+Morango"
    }
   ]
  },
@@ -8621,6 +9266,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-13644",
     "nome": "Bala Gelatina Haribo 80g Melancia Acido"
+   }
+  ]
+ },
+ {
+  "produto": "farinha-de-trigo-consolata-5kg-905fd3",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571368",
+    "nome": "Farinha de Trigo Consolata 5kg"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15235",
+    "nome": "Farinha Trigo Consolata 5kg Pacote"
    }
   ]
  },
