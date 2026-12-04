@@ -6,6 +6,7 @@ import IconeComida from '../components/IconeComida'
 import { emojiDoProduto } from '../emoji'
 import { acharProduto, mercadosComPrecos, temPrecoDeLoja } from '../data'
 import { cestaDoTexto, cestaParaTexto, useCesta } from '../context/BasketContext'
+import { dividirCesta } from '../cestaOtimizada'
 import type { Market, PriceType } from '../types'
 import { acharMarket, acharProdutoComparavel, brl, precosDoProduto } from '../utils'
 import {
@@ -29,11 +30,15 @@ const padroesModelo = [
   /^papel higi[eê]nico/i,
 ]
 
-const cestaModelo = padroesModelo
-  .map((r) => acharProdutoComparavel(r)?.id)
-  .filter((id) => id !== undefined)
+// calculada na primeira vez que a página abre (a base é carregada sob demanda)
+let modeloEmCache: string[] | null = null
+function cestaDeExemplo() {
+  modeloEmCache ??= padroesModelo.map((r) => acharProdutoComparavel(r)?.id).filter((id) => id !== undefined)
+  return modeloEmCache
+}
 
 export default function Cesta() {
+  const cestaModelo = cestaDeExemplo()
   const { itens, qtdItens, adicionar, remover, mudarQtd, limpar, substituir } = useCesta()
   const [tipo, setTipo] = useState<'todos' | PriceType>('todos')
   const [params, setParams] = useSearchParams()
@@ -238,6 +243,8 @@ export default function Cesta() {
         </div>
       </div>
 
+      <PainelCestaDividida itens={itens} tipo={tipoFiltro} />
+
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
         <table className="w-full min-w-[600px] text-left text-sm">
           <thead>
@@ -335,6 +342,111 @@ export default function Cesta() {
         preços coletados nos sites dos mercados.
       </p>
     </div>
+  )
+}
+
+const porcentagem = (valor: number) => `${valor.toFixed(1).replace('.', ',')}%`
+
+// sugere em qual mercado comprar cada item pra pagar o menor total, e quanto isso economiza
+// em relação a comprar tudo no mercado único mais barato
+function PainelCestaDividida({ itens, tipo }: { itens: { productId: string; qtd: number }[]; tipo?: PriceType }) {
+  const r = dividirCesta(
+    itens,
+    (id) => precosDoProduto(id, tipo),
+    mercadosComPrecos.map((m) => m.id),
+  )
+  if (r.compras.length === 0 || !r.referencia) return null
+  const nome = (id: string) => acharProduto(id)?.name ?? id
+  const ref = acharMarket(r.referencia.marketId)
+  const refCompleta = r.referencia.faltantes.length === 0
+  const comFalta = r.mercados.filter((m) => m.faltantes.length > 0)
+
+  return (
+    <section aria-labelledby="cesta-dividida" className="rounded-xl border border-gray-200 bg-white p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="cesta-dividida" className="text-sm font-bold text-gray-900">
+            Cesta otimizada: dividindo a compra entre mercados
+          </h2>
+          <p className="mt-0.5 text-xs text-gray-400">cada item no mercado onde ele está mais barato</p>
+        </div>
+        <div className="text-right">
+          <p className="text-xl font-bold text-marca-700">{brl(r.total)}</p>
+          <p className="text-[11px] text-gray-400">
+            em {r.compras.length} {r.compras.length === 1 ? 'mercado' : 'mercados'}
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-3 rounded-lg bg-marca-50 px-3 py-2 text-sm text-marca-800">
+        {r.economia !== null && r.economia > 0 ? (
+          <>
+            economia de <b>{brl(r.economia)}</b>
+            {r.economiaPct !== null && <> ({porcentagem(r.economiaPct)})</>} em relação a comprar{' '}
+            {refCompleta ? 'tudo' : `os ${r.referencia.itens} itens que ele tem`} no <b>{ref?.name ?? r.referencia.marketId}</b> (
+            {brl(r.referencia.total)})
+          </>
+        ) : (
+          <>
+            comprar {refCompleta ? 'tudo' : 'o que ele tem'} no <b>{ref?.name ?? r.referencia.marketId}</b> já sai pelo menor
+            total: dividir não economiza nada
+          </>
+        )}
+      </p>
+      {!refCompleta && (
+        <p className="mt-2 text-xs text-amber-700">
+          nenhum mercado tem todos os itens: a comparação usa só os {r.referencia.itens} itens que o{' '}
+          {ref?.shortName ?? r.referencia.marketId} tem ({brl(r.totalComparavel ?? 0)} na cesta dividida).
+        </p>
+      )}
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {r.compras.map((compra) => {
+          const mercado = acharMarket(compra.marketId)
+          return (
+            <div key={compra.marketId} className="rounded-lg border border-gray-200 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-semibold text-gray-800">
+                  {mercado && <MarketLogo mercado={mercado} tamanho="sm" />}
+                  {mercado?.name ?? compra.marketId}
+                </span>
+                <span className="text-sm font-bold text-gray-900">{brl(compra.total)}</span>
+              </div>
+              <ul className="mt-2 space-y-1 text-xs text-gray-600">
+                {compra.itens.map((item) => (
+                  <li key={item.productId} className="flex justify-between gap-2">
+                    <span className="min-w-0 truncate">
+                      {item.qtd}× {nome(item.productId)}
+                    </span>
+                    <span className="shrink-0 text-gray-500">{brl(item.subtotal)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+      </div>
+
+      {r.semPreco.length > 0 && (
+        <p className="mt-3 text-xs text-amber-700">
+          sem preço em nenhum mercado (fora da conta): {r.semPreco.map(nome).join(', ')}
+        </p>
+      )}
+      {comFalta.length > 0 && (
+        <details className="mt-3 text-xs text-gray-500">
+          <summary className="cursor-pointer font-semibold text-amber-700">
+            itens que faltam em {comFalta.length} {comFalta.length === 1 ? 'mercado' : 'mercados'}
+          </summary>
+          <ul className="mt-1 space-y-0.5">
+            {comFalta.map((m) => (
+              <li key={m.marketId}>
+                <b>{acharMarket(m.marketId)?.shortName ?? m.marketId}:</b> {m.faltantes.map(nome).join(', ')}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
   )
 }
 

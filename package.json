@@ -1,6 +1,6 @@
 {
   "name": "mercavel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Comparador de preços de supermercados de Cascavel/PR",
@@ -10,9 +10,11 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "lint": "eslint .",
     "varrer": "node scripts/varrer-catalogo.mjs",
-    "montar": "node scripts/montar-base.mjs"
+    "montar": "node scripts/montar-base.mjs",
+    "historico": "node scripts/historico-do-git.mjs"
   },
   "keywords": [
     "precos",

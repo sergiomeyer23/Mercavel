@@ -1,0 +1,85 @@
+// Histórico de preços dos últimos 30 dias, gravado pelo montar-base em src/data/historico/*.json
+// (formato em scripts/lib/historico.mjs). Cada página de produto baixa só a parte onde o produto está.
+
+// [dia "AAAA-MM-DD", preço] a partir do qual o preço passou a valer; null = sem estoque
+export type Ponto = [string, number | null]
+// mercado -> pontos
+export type HistoricoDoProduto = Record<string, Ponto[]>
+
+export const DIAS_DO_HISTORICO = 30
+export const PARTES_DO_HISTORICO = 32
+
+// mesma conta de scripts/lib/historico.mjs (FNV-1a de 32 bits); o teste de lá confere que as duas batem
+export function parteDoProduto(id: string) {
+  let hash = 0x811c9dc5
+  for (let i = 0; i < id.length; i++) {
+    hash ^= id.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+  return String(hash % PARTES_DO_HISTORICO).padStart(2, '0')
+}
+
+const partes = import.meta.glob<{ default: Record<string, HistoricoDoProduto> }>('./data/historico/*.json')
+
+export async function carregarHistoricoDoProduto(id: string): Promise<HistoricoDoProduto> {
+  const carregar = partes[`./data/historico/${parteDoProduto(id)}.json`]
+  if (!carregar) return {}
+  const modulo = await carregar()
+  return modulo.default[id] ?? {}
+}
+
+const formatoDia = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+// dia em Cascavel, "AAAA-MM-DD"
+export function diaDeBrasilia(iso: string) {
+  return formatoDia.format(new Date(iso))
+}
+
+export function somarDias(dia: string, n: number) {
+  const data = new Date(`${dia}T12:00:00Z`)
+  data.setUTCDate(data.getUTCDate() + n)
+  return data.toISOString().slice(0, 10)
+}
+
+export interface SerieDiaria {
+  marketId: string
+  // um valor por dia da janela; null = sem preço naquele dia (ou antes do histórico começar)
+  valores: (number | null)[]
+}
+
+// transforma os pontos (só as mudanças) em um valor por dia, de `ate - dias + 1` até `ate`
+export function seriesDiarias(historico: HistoricoDoProduto, ate: string, dias = DIAS_DO_HISTORICO) {
+  const listaDias = Array.from({ length: dias }, (_, i) => somarDias(ate, i - (dias - 1)))
+  const series: SerieDiaria[] = Object.entries(historico)
+    .map(([marketId, pontos]) => {
+      let j = 0
+      let atual: number | null = null
+      const valores = listaDias.map((dia) => {
+        while (j < pontos.length && pontos[j][0] <= dia) {
+          atual = pontos[j][1]
+          j++
+        }
+        return atual
+      })
+      return { marketId, valores }
+    })
+    .filter((s) => s.valores.some((v) => v !== null))
+  return { dias: listaDias, series }
+}
+
+// primeiro valor da janela, valor no último dia, menor e maior
+export function resumoDaSerie(valores: (number | null)[]) {
+  const definidos = valores.filter((v): v is number => v !== null)
+  if (definidos.length === 0) return null
+  return {
+    inicio: definidos[0],
+    atual: valores[valores.length - 1],
+    menor: Math.min(...definidos),
+    maior: Math.max(...definidos),
+  }
+}

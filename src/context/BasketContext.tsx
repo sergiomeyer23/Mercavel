@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { acharProduto } from '../data'
+import { acharProduto, aoCarregarDados } from '../data'
 
 export interface ItemCesta {
   productId: string
@@ -55,20 +55,36 @@ function lerCesta(): ItemCesta[] {
   try {
     const salvo = localStorage.getItem('cesta')
     if (!salvo) return []
-    // a base muda todo dia: produto que saiu some da cesta, e id antigo vira o atual
-    return limparItens(
-      limparItens(JSON.parse(salvo)).flatMap((i) => {
-        const produto = acharProduto(i.productId)
-        return produto ? [{ ...i, productId: produto.id }] : []
-      }),
-    )
+    return limparItens(JSON.parse(salvo))
   } catch {
     return []
   }
 }
 
+// a base muda todo dia: produto que saiu some da cesta, e id antigo vira o atual
+export function atualizarIds(itens: ItemCesta[], achar: (id: string) => { id: string } | undefined): ItemCesta[] {
+  return limparItens(
+    itens.flatMap((i) => {
+      const produto = achar(i.productId)
+      return produto ? [{ ...i, productId: produto.id }] : []
+    }),
+  )
+}
+
 export function CestaProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemCesta[]>(lerCesta)
+
+  // a base é baixada sob demanda: a cesta guardada só é conferida quando ela chegar
+  // (sem pedir o download, pra home continuar leve)
+  useEffect(() => {
+    let ativo = true
+    void aoCarregarDados().then(() => {
+      if (ativo) setItens((atual) => atualizarIds(atual, acharProduto))
+    })
+    return () => {
+      ativo = false
+    }
+  }, [])
 
   useEffect(() => {
     try {

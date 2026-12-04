@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { categories } from '../data'
-import type { Product } from '../types'
+import type { Price, Product } from '../types'
 import { acharMarket, brl, nomeDoPreco, precosDoProduto } from '../utils'
 import AddToBasket from './AddToBasket'
 import IconeComida from './IconeComida'
 import { emojiDoProduto } from '../emoji'
 
-export default function ProductCard({ produto }: { produto: Product }) {
-  const precos = precosDoProduto(produto.id)
+// precos: já ordenados do mais barato (a home passa os do resumo do build, sem a base carregada)
+export default function ProductCard({ produto, precos: dados }: { produto: Product; precos?: Price[] }) {
+  const precos = dados ?? precosDoProduto(produto.id)
   const maisBarato = precos[0]
   const maisCaro = precos[precos.length - 1]
   const categoria = categories.find((c) => c.id === produto.categoryId)

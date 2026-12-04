@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { acharProduto, mercadosComPrecos, prices, products } from './data'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { acharProduto, carregarDados, mercadosComPrecos, prices, products } from './data'
 import {
   acharProdutoComparavel,
   caminhoDaBusca,
@@ -10,6 +10,17 @@ import {
   precoVelho,
   precosDoProduto,
 } from './utils'
+
+// a base é carregada sob demanda no site; aqui carrega antes de tudo
+beforeAll(() => carregarDados())
+
+describe('carregamento sob demanda', () => {
+  it('preenche a base e mantém o cálculo de antes', () => {
+    expect(products.length).toBeGreaterThan(0)
+    expect(prices.length).toBeGreaterThan(0)
+    expect(mercadosComPrecos.length).toBeGreaterThan(0)
+  })
+})
 
 describe('precoPorUnidade', () => {
   it('converte gramas e mililitros para kg e L', () => {

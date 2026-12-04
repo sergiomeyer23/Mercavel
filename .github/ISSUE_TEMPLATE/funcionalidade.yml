@@ -1,0 +1,28 @@
+name: Sugestão de funcionalidade
+description: Uma ideia para o site ou para a coleta de preços
+title: '[ideia] '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve
+      description: Conte a situação em que você sentiu falta disso.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você sugere
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que você pensou
+  - type: checkboxes
+    id: dados
+    attributes:
+      label: Dados
+      options:
+        - label: A ideia usa só dados públicos dos sites dos mercados (sem login, sem burlar bloqueio)

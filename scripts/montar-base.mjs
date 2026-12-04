@@ -2,6 +2,7 @@
  * Junta o que o varrer-catalogo coletou em dados/catalogo/ e gera a base do site:
  *   src/data/products.json, prices.json, coletas.json (data da coleta de cada mercado)
  *   e ean-produtos.json (id do site -> EAN, so pro leitor de codigo)
+ *   historico/*.json (precos dos ultimos 30 dias, so as mudancas, em 32 partes: ver lib/historico.mjs)
  *   dados/casamentos-por-nome.json (pares do segundo passe, pra conferir)
  *
  * O mesmo produto e' casado entre mercados pelo codigo de barras. Quem fica sem par ganha um segundo
@@ -22,6 +23,14 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { casarOrfaos } from './lib/casar-por-nome.mjs'
 import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
+import {
+  gravarHistorico,
+  lerHistorico,
+  manterProdutos,
+  podarHistorico,
+  registrarColeta,
+  ultimoDia,
+} from './lib/historico.mjs'
 import { lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ehIdProprio } from './lib/mercafacil.mjs'
 import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
@@ -165,7 +174,17 @@ if (problemas.length > 0) {
   }
 }
 
+// historico dos ultimos 30 dias (lib/historico.mjs): junta esta coleta ao que ja estava gravado
+const PASTA_HISTORICO = join(RAIZ, 'src/data/historico')
+const historicoAntes = await lerHistorico(PASTA_HISTORICO)
+const hoje = ultimoDia(coletas)
+const historico = manterProdutos(
+  hoje ? podarHistorico(registrarColeta(historicoAntes, precos, coletas), hoje) : historicoAntes,
+  produtos.map((p) => p.id),
+)
+
 await writeFile(join(RAIZ, 'src/data/products.json'), JSON.stringify(produtos) + '\n')
+await gravarHistorico(PASTA_HISTORICO, historico)
 await writeFile(join(RAIZ, 'src/data/prices.json'), JSON.stringify(precos) + '\n')
 await writeFile(join(RAIZ, 'src/data/coletas.json'), JSON.stringify(coletas, null, 1) + '\n')
 await writeFile(join(RAIZ, 'src/data/ean-produtos.json'), JSON.stringify(eanPorProduto) + '\n')

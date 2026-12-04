@@ -1,0 +1,42 @@
+name: Bug
+description: Algo no site ou na coleta não funciona como deveria
+title: '[bug] '
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema. Se for um preço errado, diga o produto, o mercado e o preço certo.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abra https://sergiomeyer23.github.io/Mercavel/...
+        2. Clique em ...
+        3. Veja ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link da página
+      placeholder: https://sergiomeyer23.github.io/Mercavel/produto/...
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador e aparelho
+      placeholder: ex. Chrome 140 no Android
+  - type: textarea
+    id: extra
+    attributes:
+      label: Prints ou mais detalhes

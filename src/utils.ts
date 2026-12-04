@@ -1,5 +1,8 @@
 import { markets, pricesByProduct, products } from './data'
-import type { Market, Price, PriceType, Product } from './types'
+import { escolherComparavel, precosDisponiveis } from './calculos'
+import type { Market, Price, PriceType } from './types'
+
+export { mediaValores } from './calculos'
 
 export function brl(valor: number) {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -49,22 +52,12 @@ export function acharMarket(id: string): Market | undefined {
 // preços que davam pra comprar na data da coleta, do mais barato pro mais caro
 // (os que estão sem estoque ficam de fora)
 export function precosDoProduto(productId: string, tipo?: PriceType): Price[] {
-  let lista = (pricesByProduct.get(productId) ?? []).filter((p) => p.availability === 'IN_STOCK')
-  if (tipo) {
-    lista = lista.filter((p) => p.priceType === tipo)
-  }
-  return lista.sort((a, b) => a.price - b.price)
+  return precosDisponiveis(pricesByProduct.get(productId), tipo)
 }
 
 // usado pelos dois campos de busca (o do cabeçalho e o da home)
 export function caminhoDaBusca(termo: string) {
   return '/busca?q=' + encodeURIComponent(termo.trim())
-}
-
-export function mediaValores(valores: number[]) {
-  if (valores.length === 0) return null
-  const soma = valores.reduce((total, v) => total + v, 0)
-  return soma / valores.length
 }
 
 // quantos dias se passaram desde a coleta
@@ -101,17 +94,7 @@ export function precoPorUnidade(preco: number, quantidade: number, unidade: stri
 // produto (com preço em 2+ mercados) cujo nome casa com o padrão; usado nos destaques e na cesta de exemplo
 // entre os que casam, fica o que está em mais mercados (pra cesta de exemplo fechar em todos)
 export function acharProdutoComparavel(padrao: RegExp) {
-  let melhor: Product | undefined
-  let mercadosDoMelhor = 1
-  for (const p of products) {
-    if (!padrao.test(p.name)) continue
-    const n = precosDoProduto(p.id).length
-    if (n > mercadosDoMelhor) {
-      melhor = p
-      mercadosDoMelhor = n
-    }
-  }
-  return melhor
+  return escolherComparavel(products, (id) => precosDoProduto(id).length, padrao)
 }
 
 export function semAcento(texto: string) {

@@ -1,27 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { FormEvent } from 'react'
-import { categories, markets, prices, products } from '../data'
+import resumo from 'virtual:resumo-home'
+import { categories, markets } from '../data'
 import MarketLogo from '../components/MarketLogo'
 import ProductCard from '../components/ProductCard'
 import IconeComida from '../components/IconeComida'
 import { emojiDaCategoria } from '../emoji'
-import { acharProdutoComparavel, brl, caminhoDaBusca, mediaValores } from '../utils'
+import { brl, caminhoDaBusca } from '../utils'
 
-// itens do dia a dia que quase todo mundo compra; pega o primeiro de cada tipo que tem preço em 2+ mercados
-const padroesDestaque = [
-  /^arroz .*\b5 ?kg/i,
-  /^leite .*integral.*\b1 ?l\b/i,
-  /^caf[eé] .*\b500 ?g/i,
-  /^detergente .*\b500 ?ml/i,
-  /^refrigerante .*\b2 ?l\b/i,
-  /^papel higi[eê]nico/i,
-  /^feij[aã]o .*\b1 ?kg/i,
-  /^a[cç][uú]car .*\b1 ?kg/i,
-]
-
+// a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
+// (src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
 export default function Home() {
-  const destaques = padroesDestaque.map((r) => acharProdutoComparavel(r)).filter((p) => p !== undefined)
+  const { destaques } = resumo
   const navigate = useNavigate()
   const [busca, setBusca] = useState('')
 
@@ -33,18 +24,12 @@ export default function Home() {
   }
 
   // média de preço por categoria (pra colocar no gráfico de barras)
-  const medias = categories
-    .map((cat) => {
-      const ids = new Set(products.filter((p) => p.categoryId === cat.id).map((p) => p.id))
-      const valores = prices
-        .filter((pr) => ids.has(pr.productId) && pr.availability === 'IN_STOCK')
-        .map((pr) => pr.price)
-      return { cat, media: mediaValores(valores) }
-    })
-    .filter((m) => m.media !== null)
-    .sort((a, b) => (b.media ?? 0) - (a.media ?? 0))
+  const medias = resumo.medias.flatMap(({ categoryId, media }) => {
+    const cat = categories.find((c) => c.id === categoryId)
+    return cat ? [{ cat, media }] : []
+  })
   const maiorMedia = medias[0]?.media ?? 1
-  const idsComPrecos = new Set(prices.map((p) => p.marketId))
+  const idsComPrecos = new Set(resumo.mercadosComPrecos)
   const mercadosComPrecos = markets.filter((m) => idsComPrecos.has(m.id))
 
   return (
@@ -72,8 +57,8 @@ export default function Home() {
           </button>
         </form>
         <p className="mt-4 text-xs text-gray-500">
-          {markets.length} mercados · {mercadosComPrecos.length} com preços · {products.length} produtos ·{' '}
-          {prices.length} preços coletados
+          {markets.length} mercados · {mercadosComPrecos.length} com preços · {resumo.totalProdutos} produtos ·{' '}
+          {resumo.totalPrecos} preços coletados
         </p>
       </section>
 
@@ -101,7 +86,7 @@ export default function Home() {
         <h2 className="mb-3 text-lg font-bold text-gray-900">Categorias</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {categories.slice(0, 8).map((cat) => {
-            const qtd = products.filter((p) => p.categoryId === cat.id).length
+            const qtd = resumo.produtosPorCategoria[cat.id] ?? 0
             return (
               <Link
                 key={cat.id}
@@ -125,8 +110,8 @@ export default function Home() {
       <section>
         <h2 className="mb-3 text-lg font-bold text-gray-900">Produtos em destaque</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {destaques.map((p) => (
-            <ProductCard key={p.id} produto={p} />
+          {destaques.map(({ produto, precos }) => (
+            <ProductCard key={produto.id} produto={produto} precos={precos} />
           ))}
         </div>
       </section>

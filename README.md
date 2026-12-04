@@ -19,6 +19,8 @@ saiam, é só abrir uma issue que eu retiro.
 
 ## Como rodar
 
+precisa do Node 22 (a mesma versão do CI, fixada no `.nvmrc`: com nvm é só `nvm use`).
+
 ```
 npm install
 npm run dev
@@ -37,11 +39,26 @@ npm run build
 ```
 npm run dev                                   servidor de desenvolvimento
 npm run build                                 build de produção
-npm test                                      testes (vitest)
+npm run preview                               serve o build de produção
+npm test                                      testes de unidade (vitest)
+npm run test:e2e                              testes de ponta a ponta (Playwright, no build de produção)
 npm run lint                                  eslint
 npm run varrer -- --mercado muffato           varre o catálogo inteiro de um mercado (muffato, festval, atacadao, irani, riviera)
-npm run montar                                junta o que foi varrido e gera a base do site
+npm run montar                                junta o que foi varrido e gera a base do site (e atualiza o histórico)
+npm run historico                             refaz o histórico dos últimos 30 dias a partir das coletas gravadas no git
 ```
+
+## Testes
+
+- `npm test`: testes de unidade com vitest (`src/**/*.test.ts` e `scripts/lib/*.test.mjs`), incluindo a
+  integridade da base real.
+- `npm run test:e2e`: testes de ponta a ponta com Playwright em `e2e/`. Eles fazem o build, sobem o
+  `vite preview` e conferem no Chromium que a home abre sem baixar a base de preços e que a busca acha
+  produto, que a página de produto mostra a tabela de preços e o histórico, que a cesta soma os itens,
+  compara os mercados e sugere a divisão, e que rota inexistente mostra o 404. Na primeira vez, baixe o
+  navegador com `npx playwright install chromium`.
+
+como contribuir (rodar, coletar preços e mandar PR): veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Como a base é montada
 
@@ -59,6 +76,21 @@ que não bate com a embalagem, ou com preço 4x maior ou menor, sai (`scripts/li
 vez por mercado em `src/data/coletas.json`, pra base não mudar inteira todo dia. o mapa do id do
 site para o EAN fica em `src/data/ean-produtos.json`, usado só pelo leitor de código de barras da tela de
 envio e carregado quando precisa.
+
+o histórico de preços fica em `src/data/historico/` (32 arquivos, separados por produto, pra página
+do produto baixar só o pedaço dela). cada coleta do `montar` acrescenta o dia: só é gravado quando o preço
+muda, e `null` quando o produto fica sem estoque no mercado. fica só a janela dos últimos 30 dias e só os
+produtos que estão na base (`scripts/lib/historico.mjs`). o histórico inicial veio das coletas diárias
+que já estavam nos commits do git (`npm run historico`).
+
+### carregamento sob demanda
+
+o site não baixa a base inteira de uma vez. mercados, categorias e datas de coleta são pequenos e vão
+junto com o código; produtos e preços (uns 2,7 MB) ficam num arquivo à parte, baixado só quando a pessoa
+abre uma página que precisa deles (`carregarDados()` em `src/data.ts`). a home não precisa: os números
+gerais, as médias por categoria e os destaques são calculados no build (módulo `virtual:resumo-home`,
+gerado pelo `vite.config.ts` com `src/resumo-home.ts`). as outras páginas também são carregadas sob
+demanda.
 
 de onde vem o preço em cada mercado:
 
@@ -84,15 +116,24 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 - `.github/workflows/deploy.yml`: publica o site no GitHub Pages em `/Mercavel/`, a cada push na main e
   depois de cada coleta que deu certo. pra ativar, vai em
   Settings > Pages e escolhe "GitHub Actions" como fonte
+- o build gera `sitemap.xml` e `robots.txt` em `dist/` (`src/seo.ts`), com as páginas principais, todas as
+  categorias e todos os mercados, apontando pra `https://sergiomeyer23.github.io/Mercavel/` (outro
+  endereço: variável `SITE_URL` no build). cada página do sitemap ganha uma cópia do `index.html` na
+  pasta dela, pra o GitHub Pages responder 200 em vez de 404
 
 ## O que tem no site
 
 - home com busca, categorias, mercados e destaques
 - página de produto com tabela de preços por mercado (preço, tipo, origem do dado, data da coleta e diferença)
+- histórico de preços na página do produto: gráfico com a evolução do preço em cada mercado nos últimos
+  30 dias e tabela com o preço do começo do período, o atual, o menor, o maior e a variação
 - página de categoria com média por mercado
 - página de cada mercado com os produtos e preços dele
 - cesta de compras que compara o total em cada mercado (diferença em R$ e %), mostra total parcial e os
   itens que faltam em cada mercado e gera um link pra compartilhar a cesta
+- cesta otimizada: sugere em qual mercado comprar cada item pra pagar o menor total, mostra a economia
+  em R$ e % em relação ao mercado único mais barato e avisa os itens que faltam em cada mercado
+  (`src/cestaOtimizada.ts`)
 - preço por kg/L e há quantos dias o preço foi coletado (acima de 7 dias aparece em destaque)
 - busca com várias palavras, ordenação por preço e filtros guardados na URL
 - dashboard com números gerais
@@ -106,8 +147,14 @@ um não vale pro outro, e os envios das pessoas entram como loja física quando 
 
 ```
 src/
-  data/          jsons da base (mercados, categorias, produtos, preços e o mapa de EAN)
-  data.ts        lê os jsons e expande o formato compacto
+  data/          jsons da base (mercados, categorias, produtos, preços, mapa de EAN e historico/)
+  data.ts        lê os jsons (produtos e preços sob demanda) e expande o formato compacto
+  compacto.ts    conversão do formato compacto (usada pelo site e pelo build)
+  calculos.ts    contas que não dependem da base carregada (média, preços disponíveis)
+  resumo-home.ts resumo da home calculado no build
+  historico.ts   leitura do histórico de preços e série diária do gráfico
+  cestaOtimizada.ts  divisão da cesta entre mercados
+  seo.ts         sitemap.xml e robots.txt
   types.ts       tipagem das entidades
   utils.ts       formatação, busca de preços e montagem da URL de busca
   emoji.ts       ícone de comida de cada produto e categoria
@@ -118,7 +165,9 @@ src/
 scripts/
   varrer-catalogo.mjs   coleta o catálogo de um mercado
   montar-base.mjs       gera a base do site
-  lib/                  config dos mercados, cliente VTEX, tamanho, categorias, casamento por nome e travas de qualidade
+  historico-do-git.mjs  refaz o histórico a partir das coletas gravadas no git
+  lib/                  config dos mercados, cliente VTEX, tamanho, categorias, casamento por nome, travas de qualidade e histórico
+e2e/                    testes de ponta a ponta (Playwright)
 docs/                   como funciona o envio de preço pelas pessoas
 supabase/               esquema de banco pra esse envio (não testado)
 ```
@@ -145,5 +194,3 @@ as logos são marca dos respectivos mercados, então o certo é usar com autoriz
 
 - servidor pro envio de preço pelas pessoas (login, fotos e confirmação)
 - ler o preço da foto da etiqueta pra conferir com o que a pessoa digitou
-- histórico de preços por produto
-- cesta otimizada dividindo as compras entre mercados
