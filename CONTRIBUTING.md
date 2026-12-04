@@ -14,14 +14,15 @@ npm ci
 npm run dev
 ```
 
-O site abre em `http://localhost:5173`.
+O site abre em `http://localhost:3000`.
 
 Antes de abrir um pull request, rode as mesmas verificações do CI:
 
 ```
 npm run lint      # eslint
 npm test          # testes de unidade (vitest)
-npm run build     # tsc + build de produção
+npm run build     # build de produção do Next (confere os tipos)
+npm run typecheck # tsc, depois do build
 ```
 
 E os testes de ponta a ponta (Playwright), que sobem o build de produção e abrem o site no Chromium:

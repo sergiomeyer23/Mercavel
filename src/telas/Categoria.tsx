@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from '../navegacao'
 import { categories, markets, prices, products } from '../data'
 import Chip from '../components/Chip'
 import GradeProdutos from '../components/GradeProdutos'

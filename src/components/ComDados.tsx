@@ -1,3 +1,5 @@
+'use client'
+
 import { Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { carregarDados, dadosProntos } from '../data'

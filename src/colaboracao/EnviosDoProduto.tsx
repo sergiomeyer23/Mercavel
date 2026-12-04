@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../navegacao'
 import { markets } from '../data'
 import { brl, dataHora } from '../utils'
 import { repositorioLocal } from './repositorio'

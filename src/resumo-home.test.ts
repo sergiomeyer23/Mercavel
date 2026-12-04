@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import resumoDoBuild from 'virtual:resumo-home'
+import { resumoHomeNoServidor } from './servidor'
 import { carregarDados, categories, mercadosComPrecos, prices, products } from './data'
 import { montarResumoHome, PADROES_DESTAQUE } from './resumo-home'
 import { acharProdutoComparavel, mediaValores, precosDoProduto } from './utils'
@@ -35,7 +35,7 @@ describe('resumo da home', () => {
     for (const d of r.destaques) expect(d.precos).toEqual(precosDoProduto(d.produto.id))
   })
 
-  it('o módulo gerado no build é igual ao cálculo com a base atual', () => {
-    expect(resumoDoBuild).toEqual(JSON.parse(JSON.stringify(montarResumoHome(categories, products, prices))))
+  it('o resumo que a home recebe no build é igual ao cálculo com a base do site', () => {
+    expect(JSON.parse(JSON.stringify(resumoHomeNoServidor()))).toEqual(JSON.parse(JSON.stringify(montarResumoHome(categories, products, prices))))
   })
 })

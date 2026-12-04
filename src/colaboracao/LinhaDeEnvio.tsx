@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../navegacao'
 import { markets, products } from '../data'
 import { brl, dataHora } from '../utils'
 import { ROTULO_DO_STATUS } from './status'

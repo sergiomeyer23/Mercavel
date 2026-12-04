@@ -1,13 +1,11 @@
-name: Publicar site
+name: Redirecionar GitHub Pages
 
+# o site agora é publicado na Vercel (Next.js). o GitHub Pages fica só com uma página que manda
+# quem chega em sergiomeyer23.github.io/Mercavel/<caminho> pro mesmo caminho no domínio novo.
 on:
   push:
     branches: [main]
-  # o commit da coleta é feito com o token do Actions, que não dispara o push acima:
-  # sem isto o site publicado ficaria com os preços do último push manual
-  workflow_run:
-    workflows: [Coletar preços]
-    types: [completed]
+    paths: [.github/workflows/deploy.yml]
   workflow_dispatch:
 
 permissions:
@@ -19,27 +17,40 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  SITE: https://mercavel.vercel.app
+
 jobs:
   build:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_URL: /Mercavel/
-      # o GitHub Pages não conhece as rotas do React: devolve o index nas rotas desconhecidas
-      - run: cp dist/index.html dist/404.html
+      - name: Gera a página de redirecionamento
+        run: |
+          mkdir site
+          cat > site/index.html <<EOF
+          <!doctype html>
+          <html lang="pt-BR">
+          <head>
+          <meta charset="utf-8">
+          <title>Mercavel mudou de endereço</title>
+          <link rel="canonical" href="$SITE/">
+          <meta name="robots" content="noindex">
+          <meta http-equiv="refresh" content="0; url=$SITE/">
+          <script>
+            var caminho = location.pathname.replace(/^\/Mercavel/, '') || '/';
+            location.replace('$SITE' + caminho + location.search + location.hash);
+          </script>
+          </head>
+          <body>
+          <p>O Mercavel mudou para <a href="$SITE/">$SITE</a>.</p>
+          </body>
+          </html>
+          EOF
+          # o GitHub Pages devolve o 404.html em qualquer caminho que não existe: o mesmo script redireciona
+          cp site/index.html site/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
   deploy:
     needs: build
     runs-on: ubuntu-latest

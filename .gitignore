@@ -1,6 +1,10 @@
 node_modules
 dist
 dist-ssr
+# Next.js e Vercel
+.next/
+next-env.d.ts
+.vercel
 *.local
 .DS_Store
 npm-debug.log*

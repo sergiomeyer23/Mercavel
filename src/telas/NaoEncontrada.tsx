@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import { Link } from '../navegacao'
 
 export default function NaoEncontrada() {
   return (

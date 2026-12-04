@@ -26,20 +26,25 @@ npm install
 npm run dev
 ```
 
-e abre o `http://localhost:5173`
+e abre o `http://localhost:3000`
 
-pra gerar a versão de produção:
+pra gerar e servir a versão de produção:
 
 ```
 npm run build
+npm run start
 ```
+
+o site no ar fica em https://mercavel.vercel.app (o endereço antigo `sergiomeyer23.github.io/Mercavel/`
+redireciona pra lá).
 
 ## Scripts
 
 ```
-npm run dev                                   servidor de desenvolvimento
-npm run build                                 build de produção
-npm run preview                               serve o build de produção
+npm run dev                                   servidor de desenvolvimento (Next.js)
+npm run build                                 build de produção (gera as páginas estáticas)
+npm run start                                 serve o build de produção
+npm run typecheck                             confere os tipos (depois do build)
 npm test                                      testes de unidade (vitest)
 npm run test:e2e                              testes de ponta a ponta (Playwright, no build de produção)
 npm run lint                                  eslint
@@ -53,7 +58,7 @@ npm run historico                             refaz o histórico dos últimos 30
 - `npm test`: testes de unidade com vitest (`src/**/*.test.ts` e `scripts/lib/*.test.mjs`), incluindo a
   integridade da base real.
 - `npm run test:e2e`: testes de ponta a ponta com Playwright em `e2e/`. Eles fazem o build, sobem o
-  `vite preview` e conferem no Chromium que a home abre sem baixar a base de preços e que a busca acha
+  `next start` e conferem no Chromium que a home abre sem baixar a base de preços e que a busca acha
   produto, que a página de produto mostra a tabela de preços e o histórico, que a cesta soma os itens,
   compara os mercados e sugere a divisão, e que rota inexistente mostra o 404. Na primeira vez, baixe o
   navegador com `npx playwright install chromium`.
@@ -88,9 +93,10 @@ que já estavam nos commits do git (`npm run historico`).
 o site não baixa a base inteira de uma vez. mercados, categorias e datas de coleta são pequenos e vão
 junto com o código; produtos e preços (uns 2,7 MB) ficam num arquivo à parte, baixado só quando a pessoa
 abre uma página que precisa deles (`carregarDados()` em `src/data.ts`). a home não precisa: os números
-gerais, as médias por categoria e os destaques são calculados no build (módulo `virtual:resumo-home`,
-gerado pelo `vite.config.ts` com `src/resumo-home.ts`). as outras páginas também são carregadas sob
-demanda.
+gerais, as médias por categoria e os destaques são calculados no servidor durante o build
+(`src/servidor.ts` com `src/resumo-home.ts`) e vão prontos no HTML. as páginas de produto também são
+geradas no build (uma por produto, com título e descrição próprios pra busca), e as de categoria e
+mercado idem.
 
 de onde vem o preço em cada mercado:
 
@@ -113,13 +119,16 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 - `.github/workflows/coletar-precos.yml`: todo dia varre cada mercado num job (o Atacadão em 4 fatias),
   monta a base e faz commit se mudou. se algum mercado vier vazio ou a base cair mais de 30%, o montar
   para com erro e nada é gravado (`npm run montar -- --forcar` grava assim mesmo). também dá pra disparar na mão pela aba Actions
-- `.github/workflows/deploy.yml`: publica o site no GitHub Pages em `/Mercavel/`, a cada push na main e
-  depois de cada coleta que deu certo. pra ativar, vai em
-  Settings > Pages e escolhe "GitHub Actions" como fonte
-- o build gera `sitemap.xml` e `robots.txt` em `dist/` (`src/seo.ts`), com as páginas principais, todas as
-  categorias e todos os mercados, apontando pra `https://sergiomeyer23.github.io/Mercavel/` (outro
-  endereço: variável `SITE_URL` no build). cada página do sitemap ganha uma cópia do `index.html` na
-  pasta dela, pra o GitHub Pages responder 200 em vez de 404
+- publicação: o site fica na Vercel (projeto `mercavel`, plano Hobby), ligada a este repositório. cada
+  push na `main` vira deploy de produção, inclusive o commit diário da coleta, então os preços novos
+  entram no ar sozinhos depois de cada coleta. push em outra branch vira um deploy de preview com
+  endereço próprio. as páginas também se renovam a cada 24h (`revalidate`)
+- `.github/workflows/deploy.yml`: deixa no GitHub Pages só uma página que redireciona
+  `sergiomeyer23.github.io/Mercavel/<caminho>` pro mesmo caminho em `https://mercavel.vercel.app`. o
+  próprio site também redireciona `/Mercavel/<caminho>` pra `/<caminho>` (`next.config.ts`)
+- `/sitemap.xml` e `/robots.txt` saem de `src/app/sitemap.ts` e `src/app/robots.ts` (`src/seo.ts`), com as
+  páginas principais, todas as categorias, todos os mercados e todos os produtos. o endereço é o domínio
+  de produção da Vercel (outro endereço: variável `SITE_URL`)
 
 ## O que tem no site
 
@@ -154,14 +163,17 @@ src/
   resumo-home.ts resumo da home calculado no build
   historico.ts   leitura do histórico de preços e série diária do gráfico
   cestaOtimizada.ts  divisão da cesta entre mercados
-  seo.ts         sitemap.xml e robots.txt
+  servidor.ts    dados lidos só no servidor (resumo da home, menor preço, listas pras páginas estáticas)
+  seo.ts         sitemap, robots e título/descrição das páginas de produto
+  navegacao.tsx  links e parâmetros de rota em cima do next/navigation
   types.ts       tipagem das entidades
   utils.ts       formatação, busca de preços e montagem da URL de busca
   emoji.ts       ícone de comida de cada produto e categoria
   components/    layout, logo, card de produto, chip de filtro e botão de cesta
   context/       contexto da cesta (salva no localStorage)
   colaboracao/   regras de validação, pontos, leitura da nota fiscal e telas do envio de preço
-  pages/         uma página por rota
+  app/           rotas do Next.js (App Router), metadados, sitemap e robots
+  telas/         o conteúdo de cada página
 scripts/
   varrer-catalogo.mjs   coleta o catálogo de um mercado
   montar-base.mjs       gera a base do site
@@ -174,7 +186,7 @@ supabase/               esquema de banco pra esse envio (não testado)
 
 ## Stack
 
-React + TypeScript + Vite, Tailwind pros estilos e react-router pras rotas. Sem backend por enquanto,
+Next.js (App Router) + React + TypeScript, Tailwind pros estilos, publicado na Vercel. Sem backend por enquanto,
 os dados são os jsons em `src/data`.
 
 as cores da marca ficam no `tailwind.config.js`: `marca` é o verde do logo e `tinta` o azul-marinho do nome.

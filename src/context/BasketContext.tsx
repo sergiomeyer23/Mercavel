@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { acharProduto, aoCarregarDados } from '../data'
@@ -72,7 +74,14 @@ export function atualizarIds(itens: ItemCesta[], achar: (id: string) => { id: st
 }
 
 export function CestaProvider({ children }: { children: ReactNode }) {
-  const [itens, setItens] = useState<ItemCesta[]>(lerCesta)
+  // começa vazia (igual no servidor e no navegador, sem erro de hidratação) e lê a cesta guardada
+  // logo depois de abrir. Se a página já trocou a cesta (link compartilhado), fica a da página
+  const [itens, setItens] = useState<ItemCesta[]>([])
+  const [leuGuardada, setLeuGuardada] = useState(false)
+  useEffect(() => {
+    setItens((atual) => (atual.length > 0 ? atual : lerCesta()))
+    setLeuGuardada(true)
+  }, [])
 
   // a base é baixada sob demanda: a cesta guardada só é conferida quando ela chegar
   // (sem pedir o download, pra home continuar leve)
@@ -87,12 +96,14 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
+    // antes de ler a guardada, gravar apagaria a cesta da pessoa
+    if (!leuGuardada) return
     try {
       localStorage.setItem('cesta', JSON.stringify(itens))
     } catch {
       // armazenamento indisponível ou cheio: a cesta continua funcionando na sessão
     }
-  }, [itens])
+  }, [itens, leuGuardada])
 
   // tudo aqui atualiza a cesta pela forma funcional (atual => ...) porque o
   // mesmo clique pode chamar essas funções várias vezes seguidas - o botão da

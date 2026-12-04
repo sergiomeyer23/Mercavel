@@ -1,4 +1,6 @@
-import { Link, useSearchParams } from 'react-router-dom'
+'use client'
+
+import { Link, useSearchParams } from '../navegacao'
 import { categories, products } from '../data'
 import Chip from '../components/Chip'
 import GradeProdutos from '../components/GradeProdutos'

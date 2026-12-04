@@ -15,18 +15,39 @@ const mercados = lerJson<{ id: string; name: string }[]>('markets.json')
 const brl = (valor: number) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 const emEstoque = (produtoId: string) => precos.filter((p) => p.p === produtoId && p.a === 1)
-const ehChunkDeDados = (url: string) => /\/assets\/dados-[^/]+\.js$/.test(url)
+
+// nenhuma página pode ter erro de JavaScript nem de hidratação no console
+let erros: string[] = []
+test.beforeEach(({ page }) => {
+  erros = []
+  page.on('pageerror', (e) => erros.push(e.message))
+  page.on('console', (m) => {
+    // o 404 de propósito aparece no console como recurso não encontrado: não é erro da página
+    if (m.type() === 'error' && !/status of 404/.test(m.text())) erros.push(m.text())
+  })
+})
+test.afterEach(() => {
+  expect(erros).toEqual([])
+})
 
 test('a home carrega sem baixar a base de preços e a busca acha um produto', async ({ page }) => {
-  const pedidos: string[] = []
-  page.on('request', (r) => pedidos.push(r.url()))
+  // o Next dá nomes com hash aos arquivos: em vez do nome, o teste procura no conteúdo do JS baixado
+  // um produto que não aparece na home. Se ele estiver em algum JS, a base inteira foi baixada.
+  const scripts: Promise<string>[] = []
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'script') scripts.push(r.text().catch(() => ''))
+  })
+  const marcador = produtos[produtos.length - 1].id
+  const baixouABase = async () => (await Promise.all(scripts)).some((js) => js.includes(marcador))
 
-  await page.goto('/')
+  const resposta = await page.goto('/')
+  expect(await resposta!.text()).not.toContain(marcador)
   await expect(page.getByRole('heading', { name: 'Onde sua compra custa menos em Cascavel' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Produtos em destaque' })).toBeVisible()
   await expect(page.getByText(`${produtos.length} produtos`, { exact: false }).first()).toBeVisible()
   await page.waitForLoadState('networkidle')
-  expect(pedidos.filter(ehChunkDeDados)).toEqual([])
+  expect(scripts.length).toBeGreaterThan(0)
+  expect(await baixouABase()).toBe(false)
 
   await page.getByRole('textbox', { name: 'Buscar produto' }).fill('arroz')
   await page.getByRole('button', { name: 'Buscar' }).click()
@@ -44,7 +65,8 @@ test('a home carrega sem baixar a base de preços e a busca acha um produto', as
   await expect(page.getByText(`${esperados} produtos encontrados`)).toBeVisible()
   await expect(page.locator('a[href^="/produto/"]').first()).toBeVisible()
   // agora sim a base foi baixada
-  expect(pedidos.some(ehChunkDeDados)).toBe(true)
+  await page.waitForLoadState('networkidle')
+  expect(await baixouABase()).toBe(true)
 })
 
 test('a página de produto mostra a tabela de preços e o histórico', async ({ page }) => {
@@ -99,8 +121,9 @@ test('a cesta soma os itens, compara os mercados e sugere a divisão', async ({ 
   await expect(dividida).toContainText(brl(Math.round((2 * menorA + menorB) * 100) / 100))
 })
 
-test('rota inexistente mostra a página 404', async ({ page }) => {
-  await page.goto('/essa-pagina-nao-existe')
+test('rota inexistente mostra a página 404 e as URLs antigas do /Mercavel/ redirecionam', async ({ page }) => {
+  const resposta = await page.goto('/essa-pagina-nao-existe')
+  expect(resposta!.status()).toBe(404)
   await expect(page.getByText('404')).toBeVisible()
   await expect(page.getByText('essa página não existe')).toBeVisible()
   await page.getByRole('link', { name: 'voltar pro início' }).click()
@@ -108,4 +131,9 @@ test('rota inexistente mostra a página 404', async ({ page }) => {
 
   await page.goto('/produto/produto-que-nao-existe-zzzzzz')
   await expect(page.getByText('essa página não existe')).toBeVisible()
+
+  // endereço do GitHub Pages: /Mercavel/<caminho> vai pro mesmo caminho na raiz
+  await page.goto('/Mercavel/mercados')
+  await expect(page).toHaveURL(/\/mercados$/)
+  await expect(page.getByRole('heading', { name: 'Supermercados monitorados' })).toBeVisible()
 })

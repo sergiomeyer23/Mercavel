@@ -1,6 +1,8 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import type { FormEvent } from 'react'
+import { Link, NavLink, useNavigate } from '../navegacao'
+import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
 import Logo from './Logo'
 import { caminhoDaBusca } from '../utils'
@@ -39,7 +41,7 @@ const links = [
   { to: '/contribuir', texto: 'Contribuir' },
 ]
 
-export default function Layout() {
+export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const { qtdItens } = useCesta()
 
@@ -106,7 +108,7 @@ export default function Layout() {
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        <Outlet />
+        {children}
       </main>
 
       <footer className="border-t border-gray-200 bg-white py-6">

@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import { Link } from '../navegacao'
 import MarketLogo from '../components/MarketLogo'
 import { markets, prices } from '../data'
 import { dataHora } from '../utils'

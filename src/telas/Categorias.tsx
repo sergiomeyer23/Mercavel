@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import { Link } from '../navegacao'
 import { categories, prices, products } from '../data'
 import IconeComida from '../components/IconeComida'
 import { emojiDaCategoria } from '../emoji'
