@@ -19,13 +19,50 @@ export function parteDoProduto(id: string) {
   return String(hash % PARTES_DO_HISTORICO).padStart(2, '0')
 }
 
-const partes = import.meta.glob<{ default: Record<string, HistoricoDoProduto> }>('./data/historico/*.json')
+type Parte = Record<string, HistoricoDoProduto>
+
+// um import por parte, escrito por extenso: cada parte vira um arquivo separado no build e só é
+// baixada quando um produto dela é aberto (funciona igual no Next e no vitest)
+const partes: Record<string, () => Promise<{ default: unknown }>> = {
+  '00': () => import('./data/historico/00.json'),
+  '01': () => import('./data/historico/01.json'),
+  '02': () => import('./data/historico/02.json'),
+  '03': () => import('./data/historico/03.json'),
+  '04': () => import('./data/historico/04.json'),
+  '05': () => import('./data/historico/05.json'),
+  '06': () => import('./data/historico/06.json'),
+  '07': () => import('./data/historico/07.json'),
+  '08': () => import('./data/historico/08.json'),
+  '09': () => import('./data/historico/09.json'),
+  '10': () => import('./data/historico/10.json'),
+  '11': () => import('./data/historico/11.json'),
+  '12': () => import('./data/historico/12.json'),
+  '13': () => import('./data/historico/13.json'),
+  '14': () => import('./data/historico/14.json'),
+  '15': () => import('./data/historico/15.json'),
+  '16': () => import('./data/historico/16.json'),
+  '17': () => import('./data/historico/17.json'),
+  '18': () => import('./data/historico/18.json'),
+  '19': () => import('./data/historico/19.json'),
+  '20': () => import('./data/historico/20.json'),
+  '21': () => import('./data/historico/21.json'),
+  '22': () => import('./data/historico/22.json'),
+  '23': () => import('./data/historico/23.json'),
+  '24': () => import('./data/historico/24.json'),
+  '25': () => import('./data/historico/25.json'),
+  '26': () => import('./data/historico/26.json'),
+  '27': () => import('./data/historico/27.json'),
+  '28': () => import('./data/historico/28.json'),
+  '29': () => import('./data/historico/29.json'),
+  '30': () => import('./data/historico/30.json'),
+  '31': () => import('./data/historico/31.json'),
+}
 
 export async function carregarHistoricoDoProduto(id: string): Promise<HistoricoDoProduto> {
-  const carregar = partes[`./data/historico/${parteDoProduto(id)}.json`]
+  const carregar = partes[parteDoProduto(id)]
   if (!carregar) return {}
   const modulo = await carregar()
-  return modulo.default[id] ?? {}
+  return (modulo.default as Parte)[id] ?? {}
 }
 
 const formatoDia = new Intl.DateTimeFormat('en-CA', {

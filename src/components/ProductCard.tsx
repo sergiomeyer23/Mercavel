@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../navegacao'
 import { categories } from '../data'
 import type { Price, Product } from '../types'
 import { acharMarket, brl, nomeDoPreco, precosDoProduto } from '../utils'

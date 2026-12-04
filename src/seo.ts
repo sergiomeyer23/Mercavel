@@ -1,44 +1,61 @@
-// sitemap.xml e robots.txt do site publicado. Gerados no build (vite.config.ts), com a lista de
-// categorias e mercados da base, e copiados pra dist/
+// SEO do site: endereço público, entradas do sitemap, robots e título/descrição de cada produto.
+// Usado por src/app/sitemap.ts, src/app/robots.ts e generateMetadata da página de produto.
 
-// endereço público do site no GitHub Pages
-export const SITE_PADRAO = 'https://sergiomeyer23.github.io/Mercavel/'
+// SITE_URL define o endereço; na Vercel, sem ele, vale o domínio de produção do projeto
+export function urlDoSite(env: Record<string, string | undefined> = process.env): string {
+  if (env.SITE_URL) return env.SITE_URL.replace(/\/+$/, '')
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+  return 'http://localhost:3000'
+}
 
-const PAGINAS_FIXAS = ['', 'categorias/', 'mercados/', 'cesta/', 'dashboard/', 'contribuir/']
+const PAGINAS_FIXAS = ['/', '/categorias', '/mercados', '/cesta', '/dashboard', '/contribuir']
 
-// caminhos relativos à raiz do site, terminando em "/" (cada um vira uma pasta com index.html no build,
-// pra o GitHub Pages responder 200 em vez do 404 que ele dá nas rotas do React)
-export function rotasPrincipais(categorias: { slug: string }[], mercados: { slug: string }[]): string[] {
+export interface EntradaDoSitemap {
+  url: string
+  lastModified?: string
+  changeFrequency: 'daily' | 'weekly'
+  priority: number
+}
+
+// páginas principais, todas as categorias, todos os mercados e todas as páginas de produto
+export function entradasDoSitemap(
+  site: string,
+  base: { categorias: { slug: string }[]; mercados: { slug: string }[]; produtos: { id: string }[] },
+  ultimaColeta?: string,
+): EntradaDoSitemap[] {
+  const lastModified = ultimaColeta && !Number.isNaN(Date.parse(ultimaColeta)) ? ultimaColeta.slice(0, 10) : undefined
+  const entrada = (caminho: string, changeFrequency: 'daily' | 'weekly', priority: number): EntradaDoSitemap => ({
+    url: site + (caminho === '/' ? '/' : caminho),
+    ...(lastModified ? { lastModified } : {}),
+    changeFrequency,
+    priority,
+  })
   return [
-    ...PAGINAS_FIXAS,
-    ...categorias.map((c) => `categoria/${encodeURIComponent(c.slug)}/`),
-    ...mercados.map((m) => `mercado/${encodeURIComponent(m.slug)}/`),
+    ...PAGINAS_FIXAS.map((c) => entrada(c, c === '/' ? 'daily' : 'weekly', c === '/' ? 1 : 0.6)),
+    ...base.categorias.map((c) => entrada(`/categoria/${encodeURIComponent(c.slug)}`, 'weekly', 0.6)),
+    ...base.mercados.map((m) => entrada(`/mercado/${encodeURIComponent(m.slug)}`, 'weekly', 0.6)),
+    ...base.produtos.map((p) => entrada(`/produto/${encodeURIComponent(p.id)}`, 'daily', 0.8)),
   ]
 }
 
-const comBarra = (site: string) => (site.endsWith('/') ? site : site + '/')
-
-const escaparXml = (texto: string) =>
-  texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
-// ultimaColeta: ISO da coleta mais recente; vira o lastmod (só a data)
-export function gerarSitemap(site: string, rotas: string[], ultimaColeta?: string): string {
-  const base = comBarra(site)
-  const data = ultimaColeta && !Number.isNaN(Date.parse(ultimaColeta)) ? ultimaColeta.slice(0, 10) : null
-  const urls = rotas.map((rota) => {
-    const linhas = [`    <loc>${escaparXml(base + rota)}</loc>`]
-    if (data) linhas.push(`    <lastmod>${data}</lastmod>`)
-    linhas.push(`    <changefreq>${rota === '' ? 'daily' : 'weekly'}</changefreq>`)
-    return `  <url>\n${linhas.join('\n')}\n  </url>`
-  })
-  return (
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.join('\n') +
-    '\n</urlset>\n'
-  )
+export function regrasDoRobots(site: string) {
+  return { rules: [{ userAgent: '*', allow: '/' }], sitemap: `${site}/sitemap.xml` }
 }
 
-export function gerarRobots(site: string): string {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${comBarra(site)}sitemap.xml\n`
+const brl = (valor: number) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+// título e descrição próprios de cada produto, com o nome e o menor preço da coleta
+export function metadadosDoProduto(nome: string, menor: { valor: number; mercados: number } | null) {
+  if (!menor) {
+    return {
+      title: `${nome} - Mercavel`,
+      description: `Preço de ${nome} nos supermercados de Cascavel (PR), com a data e o link de cada coleta.`,
+    }
+  }
+  return {
+    title: `${nome} a partir de ${brl(menor.valor)} - Mercavel`,
+    description:
+      `${nome}: menor preço ${brl(menor.valor)} entre ${menor.mercados} supermercados de Cascavel (PR). ` +
+      'Compare o preço em cada mercado e veja o histórico dos últimos 30 dias.',
+  }
 }

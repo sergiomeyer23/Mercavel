@@ -1,8 +1,10 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from '../navegacao'
 import type { FormEvent } from 'react'
-import resumo from 'virtual:resumo-home'
 import { categories, markets } from '../data'
+import type { ResumoHome } from '../resumo-home'
 import MarketLogo from '../components/MarketLogo'
 import ProductCard from '../components/ProductCard'
 import IconeComida from '../components/IconeComida'
@@ -10,8 +12,8 @@ import { emojiDaCategoria } from '../emoji'
 import { brl, caminhoDaBusca } from '../utils'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
-// (src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
-export default function Home() {
+// pelo servidor (src/app/page.tsx com src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
+export default function Home({ resumo }: { resumo: ResumoHome }) {
   const { destaques } = resumo
   const navigate = useNavigate()
   const [busca, setBusca] = useState('')

@@ -1,6 +1,8 @@
+'use client'
+
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../navegacao'
 import { markets } from '../data'
 import type { Product } from '../types'
 import CameraPreco from '../colaboracao/CameraPreco'

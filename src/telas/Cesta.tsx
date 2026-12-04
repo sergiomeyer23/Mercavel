@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from '../navegacao'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import IconeComida from '../components/IconeComida'

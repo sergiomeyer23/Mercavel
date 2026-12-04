@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../navegacao'
 import LinhaDeEnvio from '../colaboracao/LinhaDeEnvio'
 import { decidirRevisao, repositorioLocal, totalDePontos } from '../colaboracao/repositorio'
 

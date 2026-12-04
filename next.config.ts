@@ -1,0 +1,46 @@
+import { fileURLToPath } from 'node:url'
+import type { NextConfig } from 'next'
+
+// mesmas proteções que o site em Vite tinha no <meta> do index.html, agora como cabeçalho HTTP.
+// script-src precisa de 'unsafe-inline' porque o Next coloca os dados da página em <script> inline
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ')
+
+const config: NextConfig = {
+  // a raiz do projeto é esta pasta (há outro package-lock.json numa pasta acima, fora do repositório)
+  turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
+  // as URLs antigas do GitHub Pages ficavam em /Mercavel/...: mandam pro mesmo caminho na raiz
+  async redirects() {
+    return [
+      { source: '/Mercavel', destination: '/', permanent: true },
+      { source: '/Mercavel/:caminho*', destination: '/:caminho*', permanent: true },
+    ]
+  },
+  async headers() {
+    // em desenvolvimento o Next usa eval no recarregamento: o CSP vale só no build de produção
+    if (process.env.NODE_ENV !== 'production') return []
+    return [
+      {
+        source: '/:caminho*',
+        headers: [
+          { key: 'Content-Security-Policy', value: CSP },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+        ],
+      },
+    ]
+  },
+}
+
+export default config
