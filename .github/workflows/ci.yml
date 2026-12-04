@@ -11,6 +11,8 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,8 +20,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit -p tsconfig.json
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
       - run: npm test
+      # next build também confere os tipos do projeto inteiro
       - run: npm run build
+      # depois do build, porque ele gera o next-env.d.ts e os tipos das rotas
+      - run: npm run typecheck
