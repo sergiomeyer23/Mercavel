@@ -1,7 +1,7 @@
 import { defineConfig, devices } from 'playwright/test'
 
-// testes de ponta a ponta: sobem o build de produção (vite preview) e usam o Chromium do Playwright.
-// na primeira vez: npx playwright install chromium
+// testes de ponta a ponta: sobem o build de produção do Next (next build + next start) e usam o
+// Chromium do Playwright. Na primeira vez: npx playwright install chromium
 const PORTA = 4173
 
 export default defineConfig({
@@ -17,9 +17,10 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORTA} --strictPort`,
+    command: `npm run build && npm run start -- -p ${PORTA}`,
     url: `http://localhost:${PORTA}`,
     reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    // o build gera ~4.100 páginas estáticas
+    timeout: 600_000,
   },
 })
