@@ -13,7 +13,7 @@
  * (--forcar grava assim mesmo).
  *
  * Formato compacto, porque sao milhares de linhas (src/data.ts expande):
- *   produto { id, n nome, b marca, q quantidade, u unidade, t tamanho, c categoria, s subcategoria }
+ *   produto { id, n nome, b marca, q quantidade, u unidade, t tamanho, c categoria, s subcategoria, i foto, d descricao }
  *   preco   { p produto, m mercado, v preco, a estoque 0/1, l link, k categoria no mercado, n nome na loja }
  */
 
@@ -108,6 +108,8 @@ function adicionarProduto(ean, ofertas) {
   // foto do produto: a da oferta que dá o nome a ele (Muffato primeiro, pela ORDEM_DOS_MERCADOS);
   // se ela não tiver foto, a primeira oferta que tiver. Sem foto em nenhuma, o site mostra o emoji.
   const imagem = mercados.map((m) => ofertas[m].imagem).find(Boolean) ?? null
+  // descrição do catálogo (texto do mercado, não ficha técnica); só a da oferta-base
+  const descricao = base.descricao ?? null
 
   produtos.push({
     id,
@@ -119,6 +121,7 @@ function adicionarProduto(ean, ofertas) {
     c: categoriaDe(base.caminho),
     s: subcategoriaDe(base.caminho),
     ...(imagem ? { i: imagem } : {}),
+    ...(descricao ? { d: descricao } : {}),
   })
   // id proprio de loja sem codigo de barras (Mercafacil) nao serve pro leitor de codigo
   if (!ehIdProprio(ean)) eanPorProduto[id] = ean
