@@ -7,6 +7,7 @@ import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
 import FotoProduto from '../components/FotoProduto'
+import TabelaNutricional from '../components/TabelaNutricional'
 import VisualizadorFoto from '../components/VisualizadorFoto'
 import NaoEncontrada from './NaoEncontrada'
 import EnviosDoProduto from '../colaboracao/EnviosDoProduto'
@@ -168,6 +169,8 @@ export default function Produto() {
           </p>
         )}
       </div>
+
+      <TabelaNutricional ean={produto.ean} categoria={produto.categoryId} />
 
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
