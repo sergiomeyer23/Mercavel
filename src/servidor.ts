@@ -3,6 +3,7 @@
 import categoriesJson from './data/categories.json'
 import coletasJson from './data/coletas.json'
 import eansJson from './data/ean-produtos.json'
+import fusoesJson from './data/fusoes.json'
 import marketsJson from './data/markets.json'
 import pricesJson from './data/prices.json'
 import productsJson from './data/products.json'
@@ -31,8 +32,16 @@ for (const p of produtosDoServidor) {
   porSufixo.set(s, porSufixo.has(s) ? null : p)
 }
 
+// apelidos de produtos fundidos (3o passe): id antigo -> id novo
+const apelidos = new Map(Object.entries((fusoesJson as { porId: Record<string, string> }).porId ?? {}))
+
 export function produtoNoServidor(id: string): Product | undefined {
-  return porId.get(id) ?? porSufixo.get(sufixo(id)) ?? undefined
+  const direto = porId.get(id)
+  if (direto) return direto
+  // id de produto fundido: a URL antiga redireciona (permanentRedirect) pro sobrevivente
+  const apelido = apelidos.get(id)
+  if (apelido) return porId.get(apelido)
+  return porSufixo.get(sufixo(id)) ?? undefined
 }
 
 // menor preço com estoque e em quantos mercados ele aparece
