@@ -104,6 +104,13 @@ export function normalizarProduto(bruto, mercado, loja, base) {
   const preco = promocaoAberta ? comDesconto : normal
   const precoClube = bruto.clubSale && comDesconto > 0 && comDesconto < normal ? comDesconto : null
 
+  // foto original do produto: a imagem principal do catálogo; sem imagem, o site mostra o emoji
+  const imagens = Array.isArray(bruto.images) ? bruto.images : []
+  const imagemPrincipal = imagens.find((i) => i?.isMain)?.url ?? imagens[0]?.url ?? null
+  const imagem =
+    (typeof bruto.image === 'string' && bruto.image.trim() ? bruto.image.trim() : null) ??
+    (typeof imagemPrincipal === 'string' && imagemPrincipal.trim() ? imagemPrincipal.trim() : null)
+
   return {
     ean: idDoItem(mercado, id),
     sku: id,
@@ -117,6 +124,7 @@ export function normalizarProduto(bruto, mercado, loja, base) {
     multiplicador: null,
     caminho: typeof bruto.department === 'string' && bruto.department ? bruto.department : null,
     link: typeof bruto.slug === 'string' && bruto.modelId ? `${base}/${loja}/produto/m/${bruto.slug}-${bruto.modelId}` : null,
+    imagem,
   }
 }
 
