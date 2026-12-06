@@ -7,6 +7,7 @@ import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
 import FotoProduto from '../components/FotoProduto'
+import VisualizadorFoto from '../components/VisualizadorFoto'
 import NaoEncontrada from './NaoEncontrada'
 import EnviosDoProduto from '../colaboracao/EnviosDoProduto'
 import HistoricoPrecos from '../components/HistoricoPrecos'
@@ -28,6 +29,8 @@ export default function Produto() {
   const produto = acharProduto(id)
   // filtro por tipo de preço, porque preço online não é o mesmo preço da loja física
   const [tipo, setTipo] = useState<'todos' | PriceType>('todos')
+  // foto aberta em tela cheia
+  const [fotoAberta, setFotoAberta] = useState(false)
 
   if (!produto) return <NaoEncontrada />
   // link antigo, de antes do nome mudar no mercado: leva pro endereço atual
@@ -38,6 +41,8 @@ export default function Produto() {
   const maior = precos.length > 0 ? precos[precos.length - 1].price : null
   const unidadeRotulo = precoPorUnidade(1, produto.quantity, produto.quantityUnit)?.rotulo
   const categoria = categories.find((c) => c.id === produto.categoryId)
+  // um link por mercado pra ver o produto lá no site dele (a ficha completa, se tiver, está lá)
+  const linksPorMercado = [...new Map(precos.filter((p) => p.sourceUrl).map((p) => [p.marketId, p])).values()]
   // parecidos: mesma subcategoria (ou categoria, se não tiver), dando preferência a quem tem 2+ mercados
   const relacionados = products
     .filter((p) =>
@@ -67,7 +72,22 @@ export default function Produto() {
       <div className="rounded-xl border border-gray-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-4">
-            <FotoProduto produto={produto} tamanho="lg" />
+            {produto.imageUrl ? (
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setFotoAberta(true)}
+                  aria-label={`Ampliar foto de ${produto.name}`}
+                  title="Clique para ampliar"
+                  className="cursor-zoom-in rounded-2xl transition hover:ring-2 hover:ring-marca-400"
+                >
+                  <FotoProduto produto={produto} tamanho="lg" />
+                </button>
+                <p className="mt-1 text-[11px] text-gray-400">clique para ampliar</p>
+              </div>
+            ) : (
+              <FotoProduto produto={produto} tamanho="lg" />
+            )}
             <div>
               <h1 className="text-xl font-bold text-gray-900">{produto.name}</h1>
               <p className="mt-1 text-sm text-gray-500">
@@ -98,6 +118,55 @@ export default function Produto() {
             <p className="text-lg font-bold text-gray-800">{precos.length}</p>
           </div>
         </div>
+      </div>
+
+      <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <h2 className="text-lg font-bold text-gray-900">Detalhes do produto</h2>
+        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          <div className="flex gap-2">
+            <dt className="text-gray-400">marca</dt>
+            <dd className="font-semibold text-gray-800">{produto.brand || '—'}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="text-gray-400">categoria</dt>
+            <dd className="font-semibold text-gray-800">{categoria?.name ?? '—'}</dd>
+          </div>
+          {produto.subcategory && (
+            <div className="flex gap-2">
+              <dt className="text-gray-400">subcategoria</dt>
+              <dd className="font-semibold text-gray-800">{produto.subcategory}</dd>
+            </div>
+          )}
+          <div className="flex gap-2">
+            <dt className="text-gray-400">embalagem</dt>
+            <dd className="font-semibold text-gray-800">{produto.unit}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="text-gray-400">código de barras</dt>
+            <dd className="font-semibold text-gray-800">{produto.ean ?? '—'}</dd>
+          </div>
+          {linksPorMercado.length > 0 && (
+            <div className="flex gap-2">
+              <dt className="text-gray-400">ver no site do mercado</dt>
+              <dd className="font-semibold text-gray-800">
+                {linksPorMercado.map((p, i) => (
+                  <span key={p.marketId}>
+                    {i > 0 && ' · '}
+                    <a href={p.sourceUrl ?? undefined} target="_blank" rel="noreferrer" className="hover:text-marca-700 hover:underline">
+                      {acharMarket(p.marketId)?.name ?? p.marketId}
+                    </a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
+        {produto.description && <p className="mt-3 text-sm leading-relaxed text-gray-600">{produto.description}</p>}
+        {!produto.description && (
+          <p className="mt-3 text-xs text-gray-400">
+            os mercados não publicam ficha técnica desse produto — a descrição completa, se tiver, está na página dele no site do mercado.
+          </p>
+        )}
       </div>
 
       <div>
@@ -224,6 +293,10 @@ export default function Produto() {
             ))}
           </div>
         </div>
+      )}
+
+      {fotoAberta && produto.imageUrl && (
+        <VisualizadorFoto imagem={produto.imageUrl} nome={produto.name} onFechar={() => setFotoAberta(false)} />
       )}
     </div>
   )
