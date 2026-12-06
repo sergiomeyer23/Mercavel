@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { casarOrfaos, tamanhoExplicito, tokensDoNome } from './casar-por-nome.mjs'
+import {
+  casarOrfaos,
+  saborEmSubconjunto,
+  semContradicao,
+  tamanhoBase,
+  tamanhoExplicito,
+  tokensDoNome,
+} from './casar-por-nome.mjs'
 
 describe('tamanhoExplicito', () => {
   it('converte para a unidade base', () => {
@@ -9,6 +16,55 @@ describe('tamanhoExplicito', () => {
   })
   it('devolve null sem tamanho', () => {
     expect(tamanhoExplicito('Banana prata')).toBeNull()
+  })
+  it('entende "8 Unidades" como tamanho', () => {
+    expect(tamanhoExplicito('Absorvente Intimus Super 8 Unidades')).toEqual({ tipo: 'unid', valor: 8 })
+    expect(tamanhoExplicito('Sabonete Dove 90g 6 unidades')).toEqual({ tipo: 'unid', valor: 6 })
+  })
+})
+
+describe('tamanhoBase', () => {
+  it('normaliza (q, u) do registro: 500g == 0,5kg, 1500ml == 1,5l', () => {
+    expect(tamanhoBase(500, 'G')).toEqual({ tipo: 'massa', valor: 500 })
+    expect(tamanhoBase(0.5, 'KG')).toEqual({ tipo: 'massa', valor: 500 })
+    expect(tamanhoBase(1.5, 'L')).toEqual({ tipo: 'volume', valor: 1500 })
+    expect(tamanhoBase(1500, 'ML')).toEqual({ tipo: 'volume', valor: 1500 })
+    expect(tamanhoBase(8, 'UN')).toEqual({ tipo: 'unid', valor: 8 })
+    expect(tamanhoBase(1, 'XX')).toBeNull()
+  })
+})
+
+describe('semContradicao', () => {
+  it('rejeita os 4 casamentos errados ao vivo', () => {
+    expect(semContradicao('Margarina Delícia Sem Sal 500g', 'Margarina Delicia 500 g C/Sal Com Sal')).toMatch(/polaridade sal/)
+    expect(semContradicao('Milho Verde Predilecta 170g Lata', 'Milho Verde Predilecta Sache 170 g Sache')).toMatch(/embalagem lata x sache/)
+    expect(semContradicao('Espumante Garibaldi Moscatel Branco Sem Álcool 750ml', 'Espumante Moscatel Garibaldi Branco 750ml')).toMatch(
+      /polaridade alcool/,
+    )
+    expect(semContradicao('Barra de Proteína Cookies & Cream Sem Açúcar Bold 60g', 'Barra de Proteína Bold Cookies Cream 60g')).toMatch(
+      /polaridade acucar/,
+    )
+  })
+  it('rejeita os 3 falsos positivos do matcher', () => {
+    expect(semContradicao('Água Mineral Natural Crystal com Gás Garrafa 1,5l', 'Água Mineral Natural Crystal sem Gás Garrafa 1,5L')).toMatch(
+      /polaridade gas/,
+    )
+    expect(semContradicao('Sabonete em Barra Dove Original 90g 6 unidades', 'Sabonete em Barra Dove Original 90g')).toMatch(/pacote 6 x 1/)
+    expect(semContradicao('Tempero Receita Da Casa 450g S/Pimenta', 'Tempero Receita Da Casa com Pimenta 450g')).toMatch(/polaridade pimenta/)
+  })
+  it('deixa passar o par certo do tempero e os casos de omissão', () => {
+    expect(semContradicao('Tempero Receita Da Casa 450g S/Pimenta', 'Tempero Receita de Casa sem Pimenta 450g')).toBeNull()
+    expect(semContradicao('Leite Integral 1L', 'Leite Integral Sem Lactose 1L')).toMatch(/lactose/)
+    expect(semContradicao('Água Mineral 500ml', 'Água Mineral com Gás 500ml')).toBeNull()
+    expect(semContradicao('Refrigerante Coca-Cola Lata 310ml', 'Refrigerante Coca-Cola 310ml')).toBeNull()
+    expect(semContradicao('Bala Fini Beijos 90g', 'Bala Fini Beijos de Morango 90g')).toBeNull()
+  })
+  it('sabor em subconjunto não rejeita, mas pede revisão', () => {
+    expect(semContradicao('Iogurte Batavo 450g Pedaços Coco', 'Iogurte Batavo Pedaços 450g Coco e Abacaxi')).toBeNull()
+    expect(saborEmSubconjunto('Iogurte Batavo 450g Pedaços Coco', 'Iogurte Batavo Pedaços 450g Coco e Abacaxi')).toBe(true)
+    expect(saborEmSubconjunto('Coquetel Corote Baunilha com Limão 500ml', 'Coquetel Corote 500ml Limão')).toBe(true)
+    expect(saborEmSubconjunto('Biscoito Passatempo Chocolate 130g', 'Biscoito Passatempo Morango 130g')).toBe(false)
+    expect(semContradicao('Biscoito Passatempo Chocolate 130g', 'Biscoito Passatempo Morango 130g')).toMatch(/sabor disjunto/)
   })
 })
 
@@ -61,5 +117,54 @@ describe('casarOrfaos', () => {
         item('atacadao', '3', 'Maionese Hellmanns Tradicional 500g', 'Hellmanns'),
       ]),
     ).toHaveLength(0)
+  })
+  it('o portão dentro do matcher casa o tempero certo e barra o errado', () => {
+    expect(
+      casarOrfaos([
+        item('irani', '1', 'Tempero Receita Da Casa 450g S/Pimenta', 'Ajinomoto'),
+        item('atacadao', '2', 'Tempero Receita de Casa sem Pimenta 450g', 'Ajinomoto'),
+      ]),
+    ).toHaveLength(1)
+    expect(
+      casarOrfaos([
+        item('irani', '1', 'Tempero Receita Da Casa 450g S/Pimenta', 'Ajinomoto'),
+        item('atacadao', '2', 'Tempero Receita Da Casa com Pimenta 450g', 'Ajinomoto'),
+      ]),
+    ).toHaveLength(0)
+  })
+  it('o portão barra os casamentos errados ao vivo', () => {
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Margarina Delícia Sem Sal 500g', 'Delícia'),
+        item('riviera', '2', 'Margarina Delicia 500g C/Sal', 'Delícia'),
+      ]),
+    ).toHaveLength(0)
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Milho Verde Predilecta 170g Lata', 'Predilecta'),
+        item('riviera', '2', 'Milho Verde Predilecta Sache 170g', 'Predilecta'),
+      ]),
+    ).toHaveLength(0)
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Sabonete em Barra Dove Original 90g 6 unidades', 'Dove'),
+        item('atacadao', '2', 'Sabonete em Barra Dove Original 90g', 'Dove'),
+      ]),
+    ).toHaveLength(0)
+  })
+  it('a porteira de tamanho do registro barra pacote x unidade', () => {
+    const comTamanho = (mercado, ean, nome, marca, tamanho) => ({ mercado, ean, nome, marca, tamanho })
+    expect(
+      casarOrfaos([
+        comTamanho('muffato', '1', 'Sabonete Dove Original 90g', 'Dove', { tipo: 'unid', valor: 6 }),
+        comTamanho('atacadao', '2', 'Sabonete Dove Original 90g', 'Dove', { tipo: 'massa', valor: 90 }),
+      ]),
+    ).toHaveLength(0)
+    expect(
+      casarOrfaos([
+        comTamanho('muffato', '1', 'Arroz Itasa 5kg', 'Itasa', { tipo: 'massa', valor: 5000 }),
+        comTamanho('atacadao', '2', 'Arroz Itasa 5kg', 'Itasa', { tipo: 'massa', valor: 5000 }),
+      ]),
+    ).toHaveLength(1)
   })
 })
