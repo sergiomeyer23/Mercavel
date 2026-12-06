@@ -6,8 +6,7 @@ import { acharProduto, categories, products, temPrecoDeLoja } from '../data'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
-import IconeComida from '../components/IconeComida'
-import { emojiDoProduto } from '../emoji'
+import FotoProduto from '../components/FotoProduto'
 import NaoEncontrada from './NaoEncontrada'
 import EnviosDoProduto from '../colaboracao/EnviosDoProduto'
 import HistoricoPrecos from '../components/HistoricoPrecos'
@@ -68,7 +67,7 @@ export default function Produto() {
       <div className="rounded-xl border border-gray-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-4">
-            <IconeComida emoji={emojiDoProduto(produto.name, produto.subcategory, produto.categoryId)} tamanho="lg" />
+            <FotoProduto produto={produto} tamanho="lg" />
             <div>
               <h1 className="text-xl font-bold text-gray-900">{produto.name}</h1>
               <p className="mt-1 text-sm text-gray-500">
