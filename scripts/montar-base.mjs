@@ -4,10 +4,21 @@
  *   e ean-produtos.json (id do site -> EAN, so pro leitor de codigo)
  *   historico/*.json (precos dos ultimos 30 dias, so as mudancas, em 32 partes: ver lib/historico.mjs)
  *   dados/casamentos-por-nome.json (pares do segundo passe, pra conferir)
+ *   dados/fusoes.json (log das fusoes do terceiro passe) e src/data/fusoes.json (apelidos
+ *   id antigo -> id novo e EAN antigo -> id novo, pra URL antiga continuar abrindo)
  *
  * O mesmo produto e' casado entre mercados pelo codigo de barras. Quem fica sem par ganha um segundo
  * passe por marca + tamanho + nome (lib/casar-por-nome.mjs). So entra produto com estoque em 2+ mercados,
  * e a oferta que nao e' a mesma embalagem (pacote x unidade) sai (lib/qualidade.mjs).
+ *
+ * Terceiro passe (lib/fundir.mjs): produtos duplicados DENTRO da base — mesmo produto com ids
+ * diferentes — fundem num so: modo (a) roda o matcher sobre todos os produtos, modo (c) agrupa
+ * por (nome, marca, tamanho do registro). O portao de contradicao (sem/com, embalagem, pacote,
+ * sabor) vive dentro do matcher, e a lista manual de excecoes fica em dados/nao-fundir.json.
+ * O historico dos perdedores migra pro vencedor antes de registrarColeta.
+ *
+ * --simular roda tudo, mostra o relatorio de fusoes e sai sem gravar nada.
+ * --forcar grava assim mesmo (base incompleta ou mais de 150 fusoes).
  *
  * Se algum mercado vier vazio ou a base encolher demais, nao grava nada e sai com erro
  * (--forcar grava assim mesmo).
@@ -21,12 +32,14 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { casarOrfaos } from './lib/casar-por-nome.mjs'
+import { casarOrfaos, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from './lib/casar-por-nome.mjs'
 import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
+import { eMelhor, escolherSobrevivente, fundirOfertas, gruposDoMatcher, gruposEstritos } from './lib/fundir.mjs'
 import {
   gravarHistorico,
   lerHistorico,
   manterProdutos,
+  migrarFusoes,
   podarHistorico,
   registrarColeta,
   ultimoDia,
@@ -40,10 +53,6 @@ import { limparNome, slug } from './lib/texto.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CATALOGO = join(RAIZ, 'dados/catalogo')
-
-// No mesmo mercado o mesmo EAN pode aparecer em mais de um item: fica o que tem estoque e, depois, o mais barato.
-const eMelhor = (novo, atual) =>
-  !atual || (novo.disponivel && !atual.disponivel) || (novo.disponivel === atual.disponivel && novo.preco < atual.preco)
 
 async function lerCatalogos() {
   const porEan = new Map() // ean -> { mercado -> item }
@@ -92,10 +101,13 @@ const produtos = []
 const precos = []
 const eanPorProduto = {}
 const precosPorMercado = {}
+const ofertasPorProduto = new Map() // id -> { mercado -> item } (o 3o passe funde a partir daqui)
+const eanPorId = new Map() // id -> ean (ou id proprio de loja sem codigo de barras)
 let descartados = 0
 
 // Devolve o id do produto, ou null se nao sobrou estoque em 2+ mercados com a mesma embalagem.
-function adicionarProduto(ean, ofertas) {
+// idForcado: o 3o passe grava o produto fundido com o id do vencedor, nao o calculado.
+function adicionarProduto(ean, ofertas, idForcado) {
   const mercados = mercadosCompativeis(ofertas, ORDEM_DOS_MERCADOS)
   if (mercados.filter((m) => ofertas[m].disponivel).length < 2) {
     descartados++
@@ -104,7 +116,7 @@ function adicionarProduto(ean, ofertas) {
   const base = ofertas[mercados[0]]
   const nome = limparNome(base.nome)
   const tamanho = tamanhoDoNome(nome, base.medida)
-  const id = idDoProduto(nome, ean)
+  const id = idForcado ?? idDoProduto(nome, ean)
   // foto do produto: a da oferta que dá o nome a ele (Muffato primeiro, pela ORDEM_DOS_MERCADOS);
   // se ela não tiver foto, a primeira oferta que tiver. Sem foto em nenhuma, o site mostra o emoji.
   const imagem = mercados.map((m) => ofertas[m].imagem).find(Boolean) ?? null
@@ -125,6 +137,8 @@ function adicionarProduto(ean, ofertas) {
   })
   // id proprio de loja sem codigo de barras (Mercafacil) nao serve pro leitor de codigo
   if (!ehIdProprio(ean)) eanPorProduto[id] = ean
+  ofertasPorProduto.set(id, ofertas)
+  eanPorId.set(id, ean)
 
   for (const mercado of mercados) {
     const oferta = ofertas[mercado]
@@ -143,14 +157,37 @@ function adicionarProduto(ean, ofertas) {
   return id
 }
 
+// Tira o produto da base (o 3o passe usa pra remover os originais antes de gravar o fundido).
+function removerProduto(id) {
+  const i = produtos.findIndex((p) => p.id === id)
+  if (i >= 0) produtos.splice(i, 1)
+  for (let j = precos.length - 1; j >= 0; j--) {
+    if (precos[j].p === id) {
+      precosPorMercado[precos[j].m]--
+      precos.splice(j, 1)
+    }
+  }
+  delete eanPorProduto[id]
+  ofertasPorProduto.delete(id)
+  eanPorId.delete(id)
+}
+
+// Tamanho do registro em unidade-base, só quando o nome traz um tamanho escrito —
+// assim o fallback de tamanhoDoNome ("por kg", "1 un") não envenena o portão do 2o passe.
+function tamanhoDoRegistro(nome, medida) {
+  if (!tamanhoExplicito(nome)) return null
+  const tamanho = tamanhoDoNome(nome, medida)
+  return tamanhoBase(tamanho.quantidade, tamanho.unidade)
+}
+
 // 1o passe: mesmo EAN em 2+ mercados
 const semPar = []
 for (const [ean, ofertas] of porEan) {
   const mercados = ORDEM_DOS_MERCADOS.filter((m) => ofertas[m])
   if (mercados.length >= 2) adicionarProduto(ean, ofertas)
   else if (mercados.length === 1) {
-    const { nome, marca } = ofertas[mercados[0]]
-    semPar.push({ mercado: mercados[0], ean, nome, marca })
+    const { nome, marca, medida } = ofertas[mercados[0]]
+    semPar.push({ mercado: mercados[0], ean, nome, marca, medida, tamanho: tamanhoDoRegistro(nome, medida) })
   }
 }
 const casadosPorEan = produtos.length
@@ -165,8 +202,123 @@ for (const grupo of casarOrfaos(semPar)) {
   casamentosPorNome.push({ produto, itens: grupo.map(({ mercado, ean, nome }) => ({ mercado, ean, nome })) })
 }
 
+// 3o passe: produtos duplicados DENTRO da base — mesmo produto com ids diferentes.
+// Modo (a) roda o matcher sobre todos os produtos; modo (c) agrupa o que sobrou por
+// (nome, marca, tamanho do registro). O modo (b) — órfãos para produtos existentes —
+// fica para depois que (a) e (c) estiverem estáveis.
+const naoFundir = await readFile(join(RAIZ, 'dados/nao-fundir.json'), 'utf8').then(
+  (texto) => JSON.parse(texto),
+  () => [],
+)
+const eanParaId = new Map([...eanPorId].map(([id, ean]) => [ean, id]))
+const paresProibidos = new Set(
+  naoFundir.map(([x, y]) => [eanParaId.get(x) ?? x, eanParaId.get(y) ?? y].sort().join('\u0000')),
+)
+const proibidoFundir = (a, b) => paresProibidos.has([a, b].sort().join('\u0000'))
+
+const fusoes = []
+const produtosFundidos = new Set()
+
+function aplicarFusao(ids, motivo) {
+  const vencedor = escolherSobrevivente(ids, (id) => Object.hasOwn(eanPorProduto, id))
+  const perdedores = ids.filter((id) => id !== vencedor)
+  if (perdedores.some((p) => proibidoFundir(vencedor, p))) {
+    console.warn(`  aviso: fusão ${ids.join(' + ')} bloqueada por dados/nao-fundir.json`)
+    return null
+  }
+  // união das ofertas por mercado, resolvendo o compartilhado por eMelhor
+  let ofertas = { ...ofertasPorProduto.get(vencedor) }
+  for (const perdedor of perdedores) ofertas = fundirOfertas(ofertas, ofertasPorProduto.get(perdedor))
+  // guarda: a fusão tem que continuar valendo (2+ mercados com estoque); roda antes de
+  // tirar os originais — adicionarProduto repete a mesma conta, então null não acontece
+  if (mercadosCompativeis(ofertas, ORDEM_DOS_MERCADOS).filter((m) => ofertas[m].disponivel).length < 2) {
+    console.warn(`  aviso: fusão ${ids.join(' + ')} descartada (não sobram 2+ mercados)`)
+    return null
+  }
+  const produtosOriginais = ids.map((id) => produtos.find((p) => p.id === id))
+  const mercadosAntes = Object.fromEntries(
+    ids.map((id) => [id, [...new Set(precos.filter((pr) => pr.p === id && pr.a === 1).map((pr) => pr.m))]]),
+  )
+  const valoresPorMercado = {}
+  for (const id of ids) {
+    for (const preco of precos.filter((pr) => pr.p === id)) {
+      ;(valoresPorMercado[preco.m] ??= new Set()).add(preco.v)
+    }
+  }
+  const valoresDiferentes = Object.entries(valoresPorMercado)
+    .filter(([, valores]) => valores.size > 1)
+    .map(([mercado, valores]) => ({ mercado, valores: [...valores].sort((a, b) => a - b) }))
+  const revisar = []
+  if (ids.filter((id) => Object.hasOwn(eanPorProduto, id)).length >= 2) revisar.push('ean-ean')
+  for (let i = 0; i < produtosOriginais.length; i++) {
+    for (let j = i + 1; j < produtosOriginais.length; j++) {
+      if (saborEmSubconjunto(produtosOriginais[i].n, produtosOriginais[j].n)) revisar.push('sabor-subconjunto')
+    }
+  }
+  if (valoresDiferentes.some(({ valores }) => valores.at(-1) / valores[0] >= 1.5)) revisar.push('spread')
+  const eanVencedor = eanPorId.get(vencedor)
+  const eansOriginais = new Map(ids.map((id) => [id, eanPorId.get(id)]))
+  for (const id of ids) removerProduto(id)
+  const novoId = adicionarProduto(eanVencedor, ofertas, vencedor)
+  if (!novoId) throw new Error(`fusão ${ids.join(' + ')} falhou ao gravar o produto fundido`)
+  const fusao = {
+    vencedor,
+    perdedores: perdedores.map((id) => ({ id, ean: eansOriginais.get(id) ?? null })),
+    mercadosAntes,
+    mercadosDepois: [...new Set(precos.filter((pr) => pr.p === vencedor && pr.a === 1).map((pr) => pr.m))],
+    motivo,
+    valoresDiferentes,
+    revisar: [...new Set(revisar)],
+  }
+  fusoes.push(fusao)
+  for (const id of ids) produtosFundidos.add(id)
+  return fusao
+}
+
+// modo (a): um item por produto x mercado com estoque, com o tamanho do registro
+const precosComEstoque = new Map()
+for (const preco of precos) {
+  if (!preco.a) continue
+  if (!precosComEstoque.has(preco.p)) precosComEstoque.set(preco.p, [])
+  precosComEstoque.get(preco.p).push(preco.m)
+}
+const itensTerceiroPasse = []
+for (const produto of produtos) {
+  for (const mercado of precosComEstoque.get(produto.id) ?? []) {
+    itensTerceiroPasse.push({
+      mercado,
+      id: produto.id,
+      nome: produto.n,
+      marca: produto.b,
+      tamanho: tamanhoBase(produto.q, produto.u),
+    })
+  }
+}
+for (const grupo of gruposDoMatcher(itensTerceiroPasse)) aplicarFusao(grupo, 'matcher')
+
+// modo (c): o que sobrou, por igualdade de (nome, marca, tamanho do registro)
+const restantes = produtos.filter((p) => !produtosFundidos.has(p.id))
+for (const { ids, motivo } of gruposEstritos(restantes)) {
+  if (motivo) {
+    console.warn(`  aviso: gêmeos ${ids.join(' + ')} não fundidos (${motivo})`)
+    continue
+  }
+  aplicarFusao(ids, 'estrito')
+}
+
 produtos.sort((a, b) => a.n.localeCompare(b.n, 'pt-BR'))
 precos.sort((a, b) => a.p.localeCompare(b.p) || a.m.localeCompare(b.m))
+
+// trava de segurança: fusão em massa é sintoma de matcher quebrado, não de base suja
+const LIMITE_FUSOES = 150
+const simular = process.argv.includes('--simular')
+if (fusoes.length > LIMITE_FUSOES) {
+  console.error(`fusoes demais: ${fusoes.length} (limite ${LIMITE_FUSOES}) — revise o matcher`)
+  if (!simular && !process.argv.includes('--forcar')) {
+    console.error('a base nao foi gravada (use --forcar pra gravar assim mesmo)')
+    process.exit(1)
+  }
+}
 
 const produtosAntes = await readFile(join(RAIZ, 'src/data/products.json'), 'utf8').then(
   (texto) => JSON.parse(texto).length,
@@ -181,12 +333,61 @@ if (problemas.length > 0) {
   }
 }
 
+if (simular) {
+  const com4 = fusoes.filter((f) => f.mercadosDepois.length >= 4).length
+  const com5 = fusoes.filter((f) => f.mercadosDepois.length >= 5).length
+  const produtosAntesDaFusao = produtos.length + fusoes.reduce((n, f) => n + f.perdedores.length, 0)
+  console.log(`\n--simular: nada foi gravado`)
+  console.log(`fusoes: ${fusoes.length} (matcher: ${fusoes.filter((f) => f.motivo === 'matcher').length}, estrito: ${fusoes.filter((f) => f.motivo === 'estrito').length})`)
+  console.log(`produtos: ${produtosAntesDaFusao} -> ${produtos.length}`)
+  console.log(`fusoes com 4+ mercados: ${com4}, com 5: ${com5}`)
+  console.log(`\npara revisar (${fusoes.filter((f) => f.revisar.length > 0).length} fusoes):`)
+  for (const f of fusoes.filter((f) => f.revisar.length > 0)) {
+    console.log(`  - ${f.vencedor} <- ${f.perdedores.map((p) => p.id).join(', ')} [${f.revisar.join(', ')}]`)
+  }
+  const casamentosSuspeitos = casamentosPorNome.filter(({ itens }) =>
+    itens.some((a, i) => itens.slice(i + 1).some((b) => saborEmSubconjunto(a.nome, b.nome))),
+  )
+  console.log(`\ncasamentos por nome com sabor em subconjunto (${casamentosSuspeitos.length}, revisar no 2o passe):`)
+  for (const { produto, itens } of casamentosSuspeitos) {
+    console.log(`  - ${produto}: ${itens.map((i) => i.nome).join(' | ')}`)
+  }
+  process.exit(0)
+}
+
+// apelidos acumulados: o mapa anterior sobrevive (URL antiga continua abrindo) e encadeia
+// quando o vencedor de uma fusão antiga vira perdedor de uma nova
+const fusoesAnteriores = await readFile(join(RAIZ, 'src/data/fusoes.json'), 'utf8').then(
+  (texto) => JSON.parse(texto),
+  () => ({ porId: {}, porEan: {} }),
+)
+const porId = {}
+const porEanAlias = {}
+const resolverApelido = (id) => {
+  const fusao = fusoes.find((f) => f.perdedores.some((p) => p.id === id))
+  return fusao ? fusao.vencedor : id
+}
+for (const [perdedor, vencedor] of Object.entries(fusoesAnteriores.porId ?? {})) {
+  const novo = resolverApelido(vencedor)
+  if (produtos.some((p) => p.id === novo)) porId[perdedor] = novo
+}
+for (const [ean, vencedor] of Object.entries(fusoesAnteriores.porEan ?? {})) {
+  const novo = resolverApelido(vencedor)
+  if (produtos.some((p) => p.id === novo)) porEanAlias[ean] = novo
+}
+for (const fusao of fusoes) {
+  for (const perdedor of fusao.perdedores) {
+    porId[perdedor.id] = fusao.vencedor
+    if (perdedor.ean && !ehIdProprio(perdedor.ean)) porEanAlias[perdedor.ean] = fusao.vencedor
+  }
+}
+
 // historico dos ultimos 30 dias (lib/historico.mjs): junta esta coleta ao que ja estava gravado
 const PASTA_HISTORICO = join(RAIZ, 'src/data/historico')
 const historicoAntes = await lerHistorico(PASTA_HISTORICO)
 const hoje = ultimoDia(coletas)
 const historico = manterProdutos(
-  hoje ? podarHistorico(registrarColeta(historicoAntes, precos, coletas), hoje) : historicoAntes,
+  hoje ? podarHistorico(registrarColeta(migrarFusoes(historicoAntes, fusoes), precos, coletas), hoje) : historicoAntes,
   produtos.map((p) => p.id),
 )
 
@@ -196,9 +397,12 @@ await writeFile(join(RAIZ, 'src/data/prices.json'), JSON.stringify(precos) + '\n
 await writeFile(join(RAIZ, 'src/data/coletas.json'), JSON.stringify(coletas, null, 1) + '\n')
 await writeFile(join(RAIZ, 'src/data/ean-produtos.json'), JSON.stringify(eanPorProduto) + '\n')
 await writeFile(join(RAIZ, 'dados/casamentos-por-nome.json'), JSON.stringify(casamentosPorNome, null, 1) + '\n')
+await writeFile(join(RAIZ, 'dados/fusoes.json'), JSON.stringify({ geradoEm: new Date().toISOString(), fusoes }, null, 1) + '\n')
+await writeFile(join(RAIZ, 'src/data/fusoes.json'), JSON.stringify({ porId, porEan: porEanAlias }, null, 1) + '\n')
 
 console.log(`produtos distintos (EAN): ${porEan.size}`)
 console.log(`casados por EAN: ${casadosPorEan}, por nome: ${casamentosPorNome.length}`)
+console.log(`fusoes (3o passe): ${fusoes.length} (matcher: ${fusoes.filter((f) => f.motivo === 'matcher').length}, estrito: ${fusoes.filter((f) => f.motivo === 'estrito').length})`)
 console.log(`descartados (sem estoque em 2+ mercados ou embalagem diferente): ${descartados}`)
 console.log(`na base do site (2+ mercados): ${produtos.length}`)
 console.log('precos por mercado:', precosPorMercado)
