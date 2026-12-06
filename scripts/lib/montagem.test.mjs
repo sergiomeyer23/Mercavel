@@ -62,6 +62,44 @@ describe('normalizarEan', () => {
 })
 
 import { itemValido, lerArquivoDoCatalogo } from './leitura.mjs'
+import { criarClienteVtex } from './vtex.mjs'
+
+describe('lerProduto', () => {
+  const { lerProduto } = criarClienteVtex({})
+  const itemBase = (extra = {}) => ({
+    ean: '7891962027388',
+    itemId: '1',
+    sellers: [{ commertialOffer: { Price: 20.5, ListPrice: 22, IsAvailable: true } }],
+    measurementUnit: 'un',
+    unitMultiplier: 1,
+    ...extra,
+  })
+  const produtoBase = (itens) => ({
+    productName: 'Panettone Bauducco 400g',
+    brand: 'Bauducco',
+    categories: ['/Padaria/'],
+    link: 'https://www.supermuffato.com.br/panettone',
+    items: itens,
+  })
+
+  it('guarda a primeira imagem do item', () => {
+    const [item] = lerProduto(
+      produtoBase([
+        itemBase({
+          images: [
+            { imageUrl: 'https://muffatosupermercados.vteximg.com.br/arquivos/ids/412950/7891962027388.png' },
+            { imageUrl: 'https://muffatosupermercados.vteximg.com.br/arquivos/ids/412951/7891962027388_1.png' },
+          ],
+        }),
+      ]),
+    )
+    expect(item.imagem).toBe('https://muffatosupermercados.vteximg.com.br/arquivos/ids/412950/7891962027388.png')
+  })
+  it('sem imagem, guarda null', () => {
+    const [item] = lerProduto(produtoBase([itemBase()]))
+    expect(item.imagem).toBeNull()
+  })
+})
 
 describe('lerArquivoDoCatalogo', () => {
   const item = { ean: '7891000100103', nome: 'Leite 1L', preco: 5.5 }
