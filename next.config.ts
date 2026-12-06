@@ -8,7 +8,9 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
+  // as fotos dos produtos vêm da VTEX dos mercados (vteximg/vtexassets); sem liberar aqui,
+  // o navegador coleta a URL mas bloqueia a imagem
+  "img-src 'self' data: blob: https://*.vteximg.com.br https://*.vtexassets.com",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
