@@ -2,6 +2,7 @@
 // src/app importam este arquivo, pra montar o resumo da home, as páginas de produto, os títulos e o sitemap.
 import categoriesJson from './data/categories.json'
 import coletasJson from './data/coletas.json'
+import eansJson from './data/ean-produtos.json'
 import marketsJson from './data/markets.json'
 import pricesJson from './data/prices.json'
 import productsJson from './data/products.json'
@@ -14,7 +15,10 @@ import type { Category, Market, Product } from './types'
 export const categoriasDoServidor = categoriesJson as Category[]
 export const mercadosDoServidor = marketsJson as Market[]
 export const coletasDoServidor: Record<string, string> = coletasJson
-export const produtosDoServidor = expandirProdutos(productsJson as ProdutoCompacto[])
+export const produtosDoServidor = expandirProdutos(
+  productsJson as ProdutoCompacto[],
+  eansJson as Record<string, string>,
+)
 const precos = expandirPrecos(pricesJson as PrecoCompacto[], coletasDoServidor)
 const porProduto = agruparPorProduto(precos)
 const porId = new Map(produtosDoServidor.map((p) => [p.id, p]))
