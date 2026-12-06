@@ -21,6 +21,10 @@ describe('tamanhoExplicito', () => {
     expect(tamanhoExplicito('Absorvente Intimus Super 8 Unidades')).toEqual({ tipo: 'unid', valor: 8 })
     expect(tamanhoExplicito('Sabonete Dove 90g 6 unidades')).toEqual({ tipo: 'unid', valor: 6 })
   })
+  it('entende "1 Unidade" (singular) como tamanho — era o que derrubava o montar (run #42)', () => {
+    expect(tamanhoExplicito('Esponja Abrasiva Multiuso Esfrebom 1 Unidade')).toEqual({ tipo: 'unid', valor: 1 })
+    expect(tamanhoExplicito('Vassoura Pratic Casa Giratória 360 Unidade')).toEqual({ tipo: 'unid', valor: 360 })
+  })
 })
 
 describe('tamanhoBase', () => {
