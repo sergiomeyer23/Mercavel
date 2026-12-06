@@ -14,6 +14,8 @@ export interface ProdutoCompacto {
   s: string | null
   // foto original do produto (URL da VTEX do mercado); ausente quando nenhuma oferta trouxe foto
   i?: string | null
+  // descrição do catálogo (texto do mercado, não ficha técnica); ausente quando o mercado não informou
+  d?: string | null
 }
 
 export interface PrecoCompacto {
@@ -43,18 +45,19 @@ const nomesDasFontes: Record<string, string> = {
 
 const SEM_DATA = new Date(0).toISOString()
 
-export function expandirProdutos(lista: ProdutoCompacto[]): Product[] {
+export function expandirProdutos(lista: ProdutoCompacto[], eans: Record<string, string> = {}): Product[] {
   return lista.map((p) => ({
     id: p.id,
     name: p.n,
     brand: p.b ?? '',
-    ean: null,
+    ean: eans[p.id] ?? null,
     unit: p.t,
     quantity: p.q,
     quantityUnit: p.u,
     categoryId: p.c,
     subcategory: p.s,
     imageUrl: p.i ?? null,
+    description: p.d ?? null,
   }))
 }
 
