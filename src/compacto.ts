@@ -12,6 +12,8 @@ export interface ProdutoCompacto {
   t: string
   c: string
   s: string | null
+  // foto original do produto (URL da VTEX do mercado); ausente quando nenhuma oferta trouxe foto
+  i?: string | null
 }
 
 export interface PrecoCompacto {
@@ -52,6 +54,7 @@ export function expandirProdutos(lista: ProdutoCompacto[]): Product[] {
     quantityUnit: p.u,
     categoryId: p.c,
     subcategory: p.s,
+    imageUrl: p.i ?? null,
   }))
 }
 
