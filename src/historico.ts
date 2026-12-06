@@ -120,3 +120,75 @@ export function resumoDaSerie(valores: (number | null)[]) {
     maior: Math.max(...definidos),
   }
 }
+
+// menor preço de cada dia entre os mercados, e quem tinha esse preço; null = ninguém tinha preço
+export function serieDoMenorPreco(series: SerieDiaria[]): { valores: (number | null)[]; mercados: (string | null)[] } {
+  const dias = series[0]?.valores.length ?? 0
+  const valores: (number | null)[] = []
+  const mercados: (string | null)[] = []
+  for (let i = 0; i < dias; i++) {
+    let menor: number | null = null
+    let mercado: string | null = null
+    for (const s of series) {
+      const v = s.valores[i]
+      if (v !== null && (menor === null || v < menor)) {
+        menor = v
+        mercado = s.marketId
+      }
+    }
+    valores.push(menor)
+    mercados.push(mercado)
+  }
+  return { valores, mercados }
+}
+
+// média dos dias com preço; null sem nenhum preço
+export function mediaDosValores(valores: (number | null)[]): number | null {
+  const definidos = valores.filter((v): v is number => v !== null)
+  if (definidos.length === 0) return null
+  return definidos.reduce((soma, v) => soma + v, 0) / definidos.length
+}
+
+export interface VeredictoDoDia {
+  tipo: 'menor' | 'acima' | 'sem-estoque'
+  atual: number | null
+  menor: number
+  media: number | null
+  mercado: string | null
+  diferenca: number
+}
+
+// a leitura que o gráfico responde: o preço de hoje está no menor, acima dele ou sem estoque
+export function veredictoDoMenorPreco(series: SerieDiaria[]): VeredictoDoDia | null {
+  const { valores, mercados } = serieDoMenorPreco(series)
+  const resumo = resumoDaSerie(valores)
+  if (!resumo) return null
+  const atual = resumo.atual
+  if (atual === null) {
+    return { tipo: 'sem-estoque', atual: null, menor: resumo.menor, media: mediaDosValores(valores), mercado: null, diferenca: 0 }
+  }
+  const mercado = mercados[mercados.length - 1]
+  const diferenca = atual - resumo.menor
+  return {
+    tipo: diferenca === 0 ? 'menor' : 'acima',
+    atual,
+    menor: resumo.menor,
+    media: mediaDosValores(valores),
+    mercado,
+    diferenca,
+  }
+}
+
+// degraus "redondos" pro eixo Y (1, 2, 5 ou 10 vezes uma potência de 10); sem degrau quando tudo é igual
+export function degrausDoEixo(min: number, max: number, alvo = 4): number[] {
+  if (min === max) return []
+  const intervalo = (max - min) / (alvo - 1)
+  const potencia = 10 ** Math.floor(Math.log10(intervalo))
+  const resto = intervalo / potencia
+  const passo = (resto <= 1 ? 1 : resto <= 2 ? 2 : resto <= 5 ? 5 : 10) * potencia
+  const degraus: number[] = []
+  for (let v = Math.ceil(min / passo) * passo; v <= max + 1e-9; v += passo) {
+    degraus.push(Math.round(v * 100) / 100)
+  }
+  return degraus
+}
