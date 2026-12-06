@@ -137,6 +137,30 @@ export async function gravarHistorico(pasta, historico) {
   }
 }
 
+// Migra o historico de precos dos perdedores para o vencedor, antes de registrarColeta.
+// Por fusao, por perdedor, por mercado: mercado so no perdedor -> a serie inteira muda
+// de dono; mercado nos dois -> fica a serie do vencedor, a do perdedor some. Sem isso,
+// o grafico do vencedor comecaria vazio na data da fusao (e o historico do perdedor
+// sumiria junto com o produto em manterProdutos).
+// fusoes: [{ vencedor, perdedores: [{ id, ean }] }].
+export function migrarFusoes(historico, fusoes) {
+  const novo = structuredClone(historico ?? {})
+  for (const fusao of fusoes) {
+    const vencedor = fusao.vencedor
+    const doVencedor = (novo[vencedor] ??= {})
+    for (const perdedor of fusao.perdedores ?? []) {
+      const doPerdedor = novo[perdedor.id]
+      if (!doPerdedor) continue
+      for (const [mercado, serie] of Object.entries(doPerdedor)) {
+        if (!(mercado in doVencedor)) doVencedor[mercado] = serie
+      }
+      delete novo[perdedor.id]
+    }
+    if (Object.keys(doVencedor).length === 0) delete novo[vencedor]
+  }
+  return novo
+}
+
 // so os produtos que estao na base do site (o resto nao tem pagina pra mostrar o historico)
 export function manterProdutos(historico, ids) {
   const manter = new Set(ids)
