@@ -99,6 +99,16 @@ describe('lerProduto', () => {
     const [item] = lerProduto(produtoBase([itemBase()]))
     expect(item.imagem).toBeNull()
   })
+  it('guarda a descrição do catálogo, sem HTML', () => {
+    const [item] = lerProduto({ ...produtoBase([itemBase()]), description: '<p>Pó <b>ultrafino</b> que remove manchas.</p>' })
+    expect(item.descricao).toBe('Pó ultrafino que remove manchas.')
+  })
+  it('sem descrição, guarda null', () => {
+    const [item] = lerProduto(produtoBase([itemBase()]))
+    expect(item.descricao).toBeNull()
+    const [semTexto] = lerProduto({ ...produtoBase([itemBase()]), description: '   ' })
+    expect(semTexto.descricao).toBeNull()
+  })
 })
 
 describe('lerArquivoDoCatalogo', () => {
