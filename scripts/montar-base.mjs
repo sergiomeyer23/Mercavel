@@ -105,6 +105,9 @@ function adicionarProduto(ean, ofertas) {
   const nome = limparNome(base.nome)
   const tamanho = tamanhoDoNome(nome, base.medida)
   const id = idDoProduto(nome, ean)
+  // foto do produto: a da oferta que dá o nome a ele (Muffato primeiro, pela ORDEM_DOS_MERCADOS);
+  // se ela não tiver foto, a primeira oferta que tiver. Sem foto em nenhuma, o site mostra o emoji.
+  const imagem = mercados.map((m) => ofertas[m].imagem).find(Boolean) ?? null
 
   produtos.push({
     id,
@@ -115,6 +118,7 @@ function adicionarProduto(ean, ofertas) {
     t: tamanho.texto,
     c: categoriaDe(base.caminho),
     s: subcategoriaDe(base.caminho),
+    ...(imagem ? { i: imagem } : {}),
   })
   // id proprio de loja sem codigo de barras (Mercafacil) nao serve pro leitor de codigo
   if (!ehIdProprio(ean)) eanPorProduto[id] = ean
