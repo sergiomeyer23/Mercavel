@@ -36,8 +36,12 @@ let porSufixo = new Map<string, Product | null>()
 // então um link ou cesta antigos ainda acham o produto pelo final (se ele for único)
 const sufixo = (id: string) => id.slice(id.lastIndexOf('-') + 1)
 
-function instalar(produtosCompactos: ProdutoCompacto[], precosCompactos: PrecoCompacto[]) {
-  products = expandirProdutos(produtosCompactos)
+function instalar(
+  produtosCompactos: ProdutoCompacto[],
+  precosCompactos: PrecoCompacto[],
+  eans: Record<string, string> = {},
+) {
+  products = expandirProdutos(produtosCompactos, eans)
   prices = expandirPrecos(precosCompactos, coletas)
   pricesByProduct = agruparPorProduto(prices)
   const idsComPrecos = new Set(prices.map((p) => p.marketId))
@@ -64,9 +68,17 @@ export function dadosProntos() {
 
 // baixa a base (uma vez só). Se falhar, a próxima chamada tenta de novo
 export function carregarDados(): Promise<void> {
-  carregamento ??= Promise.all([import('./data/products.json'), import('./data/prices.json')]).then(
-    ([produtosJson, precosJson]) => {
-      instalar(produtosJson.default as ProdutoCompacto[], precosJson.default as PrecoCompacto[])
+  carregamento ??= Promise.all([
+    import('./data/products.json'),
+    import('./data/prices.json'),
+    import('./data/ean-produtos.json'),
+  ]).then(
+    ([produtosJson, precosJson, eansJson]) => {
+      instalar(
+        produtosJson.default as ProdutoCompacto[],
+        precosJson.default as PrecoCompacto[],
+        eansJson.default as Record<string, string>,
+      )
       pronto = true
       avisarPronto()
     },
