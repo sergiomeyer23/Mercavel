@@ -3,7 +3,15 @@
 //
 // Regras: marca e tamanho iguais, nomes parecidos (Jaccard >= 0.75), nenhuma palavra que muda o produto
 // so de um lado (zero, diet, integral...) e o par precisa ser o melhor dos dois lados. Na duvida, nao casa.
+//
+// O mesmo matcher serve ao 3o passe (unificacao de duplicados): roda sobre todos os produtos, um item
+// por produto x mercado com estoque, com o id do produto no lugar do EAN. O portao de contradicao
+// (semContradicao) vive DENTRO do mesmoProduto: um par contraditorio vale nota 0 na hora de escolher
+// o melhor parceiro, o que impede o par errado de roubar o slot do certo (ex.: Tempero com pimenta
+// x sem pimenta). Itens podem trazer `tamanho` (o (q, u) do registro em unidade-base): quando os
+// dois lados trazem, ele tem que ser igual — o parse do nome nao enxerga "8 Unidades" nem pacote.
 
+import { unidadesNaEmbalagem } from './qualidade.mjs'
 import { semAcento } from './texto.mjs'
 
 const palavras = (t) => semAcento(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean)
@@ -20,15 +28,29 @@ const CRITICAS = new Set([
   'organico', 'organica', 'gratis', 'desconto', 'fit', 'kids', 'infantil', 'refil', 'concentrado', 'descafeinado', 'cafeina',
 ])
 
-const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1] }
+const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1], unidades: ['unid', 1] }
 
 /** Tamanho escrito no nome ("500g", "1,5 L", "12 un") em unidade-base, ou null se nao tiver. */
 export function tamanhoExplicito(nome) {
-  const achados = [...semAcento(nome).matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|mg|g|ml|lt|litros?|l|unid|und|un)\b/g)]
+  const achados = [...semAcento(nome).matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|mg|g|ml|lt|litros?|l|unidades?|unid|und|un)\b/g)]
   const m = achados[achados.length - 1]
   if (!m) return null
   const [tipo, fator] = UNID[m[2]]
   return { tipo, valor: Math.round(Number(m[1].replace(',', '.')) * fator * 1000) / 1000 }
+}
+
+// (q, u) do registro em unidade-base: 500g == 0,5kg, 1500ml == 1,5l, 8 un == 8 un.
+// E' o tamanho que vale no portao do 3o passe — o parse do nome nao enxerga "8 Unidades"
+// nem distingue pacote (6 un x 90 g).
+export function tamanhoBase(quantidade, unidade) {
+  const u = String(unidade ?? '').toUpperCase()
+  if (u === 'KG') return { tipo: 'massa', valor: Math.round(quantidade * 1000 * 1000) / 1000 }
+  if (u === 'G') return { tipo: 'massa', valor: Math.round(quantidade * 1000) / 1000 }
+  if (u === 'MG') return { tipo: 'massa', valor: Math.round(quantidade / 1000 * 1000) / 1000 }
+  if (u === 'L') return { tipo: 'volume', valor: Math.round(quantidade * 1000 * 1000) / 1000 }
+  if (u === 'ML') return { tipo: 'volume', valor: Math.round(quantidade * 1000) / 1000 }
+  if (u === 'UN') return { tipo: 'unid', valor: Math.round(quantidade * 1000) / 1000 }
+  return null
 }
 
 export function tokensDoNome(nome, marca) {
@@ -45,7 +67,102 @@ export function similaridade(a, b) {
   return { jaccard: comum / total, comum }
 }
 
+const IMPLICITO_POSITIVO = ['sal', 'acucar', 'lactose', 'gluten', 'cafeina', 'alcool']
+const EXPLICITO = ['gas', 'pimenta']
+
+// Polaridade de um atributo no nome cru: 'pos' (com), 'neg' (sem) ou null (nao menciona).
+// Reconhece 'sem X', 's/X', 'zero X' como "sem"; 'com X', 'c/X' e o proprio X como "com".
+function polaridade(nome, palavra) {
+  const toks = palavras(nome)
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i]
+    if ((t === 'sem' || t === 'zero' || t === 's') && toks[i + 1] === palavra) return 'neg'
+  }
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i]
+    if (t === palavra) return 'pos'
+    if ((t === 'com' || t === 'c') && toks[i + 1] === palavra) return 'pos'
+  }
+  // 'C/Sal' e 'C/S' sao forma abreviada de 'com sal'
+  if (palavra === 'sal') {
+    const i = toks.indexOf('c')
+    if (i >= 0 && (toks[i + 1] === 's' || toks[i + 1] === 'sal')) return 'pos'
+  }
+  return null
+}
+
+const EMBALAGENS = [
+  ['lata'], ['sache'], ['garrafa', 'pet', 'vidro'], ['pote'], ['frasco'],
+  ['bisnaga'], ['tubo'], ['caixa', 'pacote'], ['refil'], ['spray', 'aerossol'], ['roll-on'],
+]
+
+function embalagem(nome) {
+  const toks = new Set(palavras(nome))
+  for (let i = 0; i < EMBALAGENS.length; i++) {
+    if (EMBALAGENS[i].some((w) => toks.has(w))) return i
+  }
+  return null
+}
+
+const SABORES = new Set(['morango', 'chocolate', 'baunilha', 'limao', 'laranja', 'uva', 'maracuja',
+  'abacaxi', 'cereja', 'pessego', 'manga', 'coco', 'menta', 'hortela', 'framboesa', 'amora',
+  'kiwi', 'melancia', 'tangerina', 'acai', 'guarana', 'cola', 'tonica', 'cappuccino',
+  'caramelo', 'avela', 'pistache'])
+
+// Sabores declarados no nome. Subconjunto nao e' contradicao (o nome curto pode so omitir
+// o sabor), mas pede revisao manual — ver saborEmSubconjunto.
+export function saboresDoNome(nome) {
+  return new Set(palavras(nome).filter((t) => SABORES.has(t)))
+}
+
+// Um lado declara um sabor a mais que o outro (ex.: Coco x Coco e Abacaxi): nao rejeita,
+// mas vai para a lista de revisao do --simular.
+export function saborEmSubconjunto(a, b) {
+  const ta = saboresDoNome(a)
+  const tb = saboresDoNome(b)
+  if (ta.size === 0 || tb.size === 0 || ta.size === tb.size) return false
+  const [menor, maior] = ta.size < tb.size ? [ta, tb] : [tb, ta]
+  return [...menor].every((t) => maior.has(t))
+}
+
+// Contradicao entre dois nomes. Devolve o motivo ou null. Quatro regras, em ordem:
+// polaridade com/sem, embalagem, quantidade de unidades na embalagem e sabor.
+// A regra do sabor e' disjuntiva: so rejeita quando os dois lados declaram sabores e
+// nenhum e' compartilhado. Validado sobre os 621 casamentos ao vivo: rejeita exatamente
+// 4 (Margarina sem/com sal, Milho lata x sache, Garibaldi sem/com alcool, Bold sem/com
+// acucar) e nada mais.
+export function semContradicao(a, b) {
+  for (const palavra of IMPLICITO_POSITIVO) {
+    const pa = polaridade(a, palavra) ?? 'pos'
+    const pb = polaridade(b, palavra) ?? 'pos'
+    if (pa !== pb) return `polaridade ${palavra}: ${pa} x ${pb}`
+  }
+  for (const palavra of EXPLICITO) {
+    const pa = polaridade(a, palavra)
+    const pb = polaridade(b, palavra)
+    if (pa !== null && pb !== null && pa !== pb) return `polaridade ${palavra}: ${pa} x ${pb}`
+  }
+  const ea = embalagem(a)
+  const eb = embalagem(b)
+  if (ea !== null && eb !== null && ea !== eb) return `embalagem ${EMBALAGENS[ea][0]} x ${EMBALAGENS[eb][0]}`
+  const ua = unidadesNaEmbalagem(a)
+  const ub = unidadesNaEmbalagem(b)
+  if (ua !== ub) return `pacote ${ua} x ${ub} unidades`
+  const ta = saboresDoNome(a)
+  const tb = saboresDoNome(b)
+  if (ta.size > 0 && tb.size > 0 && ![...ta].some((t) => tb.has(t))) {
+    return `sabor disjunto ${[...ta]} x ${[...tb]}`
+  }
+  return null
+}
+
 function mesmoProduto(a, b) {
+  // o portao vive aqui dentro: par contraditorio vale nota 0 na hora de escolher
+  // o melhor parceiro, e nao so some depois dos grupos formados
+  if (semContradicao(a.nome, b.nome)) return 0
+  // porteira de tamanho do registro (quando os dois lados trazem): o parse do nome
+  // nao enxerga "8 Unidades" nem pacote (6 un x 90 g)
+  if (a.tamanho && b.tamanho && (a.tamanho.tipo !== b.tamanho.tipo || a.tamanho.valor !== b.tamanho.valor)) return 0
   for (const critica of CRITICAS) if (a.tokens.includes(critica) !== b.tokens.includes(critica)) return 0
   const { jaccard, comum } = similaridade(a.tokens, b.tokens)
   if (jaccard < 0.75) return 0
@@ -54,13 +171,15 @@ function mesmoProduto(a, b) {
   return jaccard
 }
 
-// itens: [{ mercado, ean, nome, marca }] sem par no primeiro passe.
+// itens: [{ mercado, ean, nome, marca }] sem par no primeiro passe — ou, no 3o passe,
+// [{ mercado, id, nome, marca, tamanho }] um por produto x mercado com estoque.
+// `tamanho` e' o (q, u) do registro em unidade-base; quando vem, agrupa por ele.
 // Devolve grupos de itens (um por mercado, 2 ou mais) que sao o mesmo produto.
 export function casarOrfaos(itens) {
   const grupos = new Map()
   for (const item of itens) {
     const marca = semAcento(item.marca ?? '').replace(/[^a-z0-9]/g, '')
-    const tam = tamanhoExplicito(item.nome)
+    const tam = item.tamanho ?? tamanhoExplicito(item.nome)
     if (!marca || !tam) continue
     const chave = `${marca}|${tam.tipo}|${tam.valor}`
     if (!grupos.has(chave)) grupos.set(chave, [])
@@ -99,7 +218,13 @@ export function casarOrfaos(itens) {
       }
       if (grupo.length >= 2 && new Set(grupo.map((i) => i.mercado)).size === grupo.length) {
         grupo.forEach((i) => visto.add(i))
-        saida.push(grupo.map(({ mercado, ean, nome, marca }) => ({ mercado, ean, nome, marca })))
+        saida.push(
+          grupo.map(({ mercado, ean, nome, marca, id }) => {
+            const saida = { mercado, ean, nome, marca }
+            if (id !== undefined) saida.id = id
+            return saida
+          }),
+        )
       }
     }
   }
