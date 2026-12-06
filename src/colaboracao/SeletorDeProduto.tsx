@@ -36,9 +36,17 @@ export default function SeletorDeProduto({ produto, onEscolher }: Props) {
       const eanPorProduto = (await import('../data/ean-produtos.json')).default as Record<string, string>
       const id = Object.keys(eanPorProduto).find((chave) => eanPorProduto[chave] === ean)
       const achado = products.find((p) => p.id === id)
-      if (!achado) return setAviso('Esse produto ainda não está na base. Procure pelo nome.')
+      if (achado) {
+        setAviso(null)
+        return onEscolher(achado)
+      }
+      // EAN de produto fundido no 3o passe: o apelido leva ao sobrevivente
+      const fusoes = (await import('../data/fusoes.json')).default as { porEan: Record<string, string> }
+      const idFundido = fusoes.porEan?.[ean]
+      const fundido = idFundido ? products.find((p) => p.id === idFundido) : undefined
+      if (!fundido) return setAviso('Esse produto ainda não está na base. Procure pelo nome.')
       setAviso(null)
-      onEscolher(achado)
+      onEscolher(fundido)
     },
     [onEscolher],
   )
