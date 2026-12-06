@@ -38,6 +38,7 @@ const links = [
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Mercados' },
   { to: '/dashboard', texto: 'Dashboard' },
+  { to: '/precificacao', texto: 'Precificação' },
   { to: '/contribuir', texto: 'Contribuir' },
 ]
 
