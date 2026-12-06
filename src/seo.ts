@@ -8,7 +8,7 @@ export function urlDoSite(env: Record<string, string | undefined> = process.env)
   return 'http://localhost:3000'
 }
 
-const PAGINAS_FIXAS = ['/', '/categorias', '/mercados', '/cesta', '/dashboard', '/contribuir']
+const PAGINAS_FIXAS = ['/', '/categorias', '/mercados', '/cesta', '/dashboard', '/precificacao', '/contribuir']
 
 export interface EntradaDoSitemap {
   url: string
