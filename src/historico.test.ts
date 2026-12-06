@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync } from 'node:fs'
 import {
   carregarHistoricoDoProduto,
+  degrausDoEixo,
   diaDeBrasilia,
+  mediaDosValores,
   parteDoProduto,
   PARTES_DO_HISTORICO,
   resumoDaSerie,
+  serieDoMenorPreco,
   seriesDiarias,
   somarDias,
+  veredictoDoMenorPreco,
 } from './historico'
 import { products } from './data'
 import produtosJson from './data/products.json'
@@ -54,6 +58,64 @@ describe('resumoDaSerie', () => {
   it('devolve null sem valores e atual null quando sumiu no fim', () => {
     expect(resumoDaSerie([null, null])).toBeNull()
     expect(resumoDaSerie([5, null])?.atual).toBeNull()
+  })
+})
+
+describe('serieDoMenorPreco / mediaDosValores / veredictoDoMenorPreco', () => {
+  const series = [
+    { marketId: 'muffato', valores: [21.5, 21.5, 20.9] },
+    { marketId: 'atacadao', valores: [19.99, 20.9, null] },
+    { marketId: 'festval', valores: [27.99, 20.9, 20.9] },
+  ]
+
+  it('pega o menor preço de cada dia e quem tinha esse preço', () => {
+    expect(serieDoMenorPreco(series)).toEqual({
+      valores: [19.99, 20.9, 20.9],
+      mercados: ['atacadao', 'atacadao', 'muffato'],
+    })
+  })
+  it('dia sem preço em nenhum mercado fica null e não quebra a média', () => {
+    expect(serieDoMenorPreco([{ marketId: 'a', valores: [null, 10] }])).toEqual({
+      valores: [null, 10],
+      mercados: [null, 'a'],
+    })
+    expect(mediaDosValores([null, 10, 20])).toBe(15)
+    expect(mediaDosValores([null, null])).toBeNull()
+  })
+  it('hoje no menor preço: veredicto menor, com o mercado de hoje', () => {
+    expect(veredictoDoMenorPreco(series)).toEqual({
+      tipo: 'acima',
+      atual: 20.9,
+      menor: 19.99,
+      media: 20.596666666666668,
+      mercado: 'muffato',
+      diferenca: 0.9100000000000001,
+    })
+    const noMenor = [
+      { marketId: 'muffato', valores: [21.5, 19.99] },
+      { marketId: 'atacadao', valores: [20.9, 20.9] },
+    ]
+    expect(veredictoDoMenorPreco(noMenor)?.tipo).toBe('menor')
+    expect(veredictoDoMenorPreco(noMenor)?.mercado).toBe('muffato')
+  })
+  it('sem preço no último dia: veredicto sem-estoque', () => {
+    expect(
+      veredictoDoMenorPreco([{ marketId: 'a', valores: [10, null] }]),
+    ).toEqual({ tipo: 'sem-estoque', atual: null, menor: 10, media: 10, mercado: null, diferenca: 0 })
+  })
+  it('sem nenhum valor: veredicto null', () => {
+    expect(veredictoDoMenorPreco([{ marketId: 'a', valores: [null, null] }])).toBeNull()
+  })
+})
+
+describe('degrausDoEixo', () => {
+  it('devolve degraus redondos dentro do intervalo', () => {
+    expect(degrausDoEixo(17.2, 29.07)).toEqual([20, 25])
+    expect(degrausDoEixo(19.48, 21.5)).toEqual([20, 21])
+    expect(degrausDoEixo(0, 100)).toEqual([0, 50, 100])
+  })
+  it('sem intervalo: lista vazia', () => {
+    expect(degrausDoEixo(20, 20)).toEqual([])
   })
 })
 
