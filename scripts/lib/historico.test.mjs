@@ -5,6 +5,7 @@ import {
   diaDeBrasilia,
   dividirEmPartes,
   manterProdutos,
+  migrarFusoes,
   parteDoProduto,
   podarHistorico,
   registrarColeta,
@@ -114,6 +115,25 @@ describe('partes do histórico', () => {
     for (const id of ['arroz-tio-joao-5kg-1a2b3c', 'leite-integral-1l-ffffff', 'x', 'café-ção-000000']) {
       expect(parteDoSite(id)).toBe(parteDoProduto(id))
     }
+  })
+})
+
+describe('migrarFusoes', () => {
+  const fusao = { vencedor: 'arroz', perdedores: [{ id: 'arroz-b', ean: '2' }] }
+  it('move a série do mercado só do perdedor e mantém a do vencedor no compartilhado', () => {
+    const h = {
+      arroz: { muffato: [['2026-12-01', 20]] },
+      'arroz-b': { irani: [['2026-12-01', 21.9]], muffato: [['2026-12-01', 19]] },
+    }
+    expect(migrarFusoes(h, [fusao])).toEqual({
+      arroz: { muffato: [['2026-12-01', 20]], irani: [['2026-12-01', 21.9]] },
+    })
+  })
+  it('não altera o histórico recebido e ignora perdedor sem série', () => {
+    const h = { arroz: { muffato: [['2026-12-01', 20]] } }
+    const copia = structuredClone(h)
+    expect(migrarFusoes(h, [fusao])).toEqual(h)
+    expect(h).toEqual(copia)
   })
 })
 
