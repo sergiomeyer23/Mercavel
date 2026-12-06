@@ -81,10 +81,28 @@ describe('normalizarProduto', () => {
       medida: 'un',
       caminho: 'Bebidas',
       link: `${BASE}/pacaembu/produto/m/refrigerante-coca-cola-sem-acucar-2l-190220`,
+      imagem: null,
     })
     expect(itemValido(item)).toBe(true)
     expect(ehIdProprio(item.ean)).toBe(true)
     expect(ehIdProprio('7891234567895')).toBe(false)
+  })
+
+  it('guarda a foto original do produto', () => {
+    const foto = 'https://phygital-files.mercafacil.com/irani-bucket/uploads/produto/coca.png'
+    expect(normalizarProduto(produto({ image: foto }), 'irani', 'pacaembu', BASE).imagem).toBe(foto)
+  })
+  it('sem image, usa a principal da lista images; sem nenhuma, null', () => {
+    const principal = 'https://phygital-files.mercafacil.com/irani-bucket/uploads/produto/a.png'
+    const outra = 'https://phygital-files.mercafacil.com/irani-bucket/uploads/produto/b.png'
+    expect(
+      normalizarProduto(
+        produto({ image: '', images: [{ isMain: false, url: outra }, { isMain: true, url: principal }] }),
+        'irani', 'pacaembu', BASE,
+      ).imagem,
+    ).toBe(principal)
+    expect(normalizarProduto(produto({ images: [{ url: outra }] }), 'irani', 'pacaembu', BASE).imagem).toBe(outra)
+    expect(normalizarProduto(produto({ images: [] }), 'irani', 'pacaembu', BASE).imagem).toBeNull()
   })
 
   it('preço do clube não vira o preço: fica o normal e o do clube vai à parte', () => {
