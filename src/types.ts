@@ -41,6 +41,8 @@ export interface Product {
   categoryId: string
   // segundo nível da árvore do mercado (ex: "Açúcar e adoçantes"), só pra filtrar dentro da categoria
   subcategory?: string | null
+  // foto original do produto (URL da VTEX do mercado); sem foto, o site mostra o emoji
+  imageUrl?: string | null
 }
 
 export interface Price {
