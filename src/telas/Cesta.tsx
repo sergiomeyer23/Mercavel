@@ -9,6 +9,8 @@ import { emojiDoProduto } from '../emoji'
 import { acharProduto, mercadosComPrecos, temPrecoDeLoja } from '../data'
 import { cestaDoTexto, cestaParaTexto, useCesta } from '../context/BasketContext'
 import { dividirCesta } from '../cestaOtimizada'
+import type { CestaDividida } from '../cestaOtimizada'
+import { linkWhatsAppCesta } from '../compartilhar'
 import type { Market, PriceType } from '../types'
 import { acharMarket, acharProdutoComparavel, brl, precosDoProduto } from '../utils'
 import {
@@ -132,6 +134,18 @@ export default function Cesta() {
     )
   }
 
+  // a cesta dividida é a fonte dos números do compartilhamento e do painel:
+  // cada item no mercado mais barato, o total e a economia contra o mercado único
+  const dividida = dividirCesta(itens, (id) => precosDoProduto(id, tipoFiltro), mercadosComPrecos.map((m) => m.id))
+  const linkWhatsApp =
+    dividida.compras.length > 0
+      ? linkWhatsAppCesta(
+          dividida,
+          (id) => acharProduto(id)?.name ?? id,
+          (id) => acharMarket(id)?.shortName ?? id,
+        )
+      : ''
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -230,6 +244,16 @@ export default function Cesta() {
                 : '—'}
             </p>
           </div>
+          {linkWhatsApp !== '' && (
+            <a
+              href={linkWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full rounded-lg bg-marca-600 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-marca-700"
+            >
+              compartilhar no WhatsApp
+            </a>
+          )}
           <button
             onClick={copiarLink}
             className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-600 hover:border-marca-400 hover:text-marca-700"
@@ -245,7 +269,7 @@ export default function Cesta() {
         </div>
       </div>
 
-      <PainelCestaDividida itens={itens} tipo={tipoFiltro} />
+      <PainelCestaDividida dividida={dividida} />
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
         <table className="w-full min-w-[600px] text-left text-sm">
@@ -351,12 +375,8 @@ const porcentagem = (valor: number) => `${valor.toFixed(1).replace('.', ',')}%`
 
 // sugere em qual mercado comprar cada item pra pagar o menor total, e quanto isso economiza
 // em relação a comprar tudo no mercado único mais barato
-function PainelCestaDividida({ itens, tipo }: { itens: { productId: string; qtd: number }[]; tipo?: PriceType }) {
-  const r = dividirCesta(
-    itens,
-    (id) => precosDoProduto(id, tipo),
-    mercadosComPrecos.map((m) => m.id),
-  )
+function PainelCestaDividida({ dividida }: { dividida: CestaDividida }) {
+  const r = dividida
   if (r.compras.length === 0 || !r.referencia) return null
   const nome = (id: string) => acharProduto(id)?.name ?? id
   const ref = acharMarket(r.referencia.marketId)
