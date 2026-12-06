@@ -28,7 +28,7 @@ const CRITICAS = new Set([
   'organico', 'organica', 'gratis', 'desconto', 'fit', 'kids', 'infantil', 'refil', 'concentrado', 'descafeinado', 'cafeina',
 ])
 
-const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1], unidades: ['unid', 1] }
+const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1], unidade: ['unid', 1], unidades: ['unid', 1] }
 
 /** Tamanho escrito no nome ("500g", "1,5 L", "12 un") em unidade-base, ou null se nao tiver. */
 export function tamanhoExplicito(nome) {
