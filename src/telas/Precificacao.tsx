@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { precosDisponiveis } from '../calculos'
+import ComDados from '../components/ComDados'
 import { markets, pricesByProduct, products } from '../data'
 import {
   alertaDeMargem,
@@ -83,6 +84,92 @@ function Campo({
   )
 }
 
+// só a comparação usa a base de produtos e preços: ela vive dentro de ComDados,
+// então a calculadora abre na hora e a base baixa em segundo plano
+function ComparacaoRegional({ resultado }: { resultado: ReturnType<typeof precoSugerido> }) {
+  const [buscaProduto, setBuscaProduto] = useState('')
+  const [produtoComparado, setProdutoComparado] = useState<Product | null>(null)
+
+  const sugestoes = useMemo(() => {
+    const texto = buscaProduto.trim().toLowerCase()
+    if (texto.length < 2) return []
+    return products.filter((p) => p.name.toLowerCase().includes(texto)).slice(0, 8)
+  }, [buscaProduto])
+
+  const precosComparados = produtoComparado
+    ? precosDisponiveis(pricesByProduct.get(produtoComparado.id))
+    : []
+  const comparacao =
+    precosComparados.length > 0
+      ? posicionamento(
+          resultado.preco,
+          precosComparados.map((p) => p.price),
+        )
+      : null
+
+  return (
+    <div className="mt-4 border-t border-gray-100 pt-4">
+      <label className="block">
+        <span className={rotuloClasse}>Comparar com os preços da região (base Mercavel)</span>
+        <input
+          type="search"
+          value={buscaProduto}
+          onChange={(e) => {
+            setBuscaProduto(e.target.value)
+            setProdutoComparado(null)
+          }}
+          placeholder="digite o nome do produto..."
+          className={inputClasse}
+        />
+      </label>
+      {sugestoes.length > 0 && !produtoComparado && (
+        <ul className="mt-1 divide-y divide-gray-100 rounded-lg border border-gray-200">
+          {sugestoes.map((p) => (
+            <li key={p.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setProdutoComparado(p)
+                  setBuscaProduto(p.name)
+                }}
+                className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+              >
+                {p.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {produtoComparado && comparacao && (
+        <div className="mt-3 text-sm">
+          <p className="text-gray-600">
+            {produtoComparado.name}: média da região {brl(comparacao.media)} · menor preço{' '}
+            {brl(comparacao.menor)}
+          </p>
+          <p className="mt-1 font-medium text-gray-900">
+            {comparacao.posicao === 'abaixo'
+              ? `Seu preço sugerido fica ${brl(Math.abs(comparacao.diferenca))} abaixo da média.`
+              : comparacao.posicao === 'acima'
+                ? `Seu preço sugerido fica ${brl(comparacao.diferenca)} acima da média.`
+                : 'Seu preço sugerido é igual à média da região.'}
+          </p>
+          <ul className="mt-2 space-y-1">
+            {precosComparados.map((p) => (
+              <li key={p.marketId} className="flex justify-between text-gray-600">
+                <span>{markets.find((m) => m.id === p.marketId)?.shortName ?? p.marketId}</span>
+                <span className="font-medium text-gray-900">{brl(p.price)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {produtoComparado && precosComparados.length === 0 && (
+        <p className="mt-3 text-sm text-gray-500">Esse produto não tem preço na base no momento.</p>
+      )}
+    </div>
+  )
+}
+
 export default function Precificacao() {
   // a calculadora já abre com o exemplo do módulo de precificação (custo 6,00 -> 8,96)
   const [nome, setNome] = useState('')
@@ -92,8 +179,6 @@ export default function Precificacao() {
   const [lucro, setLucro] = useState('10')
   const [precoAtual, setPrecoAtual] = useState('')
   const [margemMinima, setMargemMinima] = useState('5')
-  const [buscaProduto, setBuscaProduto] = useState('')
-  const [produtoComparado, setProdutoComparado] = useState<Product | null>(null)
   const [salvos, setSalvos] = useState<CalculoSalvo[]>(listarSalvos)
   const [limiteAtingido, setLimiteAtingido] = useState(false)
 
@@ -137,23 +222,6 @@ export default function Precificacao() {
   const margemAtual =
     resultado && precoAtualNum !== null && precoAtualNum > 0
       ? margemLiquida(precoAtualNum, custoNum ?? 0, (impostosNum ?? 0) / 100, (despesasNum ?? 0) / 100)
-      : null
-
-  const sugestoes = useMemo(() => {
-    const texto = buscaProduto.trim().toLowerCase()
-    if (texto.length < 2) return []
-    return products.filter((p) => p.name.toLowerCase().includes(texto)).slice(0, 8)
-  }, [buscaProduto])
-
-  const precosComparados = produtoComparado
-    ? precosDisponiveis(pricesByProduct.get(produtoComparado.id))
-    : []
-  const comparacao =
-    resultado && precosComparados.length > 0
-      ? posicionamento(
-          resultado.preco,
-          precosComparados.map((p) => p.price),
-        )
       : null
 
   const precoPrateleiraNum = numero(precoPrateleira)
@@ -276,65 +344,9 @@ export default function Precificacao() {
               </p>
             )}
 
-            <div className="mt-4 border-t border-gray-100 pt-4">
-              <label className="block">
-                <span className={rotuloClasse}>Comparar com os preços da região (base Mercavel)</span>
-                <input
-                  type="search"
-                  value={buscaProduto}
-                  onChange={(e) => {
-                    setBuscaProduto(e.target.value)
-                    setProdutoComparado(null)
-                  }}
-                  placeholder="digite o nome do produto..."
-                  className={inputClasse}
-                />
-              </label>
-              {sugestoes.length > 0 && !produtoComparado && (
-                <ul className="mt-1 divide-y divide-gray-100 rounded-lg border border-gray-200">
-                  {sugestoes.map((p) => (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProdutoComparado(p)
-                          setBuscaProduto(p.name)
-                        }}
-                        className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
-                      >
-                        {p.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {produtoComparado && comparacao && (
-                <div className="mt-3 text-sm">
-                  <p className="text-gray-600">
-                    {produtoComparado.name}: média da região {brl(comparacao.media)} · menor preço{' '}
-                    {brl(comparacao.menor)}
-                  </p>
-                  <p className="mt-1 font-medium text-gray-900">
-                    {comparacao.posicao === 'abaixo'
-                      ? `Seu preço sugerido fica ${brl(Math.abs(comparacao.diferenca))} abaixo da média.`
-                      : comparacao.posicao === 'acima'
-                        ? `Seu preço sugerido fica ${brl(comparacao.diferenca)} acima da média.`
-                        : 'Seu preço sugerido é igual à média da região.'}
-                  </p>
-                  <ul className="mt-2 space-y-1">
-                    {precosComparados.map((p) => (
-                      <li key={p.marketId} className="flex justify-between text-gray-600">
-                        <span>{markets.find((m) => m.id === p.marketId)?.shortName ?? p.marketId}</span>
-                        <span className="font-medium text-gray-900">{brl(p.price)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {produtoComparado && precosComparados.length === 0 && (
-                <p className="mt-3 text-sm text-gray-500">Esse produto não tem preço na base no momento.</p>
-              )}
-            </div>
+            <ComDados>
+              <ComparacaoRegional resultado={resultado} />
+            </ComDados>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <button
