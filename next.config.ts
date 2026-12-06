@@ -8,10 +8,11 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  // as fotos dos produtos vêm da VTEX dos mercados (vteximg/vtexassets); sem liberar aqui,
-  // o navegador coleta a URL mas bloqueia a imagem
-  "img-src 'self' data: blob: https://*.vteximg.com.br https://*.vtexassets.com",
-  "connect-src 'self'",
+  // as fotos dos produtos vêm da VTEX dos mercados (vteximg/vtexassets) e da Mercafacil
+  // (phygital-files); sem liberar aqui, o navegador coleta a URL mas bloqueia a imagem
+  "img-src 'self' data: blob: https://*.vteximg.com.br https://*.vtexassets.com https://phygital-files.mercafacil.com",
+  // a tabela nutricional busca no Open Food Facts quando a página do produto abre
+  "connect-src 'self' https://world.openfoodfacts.org",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
