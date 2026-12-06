@@ -43,6 +43,8 @@ export interface Product {
   subcategory?: string | null
   // foto original do produto (URL da VTEX do mercado); sem foto, o site mostra o emoji
   imageUrl?: string | null
+  // descrição do catálogo (texto do mercado, não ficha técnica)
+  description?: string | null
 }
 
 export interface Price {
