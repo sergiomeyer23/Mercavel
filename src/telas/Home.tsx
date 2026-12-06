@@ -7,8 +7,7 @@ import { categories, markets } from '../data'
 import type { ResumoHome } from '../resumo-home'
 import MarketLogo from '../components/MarketLogo'
 import ProductCard from '../components/ProductCard'
-import IconeComida from '../components/IconeComida'
-import { emojiDaCategoria } from '../emoji'
+import FotoCategoria from '../components/FotoCategoria'
 import { brl, caminhoDaBusca } from '../utils'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
@@ -95,7 +94,7 @@ export default function Home({ resumo }: { resumo: ResumoHome }) {
                 to={`/categoria/${cat.slug}`}
                 className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-marca-300 hover:shadow-md"
               >
-                <IconeComida emoji={emojiDaCategoria(cat.id)} />
+                <FotoCategoria imageUrl={resumo.fotoPorCategoria[cat.id]} categoriaId={cat.id} />
                 <div>
                   <p className="text-sm font-semibold text-gray-800">{cat.name}</p>
                   <p className="text-xs text-gray-500">{qtd} produtos</p>
