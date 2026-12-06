@@ -75,36 +75,6 @@
   ]
  },
  {
-  "produto": "limpador-multiuso-veja-gold-original-500ml-6adb98",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891035210013",
-    "nome": "Limpador Multiuso Veja Gold Original 500ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891035210006",
-    "nome": "Limpador Multiuso Veja Gold Original 500ml"
-   }
-  ]
- },
- {
-  "produto": "limpador-multiuso-flores-folhas-uau-perfumes-500ml-2e9654",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891242451551",
-    "nome": "Limpador Multiuso Flores & Folhas Uau Perfumes 500ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4838",
-    "nome": "Multiuso Uau Perfumes 500ml Flores e Folhas"
-   }
-  ]
- },
- {
   "produto": "amaciante-girando-sol-2l-rosa-9bde21",
   "itens": [
    {
@@ -135,6 +105,21 @@
   ]
  },
  {
+  "produto": "limpador-multiuso-veja-gold-original-500ml-6adb98",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891035210013",
+    "nome": "Limpador Multiuso Veja Gold Original 500ml"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7891035210006",
+    "nome": "Limpador Multiuso Veja Gold Original 500ml"
+   }
+  ]
+ },
+ {
   "produto": "inseticida-aerossol-raid-multi-insetos-aqua-protection-420ml-2146af",
   "itens": [
    {
@@ -150,77 +135,17 @@
   ]
  },
  {
-  "produto": "desinfetante-ype-bak-floral-2l-337a55",
+  "produto": "limpador-multiuso-flores-folhas-uau-perfumes-500ml-2e9654",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7896098903681",
-    "nome": "Desinfetante Ypê Bak Floral 2L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599323",
-    "nome": "Desinfetante Ypê Bak 2L Floral"
-   }
-  ]
- },
- {
-  "produto": "alvejante-ype-flores-da-primavera-2-litros-e09fda",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896098904725",
-    "nome": "Alvejante Ypê Flores da Primavera 2 Litros"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-587234",
-    "nome": "Alvejante Liquido Ypê 2l Flores de Primavera"
-   }
-  ]
- },
- {
-  "produto": "desinfetante-bak-ype-lavanda-2l-59b507",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896098903698",
-    "nome": "Desinfetante Bak Ypê Lavanda 2L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599315",
-    "nome": "Desinfetante Bak 2L Lavanda"
-   }
-  ]
- },
- {
-  "produto": "amaciante-de-roupas-ype-2l-rosa-ternura-ce1176",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599310",
-    "nome": "Amaciante de Roupas Ypê 2L Rosa Ternura"
+    "ean": "7891242451551",
+    "nome": "Limpador Multiuso Flores & Folhas Uau Perfumes 500ml"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-525",
-    "nome": "Amaciante Ype 2 Litros Rosa Ternura"
-   }
-  ]
- },
- {
-  "produto": "amaciante-de-roupas-ype-2l-azul-intenso-d22210",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599314",
-    "nome": "Amaciante de Roupas Ypê 2l Azul Intenso"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-13892",
-    "nome": "Amaciante Ype 2 Litros Azul Intenso"
+    "ean": "mf-riviera-4838",
+    "nome": "Multiuso Uau Perfumes 500ml Flores e Folhas"
    }
   ]
  },
@@ -300,6 +225,66 @@
   ]
  },
  {
+  "produto": "alvejante-ype-flores-da-primavera-2-litros-e09fda",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896098904725",
+    "nome": "Alvejante Ypê Flores da Primavera 2 Litros"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-587234",
+    "nome": "Alvejante Liquido Ypê 2l Flores de Primavera"
+   }
+  ]
+ },
+ {
+  "produto": "desinfetante-bak-ype-lavanda-2l-59b507",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896098903698",
+    "nome": "Desinfetante Bak Ypê Lavanda 2L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599315",
+    "nome": "Desinfetante Bak 2L Lavanda"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-de-roupas-ype-2l-rosa-ternura-ce1176",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599310",
+    "nome": "Amaciante de Roupas Ypê 2L Rosa Ternura"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-525",
+    "nome": "Amaciante Ype 2 Litros Rosa Ternura"
+   }
+  ]
+ },
+ {
+  "produto": "amaciante-de-roupas-ype-2l-azul-intenso-d22210",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599314",
+    "nome": "Amaciante de Roupas Ypê 2l Azul Intenso"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13892",
+    "nome": "Amaciante Ype 2 Litros Azul Intenso"
+   }
+  ]
+ },
+ {
   "produto": "cera-liquida-ingleza-750ml-vermelha-5dafad",
   "itens": [
    {
@@ -315,32 +300,17 @@
   ]
  },
  {
-  "produto": "cereal-nestle-sachet-120g-snow-flakes-2aca7e",
+  "produto": "bebida-lactea-lider-com-aveia-1l-2ef6f6",
   "itens": [
    {
-    "mercado": "irani",
-    "ean": "mf-irani-600786",
-    "nome": "Cereal Nestlé Sachet 120g Snow Flakes"
+    "mercado": "muffato",
+    "ean": "7896569403306",
+    "nome": "Bebida Láctea Lider com Aveia 1L"
    },
    {
-    "mercado": "riviera",
-    "ean": "mf-riviera-9312",
-    "nome": "Cereal Nestle Snow Flakes 120 g Sache"
-   }
-  ]
- },
- {
-  "produto": "cereal-nestle-sachet-120g-moca-flakes-68057d",
-  "itens": [
-   {
     "mercado": "irani",
-    "ean": "mf-irani-600785",
-    "nome": "Cereal Nestlé Sachet 120g Moça Flakes"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4669",
-    "nome": "Cereal Nestle Sache 120 g Moca Flakes"
+    "ean": "mf-irani-568655",
+    "nome": "Bebida Láctea Lider 1l Aveia"
    }
   ]
  },
@@ -375,17 +345,32 @@
   ]
  },
  {
-  "produto": "mortadela-bologna-perdigao-fatiada-200g-f8d097",
+  "produto": "cereal-nestle-sachet-120g-snow-flakes-2aca7e",
   "itens": [
    {
-    "mercado": "atacadao",
-    "ean": "7891515775636",
-    "nome": "Mortadela Bologna Perdigão Fatiada 200g"
+    "mercado": "irani",
+    "ean": "mf-irani-600786",
+    "nome": "Cereal Nestlé Sachet 120g Snow Flakes"
    },
    {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9312",
+    "nome": "Cereal Nestle Snow Flakes 120 g Sache"
+   }
+  ]
+ },
+ {
+  "produto": "cereal-nestle-sachet-120g-moca-flakes-68057d",
+  "itens": [
+   {
     "mercado": "irani",
-    "ean": "mf-irani-569253",
-    "nome": "Mortadela Bologna Ouro Perdigão 200g Fatiada"
+    "ean": "mf-irani-600785",
+    "nome": "Cereal Nestlé Sachet 120g Moça Flakes"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4669",
+    "nome": "Cereal Nestle Sache 120 g Moca Flakes"
    }
   ]
  },
@@ -401,6 +386,21 @@
     "mercado": "irani",
     "ean": "mf-irani-570090",
     "nome": "Apresuntado Perdigao 200g Fatiado"
+   }
+  ]
+ },
+ {
+  "produto": "mortadela-bologna-perdigao-fatiada-200g-f8d097",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891515775636",
+    "nome": "Mortadela Bologna Perdigão Fatiada 200g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569253",
+    "nome": "Mortadela Bologna Ouro Perdigão 200g Fatiada"
    }
   ]
  },
@@ -451,6 +451,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-7639",
     "nome": "Iogurte Grego Batavo Potao 450g Morango"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-batavo-450g-pedacos-coco-664bbc",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567604",
+    "nome": "Iogurte Batavo 450g Pedacos Coco"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9432",
+    "nome": "Iogurte Batavo Pedacos 450g Coco e Abacaxi"
    }
   ]
  },
@@ -620,26 +635,6 @@
   ]
  },
  {
-  "produto": "gelatina-dr-oetker-limao-20g-caa2eb",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891048050644",
-    "nome": "Gelatina Dr Oetker Limão 20g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569577",
-    "nome": "Gelatina Dr. Oetker 20g Limão"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-13827",
-    "nome": "Gelatina Dr Oetker 20g Limao"
-   }
-  ]
- },
- {
   "produto": "gelatina-dr-oetker-abacaxi-20g-c18f39",
   "itens": [
    {
@@ -676,6 +671,26 @@
     "mercado": "riviera",
     "ean": "mf-riviera-10564",
     "nome": "Gelatina Dr Oetker 20g Maracuja"
+   }
+  ]
+ },
+ {
+  "produto": "gelatina-dr-oetker-limao-20g-caa2eb",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891048050644",
+    "nome": "Gelatina Dr Oetker Limão 20g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569577",
+    "nome": "Gelatina Dr. Oetker 20g Limão"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-13827",
+    "nome": "Gelatina Dr Oetker 20g Limao"
    }
   ]
  },
@@ -836,21 +851,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5735",
     "nome": "Mistura Bolo Fleischmann 390g Limao"
-   }
-  ]
- },
- {
-  "produto": "mistura-para-bolo-fleischmann-chocolate-com-avela-390g-8c0ab7",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7898331013331",
-    "nome": "Mistura para Bolo Fleischmann Chocolate com Avelã 390g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570144",
-    "nome": "Mistura para Bolo Fleischmann 390g Chocolate"
    }
   ]
  },
@@ -1440,21 +1440,6 @@
   ]
  },
  {
-  "produto": "acucar-mascavo-guimaraes-500g-8693f2",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896775178135",
-    "nome": "Açúcar Mascavo Guimarães 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568181",
-    "nome": "Açúcar Mascavo Guimarães 500g"
-   }
-  ]
- },
- {
   "produto": "doce-de-leite-tirol-zero-lactose-350g-3811cf",
   "itens": [
    {
@@ -1466,6 +1451,21 @@
     "mercado": "irani",
     "ean": "mf-irani-571270",
     "nome": "Doce Leite Tirol 350g Zero Lactose"
+   }
+  ]
+ },
+ {
+  "produto": "acucar-mascavo-guimaraes-500g-8693f2",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896775178135",
+    "nome": "Açúcar Mascavo Guimarães 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568181",
+    "nome": "Açúcar Mascavo Guimarães 500g"
    }
   ]
  },
@@ -2450,6 +2450,21 @@
   ]
  },
  {
+  "produto": "drink-pronto-beats-senses-269ml-lata-7a7d5d",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891149105564",
+    "nome": "Drink Pronto Beats Senses 269ml Lata"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891149105571",
+    "nome": "Drink Pronto Beats Senses Lata 269ml"
+   }
+  ]
+ },
+ {
   "produto": "refrigerante-fanta-laranja-zero-350ml-e342b7",
   "itens": [
    {
@@ -2850,21 +2865,6 @@
   ]
  },
  {
-  "produto": "sobremesa-raffinee-petit-gateau-chocolate-80g-32f145",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898994771678",
-    "nome": "Sobremesa Raffinée Petit Gateau Chocolate 80g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-583459",
-    "nome": "Petit Gateau Raffinee 80g Chocolate"
-   }
-  ]
- },
- {
   "produto": "mac-n-cheese-cheddar-calabresa-sadia-pote-300g-e1c0f4",
   "itens": [
    {
@@ -2880,17 +2880,17 @@
   ]
  },
  {
-  "produto": "folhados-forno-de-minas-frango-240g-489606",
+  "produto": "sobremesa-raffinee-petit-gateau-chocolate-80g-32f145",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7896074600535",
-    "nome": "Folhados Forno de Minas Frango 240g"
+    "ean": "7898994771678",
+    "nome": "Sobremesa Raffinée Petit Gateau Chocolate 80g"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-599974",
-    "nome": "Folhados Forno De Minas 240g Frango"
+    "ean": "mf-irani-583459",
+    "nome": "Petit Gateau Raffinee 80g Chocolate"
    }
   ]
  },
@@ -2940,17 +2940,17 @@
   ]
  },
  {
-  "produto": "hidratante-corporal-monange-iogurte-com-aveia-200ml-81e5e1",
+  "produto": "creme-dental-colgate-tripla-acao-menta-original-180g-78cf03",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7898919412341",
-    "nome": "Hidratante Corporal Monange Iogurte com Aveia 200ml"
+    "ean": "7891024132371",
+    "nome": "Creme Dental Colgate Tripla Ação Menta Original 180g"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-7464",
-    "nome": "Hidratante Monange 200ml Iogurte C/ Aveia"
+    "ean": "mf-riviera-9003",
+    "nome": "Creme Colgate Menta Tripla Acao 180g Menta Original"
    }
   ]
  },
@@ -3000,17 +3000,17 @@
   ]
  },
  {
-  "produto": "sabonete-liquido-defende-250ml-23b5b6",
+  "produto": "hidratante-corporal-monange-iogurte-com-aveia-200ml-81e5e1",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "4006000179261",
-    "nome": "Sabonete Liquido Defende 250Ml"
+    "ean": "7898919412341",
+    "nome": "Hidratante Corporal Monange Iogurte com Aveia 200ml"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-594189",
-    "nome": "Sabonete Líquido Nivea 250ml Defende"
+    "mercado": "riviera",
+    "ean": "mf-riviera-7464",
+    "nome": "Hidratante Monange 200ml Iogurte C/ Aveia"
    }
   ]
  },
@@ -3240,21 +3240,6 @@
   ]
  },
  {
-  "produto": "absorvente-mili-dia-e-noite-cobertura-suave-com-abas-32un-ff029a",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896104992784",
-    "nome": "Absorvente Mili Dia e Noite Cobertura Suave com Abas 32un"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896104992748",
-    "nome": "Absorvente Dia e Noite Mili Suave com Abas 32 un"
-   }
-  ]
- },
- {
   "produto": "shampoo-monange-lisos-te-quero-325ml-8ef45a",
   "itens": [
    {
@@ -3345,6 +3330,21 @@
   ]
  },
  {
+  "produto": "absorvente-mili-dia-e-noite-cobertura-suave-com-abas-32un-ff029a",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896104992784",
+    "nome": "Absorvente Mili Dia e Noite Cobertura Suave com Abas 32un"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7896104992748",
+    "nome": "Absorvente Dia e Noite Mili Suave com Abas 32 un"
+   }
+  ]
+ },
+ {
   "produto": "shampoo-naturre-power-men-3-em-1-300ml-8253a9",
   "itens": [
    {
@@ -3401,6 +3401,21 @@
     "mercado": "irani",
     "ean": "mf-irani-568898",
     "nome": "Shampoo Naturre 300ml Leite De Cabra"
+   }
+  ]
+ },
+ {
+  "produto": "sabonete-liquido-defende-250ml-23b5b6",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "4006000179261",
+    "nome": "Sabonete Liquido Defende 250Ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594189",
+    "nome": "Sabonete Líquido Nivea 250ml Defende"
    }
   ]
  },
@@ -4565,6 +4580,21 @@
   ]
  },
  {
+  "produto": "acucar-organico-demerara-native-1-kg-12a8a5",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898206500027",
+    "nome": "Açúcar Orgânico Demerara Native 1 kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568907",
+    "nome": "Açúcar Demerara Orgânico Native 1Kg"
+   }
+  ]
+ },
+ {
   "produto": "sal-marinho-vitao-1kg-041038",
   "itens": [
    {
@@ -4655,26 +4685,6 @@
   ]
  },
  {
-  "produto": "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896183901783",
-    "nome": "Farofa de Mandioca Zaeli Tradicional 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568073",
-    "nome": "Farofa de Mandioca Zaeli 500g Tradicional"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-396",
-    "nome": "Farofa Zaeli Mandioca 500g Tradicional"
-   }
-  ]
- },
- {
   "produto": "canjica-amarela-zaeli-500g-ba3e72",
   "itens": [
    {
@@ -4686,6 +4696,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-6869",
     "nome": "Canjica Amarela Zaeli 500g"
+   }
+  ]
+ },
+ {
+  "produto": "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568073",
+    "nome": "Farofa de Mandioca Zaeli 500g Tradicional"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-396",
+    "nome": "Farofa Zaeli Mandioca 500g Tradicional"
    }
   ]
  },
@@ -6310,21 +6335,6 @@
   ]
  },
  {
-  "produto": "bebida-lactea-carolina-frutas-vermelhas-150g-aa975f",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691103181",
-    "nome": "Bebida Láctea Carolina Frutas Vermelhas 150g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-8083",
-    "nome": "Bebida Lactea Carolina 150g Frutas Vermelhas"
-   }
-  ]
- },
- {
   "produto": "bebida-lactea-carolina-salada-de-frutas-150g-ae357d",
   "itens": [
    {
@@ -7501,21 +7511,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-11490",
     "nome": "Cha Matte Leao 25 Saq. 40g+Pessego"
-   }
-  ]
- },
- {
-  "produto": "cha-matte-leao-40g-c-25-laranja-b34e06",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568099",
-    "nome": "Chá Matte Leão 40g C/25 Laranja"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-1459",
-    "nome": "Cha Matte Leao 25 Saq. 40g Laranja"
    }
   ]
  },
