@@ -32,6 +32,11 @@ export let temPrecoDeLoja = false
 let productsById = new Map<string, Product>()
 let porSufixo = new Map<string, Product | null>()
 
+// apelidos de produtos fundidos (3o passe): id antigo -> id novo, EAN antigo -> id novo
+let apelidosPorId = new Map<string, string>()
+let apelidosPorEan = new Map<string, string>()
+let idPorEan = new Map<string, string>()
+
 // o id é "nome-abc123": o final vem do código de barras e não muda, mas o nome pode mudar no mercado.
 // então um link ou cesta antigos ainda acham o produto pelo final (se ele for único)
 const sufixo = (id: string) => id.slice(id.lastIndexOf('-') + 1)
@@ -40,6 +45,7 @@ function instalar(
   produtosCompactos: ProdutoCompacto[],
   precosCompactos: PrecoCompacto[],
   eans: Record<string, string> = {},
+  fusoes: { porId?: Record<string, string>; porEan?: Record<string, string> } = {},
 ) {
   products = expandirProdutos(produtosCompactos, eans)
   prices = expandirPrecos(precosCompactos, coletas)
@@ -48,6 +54,9 @@ function instalar(
   mercadosComPrecos = markets.filter((m) => idsComPrecos.has(m.id))
   temPrecoDeLoja = prices.some((p) => p.priceType === 'PHYSICAL')
   productsById = new Map(products.map((p) => [p.id, p]))
+  apelidosPorId = new Map(Object.entries(fusoes.porId ?? {}))
+  apelidosPorEan = new Map(Object.entries(fusoes.porEan ?? {}))
+  idPorEan = new Map(Object.entries(eans).map(([id, ean]) => [ean, id]))
   porSufixo = new Map()
   for (const p of products) {
     const s = sufixo(p.id)
@@ -72,12 +81,14 @@ export function carregarDados(): Promise<void> {
     import('./data/products.json'),
     import('./data/prices.json'),
     import('./data/ean-produtos.json'),
+    import('./data/fusoes.json'),
   ]).then(
-    ([produtosJson, precosJson, eansJson]) => {
+    ([produtosJson, precosJson, eansJson, fusoesJson]) => {
       instalar(
         produtosJson.default as ProdutoCompacto[],
         precosJson.default as PrecoCompacto[],
         eansJson.default as Record<string, string>,
+        fusoesJson.default as { porId: Record<string, string>; porEan: Record<string, string> },
       )
       pronto = true
       avisarPronto()
@@ -97,5 +108,17 @@ export function aoCarregarDados(): Promise<void> {
 
 export function acharProduto(id: string | undefined): Product | undefined {
   if (!id) return undefined
-  return productsById.get(id) ?? porSufixo.get(sufixo(id)) ?? undefined
+  const direto = productsById.get(id)
+  if (direto) return direto
+  // id de produto fundido no 3o passe: a URL antiga continua abrindo o sobrevivente
+  const apelido = apelidosPorId.get(id)
+  if (apelido) return productsById.get(apelido)
+  return porSufixo.get(sufixo(id)) ?? undefined
+}
+
+// por código de barras: o EAN do vencedor primeiro, depois o do perdedor (apelido)
+export function acharProdutoPorEan(ean: string | undefined): Product | undefined {
+  if (!ean) return undefined
+  const id = idPorEan.get(ean) ?? apelidosPorEan.get(ean)
+  return id ? productsById.get(id) : undefined
 }
