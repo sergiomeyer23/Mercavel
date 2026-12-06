@@ -100,6 +100,8 @@ export function criarClienteVtex(mercado) {
         multiplicador: item.unitMultiplier ?? null,
         caminho: produto.categories?.[0] ?? null,
         link: produto.link ?? null,
+        // foto original do produto (primeira imagem do item); sem imagem, o site mostra o emoji
+        imagem: item.images?.[0]?.imageUrl ?? null,
       })
     }
     return itens
@@ -159,5 +161,5 @@ export function criarClienteVtex(mercado) {
     return itens.filter((item) => (descartarSemPreco ? item.disponivel : item.preco > 0))
   }
 
-  return { arvoreDeCategorias, totalDaCategoria, planejar, varrerCategoria, aplicarSimulacao }
+  return { arvoreDeCategorias, totalDaCategoria, planejar, varrerCategoria, aplicarSimulacao, lerProduto }
 }
