@@ -3,8 +3,7 @@ import { categories } from '../data'
 import type { Price, Product } from '../types'
 import { acharMarket, brl, nomeDoPreco, precosDoProduto } from '../utils'
 import AddToBasket from './AddToBasket'
-import IconeComida from './IconeComida'
-import { emojiDoProduto } from '../emoji'
+import FotoProduto from './FotoProduto'
 
 // precos: já ordenados do mais barato (a home passa os do resumo do build, sem a base carregada)
 export default function ProductCard({ produto, precos: dados }: { produto: Product; precos?: Price[] }) {
@@ -16,7 +15,7 @@ export default function ProductCard({ produto, precos: dados }: { produto: Produ
   return (
     <div className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-marca-300 hover:shadow-md">
       <div className="flex items-start gap-3">
-        <IconeComida emoji={emojiDoProduto(produto.name, produto.subcategory, produto.categoryId)} />
+        <FotoProduto produto={produto} />
         <div className="min-w-0">
           <Link to={`/produto/${produto.id}`} className="text-sm font-semibold text-gray-900 hover:text-marca-700">
             {produto.name}
