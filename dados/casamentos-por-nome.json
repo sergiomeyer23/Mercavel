@@ -300,21 +300,6 @@
   ]
  },
  {
-  "produto": "bebida-lactea-lider-com-aveia-1l-2ef6f6",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896569403306",
-    "nome": "Bebida Láctea Lider com Aveia 1L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568655",
-    "nome": "Bebida Láctea Lider 1l Aveia"
-   }
-  ]
- },
- {
   "produto": "queijo-parmesao-ralado-president-100g-6ebc3f",
   "itens": [
    {
@@ -971,6 +956,21 @@
     "mercado": "irani",
     "ean": "mf-irani-569806",
     "nome": "Flan Dr Oetker 40g Chocolate"
+   }
+  ]
+ },
+ {
+  "produto": "ovinhos-de-amendoim-elma-chips-145g-d7d5d6",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7892840821470",
+    "nome": "Ovinhos de Amendoim Elma Chips 145g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7892840823368",
+    "nome": "Ovinhos de Amendoim Elma Chips Pacote 145g"
    }
   ]
  },
