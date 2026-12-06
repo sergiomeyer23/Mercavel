@@ -81,6 +81,12 @@ export function criarClienteVtex(mercado) {
   }
 
   function lerProduto(produto) {
+    // descrição do catálogo (texto do mercado, não ficha técnica): sem HTML, no máximo 1000 caracteres
+    const descricao = String(produto.description ?? '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 1000) || null
     const itens = []
     for (const item of produto.items ?? []) {
       const ean = normalizarEan(item.ean)
@@ -102,6 +108,7 @@ export function criarClienteVtex(mercado) {
         link: produto.link ?? null,
         // foto original do produto (primeira imagem do item); sem imagem, o site mostra o emoji
         imagem: item.images?.[0]?.imageUrl ?? null,
+        descricao,
       })
     }
     return itens
