@@ -1,4 +1,4 @@
-// Preços de farmácia raspados dos sites (Farmavel), em `src/data/farmacia-precos.json`.
+// Preços de farmácia raspados dos sites (Medivel), em `src/data/farmacia-precos.json`.
 //
 // Cada item é um preço que um coletor tirou do site de uma farmácia de Cascavel:
 //   {"ean": "...", "nome": "...", "marca": "...", "farmacia": "...", "preco": 12.90, "dataColeta": "2026-12-07"}
@@ -57,6 +57,77 @@ export function ultimaAtualizacao(precos: PrecoFarmacia[]): string | null {
     if (!Number.isNaN(t) && t > maior) maior = t
   }
   return maior ? new Date(maior).toISOString().slice(0, 10) : null
+}
+
+// ---------------------------------------------------------------------------
+// Busca paginada (o que a API /api/medivel-precos usa).
+// O JSON final tem 74.070 preços (15,5 MB): a página nunca baixa ele inteiro.
+// A busca roda no servidor, sobre a base validada, e devolve só uma página de
+// 20 itens (no máximo 50). A ordenação é fixa (nome, farmácia, preço) pra
+// paginação não embaralhar entre uma página e outra.
+// ---------------------------------------------------------------------------
+
+export interface BuscaPrecos {
+  termo?: string
+  farmacia?: string
+  pagina?: number
+  porPagina?: number
+}
+
+export interface PaginaPrecos {
+  itens: PrecoFarmacia[]
+  total: number
+  pagina: number
+  porPagina: number
+  totalPaginas: number
+}
+
+export interface ResumoPrecos {
+  total: number
+  porFarmacia: { farmacia: string; total: number }[]
+  ultimaAtualizacao: string | null
+}
+
+function normalizar(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+}
+
+/** Resumo da base (total, quantos preços por farmácia, última coleta). */
+export function resumoPrecos(precos: PrecoFarmacia[]): ResumoPrecos {
+  const porFarmacia = new Map<string, number>()
+  for (const p of precos) porFarmacia.set(p.farmacia, (porFarmacia.get(p.farmacia) ?? 0) + 1)
+  return {
+    total: precos.length,
+    porFarmacia: [...porFarmacia.entries()]
+      .map(([farmacia, total]) => ({ farmacia, total }))
+      .sort((a, b) => b.total - a.total),
+    ultimaAtualizacao: ultimaAtualizacao(precos),
+  }
+}
+
+/** Uma página da busca: filtra por termo e farmácia, ordena e corta. */
+export function buscarPrecos(precos: PrecoFarmacia[], busca: BuscaPrecos = {}): PaginaPrecos {
+  const termo = normalizar(busca.termo?.trim() ?? '')
+  const farmacia = busca.farmacia?.trim() ?? ''
+  const porPagina = Math.min(50, Math.max(1, Math.floor(busca.porPagina ?? 20) || 20))
+  const filtrados = precos.filter((p) => {
+    if (farmacia && p.farmacia !== farmacia) return false
+    if (termo && !normalizar(`${p.nome} ${p.marca} ${p.farmacia}`).includes(termo)) return false
+    return true
+  })
+  filtrados.sort(
+    (a, b) =>
+      a.nome.localeCompare(b.nome, 'pt-BR') ||
+      a.farmacia.localeCompare(b.farmacia, 'pt-BR') ||
+      a.preco - b.preco,
+  )
+  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / porPagina))
+  const pagina = Math.min(Math.max(1, Math.floor(busca.pagina ?? 1) || 1), totalPaginas)
+  const inicio = (pagina - 1) * porPagina
+  return { itens: filtrados.slice(inicio, inicio + porPagina), total: filtrados.length, pagina, porPagina, totalPaginas }
 }
 
 // Nenhum nome de farmácia é fixo no código: a cobertura que a página mostra
