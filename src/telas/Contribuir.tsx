@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from '../navegacao'
 import { markets } from '../data'
@@ -8,13 +8,19 @@ import type { Product } from '../types'
 import CameraPreco from '../colaboracao/CameraPreco'
 import type { FotoCapturada } from '../colaboracao/CameraPreco'
 import { lerNota } from '../colaboracao/nfce'
-import { enviarPreco, repositorioLocal } from '../colaboracao/repositorio'
+import { enviarPreco, precoDeReferencia, repositorioLocal, type Repositorio } from '../colaboracao/repositorio'
+import { criarRepositorioServidor } from '../colaboracao/repositorio-servidor'
+import { clienteSupabase } from '../colaboracao/supabase'
 import SeletorDeProduto from '../colaboracao/SeletorDeProduto'
 import { MENSAGEM_DO_STATUS } from '../colaboracao/status'
 import type { Envio } from '../colaboracao/tipos'
-import { brl } from '../utils'
+import { brl, precosDoProduto } from '../utils'
 
 export default function Contribuir() {
+  const [repo] = useState<Repositorio>(() => {
+    const cliente = clienteSupabase()
+    return cliente ? criarRepositorioServidor(cliente) : repositorioLocal
+  })
   const [produto, setProduto] = useState<Product | null>(null)
   const [mercadoId, setMercadoId] = useState('')
   const [preco, setPreco] = useState('')
@@ -22,26 +28,61 @@ export default function Contribuir() {
   const [notaTexto, setNotaTexto] = useState('')
   const [aceito, setAceito] = useState(false)
   const [resultado, setResultado] = useState<Envio | null>(null)
+  const [enviando, setEnviando] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
 
   const nota = notaTexto.trim() ? lerNota(notaTexto) : null
   const valor = Number(preco.replace(',', '.'))
-  const pronto = produto && mercadoId && valor > 0 && foto && aceito
+  const referencia = useMemo(() => (produto ? precoDeReferencia(produto.id) : null), [produto])
+  const precoNoMercado = useMemo(() => {
+    if (!produto || !mercadoId) return null
+    return precosDoProduto(produto.id).find((p) => p.marketId === mercadoId)?.price ?? null
+  }, [produto, mercadoId])
+  const nomeDoMercado = markets.find((m) => m.id === mercadoId)?.name
 
-  function enviar(e: FormEvent) {
+  const faltam = [
+    !produto ? 'escolher o produto' : null,
+    !mercadoId ? 'escolher o mercado' : null,
+    !(valor > 0) ? 'digitar um preço válido' : null,
+    !foto ? 'tirar a foto da etiqueta' : null,
+    !aceito ? 'aceitar o envio' : null,
+  ].filter((f): f is string => f !== null)
+  const pronto = faltam.length === 0
+
+  async function enviar(e: FormEvent) {
     e.preventDefault()
-    if (!pronto || !produto || !foto) return
-    setResultado(
-      enviarPreco({
-        usuarioId: repositorioLocal.usuarioId(),
-        produtoId: produto.id,
-        mercadoId,
-        preco: valor,
-        criadoEm: new Date().toISOString(),
-        foto: foto.foto,
-        captura: foto.captura,
-        nota: nota ? { cnpj: nota.cnpj, emissao: nota.emissao, chaveValida: nota.chaveValida } : null,
-      }),
-    )
+    if (!pronto || !produto || !foto || enviando) return
+    setErro(null)
+    setEnviando(true)
+    try {
+      const usuarioId = await repo.usuarioId()
+      const meus = await repo.listar()
+      const hoje = new Date().toDateString()
+      setResultado(
+        await enviarPreco(
+          {
+            usuarioId,
+            produtoId: produto.id,
+            mercadoId,
+            preco: valor,
+            criadoEm: new Date().toISOString(),
+            foto: foto.foto,
+            captura: foto.captura,
+            nota: nota ? { cnpj: nota.cnpj, emissao: nota.emissao, chaveValida: nota.chaveValida } : null,
+          },
+          repo,
+          {
+            precoDeReferencia: referencia,
+            enviosDoUsuarioHoje: meus.filter((m) => m.usuarioId === usuarioId && new Date(m.criadoEm).toDateString() === hoje)
+              .length,
+          },
+        ),
+      )
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : 'Não consegui enviar. Tente de novo.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   function novoEnvio() {
@@ -51,6 +92,7 @@ export default function Contribuir() {
     setNotaTexto('')
     setAceito(false)
     setResultado(null)
+    setErro(null)
   }
 
   if (resultado) {
@@ -66,9 +108,6 @@ export default function Contribuir() {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-gray-400">
-            Modo demonstração: o envio fica só neste navegador. Com um servidor, outras pessoas poderiam confirmar o preço.
-          </p>
         </div>
         <div className="flex gap-2">
           <button onClick={novoEnvio} className="rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700">
@@ -89,9 +128,6 @@ export default function Contribuir() {
         <p className="mt-1 text-sm text-gray-500">
           Está no mercado? Fotografe a etiqueta de preço e ajude a manter os valores certos. O preço só vale depois que
           outra pessoa confirmar.
-        </p>
-        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-          Modo demonstração: não existe servidor ainda, então nada é enviado para fora do seu navegador.
         </p>
       </div>
 
@@ -115,6 +151,12 @@ export default function Contribuir() {
           <label htmlFor="preco" className="text-sm font-bold text-gray-900">3. Preço na etiqueta</label>
           <input id="preco" value={preco} onChange={(e) => setPreco(e.target.value)} inputMode="decimal" placeholder="ex: 6,29" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-marca-500 focus:outline-none" />
           {valor > 0 && <p className="text-xs text-gray-400">{brl(valor)}</p>}
+          {produto && mercadoId && referencia !== null && (
+            <p className="text-xs text-gray-400">
+              na base, a mediana desse produto é {brl(referencia)}
+              {precoNoMercado !== null && nomeDoMercado ? ` · no ${nomeDoMercado}: ${brl(precoNoMercado)}` : ''}
+            </p>
+          )}
         </div>
       </section>
 
@@ -153,13 +195,20 @@ export default function Contribuir() {
         <span>Concordo em enviar a foto, a hora e a localização aproximada deste envio para validar o preço.</span>
       </label>
 
+      {erro && (
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          {erro}
+        </p>
+      )}
+
       <button
         type="submit"
-        disabled={!pronto}
+        disabled={!pronto || enviando}
         className="w-full rounded-xl bg-marca-600 py-3 text-sm font-semibold text-white transition hover:bg-marca-700 disabled:opacity-40"
       >
-        enviar preço
+        {enviando ? 'enviando…' : 'enviar preço'}
       </button>
+      {!pronto && !enviando && <p className="text-center text-xs text-gray-400">falta: {faltam.join(' · ')}</p>}
     </form>
   )
 }
