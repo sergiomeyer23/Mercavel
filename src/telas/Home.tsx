@@ -10,6 +10,7 @@ import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
+import { VERTICAIS } from '../verticais'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
 // pelo servidor (src/app/page.tsx com src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
@@ -71,6 +72,24 @@ export default function Home({ resumo }: { resumo: ResumoHome }) {
         os preços são coletados automaticamente nos sites dos mercados. nem todo produto tem preço
         em todo mercado, porque depende do que cada loja vende online.
       </p>
+
+      <section>
+        <h2 className="mb-3 text-lg font-bold text-gray-900">Compare preços em Cascavel</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {VERTICAIS.map((v) => (
+            <Link
+              key={v.id}
+              to={v.rota}
+              className={`rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${v.cartao}`}
+            >
+              <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${v.selo}`}>{v.tagline}</span>
+              <p className="mt-2 text-base font-bold text-gray-900">{v.nome}</p>
+              <p className="mt-1 text-sm text-gray-600">{v.descricao}</p>
+              <p className={`mt-3 text-sm font-semibold ${v.titulo}`}>ver preços →</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-marca-200 bg-marca-50 p-5">
         <div>
