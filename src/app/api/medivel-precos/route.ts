@@ -5,11 +5,16 @@ import type { PrecoFarmacia } from '../../../farmacia'
 
 // Busca paginada nos preços de farmácia (Medivel).
 //
-// O JSON `src/data/farmacia-precos.json` tem 74.070 preços (15,5 MB): ele é
-// importado aqui, no servidor, e a página só recebe uma página de no máximo
-// 50 itens por vez — o navegador nunca baixa a base inteira nem vê o JSON no
-// bundle do cliente. A base validada fica em memória (módulo) entre as
-// chamadas; a validação descarta linhas fora do formato sem corrigir nada:
+// Os preços vivem em 4 arquivos, um por farmácia, em `src/data/`:
+// `farmacia-precos-estrela.json`, `-sao-joao.json`, `-preco-popular.json` e
+// `-pague-menos.json` (juntos, 74.070 preços, ~11,8 MB minificados). O arquivo
+// único de 15,5 MB não sobe pela API do GitHub (HTTP 413), por isso a base é
+// dividida — e a lista de arquivos abaixo espelha os slugs de
+// `scripts/montar-farmacia-precos.mjs` (PUBLICAVEIS); farmácia nova = arquivo
+// novo aqui e lá. Os 4 são importados no servidor, validados uma vez e
+// guardados em memória, e a página só recebe uma página de no máximo 50 itens
+// por vez — o navegador nunca baixa a base inteira nem vê os JSONs no bundle
+// do cliente. A validação descarta linhas fora do formato sem corrigir nada:
 // preço acima de R$ 10.000 ou abaixo de R$ 1,00 passa, como vem na coleta
 // (ver docs/verticais.md, seção de anomalias).
 
@@ -17,8 +22,13 @@ let base: PrecoFarmacia[] | null = null
 
 async function carregarBase(): Promise<PrecoFarmacia[]> {
   if (!base) {
-    const modulo = await import('../../../data/farmacia-precos.json')
-    base = validarPrecosFarmacia(modulo.default)
+    const modulos = await Promise.all([
+      import('../../../data/farmacia-precos-estrela.json'),
+      import('../../../data/farmacia-precos-sao-joao.json'),
+      import('../../../data/farmacia-precos-preco-popular.json'),
+      import('../../../data/farmacia-precos-pague-menos.json'),
+    ])
+    base = validarPrecosFarmacia(modulos.flatMap((modulo) => modulo.default))
   }
   return base
 }
