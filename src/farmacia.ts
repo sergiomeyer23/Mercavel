@@ -1,4 +1,6 @@
-// Preços de farmácia raspados dos sites (Medivel), em `src/data/farmacia-precos.json`.
+// Preços de farmácia raspados dos sites (Medivel), em 4 arquivos em
+// `src/data/`: `farmacia-precos-estrela.json`, `-sao-joao.json`,
+// `-preco-popular.json` e `-pague-menos.json` (um por farmácia).
 //
 // Cada item é um preço que um coletor tirou do site de uma farmácia de Cascavel:
 //   {"ean": "...", "nome": "...", "marca": "...", "farmacia": "...", "preco": 12.90, "dataColeta": "2026-12-07"}
@@ -61,10 +63,10 @@ export function ultimaAtualizacao(precos: PrecoFarmacia[]): string | null {
 
 // ---------------------------------------------------------------------------
 // Busca paginada (o que a API /api/medivel-precos usa).
-// O JSON final tem 74.070 preços (15,5 MB): a página nunca baixa ele inteiro.
-// A busca roda no servidor, sobre a base validada, e devolve só uma página de
-// 20 itens (no máximo 50). A ordenação é fixa (nome, farmácia, preço) pra
-// paginação não embaralhar entre uma página e outra.
+// A base tem 74.070 preços em 4 arquivos (~11,8 MB minificados): a página
+// nunca baixa ela inteira. A busca roda no servidor, sobre a base validada,
+// e devolve só uma página de 20 itens (no máximo 50). A ordenação é fixa
+// (nome, farmácia, preço) pra paginação não embaralhar entre uma página e outra.
 // ---------------------------------------------------------------------------
 
 export interface BuscaPrecos {
