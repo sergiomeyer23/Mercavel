@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { products } from '../data'
+import { idDoProdutoPorEan, normalizarEan } from '../ean'
 import IconeComida from '../components/IconeComida'
 import { emojiDoProduto } from '../emoji'
 import type { Product } from '../types'
@@ -29,24 +30,14 @@ export default function SeletorDeProduto({ produto, onEscolher }: Props) {
 
   const procurarPorCodigo = useCallback(
     async (digitado: string) => {
-      const ean = digitado.replace(/\D/g, '').replace(/^0+/, '')
+      const ean = normalizarEan(digitado)
       setLendo(false)
       if (ean.length < 8) return setAviso('Código de barras muito curto.')
-      // o mapa é grande e só serve aqui, então carrega sob demanda
-      const eanPorProduto = (await import('../data/ean-produtos.json')).default as Record<string, string>
-      const id = Object.keys(eanPorProduto).find((chave) => eanPorProduto[chave] === ean)
-      const achado = products.find((p) => p.id === id)
-      if (achado) {
-        setAviso(null)
-        return onEscolher(achado)
-      }
-      // EAN de produto fundido no 3o passe: o apelido leva ao sobrevivente
-      const fusoes = (await import('../data/fusoes.json')).default as { porEan: Record<string, string> }
-      const idFundido = fusoes.porEan?.[ean]
-      const fundido = idFundido ? products.find((p) => p.id === idFundido) : undefined
-      if (!fundido) return setAviso('Esse produto ainda não está na base. Procure pelo nome.')
+      const id = await idDoProdutoPorEan(digitado)
+      const achado = id ? products.find((p) => p.id === id) : undefined
+      if (!achado) return setAviso('Esse produto ainda não está na base. Procure pelo nome.')
       setAviso(null)
-      onEscolher(fundido)
+      onEscolher(achado)
     },
     [onEscolher],
   )
