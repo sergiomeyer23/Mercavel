@@ -9,7 +9,7 @@
 // é o #0057B8 do Ipiranga. A escala `bomba` (verde) e as chaves `amarelo` e
 // `azul` vivem no tailwind.config.js, no mesmo padrão de `marca`/`tinta`.
 //
-// Farmavel (farmácia) — tons de vermelho (#DC2626 principal, escala `farma`
+// Medivel (farmácia) — tons de vermelho (#DC2626 principal, escala `farma`
 // no tailwind.config.js, igual à escala `red` do Tailwind).
 //
 // As classes abaixo são strings literais de propósito: o Tailwind só gera a
@@ -17,7 +17,7 @@
 // Nunca monte classe de cor concatenando pedaços (ex.: `bg-${cor}-500`).
 
 export interface TokensDaVertical {
-  id: 'mercavel' | 'bombavel' | 'farmavel'
+  id: 'mercavel' | 'bombavel' | 'medivel'
   nome: string
   rota: string
   tagline: string
@@ -72,10 +72,10 @@ export const BOMBAVEL: TokensDaVertical = {
   borda: 'border-bomba-200',
 }
 
-export const FARMAVEL: TokensDaVertical = {
-  id: 'farmavel',
-  nome: 'Farmavel',
-  rota: '/farmavel',
+export const MEDIVEL: TokensDaVertical = {
+  id: 'medivel',
+  nome: 'Medivel',
+  rota: '/medivel',
   tagline: 'Farmácia',
   descricao: 'Preços de remédios nas farmácias de Cascavel, raspados dos sites e enviados pela comunidade.',
   corDestaque: '#DC2626',
@@ -89,4 +89,4 @@ export const FARMAVEL: TokensDaVertical = {
 }
 
 /** As três verticais, na ordem em que aparecem na home e no menu. */
-export const VERTICAIS: TokensDaVertical[] = [MERCAVEL, BOMBAVEL, FARMAVEL]
+export const VERTICAIS: TokensDaVertical[] = [MERCAVEL, BOMBAVEL, MEDIVEL]
