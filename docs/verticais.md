@@ -140,6 +140,19 @@ rede (os preços vêm dos sites, sem endereço de loja), então o link procura a
 endereço nem coordenada guardados; quando algum coletor passar a trazer o endereço da loja, ele entra
 no lugar do texto da rede.
 
+## Categorias e telas gerais (Categorias, Mercados, Dashboard)
+
+As três telas gerais mostram as três verticais, com abas Tudo / Supermercados / Combustíveis / Remédios. Os
+números de combustível e de farmácia são calculados no build (`src/resumo-verticais.ts`, lido por
+`src/servidor-verticais.ts`) e chegam à página já prontos: o navegador nunca baixa a base de farmácia.
+
+Os sites das farmácias não mandam categoria comparável e a coleta não a guarda, então
+`src/categorias-farmacia.ts` classifica cada produto pelo nome e pela marca, com regras escritas por
+extenso (12 categorias; a ordem das regras importa, vale a primeira que bate). É automático e erra em
+alguns casos: em 07/12/2026 cerca de 12% dos produtos caíam em "Outros". Para melhorar, acrescente a
+palavra na regra certa e um caso em `src/categorias-farmacia.test.ts`. A busca do Medivel aceita
+`?categoria=<id>` (tela e rota `/api/medivel-precos`).
+
 ## Logos das marcas (postos e farmácias)
 
 As logos de `public/logos/postos/` e `public/logos/farmacias/` aparecem ao lado do nome do posto (pela

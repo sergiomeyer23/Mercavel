@@ -3,6 +3,7 @@
 // nunca as bases (a de farmácia tem 74 mil preços).
 import { chaveDoPosto, precosAtuais, ultimaAtualizacao as ultimaDosPostos, unidadeDoCombustivel } from './postos'
 import type { Posto } from './postos'
+import { CATEGORIAS_FARMACIA, categoriaDoProduto } from './categorias-farmacia'
 import type { PrecoFarmacia } from './farmacia'
 
 const centavos = (v: number) => Math.round(v * 100) / 100
@@ -99,8 +100,11 @@ export interface FarmaciaMonitorada {
   ultimaColeta: string | null
 }
 
-export interface MarcaDeFarmacia {
-  marca: string
+export interface CategoriaDeFarmacia {
+  id: string
+  nome: string
+  descricao: string
+  /** produtos diferentes da categoria */
   produtos: number
 }
 
@@ -120,17 +124,26 @@ export interface ResumoFarmacias {
   emMaisDeUma: number
   ultimaColeta: string | null
   farmacias: FarmaciaMonitorada[]
-  marcas: MarcaDeFarmacia[]
+  /** as categorias que têm produtos, da maior para a menor ('Outros' sempre por último) */
+  categorias: CategoriaDeFarmacia[]
   maiorDiferenca: DiferencaEntreFarmacias | null
 }
 
 const chaveDoProduto = (p: PrecoFarmacia) => (p.ean ? `ean:${p.ean}` : `nome:${p.nome.toLowerCase()}`)
 
-export function resumirFarmacias(precos: PrecoFarmacia[], limiteMarcas = 12): ResumoFarmacias {
+function contarCategorias(categoriaDoItem: Map<string, string>): CategoriaDeFarmacia[] {
+  const contagem = new Map<string, number>()
+  for (const id of categoriaDoItem.values()) contagem.set(id, (contagem.get(id) ?? 0) + 1)
+  return CATEGORIAS_FARMACIA.filter((c) => contagem.has(c.id))
+    .map((c) => ({ ...c, produtos: contagem.get(c.id) ?? 0 }))
+    .sort((a, b) => (a.id === 'outros' ? 1 : b.id === 'outros' ? -1 : b.produtos - a.produtos))
+}
+
+export function resumirFarmacias(precos: PrecoFarmacia[]): ResumoFarmacias {
   const porFarmacia = new Map<string, PrecoFarmacia[]>()
   // por produto: menor preço de cada farmácia
   const porProduto = new Map<string, { nome: string; ean: string; lojas: Map<string, number> }>()
-  const produtosDaMarca = new Map<string, Set<string>>()
+  const categoriaDoItem = new Map<string, string>()
   for (const p of precos) {
     porFarmacia.set(p.farmacia, [...(porFarmacia.get(p.farmacia) ?? []), p])
     const chave = chaveDoProduto(p)
@@ -138,11 +151,7 @@ export function resumirFarmacias(precos: PrecoFarmacia[], limiteMarcas = 12): Re
     const atual = item.lojas.get(p.farmacia)
     if (atual === undefined || p.preco < atual) item.lojas.set(p.farmacia, p.preco)
     porProduto.set(chave, item)
-    // "Outras" e marca vazia não dizem nada
-    if (p.marca && p.marca.toLowerCase() !== 'outras') {
-      const marca = p.marca.trim()
-      produtosDaMarca.set(marca, (produtosDaMarca.get(marca) ?? new Set()).add(chave))
-    }
+    if (!categoriaDoItem.has(chave)) categoriaDoItem.set(chave, categoriaDoProduto(p.nome, p.marca))
   }
 
   let maior: DiferencaEntreFarmacias | null = null
@@ -178,10 +187,7 @@ export function resumirFarmacias(precos: PrecoFarmacia[], limiteMarcas = 12): Re
         ultimaColeta: maisRecente(linhas.map((l) => l.dataColeta)),
       }))
       .sort((a, b) => b.precos - a.precos),
-    marcas: [...produtosDaMarca.entries()]
-      .map(([marca, produtos]) => ({ marca, produtos: produtos.size }))
-      .sort((a, b) => b.produtos - a.produtos || a.marca.localeCompare(b.marca, 'pt-BR'))
-      .slice(0, limiteMarcas),
+    categorias: contarCategorias(categoriaDoItem),
     maiorDiferenca: maior,
   }
 }

@@ -39,6 +39,7 @@ export async function GET(requisicao: NextRequest) {
   const pagina = buscarPrecos(precos, {
     termo: params.get('q') ?? '',
     farmacia: params.get('farmacia') ?? '',
+    categoria: params.get('categoria') ?? '',
     pagina: Number(params.get('page') ?? '1'),
     porPagina: Number(params.get('perPage') ?? '20'),
   })

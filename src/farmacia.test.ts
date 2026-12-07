@@ -156,3 +156,15 @@ describe('lojaDaFarmacia', () => {
     }
   })
 })
+
+describe('buscarPrecos por categoria', () => {
+  const base = [
+    { ean: '1', nome: 'Dipirona 500mg 20 Comprimidos', marca: 'EMS', farmacia: 'Estrela', preco: 10, dataColeta: '2026-12-07' },
+    { ean: '2', nome: 'Protetor Solar Facial FPS 50', marca: 'Isdin', farmacia: 'Estrela', preco: 80, dataColeta: '2026-12-07' },
+  ]
+  it('filtra pela categoria do produto', () => {
+    expect(buscarPrecos(base, { categoria: 'pele' }).itens.map((i) => i.ean)).toEqual(['2'])
+    expect(buscarPrecos(base, { categoria: 'medicamentos' }).itens.map((i) => i.ean)).toEqual(['1'])
+    expect(buscarPrecos(base, { categoria: '' }).total).toBe(2)
+  })
+})

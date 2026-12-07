@@ -19,6 +19,7 @@ import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDaFarmacia } from '../marcas'
 import { Carregando } from '../components/ComDados'
+import { CATEGORIAS_FARMACIA } from '../categorias-farmacia'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
 function formatarData(iso: string) {
@@ -32,10 +33,15 @@ export default function Medivel() {
   const [filtro, setFiltro] = useState('')
   // vindo da busca única do site (/busca), o termo chega em ?q= e já entra no filtro
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get('q')
+    const params = new URLSearchParams(window.location.search)
+    const q = params.get('q')
     if (q) setFiltro(q.slice(0, 80))
+    // vindo da tela Categorias, a categoria chega em ?categoria=
+    const categoria = params.get('categoria')
+    if (categoria && CATEGORIAS_FARMACIA.some((c) => c.id === categoria)) setCategoriaFiltro(categoria)
   }, [])
   const [farmaciaFiltro, setFarmaciaFiltro] = useState('')
+  const [categoriaFiltro, setCategoriaFiltro] = useState('')
   const [pagina, setPagina] = useState(1)
   const [tentativa, setTentativa] = useState(0)
   const [resultadoBusca, setResultadoBusca] = useState<{
@@ -66,7 +72,7 @@ export default function Medivel() {
     let ativo = true
     setCarregando(true)
     const espera = setTimeout(() => {
-      const params = new URLSearchParams({ q: filtro, farmacia: farmaciaFiltro, page: String(pagina), perPage: '20' })
+      const params = new URLSearchParams({ q: filtro, farmacia: farmaciaFiltro, categoria: categoriaFiltro, page: String(pagina), perPage: '20' })
       fetch(`/api/medivel-precos?${params}`)
         .then((r) => {
           if (!r.ok) throw new Error('falha na busca')
@@ -88,7 +94,7 @@ export default function Medivel() {
       ativo = false
       clearTimeout(espera)
     }
-  }, [filtro, farmaciaFiltro, pagina, tentativa])
+  }, [filtro, farmaciaFiltro, categoriaFiltro, pagina, tentativa])
 
   const precos = resultadoBusca?.itens ?? []
   const total = resultadoBusca?.total ?? 0
@@ -237,6 +243,22 @@ export default function Medivel() {
                 {porFarmacia.map((f) => (
                   <option key={f.farmacia} value={f.farmacia}>
                     {f.farmacia}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="filtrar por categoria"
+                value={categoriaFiltro}
+                onChange={(e) => {
+                  setCategoriaFiltro(e.target.value)
+                  setPagina(1)
+                }}
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-farma-500 focus:outline-none"
+              >
+                <option value="">todas as categorias</option>
+                {CATEGORIAS_FARMACIA.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nome}
                   </option>
                 ))}
               </select>

@@ -12,6 +12,8 @@
 // docs/verticais.md): o remédio e a farmácia viram ids com o prefixo `farma-`,
 // pra não colidir com os ids de produtos e mercados da base de supermercados.
 
+import { categoriaDoProduto } from './categorias-farmacia'
+
 /**
  * Como achar a farmácia no mapa. A base só traz o nome da rede (os preços vêm dos sites, sem endereço de
  * loja), então a busca é pela rede em Cascavel: o Google Maps e o Waze mostram as lojas mais próximas de
@@ -83,6 +85,8 @@ export function ultimaAtualizacao(precos: PrecoFarmacia[]): string | null {
 export interface BuscaPrecos {
   termo?: string
   farmacia?: string
+  /** id de CATEGORIAS_FARMACIA (ex.: 'pele') */
+  categoria?: string
   pagina?: number
   porPagina?: number
 }
@@ -121,13 +125,27 @@ export function resumoPrecos(precos: PrecoFarmacia[]): ResumoPrecos {
   }
 }
 
+// classificar 74 mil linhas a cada busca seria lento: o resultado fica guardado por nome+marca
+const categoriasEmCache = new Map<string, string>()
+function categoriaEmCache(p: PrecoFarmacia): string {
+  const chave = `${p.nome}\u0000${p.marca}`
+  let id = categoriasEmCache.get(chave)
+  if (!id) {
+    id = categoriaDoProduto(p.nome, p.marca)
+    categoriasEmCache.set(chave, id)
+  }
+  return id
+}
+
 /** Uma página da busca: filtra por termo e farmácia, ordena e corta. */
 export function buscarPrecos(precos: PrecoFarmacia[], busca: BuscaPrecos = {}): PaginaPrecos {
   const termo = normalizar(busca.termo?.trim() ?? '')
   const farmacia = busca.farmacia?.trim() ?? ''
+  const categoria = busca.categoria?.trim() ?? ''
   const porPagina = Math.min(50, Math.max(1, Math.floor(busca.porPagina ?? 20) || 20))
   const filtrados = precos.filter((p) => {
     if (farmacia && p.farmacia !== farmacia) return false
+    if (categoria && categoriaEmCache(p) !== categoria) return false
     if (termo && !normalizar(`${p.nome} ${p.marca} ${p.farmacia}`).includes(termo)) return false
     return true
   })

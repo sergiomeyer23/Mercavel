@@ -225,11 +225,19 @@ test('Categorias, Mercados e Dashboard mostram as três verticais e as abas filt
   await page.goto('/categorias')
   await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Gasolina Comum' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Marcas e fabricantes' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Categorias de remédios e produtos de farmácia' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Categorias de supermercado' })).toBeVisible()
   await page.getByRole('button', { name: 'Combustíveis' }).click()
-  await expect(page.getByRole('heading', { name: 'Marcas e fabricantes' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Categorias de remédios e produtos de farmácia' })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
+
+  // cada categoria de farmácia leva ao Medivel já filtrado
+  await page.getByRole('button', { name: 'Remédios' }).click()
+  await page.getByRole('link', { name: /Cuidados com a pele/ }).click()
+  await expect(page).toHaveURL(/\/medivel\?categoria=pele$/)
+  await expect(page.getByLabel('filtrar por categoria')).toHaveValue('pele')
+  await expect(page.getByText(/Preços coletados \(/)).toBeVisible()
+  await expect(page.getByText(/protetor|hidratante|sérum|serum|facial|creme/i).first()).toBeVisible()
 
   await page.goto('/mercados')
   await expect(page.getByRole('heading', { name: 'Postos de combustível' })).toBeVisible()

@@ -56,8 +56,8 @@ export default function Categorias({ postos, farmacias }: { postos: ResumoPostos
       <div className="space-y-2">
         <h1 className="text-xl font-bold text-gray-900">Categorias</h1>
         <p className="text-sm text-gray-500">
-          como cada vertical organiza os preços: categorias dos supermercados, tipos de combustível e marcas das
-          farmácias
+          como cada vertical organiza os preços: categorias dos supermercados, tipos de combustível e categorias de
+          farmácia
         </p>
       </div>
       <AbasVerticais aba={aba} aoEscolher={setAba} />
@@ -110,21 +110,22 @@ export default function Categorias({ postos, farmacias }: { postos: ResumoPostos
       {mostra('medivel') && (
         <SecaoVertical
           vertical={MEDIVEL}
-          titulo="Marcas e fabricantes"
-          texto="os sites das farmácias não separam os produtos em categorias iguais, então aqui eles são agrupados pela marca. Toque numa marca para ver os preços."
+          titulo="Categorias de remédios e produtos de farmácia"
+          texto="os sites das farmácias não trazem categorias iguais, então o Mercavel separa cada produto automaticamente, pelo nome e pela marca. Pode haver produto na categoria errada. Toque numa categoria para ver os preços."
         >
-          {farmacias.marcas.length === 0 ? (
+          {farmacias.categorias.length === 0 ? (
             <p className="text-sm text-gray-500">sem preços de farmácia por enquanto.</p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {farmacias.marcas.map((m) => (
+              {farmacias.categorias.map((c) => (
                 <Link
-                  key={m.marca}
-                  to={`/medivel?q=${encodeURIComponent(m.marca)}`}
+                  key={c.id}
+                  to={`/medivel?categoria=${c.id}`}
                   className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-farma-300 hover:shadow-md"
                 >
-                  <h3 className="font-semibold text-gray-800">{m.marca}</h3>
-                  <span className="text-xs text-gray-400">{m.produtos} produtos</span>
+                  <h3 className="font-semibold text-gray-800">{c.nome}</h3>
+                  <span className="text-xs text-gray-400">{c.produtos.toLocaleString('pt-BR')} produtos</span>
+                  <p className="mt-1 text-xs text-gray-400">{c.descricao}</p>
                 </Link>
               ))}
             </div>

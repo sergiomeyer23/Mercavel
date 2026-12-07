@@ -44,18 +44,18 @@ const farm = (farmacia: string, nome: string, preco: number, ean = '1', marca = 
 describe('resumirFarmacias', () => {
   it('conta produtos, compara o mesmo código entre farmácias e acha a maior diferença', () => {
     const r = resumirFarmacias([
-      farm('Estrela', 'Dipirona', 10, '1'),
-      farm('Estrela', 'Dipirona', 12, '1'),
-      farm('Pague Menos', 'Dipirona', 15, '1'),
+      farm('Estrela', 'Dipirona 500mg 20 Comprimidos', 10, '1'),
+      farm('Estrela', 'Dipirona 500mg 20 Comprimidos', 12, '1'),
+      farm('Pague Menos', 'Dipirona 500mg 20 Comprimidos', 15, '1'),
       farm('Estrela', 'Soro', 5, '2', 'Outras'),
     ])
     expect(r).toMatchObject({ precos: 4, produtos: 2, emMaisDeUma: 1, ultimaColeta: '2026-12-07' })
-    expect(r.maiorDiferenca).toMatchObject({ nome: 'Dipirona', diferenca: 5 })
+    expect(r.maiorDiferenca).toMatchObject({ nome: 'Dipirona 500mg 20 Comprimidos', diferenca: 5 })
     expect(r.maiorDiferenca?.barata).toEqual({ farmacia: 'Estrela', preco: 10 })
     expect(r.maiorDiferenca?.cara).toEqual({ farmacia: 'Pague Menos', preco: 15 })
     expect(r.farmacias[0]).toMatchObject({ farmacia: 'Estrela', precos: 3, produtos: 2 })
-    // "Outras" não entra como marca
-    expect(r.marcas).toEqual([{ marca: 'Ems', produtos: 1 }])
+    // cada produto conta uma vez na sua categoria; "Outros" fica por último
+    expect(r.categorias.map((c) => [c.id, c.produtos])).toEqual([['medicamentos', 1], ['outros', 1]])
   })
 
   it('base vazia não quebra', () => {

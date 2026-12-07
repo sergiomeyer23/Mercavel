@@ -224,6 +224,7 @@ function DashboardFarmacias({ farmacias }: { farmacias: ResumoFarmacias }) {
   if (farmacias.precos === 0) return <p className="text-sm text-gray-500">sem preços de farmácia por enquanto.</p>
   const maiorQtd = farmacias.farmacias[0]?.precos ?? 1
   const dif = farmacias.maiorDiferenca
+  const maiorCategoria = Math.max(1, ...farmacias.categorias.map((c) => c.produtos))
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -245,6 +246,28 @@ function DashboardFarmacias({ farmacias }: { farmacias: ResumoFarmacias }) {
           </p>
         </div>
       )}
+      <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <h3 className="text-sm font-bold text-gray-900">Produtos por categoria</h3>
+        <div className="mt-2">
+          {farmacias.categorias.map((c) => (
+            <div key={c.id} className="py-1.5">
+              <div className="flex justify-between text-sm">
+                <Link to={`/medivel?categoria=${c.id}`} className="text-gray-700 hover:text-farma-700">
+                  {c.nome}
+                </Link>
+                <span className="font-semibold text-gray-800">{c.produtos.toLocaleString('pt-BR')}</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-gray-100">
+                <div
+                  className="h-2 rounded-full bg-farma-500"
+                  style={{ width: `${Math.max(2, Math.round((c.produtos / maiorCategoria) * 100))}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-gray-400">separação automática pelo nome e pela marca do produto</p>
+      </div>
       <div className="rounded-xl border border-gray-200 bg-white p-5">
         <h3 className="text-sm font-bold text-gray-900">Preços coletados por rede</h3>
         <div className="mt-2">
