@@ -135,7 +135,7 @@ test('rota inexistente mostra a página 404 e as URLs antigas do /Mercavel/ redi
   // endereço do GitHub Pages: /Mercavel/<caminho> vai pro mesmo caminho na raiz
   await page.goto('/Mercavel/mercados')
   await expect(page).toHaveURL(/\/mercados$/)
-  await expect(page.getByRole('heading', { name: 'Supermercados monitorados' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Estabelecimentos monitorados' })).toBeVisible()
 })
 
 test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões com número real e cada um leva à sua página', async ({ page }) => {
@@ -219,4 +219,28 @@ test('a página de privacidade existe e o rodapé leva a ela e ao aviso de erro'
   await expect(page).toHaveURL(/\/privacidade$/)
   await expect(page.getByRole('heading', { name: 'Privacidade', level: 1 })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Avisar um erro' })).toHaveAttribute('href', /^mailto:/)
+})
+
+test('Categorias, Mercados e Dashboard mostram as três verticais e as abas filtram', async ({ page }) => {
+  await page.goto('/categorias')
+  await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gasolina Comum' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Marcas e fabricantes' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Categorias de supermercado' })).toBeVisible()
+  await page.getByRole('button', { name: 'Combustíveis' }).click()
+  await expect(page.getByRole('heading', { name: 'Marcas e fabricantes' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
+
+  await page.goto('/mercados')
+  await expect(page.getByRole('heading', { name: 'Postos de combustível' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Google Maps/ }).first()).toHaveAttribute('href', /google\.com\/maps/)
+  await expect(page.getByRole('heading', { name: 'Redes de farmácia' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pague Menos' })).toBeVisible()
+
+  await page.goto('/dashboard')
+  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Preços coletados por rede' })).toBeVisible()
+  await expect(page.getByText('maior diferença encontrada').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Remédios' }).click()
+  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
 })

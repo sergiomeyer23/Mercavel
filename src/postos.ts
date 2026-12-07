@@ -55,7 +55,7 @@ export function validarPostos(dados: unknown): Posto[] {
 }
 
 // como o posto é reconhecido entre as linhas do CSV (id quando tem, senão nome+endereço)
-function chaveDoPosto(p: Posto): string {
+export function chaveDoPosto(p: Posto): string {
   const base = p.id ? p.id.trim().toLowerCase() : `${p.nome}@@${p.endereco}`
   return base
     .normalize('NFD')

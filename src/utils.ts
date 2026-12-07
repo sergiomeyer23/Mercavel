@@ -100,3 +100,10 @@ export function acharProdutoComparavel(padrao: RegExp) {
 export function semAcento(texto: string) {
   return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 }
+
+// data ISO (AAAA-MM-DD ou com hora) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
+export function dia(iso: string | null) {
+  if (!iso) return '—'
+  const [ano, mes, d] = iso.slice(0, 10).split('-')
+  return ano && mes && d ? `${d}/${mes}/${ano}` : iso
+}

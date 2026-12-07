@@ -1,10 +1,7 @@
-import ComDados from '../../components/ComDados'
 import Categorias from '../../telas/Categorias'
+import { resumoVerticaisNoServidor } from '../../servidor-verticais'
 
 export default function Pagina() {
-  return (
-    <ComDados>
-      <Categorias />
-    </ComDados>
-  )
+  const { postos, farmacias } = resumoVerticaisNoServidor()
+  return <Categorias postos={postos} farmacias={farmacias} />
 }
