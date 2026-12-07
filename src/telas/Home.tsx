@@ -8,6 +8,7 @@ import type { ResumoHome } from '../resumo-home'
 import MarketLogo from '../components/MarketLogo'
 import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
+import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
@@ -57,6 +58,9 @@ export default function Home({ resumo }: { resumo: ResumoHome }) {
             Buscar
           </button>
         </form>
+        <div className="mt-3">
+          <EscanearCodigo variante="hero" />
+        </div>
         <p className="mt-4 text-xs text-gray-500">
           {markets.length} mercados · {mercadosComPrecos.length} com preços · {resumo.totalProdutos} produtos ·{' '}
           {resumo.totalPrecos} preços coletados
