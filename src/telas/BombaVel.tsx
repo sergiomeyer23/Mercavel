@@ -2,16 +2,62 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { carregarPostos, postos } from '../data'
-import { menorPrecoPorCombustivel, precosAtuais, ultimaAtualizacao, unidadeDoCombustivel } from '../postos'
+import { linkGoogleMaps, linkWaze, menorPrecoPorCombustivel, precosAtuais, ultimaAtualizacao, unidadeDoCombustivel } from '../postos'
 import type { Posto } from '../postos'
 import { brl } from '../utils'
 import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
+import { IconeBombaVel } from '../components/LogosVerticais'
+
+// tanque de referência para a conta de economia (carro de passeio comum)
+const LITROS_DO_TANQUE = 40
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
 function formatarData(iso: string) {
   const [ano, mes, dia] = iso.slice(0, 10).split('-')
   return ano && mes && dia ? `${dia}/${mes}/${ano}` : iso
+}
+
+// os dois botões que levam ao posto: o link abre o app do mapa no celular e o site no computador
+function LinksDoPosto({ posto }: { posto: { nome: string; endereco: string; bairro?: string } }) {
+  const botao =
+    'inline-flex items-center rounded-lg border border-bomba-300 bg-white px-3 py-1.5 text-xs font-semibold text-bomba-700 transition hover:border-bomba-400 hover:bg-bomba-50'
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      <a href={linkGoogleMaps(posto)} target="_blank" rel="noopener noreferrer" className={botao}>
+        Google Maps<span className="sr-only"> — {posto.nome} (abre em outra aba)</span>
+      </a>
+      <a href={linkWaze(posto)} target="_blank" rel="noopener noreferrer" className={botao}>
+        Waze<span className="sr-only"> — {posto.nome} (abre em outra aba)</span>
+      </a>
+    </div>
+  )
+}
+
+// "R$ 0,31 (4,8%) abaixo da média" — ou nada, quando não há de onde comparar
+function ComparacaoComAMedia({ m }: { m: ReturnType<typeof menorPrecoPorCombustivel>[number] }) {
+  if (m.postosNaMedia < 2) {
+    return <p className="mt-3 text-xs text-gray-500">só um posto vende este combustível: sem média para comparar.</p>
+  }
+  const porLitro = unidadeDoCombustivel(m.combustivel) === 'litro'
+  if (m.abaixoDaMedia <= 0) {
+    return (
+      <p className="mt-3 text-xs text-gray-500">
+        no preço médio dos {m.postosNaMedia} postos ({brl(m.media)}).
+      </p>
+    )
+  }
+  return (
+    <div className="mt-3 rounded-xl bg-bomba-50 px-3 py-2">
+      <p className="text-sm font-bold text-bomba-700">
+        {brl(m.abaixoDaMedia)} ({m.percentualAbaixo.toLocaleString('pt-BR')}%) abaixo da média
+      </p>
+      <p className="text-xs text-gray-600">
+        média de {m.postosNaMedia} postos: {brl(m.media)}
+        {porLitro && ` · num tanque de ${LITROS_DO_TANQUE} L, ${brl(m.abaixoDaMedia * LITROS_DO_TANQUE)} a menos`}
+      </p>
+    </div>
+  )
 }
 
 export default function BombaVel() {
@@ -34,10 +80,10 @@ export default function BombaVel() {
   const menores = useMemo(() => (pronto ? menorPrecoPorCombustivel(postos) : []), [pronto])
   const atualizacao = useMemo(() => (pronto ? ultimaAtualizacao(postos) : null), [pronto])
   const postosAgrupados = useMemo(() => {
-    const grupos = new Map<string, { nome: string; bandeira: string; endereco: string; precos: Posto[] }>()
+    const grupos = new Map<string, { nome: string; bandeira: string; endereco: string; bairro?: string; precos: Posto[] }>()
     for (const p of atuais) {
       const chave = `${p.nome}@@${p.endereco}`
-      const grupo = grupos.get(chave) ?? { nome: p.nome, bandeira: p.bandeira, endereco: p.endereco, precos: [] }
+      const grupo = grupos.get(chave) ?? { nome: p.nome, bandeira: p.bandeira, endereco: p.endereco, bairro: p.bairro, precos: [] }
       grupo.precos.push(p)
       grupos.set(chave, grupo)
     }
@@ -66,7 +112,8 @@ export default function BombaVel() {
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-bomba-800 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-bomba-amarelo">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bomba-amarelo">
+          <IconeBombaVel className="h-6 w-6 text-white" />
           BombaVel · preços da ANP · Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
@@ -94,7 +141,7 @@ export default function BombaVel() {
             <h2 className="mb-3 text-lg font-bold text-gray-900">Menor preço por combustível</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {menores.map((m) => (
-                <div key={m.combustivel} className="rounded-2xl border border-bomba-200 bg-white p-5 shadow-sm">
+                <div key={m.combustivel} className="flex flex-col rounded-2xl border border-bomba-200 bg-white p-5 shadow-sm">
                   <p className="text-xs font-semibold uppercase tracking-wider text-bomba-700">{m.combustivel}</p>
                   <p className="mt-2 text-2xl font-bold text-gray-900">
                     {brl(m.preco)}
@@ -105,11 +152,14 @@ export default function BombaVel() {
                     {m.bandeira ? ` · ${m.bandeira}` : ''}
                   </p>
                   <p className="mt-0.5 text-xs text-gray-400">coletado em {formatarData(m.dataColeta)}</p>
+                  <ComparacaoComAMedia m={m} />
+                  <LinksDoPosto posto={{ nome: m.posto, endereco: m.endereco, bairro: m.bairro }} />
                 </div>
               ))}
             </div>
             <p className="mt-2 text-xs text-gray-500">
-              o GLP é vendido por botijão de 13 kg, não por litro — o preço acima é o do botijão.
+              o GLP é vendido por botijão de 13 kg, não por litro — o preço acima é o do botijão. a média é a dos
+              preços mais recentes de cada posto; os links abrem a busca do posto no mapa pelo endereço da ANP.
             </p>
           </section>
 
@@ -138,6 +188,7 @@ export default function BombaVel() {
                         </li>
                       ))}
                   </ul>
+                  <LinksDoPosto posto={g} />
                 </div>
               ))}
             </div>

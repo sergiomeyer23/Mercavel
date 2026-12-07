@@ -22,6 +22,8 @@ export interface TokensDaVertical {
   rota: string
   tagline: string
   descricao: string
+  /** frase curta do cartão de entrada na home */
+  chamada: string
   /** cor de destaque, pra referência (a mesma das classes abaixo) */
   corDestaque: string
   /** botão principal cheio */
@@ -45,6 +47,7 @@ export const MERCAVEL: TokensDaVertical = {
   nome: 'Mercavel',
   rota: '/',
   tagline: 'Supermercados',
+  chamada: 'Compare preços de supermercados.',
   descricao: 'Compare o preço da sua compra nos mercados de Cascavel e veja onde ela sai mais barata.',
   corDestaque: '#2FBF71',
   botao: 'bg-marca-600 text-white hover:bg-marca-700',
@@ -61,6 +64,7 @@ export const BOMBAVEL: TokensDaVertical = {
   nome: 'BombaVel',
   rota: '/bomba',
   tagline: 'Combustível',
+  chamada: 'Acompanhe os preços de combustíveis.',
   descricao: 'Menor preço de gasolina, etanol e diesel nos postos de Cascavel, com a data da coleta da ANP.',
   corDestaque: '#009444',
   botao: 'bg-bomba-500 text-white hover:bg-bomba-600',
@@ -77,6 +81,7 @@ export const MEDIVEL: TokensDaVertical = {
   nome: 'Medivel',
   rota: '/medivel',
   tagline: 'Farmácia',
+  chamada: 'Compare preços de medicamentos.',
   descricao: 'Preços de remédios nas farmácias de Cascavel, raspados dos sites e enviados pela comunidade.',
   corDestaque: '#DC2626',
   botao: 'bg-farma-600 text-white hover:bg-farma-700',

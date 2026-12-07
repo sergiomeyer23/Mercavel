@@ -14,6 +14,7 @@ import { clienteSupabase } from '../colaboracao/supabase'
 import type { Envio } from '../colaboracao/tipos'
 import { brl } from '../utils'
 import { MEDIVEL } from '../verticais'
+import { IconeMedivel } from '../components/LogosVerticais'
 import { Carregando } from '../components/ComDados'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
@@ -150,7 +151,8 @@ export default function Medivel() {
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-farma-700 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-farma-200">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-farma-200">
+          <IconeMedivel className="h-6 w-6" />
           Medivel · farmácias de Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">

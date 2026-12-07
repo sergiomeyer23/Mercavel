@@ -137,3 +137,27 @@ test('rota inexistente mostra a página 404 e as URLs antigas do /Mercavel/ redi
   await expect(page).toHaveURL(/\/mercados$/)
   await expect(page.getByRole('heading', { name: 'Supermercados monitorados' })).toBeVisible()
 })
+
+test('a home mostra o aviso de novidades e os três cartões, cada um levando à sua página', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText('Agora também com BombaVel e Medivel!')).toBeVisible()
+  const cartoes = page.locator('section[aria-labelledby="verticais-titulo"] a')
+  await expect(cartoes).toHaveCount(3)
+  await expect(cartoes.nth(1)).toContainText('BombaVel')
+  await cartoes.nth(1).click()
+  await expect(page).toHaveURL(/\/bomba$/)
+  await expect(page.getByRole('heading', { name: 'Onde o combustível custa menos em Cascavel' })).toBeVisible()
+})
+
+test('BombaVel: cada menor preço compara com a média e abre o posto no Google Maps e no Waze', async ({ page }) => {
+  await page.goto('/bomba')
+  const cartao = page.locator('div', { hasText: /^GASOLINA COMUM/ }).last()
+  await expect(cartao).toContainText('abaixo da média')
+  await expect(cartao).toContainText('postos')
+  const maps = cartao.getByRole('link', { name: /Google Maps/ })
+  const waze = cartao.getByRole('link', { name: /Waze/ })
+  await expect(maps).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+Cascavel/)
+  await expect(waze).toHaveAttribute('href', /^https:\/\/waze\.com\/ul\?q=.+Cascavel.+&navigate=yes$/)
+  await expect(maps).toHaveAttribute('target', '_blank')
+  await expect(maps).toHaveAttribute('rel', /noopener/)
+})

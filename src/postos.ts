@@ -18,6 +18,8 @@ export interface Posto {
   /** bandeira do posto (ex.: Petrobras, Ipiranga); string vazia quando não informada */
   bandeira: string
   endereco: string
+  /** bairro, quando o CSV informa; ajuda a achar o posto no mapa */
+  bairro?: string
   /** combustível como vem no CSV (ex.: GASOLINA COMUM, ETANOL, DIESEL S10, GLP) */
   combustivel: string
   preco: number
@@ -43,6 +45,7 @@ export function validarPostos(dados: unknown): Posto[] {
       nome: (item.nome as string).trim(),
       bandeira: typeof item.bandeira === 'string' ? (item.bandeira as string).trim() : '',
       endereco: typeof item.endereco === 'string' ? (item.endereco as string).trim() : '',
+      ...(textoValido(item.bairro) ? { bairro: (item.bairro as string).trim() } : {}),
       combustivel: (item.combustivel as string).trim().toUpperCase(),
       preco,
       dataColeta,
@@ -80,19 +83,75 @@ export interface MenorPreco {
   preco: number
   posto: string
   bandeira: string
+  endereco: string
+  bairro: string
   dataColeta: string
+  /** média dos preços vigentes de todos os postos que vendem esse combustível */
+  media: number
+  /** quantos postos entraram na média */
+  postosNaMedia: number
+  /** quanto o menor preço está abaixo da média, em R$ (0 quando não há comparação) */
+  abaixoDaMedia: number
+  /** o mesmo desconto, em % da média (0 quando não há comparação) */
+  percentualAbaixo: number
 }
+
+const centavos = (valor: number) => Math.round(valor * 100) / 100
 
 /** Menor preço vigente por combustível (só depois de filtrar a coleta mais recente). */
 export function menorPrecoPorCombustivel(postos: Posto[]): MenorPreco[] {
-  const menor = new Map<string, MenorPreco>()
-  for (const p of precosAtuais(postos)) {
+  const vigentes = precosAtuais(postos)
+  const menor = new Map<string, Posto>()
+  const soma = new Map<string, { total: number; qtd: number }>()
+  for (const p of vigentes) {
     const atual = menor.get(p.combustivel)
-    if (!atual || p.preco < atual.preco) {
-      menor.set(p.combustivel, { combustivel: p.combustivel, preco: p.preco, posto: p.nome, bandeira: p.bandeira, dataColeta: p.dataColeta })
-    }
+    if (!atual || p.preco < atual.preco) menor.set(p.combustivel, p)
+    const acc = soma.get(p.combustivel) ?? { total: 0, qtd: 0 }
+    acc.total += p.preco
+    acc.qtd += 1
+    soma.set(p.combustivel, acc)
   }
-  return [...menor.values()].sort((a, b) => a.combustivel.localeCompare(b.combustivel, 'pt-BR'))
+  const resultado: MenorPreco[] = []
+  for (const [combustivel, p] of menor) {
+    const { total, qtd } = soma.get(combustivel) ?? { total: p.preco, qtd: 1 }
+    const media = centavos(total / qtd)
+    // com um posto só, ou todos no mesmo preço, não há o que comparar: nada de "0% abaixo" enfeitado
+    const abaixo = qtd > 1 ? centavos(media - p.preco) : 0
+    resultado.push({
+      combustivel,
+      preco: p.preco,
+      posto: p.nome,
+      bandeira: p.bandeira,
+      endereco: p.endereco,
+      bairro: p.bairro ?? '',
+      dataColeta: p.dataColeta,
+      media,
+      postosNaMedia: qtd,
+      abaixoDaMedia: abaixo > 0 ? abaixo : 0,
+      percentualAbaixo: abaixo > 0 && media > 0 ? Math.round((abaixo / media) * 1000) / 10 : 0,
+    })
+  }
+  return resultado.sort((a, b) => a.combustivel.localeCompare(b.combustivel, 'pt-BR'))
+}
+
+// "AUTO POSTO MUFFATO LTDA" -> "AUTO POSTO MUFFATO": o sufixo societário só atrapalha a busca no mapa
+function nomeParaBusca(nome: string): string {
+  return nome.replace(/\s+(LTDA|EIRELI|S\/A|SA|ME|EPP)\.?$/i, '').trim()
+}
+
+/** Texto de busca do posto para os apps de mapa: nome, endereço, bairro e cidade. */
+export function buscaDoPosto(p: { nome: string; endereco: string; bairro?: string }): string {
+  return [nomeParaBusca(p.nome), p.endereco, p.bairro, 'Cascavel - PR'].filter((t) => t && t.trim()).join(', ')
+}
+
+/** Abre o posto no Google Maps (app ou site, o que a pessoa tiver). */
+export function linkGoogleMaps(p: { nome: string; endereco: string; bairro?: string }): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(buscaDoPosto(p))}`
+}
+
+/** Abre o posto no Waze já pedindo a rota até lá. */
+export function linkWaze(p: { nome: string; endereco: string; bairro?: string }): string {
+  return `https://waze.com/ul?q=${encodeURIComponent(buscaDoPosto(p))}&navigate=yes`
 }
 
 /** Unidade em que o preço é cobrado: GLP é por botijão de 13 kg, GNV por m³, o resto por litro. */
