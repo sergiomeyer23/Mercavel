@@ -27,6 +27,11 @@ export default function Medivel() {
   // A lista vem da API paginada (/api/medivel-precos): o navegador só recebe
   // 20 preços por vez, nunca a base inteira (74 mil preços, 15,5 MB).
   const [filtro, setFiltro] = useState('')
+  // vindo da busca única do site (/busca), o termo chega em ?q= e já entra no filtro
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q')
+    if (q) setFiltro(q.slice(0, 80))
+  }, [])
   const [farmaciaFiltro, setFarmaciaFiltro] = useState('')
   const [pagina, setPagina] = useState(1)
   const [tentativa, setTentativa] = useState(0)

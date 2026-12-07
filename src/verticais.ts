@@ -45,7 +45,7 @@ export interface TokensDaVertical {
 export const MERCAVEL: TokensDaVertical = {
   id: 'mercavel',
   nome: 'Mercavel',
-  rota: '/',
+  rota: '/supermercados',
   tagline: 'Supermercados',
   chamada: 'Compare preços de supermercados.',
   descricao: 'Compare o preço da sua compra nos mercados de Cascavel e veja onde ela sai mais barata.',

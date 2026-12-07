@@ -132,7 +132,9 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 
 ## O que tem no site
 
-- home com busca, categorias, mercados e destaques
+- home como portal das três verticais (Mercavel, BombaVel e Medivel), com uma busca única e um número real em cada cartão
+- `/supermercados`: a antiga home do Mercavel, com busca, categorias, mercados e destaques
+- `/busca`: busca única, com abas por vertical (`?v=mercavel|bombavel|medivel`)
 - página de produto com tabela de preços por mercado (preço, tipo, origem do dado, data da coleta e diferença)
 - histórico de preços na página do produto: gráfico com a evolução do preço em cada mercado nos últimos
   30 dias e tabela com o preço do começo do período, o atual, o menor, o maior e a variação

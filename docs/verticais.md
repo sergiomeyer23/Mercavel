@@ -8,7 +8,7 @@ em `src/components/Layout.tsx` e alimenta desktop e mobile). Os tokens estão em
 
 | Vertical | Rota | Cores | Hex de destaque |
 | --- | --- | --- | --- |
-| Mercavel | `/` | navy + verde (não muda) | `#0B1B2A` + `#2FBF71` (`tinta`/`marca`) |
+| Mercavel | `/supermercados` | navy + verde (não muda) | `#0B1B2A` + `#2FBF71` (`tinta`/`marca`) |
 | BombaVel | `/bomba` | verde e amarelo da Petrobras + azul e amarelo do Ipiranga | `#009444` + `#FFCC00` + `#0057B8` (`bomba`) |
 | Medivel | `/medivel` | tons de vermelho | `#DC2626` (`farma`) |
 
@@ -114,3 +114,19 @@ aba para "Medivel" — não há farmácia ou empresa "Medivel" em Cascavel
 
 `/bomba` e `/medivel` estão em `PAGINAS_FIXAS` (`src/seo.ts`) e entram no
 sitemap com as demais páginas fixas.
+
+## Home como portal e busca única
+
+A home (`/`) é o portal das três verticais: título geral, uma busca única, o aviso de novidades e um
+cartão por vertical com um número real (`src/resumo-portal.ts`, calculado no build por
+`src/servidor-portal.ts`, então a home continua sem baixar base nenhuma). O conteúdo de supermercado
+que era da home (categorias, destaques, mercados, médias) mudou para `/supermercados`.
+
+A rota é `/supermercados` e não `/mercavel` de propósito: o `next.config.ts` redireciona `/Mercavel/...`
+(URLs antigas do GitHub Pages) e o Next ignora maiúsculas nos redirecionamentos, então `/mercavel`
+voltaria para a home.
+
+`/busca?q=termo` procura nas três ao mesmo tempo. As abas (`tudo`, `supermercados`, `combustíveis`,
+`remédios`) ficam em `?v=`. Combustível casa pelo nome do combustível (com apelidos: álcool = etanol,
+botijão = GLP), nome do posto, bandeira ou bairro (`src/busca-unificada.ts`); remédio vem da API
+`/api/medivel-precos`, só a página que cabe na tela. O Medivel aceita `?q=` para abrir já filtrado.

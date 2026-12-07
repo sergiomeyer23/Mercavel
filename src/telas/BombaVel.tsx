@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { carregarPostos, postos } from '../data'
-import { linkGoogleMaps, linkWaze, menorPrecoPorCombustivel, precosAtuais, ultimaAtualizacao, unidadeDoCombustivel } from '../postos'
+import { menorPrecoPorCombustivel, precosAtuais, ultimaAtualizacao, unidadeDoCombustivel } from '../postos'
 import type { Posto } from '../postos'
 import { brl } from '../utils'
 import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
 import { IconeBombaVel } from '../components/LogosVerticais'
+import LinksDoPosto from '../components/LinksDoPosto'
 
 // tanque de referência para a conta de economia (carro de passeio comum)
 const LITROS_DO_TANQUE = 40
@@ -16,22 +17,6 @@ const LITROS_DO_TANQUE = 40
 function formatarData(iso: string) {
   const [ano, mes, dia] = iso.slice(0, 10).split('-')
   return ano && mes && dia ? `${dia}/${mes}/${ano}` : iso
-}
-
-// os dois botões que levam ao posto: o link abre o app do mapa no celular e o site no computador
-function LinksDoPosto({ posto }: { posto: { nome: string; endereco: string; bairro?: string } }) {
-  const botao =
-    'inline-flex items-center rounded-lg border border-bomba-300 bg-white px-3 py-1.5 text-xs font-semibold text-bomba-700 transition hover:border-bomba-400 hover:bg-bomba-50'
-  return (
-    <div className="mt-3 flex flex-wrap gap-2">
-      <a href={linkGoogleMaps(posto)} target="_blank" rel="noopener noreferrer" className={botao}>
-        Google Maps<span className="sr-only"> — {posto.nome} (abre em outra aba)</span>
-      </a>
-      <a href={linkWaze(posto)} target="_blank" rel="noopener noreferrer" className={botao}>
-        Waze<span className="sr-only"> — {posto.nome} (abre em outra aba)</span>
-      </a>
-    </div>
-  )
 }
 
 // "R$ 0,31 (4,8%) abaixo da média" — ou nada, quando não há de onde comparar

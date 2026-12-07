@@ -10,12 +10,11 @@ import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
-import { VERTICAIS } from '../verticais'
-import { ICONES, IconeNovidades, NomeVertical } from '../components/LogosVerticais'
+import { IconeMercavel } from '../components/LogosVerticais'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
 // pelo servidor (src/app/page.tsx com src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
-export default function Home({ resumo }: { resumo: ResumoHome }) {
+export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
   const { destaques } = resumo
   const navigate = useNavigate()
   const [busca, setBusca] = useState('')
@@ -39,7 +38,8 @@ export default function Home({ resumo }: { resumo: ResumoHome }) {
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-tinta-900 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-marca-300">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-marca-300">
+          <IconeMercavel className="h-6 w-6 shrink-0 text-white" />
           protótipo · preços coletados nos sites dos mercados · Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
@@ -67,54 +67,12 @@ export default function Home({ resumo }: { resumo: ResumoHome }) {
           {markets.length} mercados · {mercadosComPrecos.length} com preços · {resumo.totalProdutos} produtos ·{' '}
           {resumo.totalPrecos} preços coletados
         </p>
-        <Link
-          to="/bomba"
-          className="mt-6 flex items-center gap-3 rounded-2xl border border-green-400/70 bg-green-500/10 p-3 transition hover:bg-green-500/20 sm:gap-4 sm:p-4"
-        >
-          <IconeNovidades className="h-10 w-10 shrink-0 sm:h-14 sm:w-14" />
-          <span className="min-w-0 flex-1">
-            <span className="inline-block rounded-full bg-green-500 px-2.5 py-0.5 text-xs font-semibold text-tinta-900">
-              Novidades
-            </span>
-            <span className="mt-1 block text-base font-bold sm:text-lg">
-              Agora também com <span className="text-green-400">BombaVel</span> e{' '}
-              <span className="text-blue-400">Medivel</span>!
-            </span>
-            <span className="block text-xs text-gray-300 sm:text-sm">
-              Acompanhe os preços de combustíveis e medicamentos em Cascavel.
-            </span>
-          </span>
-          <span aria-hidden="true" className="border-l border-white/15 pl-3 text-xl sm:pl-4">→</span>
-        </Link>
       </section>
 
       <p className="rounded-lg bg-amber-50 px-4 py-2 text-xs text-amber-700">
         os preços são coletados automaticamente nos sites dos mercados. nem todo produto tem preço
         em todo mercado, porque depende do que cada loja vende online.
       </p>
-
-      <section aria-labelledby="verticais-titulo">
-        <h2 id="verticais-titulo" className="sr-only">
-          Compare preços em Cascavel
-        </h2>
-        <div className="grid grid-cols-3 gap-2 sm:gap-4">
-          {VERTICAIS.map((v) => {
-            const Icone = ICONES[v.id]
-            return (
-              <Link
-                key={v.id}
-                to={v.rota}
-                className="flex flex-col rounded-2xl bg-tinta-900 p-3 text-center text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5"
-              >
-                <Icone className="mx-auto h-9 w-9 sm:h-12 sm:w-12" />
-                <NomeVertical id={v.id} className="mt-2 text-base font-extrabold tracking-tight sm:text-xl" />
-                <span className="mt-1 flex-1 text-xs text-gray-300 sm:text-sm">{v.chamada}</span>
-                <span className="mt-3 border-t border-white/15 pt-2 text-xs font-semibold sm:text-sm">Acessar →</span>
-              </Link>
-            )
-          })}
-        </div>
-      </section>
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-marca-200 bg-marca-50 p-5">
         <div>

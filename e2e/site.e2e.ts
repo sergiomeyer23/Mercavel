@@ -30,7 +30,7 @@ test.afterEach(() => {
   expect(erros).toEqual([])
 })
 
-test('a home carrega sem baixar a base de preços e a busca acha um produto', async ({ page }) => {
+test('a página do Mercavel carrega sem baixar a base de preços e a busca acha um produto', async ({ page }) => {
   // o Next dá nomes com hash aos arquivos: em vez do nome, o teste procura no conteúdo do JS baixado
   // um produto que não aparece na home. Se ele estiver em algum JS, a base inteira foi baixada.
   const scripts: Promise<string>[] = []
@@ -40,7 +40,7 @@ test('a home carrega sem baixar a base de preços e a busca acha um produto', as
   const marcador = produtos[produtos.length - 1].id
   const baixouABase = async () => (await Promise.all(scripts)).some((js) => js.includes(marcador))
 
-  const resposta = await page.goto('/')
+  const resposta = await page.goto('/supermercados')
   expect(await resposta!.text()).not.toContain(marcador)
   await expect(page.getByRole('heading', { name: 'Onde sua compra custa menos em Cascavel' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Produtos em destaque' })).toBeVisible()
@@ -49,7 +49,7 @@ test('a home carrega sem baixar a base de preços e a busca acha um produto', as
   expect(scripts.length).toBeGreaterThan(0)
   expect(await baixouABase()).toBe(false)
 
-  await page.getByRole('textbox', { name: 'Buscar produto' }).fill('arroz')
+  await page.getByRole('textbox', { name: 'Buscar produto', exact: true }).fill('arroz')
   await page.getByRole('button', { name: 'Buscar' }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz/)
   await expect(page.getByRole('heading', { name: 'Resultados pra "arroz"' })).toBeVisible()
@@ -138,15 +138,54 @@ test('rota inexistente mostra a página 404 e as URLs antigas do /Mercavel/ redi
   await expect(page.getByRole('heading', { name: 'Supermercados monitorados' })).toBeVisible()
 })
 
-test('a home mostra o aviso de novidades e os três cartões, cada um levando à sua página', async ({ page }) => {
-  await page.goto('/')
+test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões com número real e cada um leva à sua página', async ({ page }) => {
+  const scripts: Promise<string>[] = []
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'script') scripts.push(r.text().catch(() => ''))
+  })
+  const marcador = produtos[produtos.length - 1].id
+  const resposta = await page.goto('/')
+  expect(await resposta!.text()).not.toContain(marcador)
+  await page.waitForLoadState('networkidle')
+  expect((await Promise.all(scripts)).some((js) => js.includes(marcador))).toBe(false)
+
+  await expect(page.getByRole('heading', { name: 'Compare preços em Cascavel antes de comprar' })).toBeVisible()
   await expect(page.getByText('Agora também com BombaVel e Medivel!')).toBeVisible()
   const cartoes = page.locator('section[aria-labelledby="verticais-titulo"] a')
   await expect(cartoes).toHaveCount(3)
-  await expect(cartoes.nth(1)).toContainText('BombaVel')
+  await expect(cartoes.nth(0)).toContainText(`${produtos.length.toLocaleString('pt-BR')} produtos`)
+  await expect(cartoes.nth(1)).toContainText('gasolina a partir de R$')
+  await expect(cartoes.nth(2)).toContainText('farmácias')
+
   await cartoes.nth(1).click()
   await expect(page).toHaveURL(/\/bomba$/)
   await expect(page.getByRole('heading', { name: 'Onde o combustível custa menos em Cascavel' })).toBeVisible()
+  await page.goto('/')
+  await cartoes.nth(0).click()
+  await expect(page).toHaveURL(/\/supermercados$/)
+  await expect(page.getByRole('heading', { name: 'Produtos em destaque' })).toBeVisible()
+})
+
+test('a busca única do portal acha combustível e remédio, cada um na sua vertical', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('textbox', { name: 'Buscar produto, remédio ou combustível' }).fill('gasolina')
+  await page.getByRole('button', { name: 'Buscar' }).click()
+  await expect(page).toHaveURL(/\/busca\?q=gasolina/)
+  const combustiveis = page.locator('section[aria-labelledby="busca-bombavel"]')
+  await expect(combustiveis.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
+  await expect(combustiveis).toContainText('GASOLINA COMUM')
+
+  await page.goto('/busca?q=dipirona')
+  const remedios = page.locator('section[aria-labelledby="busca-medivel"]')
+  await expect(remedios).toContainText(/preços encontrados/)
+  await expect(remedios.locator('p', { hasText: /dipirona/i }).first()).toBeVisible()
+  // a aba "remédios" mostra só a vertical, e o link leva o termo pro Medivel
+  await page.getByRole('button', { name: /^remédios/ }).click()
+  await expect(page).toHaveURL(/v=medivel/)
+  await expect(page.locator('section[aria-labelledby="busca-bombavel"]')).toHaveCount(0)
+  await page.getByRole('link', { name: /abrir o Medivel/ }).click()
+  await expect(page).toHaveURL(/\/medivel\?q=dipirona/)
+  await expect(page.getByRole('searchbox', { name: 'buscar remédio' })).toHaveValue('dipirona')
 })
 
 test('BombaVel: cada menor preço compara com a média e abre o posto no Google Maps e no Waze', async ({ page }) => {

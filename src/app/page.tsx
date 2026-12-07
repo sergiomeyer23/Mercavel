@@ -1,8 +1,18 @@
-import Home from '../telas/Home'
-import { resumoHomeNoServidor } from '../servidor'
+import type { Metadata } from 'next'
+import Portal from '../telas/Portal'
+import { resumoPortalNoServidor } from '../servidor-portal'
 
-// página estática: o resumo (números, médias por categoria e destaques) é calculado no build,
-// então a home não baixa a base de preços
+export const metadata: Metadata = {
+  title: 'Mercavel, BombaVel e Medivel - Compare preços em Cascavel (PR)',
+  description:
+    'Compare preços em Cascavel (PR): supermercados (Mercavel), combustíveis (BombaVel) e remédios (Medivel), cada preço com a data da coleta.',
+  openGraph: {
+    title: 'Mercavel, BombaVel e Medivel - Compare preços em Cascavel (PR)',
+    description: 'Supermercados, combustíveis e remédios: veja onde cada compra custa menos, com a data de cada preço.',
+  },
+}
+
+// página estática: os números dos três cartões são calculados no build, então a home não baixa base nenhuma
 export default function PaginaInicial() {
-  return <Home resumo={resumoHomeNoServidor()} />
+  return <Portal resumo={resumoPortalNoServidor()} />
 }

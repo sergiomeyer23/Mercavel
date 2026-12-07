@@ -4,7 +4,7 @@ import { BOMBAVEL, MEDIVEL, MERCAVEL, VERTICAIS } from './verticais'
 describe('verticais', () => {
   it('são três, cada uma na sua rota', () => {
     expect(VERTICAIS).toHaveLength(3)
-    expect(VERTICAIS.map((v) => v.rota)).toEqual(['/', '/bomba', '/medivel'])
+    expect(VERTICAIS.map((v) => v.rota)).toEqual(['/supermercados', '/bomba', '/medivel'])
     expect(new Set(VERTICAIS.map((v) => v.id)).size).toBe(3)
   })
 

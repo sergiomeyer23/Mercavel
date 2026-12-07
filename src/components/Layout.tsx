@@ -23,10 +23,10 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
     <form onSubmit={enviar}>
       <input
         type="search"
-        aria-label="buscar produto"
+        aria-label="buscar produto, remédio ou combustível"
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
-        placeholder="buscar produto..."
+        placeholder="buscar em tudo..."
         className={(largo ? 'w-full' : 'w-44') + ' rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:border-marca-500 focus:outline-none'}
       />
     </form>
@@ -34,7 +34,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
 }
 
 const links = [
-  { to: '/', texto: 'Início' },
+  { to: '/supermercados', texto: 'Mercavel' },
   { to: '/bomba', texto: 'BombaVel' },
   { to: '/medivel', texto: 'Medivel' },
   { to: '/categorias', texto: 'Categorias' },
@@ -61,7 +61,6 @@ export default function Layout({ children }: { children: ReactNode }) {
               <NavLink
                 key={l.to}
                 to={l.to}
-                end={l.to === '/'}
                 className={({ isActive }) =>
                   'rounded-lg px-3 py-1.5 text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
@@ -118,8 +117,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-5xl px-4 text-xs text-gray-500">
           <Logo compacta />
           <p className="mt-2">
-            Comparador de preços de supermercados de Cascavel/PR. Os preços são coletados automaticamente
-            nos sites dos mercados: são preços de e-commerce, não da loja física.
+            Comparador de preços de Cascavel/PR: supermercados, combustíveis e remédios. Os preços de
+            supermercado são coletados automaticamente nos sites dos mercados: são preços de e-commerce,
+            não da loja física.
           </p>
         </div>
       </footer>
