@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import Layout from '../components/Layout'
 import { CestaProvider } from '../context/BasketContext'
@@ -42,6 +43,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <CestaProvider>
           <Layout>{children}</Layout>
         </CestaProvider>
+        {/* Vercel Web Analytics (sem cookies): o script só existe na Vercel, por isso só entra no build de lá */}
+        {process.env.VERCEL === '1' && (
+          <>
+            <Script id="va-init" strategy="afterInteractive">
+              {'window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}'}
+            </Script>
+            <Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer />
+          </>
+        )}
       </body>
     </html>
   )

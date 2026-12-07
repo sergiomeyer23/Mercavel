@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
+import { LINK_AVISAR_ERRO } from '../contato'
 import Logo from './Logo'
 import { caminhoDaBusca } from '../utils'
 
@@ -120,6 +121,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             Comparador de preços de Cascavel/PR: supermercados, combustíveis e remédios. Os preços de
             supermercado são coletados automaticamente nos sites dos mercados: são preços de e-commerce,
             não da loja física.
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a href={LINK_AVISAR_ERRO} target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-gray-700">
+              Avisar um erro
+            </a>
+            <Link to="/privacidade" className="underline hover:text-gray-700">
+              Privacidade
+            </Link>
           </p>
         </div>
       </footer>

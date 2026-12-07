@@ -140,7 +140,7 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
                 {m.city}/{m.state} · {m.onlineShoppingAvailable ? 'tem site próprio' : 'só loja física'}
               </p>
               {!idsComPrecos.has(m.id) && (
-                <p className="mt-1 text-[11px] font-semibold text-amber-600">preços ainda não coletados</p>
+                <p className="mt-1 text-[11px] font-semibold text-amber-600">ainda sem preços aqui: fora das comparações</p>
               )}
             </Link>
           ))}
