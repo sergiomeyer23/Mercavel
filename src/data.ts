@@ -7,8 +7,6 @@ import type { PrecoCompacto, ProdutoCompacto } from './compacto'
 import type { Category, Market, Price, Product } from './types'
 import type { Posto } from './postos'
 import { validarPostos } from './postos'
-import type { PrecoFarmacia } from './farmacia'
-import { validarPrecosFarmacia } from './farmacia'
 
 // mercados, categorias e datas de coleta são pequenos e vão junto com o site.
 // produtos e preços (a base inteira, uns 2,5 MB) só são baixados quando alguma página precisa deles:
@@ -105,15 +103,15 @@ export function carregarDados(): Promise<void> {
   return carregamento
 }
 
-// preços de combustível (BombaVel) e de farmácia (Farmavel): JSONs pequenos,
-// carregados sob demanda no mesmo padrão da base de produtos — import dinâmico,
-// uma vez só, e o arquivo pode estar vazio (a página mostra estado vazio).
-// Linhas fora do formato são descartadas na validação, nunca quebram a página.
+// preços de combustível (BombaVel): JSON pequeno, carregado sob demanda no
+// mesmo padrão da base de produtos — import dinâmico, uma vez só, e o arquivo
+// pode estar vazio (a página mostra estado vazio). Linhas fora do formato são
+// descartadas na validação, nunca quebram a página.
+// Os preços de farmácia NÃO passam por aqui: o JSON tem 74 mil preços e a
+// busca roda no servidor, em /api/medivel-precos (ver src/farmacia.ts).
 export let postos: Posto[] = []
-export let precosFarmacia: PrecoFarmacia[] = []
 
 let carregamentoPostos: Promise<void> | null = null
-let carregamentoFarmacia: Promise<void> | null = null
 
 export function carregarPostos(): Promise<void> {
   carregamentoPostos ??= import('./data/postos.json').then(
@@ -126,19 +124,6 @@ export function carregarPostos(): Promise<void> {
     },
   )
   return carregamentoPostos
-}
-
-export function carregarPrecosFarmacia(): Promise<void> {
-  carregamentoFarmacia ??= import('./data/farmacia-precos.json').then(
-    (precosJson) => {
-      precosFarmacia = validarPrecosFarmacia(precosJson.default)
-    },
-    (erro: unknown) => {
-      carregamentoFarmacia = null
-      throw erro
-    },
-  )
-  return carregamentoFarmacia
 }
 
 // espera a base chegar sem pedir o download (quem não precisa dela agora, como a cesta guardada)
