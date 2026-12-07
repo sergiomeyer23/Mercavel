@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { LINK_AVISAR_ERRO } from '../../contato'
+import { EMAIL_CONTATO, LINK_AVISAR_ERRO } from '../../contato'
 
 export const metadata: Metadata = {
   title: 'Privacidade - Mercavel',
@@ -30,11 +30,11 @@ export default function Pagina() {
         <h2 className="text-base font-bold text-gray-900">Quem é o responsável</h2>
         <p>
           O Mercavel é um projeto pessoal, gratuito, mantido por Sérgio Meyer, de Cascavel (PR). Para falar sobre os seus
-          dados, use o{' '}
-          <a href={LINK_AVISAR_ERRO} className="font-semibold text-marca-700 underline" target="_blank" rel="noopener noreferrer">
-            canal de contato no GitHub
-          </a>{' '}
-          (não coloque dados pessoais no texto, pois a página é pública).
+          dados ou avisar um erro, escreva para{' '}
+          <a href={LINK_AVISAR_ERRO} className="font-semibold text-marca-700 underline">
+            {EMAIL_CONTATO}
+          </a>
+          .
         </p>
       </section>
 
@@ -99,8 +99,8 @@ export default function Pagina() {
       <section className="space-y-2">
         <h2 className="text-base font-bold text-gray-900">Seus direitos</h2>
         <p>
-          Pela LGPD você pode pedir acesso, correção, exclusão dos seus envios e informações sobre o tratamento. Peça pelo
-          canal acima, informando a data aproximada e o produto do envio, para que possamos localizá-lo sem precisar de
+          Pela LGPD você pode pedir acesso, correção, exclusão dos seus envios e informações sobre o tratamento. Peça por
+          e-mail, informando a data aproximada e o produto do envio, para que possamos localizá-lo sem precisar de
           outros dados seus. Os preços já confirmados e publicados não identificam você.
         </p>
       </section>

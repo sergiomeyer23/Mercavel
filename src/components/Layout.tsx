@@ -123,7 +123,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             não da loja física.
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            <a href={LINK_AVISAR_ERRO} target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-gray-700">
+            <a href={LINK_AVISAR_ERRO} className="font-semibold underline hover:text-gray-700">
               Avisar um erro
             </a>
             <Link to="/privacidade" className="underline hover:text-gray-700">

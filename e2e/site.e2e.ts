@@ -218,5 +218,5 @@ test('a página de privacidade existe e o rodapé leva a ela e ao aviso de erro'
   await page.getByRole('link', { name: 'Privacidade' }).click()
   await expect(page).toHaveURL(/\/privacidade$/)
   await expect(page.getByRole('heading', { name: 'Privacidade', level: 1 })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Avisar um erro' })).toHaveAttribute('href', /github\.com\/sergiomeyer23\/Mercavel\/issues\/new/)
+  await expect(page.getByRole('link', { name: 'Avisar um erro' })).toHaveAttribute('href', /^mailto:/)
 })
