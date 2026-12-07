@@ -3,27 +3,53 @@
 o que dá pra coletar dos sites dos mercados é preço de e-commerce. o preço da loja física só vem de quem
 está lá, por isso existe a tela `/contribuir`: a pessoa fotografa a etiqueta e manda o preço.
 
-hoje isso é uma demonstração. não existe servidor, então os envios ficam no navegador de quem mandou
-(`localStorage`). as regras de validação já estão prontas e testadas, falta ligar um servidor.
+isso está ao vivo. os envios vão para o projeto Supabase "mercavel" (tabela `envios`, bucket privado
+`etiquetas`) e a confirmação por 2ª pessoa roda em triggers no Postgres. quando as variáveis do Supabase
+não estão configuradas (dev sem `.env.local`), a tela cai para o modo demonstração local
+(`localStorage`) — a página nunca quebra por falta de backend.
+
+## como ligar (deploy)
+
+1. no dashboard do Supabase (projeto "mercavel"), em Authentication → Sign In / Providers, confirma que
+   o login anônimo está ativado.
+2. no Vercel, em Settings → Environment Variables, coloca as duas variáveis e faz redeploy:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. o esquema do banco está em `supabase/schema.sql` — é a cópia exata do que foi aplicado no projeto em
+   2026-12-06. se mudar o banco, muda o arquivo primeiro, roda no SQL Editor e commita junto.
+4. nunca coloca a secret key (`service_role`) no site, no repo ou no chat: ela dá acesso total ao banco e
+   nada no código precisa dela. o site usa só a chave publishable, que é pública por desenho.
 
 ## como um envio é tratado
 
 1. a pessoa escolhe o produto (pelo nome ou pelo código de barras, que só serve pra achar o produto),
-   o mercado, o preço e tira a foto da etiqueta.
+   o mercado, o preço e tira a foto da etiqueta. a tela mostra a mediana do produto na base (e o preço
+   dele no mercado escolhido, quando existe) pra proteger contra erro de digitação.
 2. a foto sai da câmera do próprio app, que grava hora e localização no momento do clique. foto de galeria
    é aceita, mas vai pra revisão manual. os metadados EXIF não servem de prova, porque dá pra apagar e
    editar.
-3. a triagem automática está em `src/colaboracao/regras.ts`:
-   - rejeita preço inválido, envio sem foto e mais de 30 envios no mesmo dia
+3. a triagem automática roda duas vezes: no app (`src/colaboracao/regras.ts`) e no servidor (trigger
+   `validar_envio` em `supabase/schema.sql`):
+   - rejeita preço inválido, envio sem foto e mais de 30 envios no mesmo dia (o que é rejeitado nem sai
+     do navegador)
    - manda pra revisão manual foto de arquivo, foto com mais de 15 minutos, envio sem localização ou fora
      de Cascavel, preço fora de 0,4x a 2,5x do preço mediano que a base já tem e chave de nota fiscal inválida
    - o que passa fica "em análise"
 4. o preço só vira "confirmado" quando 2 pessoas diferentes mandam valores até 3% distantes, para o mesmo
-   produto e mercado, em até 7 dias (`confirmacao.ts`).
+   produto e mercado, em até 7 dias (trigger `confirmar_envios`, que espelha `confirmacao.ts`).
 5. os pontos só contam quando o envio é confirmado: 1 de base, 2 a mais se o produto estava sem confirmação
    há mais de 14 dias, 3 a mais se for o primeiro envio confirmado daquele mercado e 1 a mais com nota
    fiscal válida. não há troca por dinheiro nem Pix. antes disso é preciso resolver custo, fraude e as
    questões legais e fiscais, que eu não sei responder.
+6. os preços confirmados aparecem na página do produto (view pública `precos_confirmados`, sem foto, sem
+   usuário, sem localização). os envios de cada pessoa aparecem só pra ela, em "Meus envios", com a foto
+   por URL assinada (válida por 1 hora).
+
+## revisão manual
+
+não existe papel de revisor no app: quem revisa é o Gabriel, direto no Table Editor do Supabase, mudando
+o status do envio. quando ele muda para `em_analise`, o trigger de confirmação roda de novo. o "modo
+revisor" que existia na tela Meus envios foi apagado — estava aberto pra qualquer visitante.
 
 ## nota fiscal (opcional)
 
@@ -37,15 +63,12 @@ que o projeto não tem.
 ## LGPD
 
 não é parecer jurídico. a foto e a localização do envio são dado pessoal, e por isso a tela pede
-consentimento antes de enviar. num servidor, o melhor é guardar só se a localização estava dentro ou fora
-de Cascavel, e não a coordenada exata. CPF nunca é pedido. antes de lançar de verdade, principalmente se
-houver recompensa em dinheiro, vale falar com alguém de jurídico.
+consentimento antes de enviar. a coordenada exata nunca sai do celular: o app calcula só se a foto foi
+tirada dentro da caixa de Cascavel (lat -25.15…-24.8, lng -53.65…-53.25) e envia o booleano
+`em_cascavel` — a tabela nem tem coluna para a coordenada. CPF nunca é pedido. antes de lançar de verdade,
+principalmente se houver recompensa em dinheiro, vale falar com alguém de jurídico.
 
 ## o que falta
 
-- um servidor. `supabase/schema.sql` descreve as tabelas e as regras de acesso, mas nunca foi testado e
-  serve só de ponto de partida. também precisa de login (nem que seja anônimo) e de onde guardar as fotos.
-- implementar a interface `Repositorio` (`src/colaboracao/repositorio.ts`) chamando o servidor no lugar do
-  `localStorage`, e rodar a confirmação no servidor.
-- restringir a revisão manual. hoje o "modo revisor" da tela Meus envios está aberto pra qualquer um.
 - ler o número da foto da etiqueta (OCR) e conferir com o preço digitado. isso não foi feito.
+- um painel de revisão dentro do app (hoje é no Table Editor do Supabase).
