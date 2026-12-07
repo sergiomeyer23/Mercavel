@@ -21,6 +21,34 @@ export default {
         tinta: {
           900: '#0b1b2a',
         },
+        // BombaVel: verde da Petrobras (#009444), com o amarelo (#FFCC00) e o azul (#0057B8) do Ipiranga
+        bomba: {
+          50: '#eafaf1',
+          100: '#d3f2de',
+          200: '#a8e5c2',
+          300: '#6fd298',
+          400: '#35bd6d',
+          500: '#009444',
+          600: '#007a38',
+          700: '#00612d',
+          800: '#004e25',
+          900: '#003f1e',
+          amarelo: '#ffcc00',
+          azul: '#0057b8',
+        },
+        // Farmavel: tons de vermelho
+        farma: {
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
