@@ -1,6 +1,8 @@
 /**
  * Junta o que os coletores de farmacia gravaram em dados/farmacia/ e gera
- * a base da aba Medivel: src/data/farmacia-precos.json.
+ * a base da aba Medivel: 4 arquivos em src/data/, um por farmacia —
+ * farmacia-precos-estrela.json, -sao-joao.json, -preco-popular.json e
+ * -pague-menos.json.
  *
  *   node scripts/montar-farmacia-precos.mjs
  *
@@ -16,10 +18,15 @@
  *   que o preco por filial de Cascavel possa ser fixado (ver COBERTURA.md).
  *   Drogasil e Panvel tambem ficam fora (WAF bloqueia a coleta).
  *
- * Idempotente: reescreve o arquivo do zero a cada rodada.
+ * Por que 4 arquivos e minificados, e nao um unico pretty: o arquivo unico
+ * tinha 15,5 MB e nao sobe pela API do GitHub (HTTP 413); dividido, o maior
+ * arquivo fica em ~4,5 MB e cada um sobe separado. A rota
+ * /api/medivel-precos le os 4 (a lista espelha PUBLICAVEIS abaixo).
+ *
+ * Idempotente: reescreve os arquivos do zero a cada rodada.
  */
 
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -27,13 +34,16 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PASTA = join(RAIZ, 'dados/farmacia')
 
 // so estas entram na base publicada; qualquer outro arquivo em
-// dados/farmacia/ (ex.: nissei.json, se existir) e' ignorado de proposito
+// dados/farmacia/ (ex.: nissei.json, se existir) e' ignorado de proposito.
+// o slug de cada uma vira o nome do arquivo de saida:
+// farmacia-precos-<slug>.json
 const PUBLICAVEIS = ['estrela.json', 'sao-joao.json', 'preco-popular.json', 'pague-menos.json']
 
-const registros = []
+const porArquivo = {}
 const porFarmacia = {}
 
 for (const arquivo of PUBLICAVEIS) {
+  const slug = arquivo.replace(/\.json$/, '')
   let lido
   try {
     lido = JSON.parse(await readFile(join(PASTA, arquivo), 'utf8'))
@@ -42,6 +52,7 @@ for (const arquivo of PUBLICAVEIS) {
     continue
   }
   const dataColeta = String(lido.coletadoEm ?? '').slice(0, 10)
+  const registros = []
   let validos = 0
   for (const item of lido.itens ?? []) {
     const preco = Number(item.preco)
@@ -62,16 +73,24 @@ for (const arquivo of PUBLICAVEIS) {
     })
     validos++
   }
+  registros.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  porArquivo[slug] = registros
   porFarmacia[lido.farmacia] = validos
   console.log(`  ${lido.farmacia}: ${validos} precos`)
 }
 
-registros.sort((a, b) => a.farmacia.localeCompare(b.farmacia, 'pt-BR') || a.nome.localeCompare(b.nome, 'pt-BR'))
-
 const destino = join(RAIZ, 'src/data')
 await mkdir(destino, { recursive: true })
-await writeFile(join(destino, 'farmacia-precos.json'), JSON.stringify(registros, null, 2) + '\n')
+let total = 0
+let comEan = 0
+for (const [slug, registros] of Object.entries(porArquivo)) {
+  const caminho = join(destino, `farmacia-precos-${slug}.json`)
+  await writeFile(caminho, JSON.stringify(registros) + '\n')
+  const bytes = (await stat(caminho)).size
+  console.log(`  farmacia-precos-${slug}.json: ${registros.length} precos, ${(bytes / 1024 / 1024).toFixed(2)} MB`)
+  total += registros.length
+  comEan += registros.filter((r) => r.ean).length
+}
 
-const comEan = registros.filter((r) => r.ean).length
-console.log(`farmacia-precos.json: ${registros.length} precos (${comEan} com EAN)`)
+console.log(`total: ${total} precos (${comEan} com EAN)`)
 console.log('por farmacia:', porFarmacia)
