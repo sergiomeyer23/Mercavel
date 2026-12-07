@@ -92,6 +92,40 @@ describe('resumoPrecos', () => {
   })
 })
 
+import estrelaJson from './data/farmacia-precos-estrela.json'
+import saoJoaoJson from './data/farmacia-precos-sao-joao.json'
+import precoPopularJson from './data/farmacia-precos-preco-popular.json'
+import pagueMenosJson from './data/farmacia-precos-pague-menos.json'
+
+describe('base dividida por farmácia (4 arquivos, não um único)', () => {
+  // A base é dividida porque o arquivo único de 15,5 MB não sobe pela API
+  // do GitHub (HTTP 413). Se a divisão perder ou duplicar item, a busca
+  // muda — por isso os totais exatos ficam travados aqui.
+  const base = validarPrecosFarmacia([...estrelaJson, ...saoJoaoJson, ...precoPopularJson, ...pagueMenosJson])
+
+  it('totaliza 74.070 preços, com as contagens por farmácia', () => {
+    expect(base).toHaveLength(74070)
+    expect(resumoPrecos(base).porFarmacia).toEqual([
+      { farmacia: 'Pague Menos', total: 26649 },
+      { farmacia: 'São João', total: 21730 },
+      { farmacia: 'Preço Popular', total: 16196 },
+      { farmacia: 'Estrela', total: 9495 },
+    ])
+  })
+
+  it('cada item está no arquivo da sua farmácia', () => {
+    expect(estrelaJson.every((p) => p.farmacia === 'Estrela')).toBe(true)
+    expect(saoJoaoJson.every((p) => p.farmacia === 'São João')).toBe(true)
+    expect(precoPopularJson.every((p) => p.farmacia === 'Preço Popular')).toBe(true)
+    expect(pagueMenosJson.every((p) => p.farmacia === 'Pague Menos')).toBe(true)
+  })
+
+  it('a busca sobre a base junta dá os mesmos totais de antes da divisão', () => {
+    expect(buscarPrecos(base, { termo: 'dipirona' }).total).toBe(158)
+    expect(buscarPrecos(base, { farmacia: 'Estrela' }).total).toBe(9495)
+  })
+})
+
 describe('ultimaAtualizacao', () => {
   it('é a data da coleta mais recente', () => {
     expect(ultimaAtualizacao([linha({ dataColeta: '2026-12-01' }), linha({ dataColeta: '2026-12-07' })])).toBe('2026-12-07')
