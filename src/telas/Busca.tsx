@@ -3,6 +3,7 @@
 import { Link, useSearchParams } from '../navegacao'
 import { categories, products } from '../data'
 import Chip from '../components/Chip'
+import EscanearCodigo from '../components/EscanearCodigo'
 import GradeProdutos from '../components/GradeProdutos'
 import { precosDoProduto, semAcento } from '../utils'
 
@@ -53,6 +54,8 @@ export default function Busca() {
         {q ? `Resultados pra "${q}"` : 'Todos os produtos'}
       </h1>
       <p className="text-sm text-gray-500">{achados.length} produtos encontrados</p>
+
+      <EscanearCodigo />
 
       <div className="flex items-center gap-2 text-sm text-gray-500">
         <label htmlFor="ordem">ordenar por</label>
