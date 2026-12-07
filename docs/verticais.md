@@ -139,3 +139,36 @@ rede (os preços vêm dos sites, sem endereço de loja), então o link procura a
 (`lojaDaFarmacia`, em `src/farmacia.ts`) e o mapa mostra a loja mais próxima de quem clica. Não há
 endereço nem coordenada guardados; quando algum coletor passar a trazer o endereço da loja, ele entra
 no lugar do texto da rede.
+
+## Logos das marcas (postos e farmácias)
+
+As logos de `public/logos/postos/` e `public/logos/farmacias/` aparecem ao lado do nome do posto (pela
+bandeira da ANP) e da farmácia (pela rede). O mapeamento está em `src/marcas.ts`; marca sem logo
+simplesmente não mostra imagem, o nome sempre aparece em texto. O teste `src/marcas.test.ts` falha se uma
+bandeira nova da ANP ou uma rede nova de farmácia aparecer na base sem logo (ou sem estar na lista de exceções).
+
+Todas vêm dos sites oficiais das próprias marcas (baixadas em 07/12/2026, conferindo o tipo do arquivo), convertidas
+para PNG com 112 px de altura. As marcas e logos são dos respectivos donos; quem quiser que a sua saia, é só abrir
+uma issue.
+
+| Marca | Origem |
+| --- | --- |
+| Ipiranga | imagem de compartilhamento do site ipiranga.com.br (retângulo amarelo com a logo) |
+| Raízen | `logo-contrast.svg` do site raizen.com.br |
+| Vibra | `logo.png` do site vibraenergia.com.br |
+| Ultragaz | `logo-ultragaz.png` do site ultragaz.com.br (a origem é pequena, fica um pouco macia) |
+| Supergasbras | `supergasbras-logo.svg` do CDN do site supergasbras.com.br |
+| Liquigás | `logo-color.svg` do site liquigas.com.br |
+| Copa Energia | `Logo-Copa-Escuro@3x.webp` do site copaenergia.com.br |
+| Farmácias Estrela | `logo-farmacia-estrela.svg` do site farmaciaestrela.com.br |
+| Pague Menos | logo SVG do cabeçalho de paguemenos.com.br |
+| Farmácias São João | logo PNG do cabeçalho de saojoaofarmacias.com.br |
+| Farmácia Preço Popular | logo SVG branca do cabeçalho de precopopular.com.br |
+
+Raízen, Vibra e Preço Popular só têm logo branca nos sites; elas ficam sobre um retângulo arredondado na cor do
+fundo onde aparecem no próprio site (Raízen `#6CBE4B`, Vibra `#004415`, Preço Popular `#00963C`), sem alterar a
+logo.
+
+Ficaram sem logo: **Branca** (posto sem bandeira, não há marca), **Estrada** e **Nexta** (não achei site oficial
+com logo) e **Nacional Gás Butano** (o site nacionalgas.com.br tem certificado de segurança inválido; não
+baixei nada de lá). Quando alguma dessas ganhar logo, é só pôr o arquivo na pasta e uma linha em `src/marcas.ts`.

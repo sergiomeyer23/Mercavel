@@ -9,6 +9,8 @@ import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
 import { IconeBombaVel } from '../components/LogosVerticais'
 import LinksDoPosto from '../components/LinksDoPosto'
+import LogoMarca from '../components/LogoMarca'
+import { marcaDoPosto } from '../marcas'
 
 // tanque de referência para a conta de economia (carro de passeio comum)
 const LITROS_DO_TANQUE = 40
@@ -132,10 +134,13 @@ export default function BombaVel() {
                     {brl(m.preco)}
                     <span className="ml-1 text-sm font-normal text-gray-500">/ {unidadeDoCombustivel(m.combustivel)}</span>
                   </p>
-                  <p className="mt-1 text-sm text-gray-600">
-                    {m.posto}
-                    {m.bandeira ? ` · ${m.bandeira}` : ''}
-                  </p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <LogoMarca marca={marcaDoPosto(m.bandeira)} />
+                    <p className="min-w-0 text-sm text-gray-600">
+                      {m.posto}
+                      {m.bandeira ? ` · ${m.bandeira}` : ''}
+                    </p>
+                  </div>
                   <p className="mt-0.5 text-xs text-gray-400">coletado em {formatarData(m.dataColeta)}</p>
                   <ComparacaoComAMedia m={m} />
                   <LinksDoPosto posto={{ nome: m.posto, endereco: m.endereco, bairro: m.bairro }} />
@@ -153,11 +158,16 @@ export default function BombaVel() {
             <div className="grid gap-3 sm:grid-cols-2">
               {postosAgrupados.map((g) => (
                 <div key={`${g.nome}@@${g.endereco}`} className="rounded-2xl border border-gray-200 bg-white p-5">
-                  <p className="text-sm font-bold text-gray-900">{g.nome}</p>
-                  <p className="text-xs text-gray-500">
-                    {g.bandeira ? `${g.bandeira} · ` : ''}
-                    {g.endereco}
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-gray-900">{g.nome}</p>
+                      <p className="text-xs text-gray-500">
+                        {g.bandeira ? `${g.bandeira} · ` : ''}
+                        {g.endereco}
+                      </p>
+                    </div>
+                    <LogoMarca marca={marcaDoPosto(g.bandeira)} />
+                  </div>
                   <ul className="mt-3 space-y-1.5">
                     {g.precos
                       .slice()

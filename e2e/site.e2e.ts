@@ -175,10 +175,15 @@ test('a busca única do portal acha combustível e remédio, cada um na sua vert
   await expect(combustiveis.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
   await expect(combustiveis).toContainText('GASOLINA COMUM')
 
+  // a bandeira do posto vira logo quando existe (posto de bandeira branca fica sem imagem)
+  await page.goto('/busca?q=raizen')
+  await expect(page.locator('section[aria-labelledby="busca-bombavel"] img[src="/logos/postos/raizen.png"]').first()).toBeVisible()
+
   await page.goto('/busca?q=dipirona')
   const remedios = page.locator('section[aria-labelledby="busca-medivel"]')
   await expect(remedios).toContainText(/preços encontrados/)
   await expect(remedios.locator('p', { hasText: /dipirona/i }).first()).toBeVisible()
+  await expect(remedios.locator('img[src^="/logos/farmacias/"]').first()).toBeVisible()
   // cada remédio leva à rede da farmácia no Google Maps e no Waze
   await expect(remedios.getByRole('link', { name: /Google Maps/ }).first()).toHaveAttribute(
     'href',

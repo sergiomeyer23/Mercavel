@@ -16,6 +16,8 @@ import { brl } from '../utils'
 import { MEDIVEL } from '../verticais'
 import { IconeMedivel } from '../components/LogosVerticais'
 import LinksDoPosto from '../components/LinksDoPosto'
+import LogoMarca from '../components/LogoMarca'
+import { marcaDaFarmacia } from '../marcas'
 import { Carregando } from '../components/ComDados'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
@@ -249,10 +251,15 @@ export default function Medivel() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {precos.map((p) => (
                   <div key={`${p.ean || p.nome}-${p.farmacia}-${p.dataColeta}`} className="rounded-2xl border border-gray-200 bg-white p-4">
-                    <p className="text-sm font-bold text-gray-900">{p.nome}</p>
-                    <p className="text-xs text-gray-500">
-                      {[p.marca, p.farmacia].filter(Boolean).join(' · ')}
-                    </p>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-gray-900">{p.nome}</p>
+                        <p className="text-xs text-gray-500">
+                          {[p.marca, p.farmacia].filter(Boolean).join(' · ')}
+                        </p>
+                      </div>
+                      <LogoMarca marca={marcaDaFarmacia(p.farmacia)} />
+                    </div>
                     <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
                     <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
                     <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />

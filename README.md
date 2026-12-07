@@ -14,7 +14,7 @@ das APIs públicas de catálogo dos sites, rodam uma vez por dia, com pausa entr
 `User-Agent` que identifica o projeto. podem estar errados ou desatualizados e não são recomendação
 de compra. o Atacadão é atacarejo, então a comparação com supermercado não é 100% equivalente.
 
-as marcas e logos são dos respectivos mercados. se algum mercado quiser que seus dados ou sua logo
+as marcas e logos são dos respectivos mercados, postos e farmácias. se algum mercado quiser que seus dados ou sua logo
 saiam, é só abrir uma issue que eu retiro.
 
 ## Como rodar

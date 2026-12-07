@@ -7,6 +7,8 @@ import Chip from '../components/Chip'
 import EscanearCodigo from '../components/EscanearCodigo'
 import GradeProdutos from '../components/GradeProdutos'
 import LinksDoPosto from '../components/LinksDoPosto'
+import LogoMarca from '../components/LogoMarca'
+import { marcaDaFarmacia, marcaDoPosto } from '../marcas'
 import { buscarCombustiveis, maisBaratoDeCadaCombustivel, vistaDaBusca } from '../busca-unificada'
 import type { Vista } from '../busca-unificada'
 import { lojaDaFarmacia } from '../farmacia'
@@ -236,10 +238,13 @@ export default function Busca() {
                         {brl(p.preco)}
                         <span className="ml-1 text-sm font-normal text-gray-500">/ {unidadeDoCombustivel(p.combustivel)}</span>
                       </p>
-                      <p className="mt-1 text-sm text-gray-600">
-                        {p.nome}
-                        {p.bairro ? ` · ${p.bairro}` : ''}
-                      </p>
+                      <div className="mt-1 flex items-center gap-2">
+                        <LogoMarca marca={marcaDoPosto(p.bandeira)} />
+                        <p className="min-w-0 text-sm text-gray-600">
+                          {p.nome}
+                          {p.bairro ? ` · ${p.bairro}` : ''}
+                        </p>
+                      </div>
                       <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
                       <LinksDoPosto posto={p} />
                     </div>
@@ -289,8 +294,13 @@ export default function Busca() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {remedios.itens.map((p) => (
                   <div key={`${p.ean || p.nome}-${p.farmacia}-${p.dataColeta}`} className="rounded-2xl border border-farma-200 bg-white p-4">
-                    <p className="text-sm font-bold text-gray-900">{p.nome}</p>
-                    <p className="text-xs text-gray-500">{[p.marca, p.farmacia].filter(Boolean).join(' · ')}</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-gray-900">{p.nome}</p>
+                        <p className="text-xs text-gray-500">{[p.marca, p.farmacia].filter(Boolean).join(' · ')}</p>
+                      </div>
+                      <LogoMarca marca={marcaDaFarmacia(p.farmacia)} />
+                    </div>
                     <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
                     <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
                     <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />
