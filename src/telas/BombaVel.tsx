@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { carregarPostos, postos } from '../data'
+import { Link } from '../navegacao'
 import { menorPrecoPorCombustivel, precosAtuais, ultimaAtualizacao, unidadeDoCombustivel } from '../postos'
 import type { Posto } from '../postos'
 import { brl } from '../utils'
 import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
 import { IconeBombaVel } from '../components/LogosVerticais'
+import CompartilharAchado from '../components/CompartilharAchado'
+import { linkAchadoCombustivel } from '../compartilhar'
 import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDoPosto } from '../marcas'
@@ -144,9 +147,31 @@ export default function BombaVel() {
                   <p className="mt-0.5 text-xs text-gray-400">coletado em {formatarData(m.dataColeta)}</p>
                   <ComparacaoComAMedia m={m} />
                   <LinksDoPosto posto={{ nome: m.posto, endereco: m.endereco, bairro: m.bairro }} />
+                  <div className="mt-2">
+                    <CompartilharAchado
+                      cor="bomba"
+                      nome={m.combustivel}
+                      href={linkAchadoCombustivel({
+                        combustivel: m.combustivel,
+                        unidade: unidadeDoCombustivel(m.combustivel),
+                        preco: m.preco,
+                        posto: m.posto,
+                        dataColeta: m.dataColeta,
+                        abaixoDaMedia: m.abaixoDaMedia,
+                      })}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
+            <p className="mt-2 text-sm text-gray-600">
+              Ranking completo por posto:{' '}
+              <Link to="/gasolina-mais-barata-cascavel" className="font-semibold text-bomba-700 underline">gasolina</Link>
+              {' · '}
+              <Link to="/etanol-cascavel" className="font-semibold text-bomba-700 underline">etanol</Link>
+              {' · '}
+              <Link to="/gas-de-cozinha-cascavel" className="font-semibold text-bomba-700 underline">gás de cozinha</Link>
+            </p>
             <p className="mt-2 text-xs text-gray-500">
               o GLP é vendido por botijão de 13 kg, não por litro — o preço acima é o do botijão. a média é a dos
               preços mais recentes de cada posto; os links abrem a busca do posto no mapa pelo endereço da ANP.

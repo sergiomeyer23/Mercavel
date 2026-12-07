@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { dividirCesta } from './cestaOtimizada'
 import type { Oferta } from './cestaOtimizada'
-import { linkWhatsAppCesta, textoCompartilharCesta } from './compartilhar'
+import { linkAchadoCombustivel, linkAchadoFarmacia, linkAchadoProduto, linkWhatsAppCesta, textoCompartilharCesta } from './compartilhar'
 import { brl } from './utils'
 
 // exemplo inventado só pro teste (não são preços da base)
@@ -103,5 +103,45 @@ describe('textoCompartilharCesta', () => {
       textoCompartilharCesta(dividida, nomeDoProduto, nomeDoMercado),
     )
     expect(link).toContain('2%C3%97%20Arroz')
+  })
+})
+
+describe('compartilhar um achado', () => {
+  const texto = (link: string) => decodeURIComponent(link.replace('https://wa.me/?text=', ''))
+
+  it('produto: menor preço, diferença para o mais caro e link da página', () => {
+    const t = texto(
+      linkAchadoProduto({
+        id: 'arroz-1',
+        nome: 'Arroz Prato Fino 5kg',
+        menor: { mercado: 'Muffato', preco: 30.9, dataColeta: '2026-12-06T10:00:00Z' },
+        maior: { mercado: 'Festval', preco: 38.99 },
+      }),
+    )
+    expect(t).toContain('Arroz Prato Fino 5kg: R$')
+    expect(t).toContain('no Muffato')
+    expect(t).toContain('a menos que no Festval')
+    expect(t).toContain('coleta de 06/12')
+    expect(t).toContain('https://mercavel.vercel.app/produto/arroz-1')
+  })
+
+  it('produto com um preço só não inventa comparação', () => {
+    const t = texto(linkAchadoProduto({ id: 'x', nome: 'X', menor: { mercado: 'Irani', preco: 5, dataColeta: '2026-12-06' } }))
+    expect(t).not.toContain('a menos')
+  })
+
+  it('combustível: preço por unidade, abaixo da média só quando existe', () => {
+    const base = { combustivel: 'GASOLINA COMUM', unidade: 'litro', preco: 6.17, posto: 'Posto A', dataColeta: '2026-12-01' }
+    expect(texto(linkAchadoCombustivel({ ...base, abaixoDaMedia: 0.28 }))).toContain('abaixo da média dos postos de Cascavel')
+    const sem = texto(linkAchadoCombustivel({ ...base, abaixoDaMedia: 0 }))
+    expect(sem).not.toContain('abaixo da média')
+    expect(sem).toContain('por litro')
+    expect(sem).toContain('https://mercavel.vercel.app/bomba')
+  })
+
+  it('farmácia: preço, rede e busca do remédio no link', () => {
+    const t = texto(linkAchadoFarmacia({ nome: '20Bi 10Cps', farmacia: 'Pague Menos', preco: 106.99, dataColeta: '2026-12-07' }))
+    expect(t).toContain('na Pague Menos')
+    expect(t).toContain('/medivel?q=20Bi%2010Cps')
   })
 })

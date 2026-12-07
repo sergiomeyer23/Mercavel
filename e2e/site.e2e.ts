@@ -252,3 +252,34 @@ test('Categorias, Mercados e Dashboard mostram as três verticais e as abas filt
   await page.getByRole('button', { name: 'Remédios' }).click()
   await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
 })
+
+test('páginas de combustível: preço real por posto, mapa e compartilhar', async ({ page }) => {
+  for (const [rota, titulo] of [
+    ['/gasolina-mais-barata-cascavel', 'Gasolina mais barata em Cascavel (PR)'],
+    ['/etanol-cascavel', 'Preço do etanol em Cascavel (PR)'],
+    ['/gas-de-cozinha-cascavel', 'Preço do gás de cozinha em Cascavel (PR)'],
+  ] as const) {
+    await page.goto(rota)
+    await expect(page.getByRole('heading', { name: titulo, level: 1 })).toBeVisible()
+    await expect(page.getByRole('row').nth(1)).toContainText('R$')
+    await expect(page.getByRole('link', { name: /Abrir no Google Maps/ })).toHaveAttribute('href', /google\.com\/maps/)
+    await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=/)
+  }
+  // a página aparece com preço no título da aba (é o que o Google mostra)
+  await page.goto('/gasolina-mais-barata-cascavel')
+  await expect(page).toHaveTitle(/a partir de R\$/)
+  // o BombaVel leva ao ranking
+  await page.goto('/bomba')
+  await page.getByRole('link', { name: 'etanol', exact: true }).click()
+  await expect(page).toHaveURL(/\/etanol-cascavel$/)
+  // endereço de combustível que não existe continua dando 404
+  await page.goto('/diesel-cascavel-que-nao-existe')
+  await expect(page.getByText('essa página não existe')).toBeVisible()
+})
+
+test('o achado de um produto, de um combustível e de um remédio tem botão de WhatsApp', async ({ page }) => {
+  await page.goto('/bomba')
+  await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me/)
+  await page.goto('/medivel')
+  await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me/)
+})

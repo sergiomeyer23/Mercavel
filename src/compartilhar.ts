@@ -41,3 +41,52 @@ export function linkWhatsAppCesta(
   if (!texto) return ''
   return `https://wa.me/?text=${encodeURIComponent(texto)}`
 }
+
+// ---------------------------------------------------------------------------
+// Compartilhar um achado (um produto, um combustível, um remédio): texto curto, com os números que o
+// card mostra e o link da página, pronto para o WhatsApp. Só mostra o que existe: sem comparação, sem frase de economia.
+
+const enlace = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`
+
+// 2026-12-06 -> 06/12
+function diaMes(iso: string): string {
+  const [, mes, dia] = iso.slice(0, 10).split('-')
+  return mes && dia ? `${dia}/${mes}` : iso
+}
+
+export function linkAchadoProduto(a: {
+  id: string
+  nome: string
+  menor: { mercado: string; preco: number; dataColeta: string }
+  /** o mercado mais caro, quando há mais de um preço */
+  maior?: { mercado: string; preco: number }
+}): string {
+  const dif = a.maior ? a.maior.preco - a.menor.preco : 0
+  const comparacao = dif > 0 && a.maior ? `, ${brl(dif)} a menos que no ${a.maior.mercado}` : ''
+  const texto =
+    `${a.nome}: ${brl(a.menor.preco)} no ${a.menor.mercado}${comparacao} (coleta de ${diaMes(a.menor.dataColeta)}). ` +
+    `Compare nos mercados de Cascavel: ${URL_MERCAVEL}/produto/${a.id}`
+  return enlace(texto)
+}
+
+export function linkAchadoCombustivel(a: {
+  combustivel: string
+  unidade: string
+  preco: number
+  posto: string
+  dataColeta: string
+  abaixoDaMedia: number
+}): string {
+  const media = a.abaixoDaMedia > 0 ? `, ${brl(a.abaixoDaMedia)} abaixo da média dos postos de Cascavel` : ''
+  const texto =
+    `${a.combustivel}: a partir de ${brl(a.preco)} por ${a.unidade} no ${a.posto}${media} ` +
+    `(pesquisa da ANP de ${diaMes(a.dataColeta)}). Veja os postos: ${URL_MERCAVEL}/bomba`
+  return enlace(texto)
+}
+
+export function linkAchadoFarmacia(a: { nome: string; farmacia: string; preco: number; dataColeta: string }): string {
+  const texto =
+    `${a.nome}: ${brl(a.preco)} na ${a.farmacia} (coleta de ${diaMes(a.dataColeta)}). ` +
+    `Compare nas farmácias de Cascavel: ${URL_MERCAVEL}/medivel?q=${encodeURIComponent(a.nome)}`
+  return enlace(texto)
+}

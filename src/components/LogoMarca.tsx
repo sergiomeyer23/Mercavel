@@ -1,3 +1,5 @@
+'use client'
+
 import type { Marca } from '../marcas'
 
 // a logo é decorativa: o nome da marca já aparece em texto ao lado (bandeira do posto, rede da farmácia).

@@ -6,6 +6,8 @@ import { acharProduto, categories, products, temPrecoDeLoja } from '../data'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
+import CompartilharAchado from '../components/CompartilharAchado'
+import { linkAchadoProduto } from '../compartilhar'
 import FotoProduto from '../components/FotoProduto'
 import TabelaNutricional from '../components/TabelaNutricional'
 import VisualizadorFoto from '../components/VisualizadorFoto'
@@ -175,6 +177,29 @@ export default function Produto() {
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-gray-900">Preço em cada supermercado</h2>
+          {precos.length > 0 && (
+            <CompartilharAchado
+              cor="marca"
+              nome={produto.name}
+              href={linkAchadoProduto({
+                id: produto.id,
+                nome: produto.name,
+                menor: {
+                  mercado: acharMarket(precos[0].marketId)?.shortName ?? precos[0].marketId,
+                  preco: precos[0].price,
+                  dataColeta: precos[0].collectedAt,
+                },
+                maior:
+                  precos.length > 1
+                    ? {
+                        mercado:
+                          acharMarket(precos[precos.length - 1].marketId)?.shortName ?? precos[precos.length - 1].marketId,
+                        preco: precos[precos.length - 1].price,
+                      }
+                    : undefined,
+              })}
+            />
+          )}
           {temPrecoDeLoja && (
             <div className="flex gap-1.5">
               {(['todos', 'ONLINE', 'PHYSICAL'] as const).map((t) => (
