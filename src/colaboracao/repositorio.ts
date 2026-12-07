@@ -1,50 +1,65 @@
 import { enviosConfirmados } from './confirmacao'
 import { avaliarEnvio, pontosDoEnvio } from './regras'
+import type { ContextoDeAvaliacao } from './regras'
 import type { Envio, NovoEnvio } from './tipos'
 import { precosDoProduto } from '../utils'
 
 /**
- * Onde os envios ficam guardados. Hoje é o navegador de quem enviou (modo demonstração): não existe
- * servidor, então a "confirmação por outra pessoa" só acontece pela revisão manual. A interface abaixo é
- * o que um servidor de verdade (ver supabase/schema.sql) precisaria implementar.
+ * Onde os envios ficam guardados. O servidor (Supabase, ver repositorio-servidor.ts) é o
+ * repositório de verdade; o navegador (repositorioLocal) só existe como demonstração local e
+ * como fallback de desenvolvimento quando as variáveis do Supabase não estão configuradas.
  */
 export interface Repositorio {
-  usuarioId(): string
-  listar(): Envio[]
-  salvar(envios: Envio[]): void
+  usuarioId(): Promise<string>
+  listar(): Promise<Envio[]>
+  /** Avalia e grava um envio novo. O que a triagem rejeita nunca é gravado. */
+  salvar(novo: NovoEnvio, ctx: ContextoDeAvaliacao): Promise<Envio>
 }
 
 const CHAVE_ENVIOS = 'mercavel-envios'
 const CHAVE_USUARIO = 'mercavel-usuario'
 
+function lerUsuarioLocal(): string {
+  try {
+    let id = localStorage.getItem(CHAVE_USUARIO)
+    if (!id) {
+      id = crypto.randomUUID()
+      localStorage.setItem(CHAVE_USUARIO, id)
+    }
+    return id
+  } catch {
+    return 'anonimo'
+  }
+}
+
+function lerEnviosLocais(): Envio[] {
+  try {
+    const dados: unknown = JSON.parse(localStorage.getItem(CHAVE_ENVIOS) ?? '[]')
+    // o localStorage pode ter sido mexido à mão: só passa o que tem a forma de um envio
+    return Array.isArray(dados) ? dados.filter(pareceEnvio) : []
+  } catch {
+    return []
+  }
+}
+
+function gravarEnviosLocais(envios: Envio[]) {
+  try {
+    localStorage.setItem(CHAVE_ENVIOS, JSON.stringify(envios))
+  } catch {
+    // armazenamento cheio ou bloqueado: o envio some quando a página fechar
+  }
+}
+
 export const repositorioLocal: Repositorio = {
-  usuarioId() {
-    try {
-      let id = localStorage.getItem(CHAVE_USUARIO)
-      if (!id) {
-        id = crypto.randomUUID()
-        localStorage.setItem(CHAVE_USUARIO, id)
-      }
-      return id
-    } catch {
-      return 'anonimo'
-    }
-  },
-  listar() {
-    try {
-      const dados: unknown = JSON.parse(localStorage.getItem(CHAVE_ENVIOS) ?? '[]')
-      // o localStorage pode ter sido mexido à mão: só passa o que tem a forma de um envio
-      return Array.isArray(dados) ? dados.filter(pareceEnvio) : []
-    } catch {
-      return []
-    }
-  },
-  salvar(envios) {
-    try {
-      localStorage.setItem(CHAVE_ENVIOS, JSON.stringify(envios))
-    } catch {
-      // armazenamento cheio ou bloqueado: o envio some quando a página fechar
-    }
+  usuarioId: async () => lerUsuarioLocal(),
+  listar: async () => lerEnviosLocais(),
+  salvar: async (novo, ctx) => {
+    const agora = new Date()
+    const avaliacao = avaliarEnvio(novo, ctx)
+    const envio: Envio = { ...novo, id: crypto.randomUUID(), status: avaliacao.status, motivos: avaliacao.motivos, pontos: 0 }
+    const todos = [...lerEnviosLocais(), envio]
+    gravarEnviosLocais(aplicarConfirmacoes(todos, agora))
+    return lerEnviosLocais().find((e) => e.id === envio.id) ?? envio
   },
 }
 
@@ -72,26 +87,9 @@ export function pareceEnvio(valor: unknown): valor is Envio {
   )
 }
 
-const mediana = (valores: number[]) => {
-  if (valores.length === 0) return null
-  const ordenado = [...valores].sort((a, b) => a - b)
-  const meio = Math.floor(ordenado.length / 2)
-  return ordenado.length % 2 ? ordenado[meio] : (ordenado[meio - 1] + ordenado[meio]) / 2
-}
-
-const mesmoDia = (a: string, b: Date) => new Date(a).toDateString() === b.toDateString()
-
-/** Avalia o envio, guarda e devolve o que ficou gravado. */
-export function enviarPreco(novo: NovoEnvio, repo: Repositorio = repositorioLocal, agora: Date = new Date()): Envio {
-  const existentes = repo.listar()
-  const avaliacao = avaliarEnvio(novo, {
-    precoDeReferencia: mediana(precosDoProduto(novo.produtoId).map((p) => p.price)),
-    enviosDoUsuarioHoje: existentes.filter((e) => e.usuarioId === novo.usuarioId && mesmoDia(e.criadoEm, agora)).length,
-  })
-  const envio: Envio = { ...novo, id: crypto.randomUUID(), status: avaliacao.status, motivos: avaliacao.motivos, pontos: 0 }
-  const todos = [...existentes, envio]
-  repo.salvar(aplicarConfirmacoes(todos, agora))
-  return todos.find((e) => e.id === envio.id) ?? envio
+/** Avalia e grava o envio no repositório escolhido (servidor ou navegador). */
+export async function enviarPreco(novo: NovoEnvio, repo: Repositorio, ctx: ContextoDeAvaliacao): Promise<Envio> {
+  return repo.salvar(novo, ctx)
 }
 
 /** Marca como confirmados os envios que duas pessoas diferentes sustentaram e credita os pontos. */
@@ -109,13 +107,18 @@ export function confirmar(envio: Envio, todos: Envio[], agora: Date = new Date()
   return { ...envio, status: 'confirmado', motivos: [], pontos: pontosDoEnvio(envio, { produtoDesatualizado, primeiroDoMercado }) }
 }
 
-/** Decisão de quem revisa à mão (modo revisor). */
-export function decidirRevisao(envios: Envio[], id: string, aprovar: boolean, agora: Date = new Date()): Envio[] {
-  return envios.map((e) => {
-    if (e.id !== id) return e
-    return aprovar ? confirmar(e, envios, agora) : { ...e, status: 'rejeitado', motivos: [...e.motivos, 'reprovado na revisão'] }
-  })
-}
-
 export const totalDePontos = (envios: Envio[], usuarioId: string) =>
   envios.filter((e) => e.usuarioId === usuarioId && e.status === 'confirmado').reduce((s, e) => s + e.pontos, 0)
+
+// a mediana do produto na base, para a triagem e para a tela de envio
+export const mediana = (valores: number[]) => {
+  if (valores.length === 0) return null
+  const ordenado = [...valores].sort((a, b) => a - b)
+  const meio = Math.floor(ordenado.length / 2)
+  return ordenado.length % 2 ? ordenado[meio] : (ordenado[meio - 1] + ordenado[meio]) / 2
+}
+
+// preço mediano de referência de um produto, a partir dos preços que a base já tem
+export function precoDeReferencia(produtoId: string): number | null {
+  return mediana(precosDoProduto(produtoId).map((p) => p.price))
+}
