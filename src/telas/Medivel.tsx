@@ -15,8 +15,10 @@ import type { Envio } from '../colaboracao/tipos'
 import { brl } from '../utils'
 import { MEDIVEL } from '../verticais'
 import { IconeMedivel } from '../components/LogosVerticais'
+import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
-import { linkAchadoFarmacia } from '../compartilhar'
+import { linkAvisarErroDoItem } from '../contato'
+import { URL_MERCAVEL, linkAchadoFarmacia } from '../compartilhar'
 import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDaFarmacia } from '../marcas'
@@ -287,11 +289,19 @@ export default function Medivel() {
                     <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
                     <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
                     <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />
-                    <div className="mt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <CompartilharAchado
                         cor="farma"
                         nome={p.nome}
                         href={linkAchadoFarmacia({ nome: p.nome, farmacia: p.farmacia, preco: p.preco, dataColeta: p.dataColeta })}
+                      />
+                      <AvisarErroDoItem
+                        item={`${p.nome} na ${p.farmacia}`}
+                        href={linkAvisarErroDoItem({
+                          item: `${p.nome} na ${p.farmacia}`,
+                          url: `${URL_MERCAVEL}/medivel?q=${encodeURIComponent(p.nome)}`,
+                          precoMostrado: `${brl(p.preco)} (coleta ${formatarData(p.dataColeta)})`,
+                        })}
                       />
                     </div>
                   </div>

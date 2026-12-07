@@ -6,8 +6,10 @@ import { acharProduto, categories, products, temPrecoDeLoja } from '../data'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
+import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
-import { linkAchadoProduto } from '../compartilhar'
+import { linkAvisarErroDoItem } from '../contato'
+import { URL_MERCAVEL, linkAchadoProduto } from '../compartilhar'
 import FotoProduto from '../components/FotoProduto'
 import TabelaNutricional from '../components/TabelaNutricional'
 import VisualizadorFoto from '../components/VisualizadorFoto'
@@ -177,6 +179,18 @@ export default function Produto() {
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-gray-900">Preço em cada supermercado</h2>
+          {precos.length > 0 && (
+            <AvisarErroDoItem
+              item={produto.name}
+              href={linkAvisarErroDoItem({
+                item: produto.name,
+                url: `${URL_MERCAVEL}/produto/${produto.id}`,
+                precoMostrado: precos
+                  .map((p) => `${acharMarket(p.marketId)?.shortName ?? p.marketId} ${brl(p.price)}`)
+                  .join(', '),
+              })}
+            />
+          )}
           {precos.length > 0 && (
             <CompartilharAchado
               cor="marca"

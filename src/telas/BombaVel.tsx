@@ -9,8 +9,10 @@ import { brl } from '../utils'
 import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
 import { IconeBombaVel } from '../components/LogosVerticais'
+import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
-import { linkAchadoCombustivel } from '../compartilhar'
+import { linkAvisarErroDoItem } from '../contato'
+import { URL_MERCAVEL, linkAchadoCombustivel } from '../compartilhar'
 import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDoPosto } from '../marcas'
@@ -147,7 +149,7 @@ export default function BombaVel() {
                   <p className="mt-0.5 text-xs text-gray-400">coletado em {formatarData(m.dataColeta)}</p>
                   <ComparacaoComAMedia m={m} />
                   <LinksDoPosto posto={{ nome: m.posto, endereco: m.endereco, bairro: m.bairro }} />
-                  <div className="mt-2">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <CompartilharAchado
                       cor="bomba"
                       nome={m.combustivel}
@@ -158,6 +160,14 @@ export default function BombaVel() {
                         posto: m.posto,
                         dataColeta: m.dataColeta,
                         abaixoDaMedia: m.abaixoDaMedia,
+                      })}
+                    />
+                    <AvisarErroDoItem
+                      item={`${m.combustivel} em ${m.posto}`}
+                      href={linkAvisarErroDoItem({
+                        item: `${m.combustivel} em ${m.posto}`,
+                        url: `${URL_MERCAVEL}/bomba`,
+                        precoMostrado: `${brl(m.preco)} por ${unidadeDoCombustivel(m.combustivel)} (coleta ${formatarData(m.dataColeta)})`,
                       })}
                     />
                   </div>

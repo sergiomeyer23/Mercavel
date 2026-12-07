@@ -280,6 +280,8 @@ test('páginas de combustível: preço real por posto, mapa e compartilhar', asy
 test('o achado de um produto, de um combustível e de um remédio tem botão de WhatsApp', async ({ page }) => {
   await page.goto('/bomba')
   await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me/)
+  await expect(page.getByRole('link', { name: /Preço diferente na loja/ }).first()).toHaveAttribute('href', /^mailto:.*erro%20de%20pre%C3%A7o/)
   await page.goto('/medivel')
   await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me/)
+  await expect(page.getByRole('link', { name: /Preço diferente na loja/ }).first()).toHaveAttribute('href', /^mailto:/)
 })
