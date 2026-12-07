@@ -179,6 +179,12 @@ test('a busca única do portal acha combustível e remédio, cada um na sua vert
   const remedios = page.locator('section[aria-labelledby="busca-medivel"]')
   await expect(remedios).toContainText(/preços encontrados/)
   await expect(remedios.locator('p', { hasText: /dipirona/i }).first()).toBeVisible()
+  // cada remédio leva à rede da farmácia no Google Maps e no Waze
+  await expect(remedios.getByRole('link', { name: /Google Maps/ }).first()).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Farm.+Cascavel/,
+  )
+  await expect(remedios.getByRole('link', { name: /Waze/ }).first()).toHaveAttribute('href', /^https:\/\/waze\.com\/ul\?q=Farm.+&navigate=yes$/)
   // a aba "remédios" mostra só a vertical, e o link leva o termo pro Medivel
   await page.getByRole('button', { name: /^remédios/ }).click()
   await expect(page).toHaveURL(/v=medivel/)
@@ -186,6 +192,7 @@ test('a busca única do portal acha combustível e remédio, cada um na sua vert
   await page.getByRole('link', { name: /abrir o Medivel/ }).click()
   await expect(page).toHaveURL(/\/medivel\?q=dipirona/)
   await expect(page.getByRole('searchbox', { name: 'buscar remédio' })).toHaveValue('dipirona')
+  await expect(page.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
 })
 
 test('BombaVel: cada menor preço compara com a média e abre o posto no Google Maps e no Waze', async ({ page }) => {

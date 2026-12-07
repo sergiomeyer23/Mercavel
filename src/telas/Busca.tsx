@@ -9,6 +9,7 @@ import GradeProdutos from '../components/GradeProdutos'
 import LinksDoPosto from '../components/LinksDoPosto'
 import { buscarCombustiveis, maisBaratoDeCadaCombustivel, vistaDaBusca } from '../busca-unificada'
 import type { Vista } from '../busca-unificada'
+import { lojaDaFarmacia } from '../farmacia'
 import type { PrecoFarmacia } from '../farmacia'
 import { unidadeDoCombustivel } from '../postos'
 import { brl, precosDoProduto, semAcento } from '../utils'
@@ -292,6 +293,7 @@ export default function Busca() {
                     <p className="text-xs text-gray-500">{[p.marca, p.farmacia].filter(Boolean).join(' · ')}</p>
                     <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
                     <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
+                    <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />
                   </div>
                 ))}
               </div>

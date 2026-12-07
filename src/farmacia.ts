@@ -12,6 +12,17 @@
 // docs/verticais.md): o remédio e a farmácia viram ids com o prefixo `farma-`,
 // pra não colidir com os ids de produtos e mercados da base de supermercados.
 
+/**
+ * Como achar a farmácia no mapa. A base só traz o nome da rede (os preços vêm dos sites, sem endereço de
+ * loja), então a busca é pela rede em Cascavel: o Google Maps e o Waze mostram as lojas mais próximas de
+ * quem clica. Nada de endereço inventado.
+ */
+export function lojaDaFarmacia(farmacia: string): { nome: string; endereco: string } {
+  const nome = farmacia.trim()
+  const jaDizFarmacia = /farm[aá]cia|drogaria|drogas/i.test(nome)
+  return { nome: jaDizFarmacia ? nome : `Farmácia ${nome}`, endereco: '' }
+}
+
 export interface PrecoFarmacia {
   ean: string
   nome: string

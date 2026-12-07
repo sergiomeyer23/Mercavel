@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { buscarPrecos, farmaciasComPrecos, resumoPrecos, slugParaIdFarmacia, ultimaAtualizacao, validarPrecosFarmacia } from './farmacia'
+import { buscarPrecos, farmaciasComPrecos, lojaDaFarmacia, resumoPrecos, slugParaIdFarmacia, ultimaAtualizacao, validarPrecosFarmacia } from './farmacia'
 import type { PrecoFarmacia } from './farmacia'
+import { linkGoogleMaps, linkWaze } from './postos'
 
 const linha = (parcial: Partial<PrecoFarmacia>): PrecoFarmacia => ({
   ean: '7891234567890',
@@ -129,5 +130,29 @@ describe('base dividida por farmácia (4 arquivos, não um único)', () => {
 describe('ultimaAtualizacao', () => {
   it('é a data da coleta mais recente', () => {
     expect(ultimaAtualizacao([linha({ dataColeta: '2026-12-01' }), linha({ dataColeta: '2026-12-07' })])).toBe('2026-12-07')
+  })
+})
+
+describe('lojaDaFarmacia', () => {
+  it('procura a rede em Cascavel, sem endereço inventado', () => {
+    expect(lojaDaFarmacia('São João')).toEqual({ nome: 'Farmácia São João', endereco: '' })
+    expect(lojaDaFarmacia(' Pague Menos ')).toEqual({ nome: 'Farmácia Pague Menos', endereco: '' })
+  })
+
+  it('não repete "Farmácia" quando o nome já diz', () => {
+    expect(lojaDaFarmacia('Farmácia Estrela').nome).toBe('Farmácia Estrela')
+    expect(lojaDaFarmacia('Drogaria Catarinense').nome).toBe('Drogaria Catarinense')
+  })
+
+  it('gera os links do Google Maps e do Waze só com a rede e a cidade', () => {
+    const q = encodeURIComponent('Farmácia São João, Cascavel - PR')
+    expect(linkGoogleMaps(lojaDaFarmacia('São João'))).toBe(`https://www.google.com/maps/search/?api=1&query=${q}`)
+    expect(linkWaze(lojaDaFarmacia('São João'))).toBe(`https://waze.com/ul?q=${q}&navigate=yes`)
+  })
+
+  it('toda farmácia da base tem uma busca válida', () => {
+    for (const nome of ['Estrela', 'São João', 'Preço Popular', 'Pague Menos']) {
+      expect(lojaDaFarmacia(nome).nome.length).toBeGreaterThan(8)
+    }
   })
 })

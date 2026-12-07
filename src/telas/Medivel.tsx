@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from '../navegacao'
-import { slugParaIdFarmacia } from '../farmacia'
+import { lojaDaFarmacia, slugParaIdFarmacia } from '../farmacia'
 import type { PrecoFarmacia } from '../farmacia'
 import CameraPreco from '../colaboracao/CameraPreco'
 import type { FotoCapturada } from '../colaboracao/CameraPreco'
@@ -15,6 +15,7 @@ import type { Envio } from '../colaboracao/tipos'
 import { brl } from '../utils'
 import { MEDIVEL } from '../verticais'
 import { IconeMedivel } from '../components/LogosVerticais'
+import LinksDoPosto from '../components/LinksDoPosto'
 import { Carregando } from '../components/ComDados'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
@@ -204,6 +205,10 @@ export default function Medivel() {
                 {porFarmacia.map((f) => `${f.farmacia} (${f.total.toLocaleString('pt-BR')})`).join(' · ')}
                 {atualizacao ? ` · atualizado em ${formatarData(atualizacao)}` : ''}
               </p>
+              <p className="mt-1 text-xs text-gray-500">
+                os preços são dos sites das farmácias. os botões Google Maps e Waze procuram a rede em Cascavel e
+                mostram a loja mais perto de você.
+              </p>
             </div>
             <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               <input
@@ -250,6 +255,7 @@ export default function Medivel() {
                     </p>
                     <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
                     <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
+                    <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />
                   </div>
                 ))}
               </div>

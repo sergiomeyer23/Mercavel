@@ -130,3 +130,12 @@ voltaria para a home.
 `remédios`) ficam em `?v=`. Combustível casa pelo nome do combustível (com apelidos: álcool = etanol,
 botijão = GLP), nome do posto, bandeira ou bairro (`src/busca-unificada.ts`); remédio vem da API
 `/api/medivel-precos`, só a página que cabe na tela. O Medivel aceita `?q=` para abrir já filtrado.
+
+## Localização da farmácia no mapa (Medivel)
+
+Cada preço de farmácia, no Medivel e na busca única, tem os botões Google Maps e Waze, os mesmos do
+BombaVel (`src/components/LinksDoPosto.tsx`, com `cor="farma"`). A base de farmácia só traz o nome da
+rede (os preços vêm dos sites, sem endereço de loja), então o link procura a rede em Cascavel
+(`lojaDaFarmacia`, em `src/farmacia.ts`) e o mapa mostra a loja mais próxima de quem clica. Não há
+endereço nem coordenada guardados; quando algum coletor passar a trazer o endereço da loja, ele entra
+no lugar do texto da rede.
