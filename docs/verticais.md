@@ -1,0 +1,111 @@
+# Verticais: Mercavel, BombaVel e Medivel
+
+O site tem três abas, cada uma na sua identidade, no mesmo `Layout` (o nav vive
+em `src/components/Layout.tsx` e alimenta desktop e mobile). Os tokens estão em
+`src/verticais.ts` e as escalas de cor no `tailwind.config.js`.
+
+## Paletas
+
+| Vertical | Rota | Cores | Hex de destaque |
+| --- | --- | --- | --- |
+| Mercavel | `/` | navy + verde (não muda) | `#0B1B2A` + `#2FBF71` (`tinta`/`marca`) |
+| BombaVel | `/bomba` | verde e amarelo da Petrobras + azul e amarelo do Ipiranga | `#009444` + `#FFCC00` + `#0057B8` (`bomba`) |
+| Medivel | `/medivel` | tons de vermelho | `#DC2626` (`farma`) |
+
+BombaVel não usa laranja nem âmbar em lugar nenhum — decisão do Gabriel
+(07/12/2026). As classes de cor são sempre strings literais nos arquivos de
+`src`: o Tailwind só gera a classe quando ela aparece escrita por extenso.
+Nunca monte classe de cor concatenando pedaços.
+
+## BombaVel — dados da ANP
+
+Fonte: `src/data/postos.json`, carregado sob demanda em `src/data.ts`
+(`carregarPostos`, no mesmo padrão de `carregarDados`). O JSON tem um item por
+linha do CSV da ANP: o mesmo posto aparece várias vezes, com combustíveis
+diferentes e datas de coleta diferentes.
+
+Regra do preço vigente (`src/postos.ts`):
+
+1. pra cada posto+combustível, fica só a coleta mais recente (`precosAtuais`);
+2. só depois se tira o menor preço entre os postos (`menorPrecoPorCombustivel`).
+
+O menor preço bruto do arquivo nunca é usado direto — pode ser de uma coleta
+antiga. Cobertura esperada: 35 postos em Cascavel, 195 preços; GNV zero
+(nenhuma linha de GNV pra Cascavel no CSV).
+
+Unidades: gasolina, etanol e diesel são por litro; **GLP é por botijão de
+13 kg** (o preço, R$ 100–125, é o do botijão, não do litro) e GNV é por m³.
+A página mostra a unidade junto com o preço (`unidadeDoCombustivel`).
+
+Com o JSON vazio (`[]`), a página mostra estado vazio honesto — nenhum valor
+é estimado.
+
+## Medivel — raspagem + envio colaborativo
+
+A aba nasce com duas fontes de preço, e nenhuma inventa dado:
+
+1. **Preços raspados** (`src/data/farmacia-precos.json`): `{"ean", "nome",
+   "marca", "farmacia", "preco", "dataColeta"}`. Só aparece o que está no JSON;
+   farmácia sem cobertura não é listada e nenhum nome é fixo no código — a
+   lista que a página mostra deriva só do JSON (`farmaciasComPrecos`).
+   Cobertura real da coleta de 07/12/2026: **74.070 preços** em 4 farmácias —
+   São João (VTEX) 21.730, Estrela 9.495, Preço Popular (VTEX) 16.196, Pague
+   Menos (VTEX) 26.649. CEP validado: a simulação de carrinho no CEP
+   85810-000 devolveu preço idêntico ao do catálogo nas 3 VTEX; a Estrela é
+   só de Cascavel. Sem cobertura confiável: Nissei (o endpoint ignora a
+   filial), Drogasil e Panvel (WAF 403). Farmácia Forte não tem loja em
+   Cascavel e Mini Preço não tem catálogo: nenhuma das duas aparece em nada.
+
+   **Tamanho — a página não baixa a base inteira.** O JSON final tem 15,5 MB
+   (74.070 registros), então a busca roda no servidor, na rota
+   `GET /api/medivel-precos` (`src/app/api/medivel-precos/route.ts`): o JSON
+   é importado no servidor, validado uma vez e guardado em memória, e a página
+   só recebe uma página de 20 itens (no máximo 50) por vez, com `q`, `farmacia`
+   e `page` na query. A ordenação é fixa (nome, farmácia, preço) pra paginação
+   não embaralhar. O JSON não entra no bundle do cliente. O arquivo com os
+   dados reais chega na fase 2 (está em staging em
+   `~/workspace/vel-expansao/farmacia/src/data/farmacia-precos.json`); até lá
+   o placeholder `[]` continua no repo e a página mostra estado vazio honesto.
+
+   **Anomalias registradas, não corrigidas:** Pague Menos tem ~266 itens fora
+   do teto VTEX de 2.450 por consulta; São João tem 59 itens acima de
+   R$ 10.000 (medicamentos especiais legítimos) e 27 abaixo de R$ 1,00. O
+   validador (`validarPrecosFarmacia`) não impõe teto de preço justamente pra
+   não sumir com esses itens em silêncio — eles aparecem como vieram na
+   coleta.
+2. **Envio colaborativo** (formulário na própria página): o usuário fotografa
+   a etiqueta do remédio e envia, reaproveitando a infra do `/contribuir`
+   (mesmo bucket `etiquetas`, mesma tabela `envios`, mesma triagem em
+   `src/colaboracao/regras.ts` + triggers em `supabase/schema.sql`).
+
+### Como o envio da Medivel cabe no banco sem mudar o SQL
+
+O trigger `validar_envio` não exige que o produto ou o mercado existam na base
+de supermercados: ele só exige que `produto_id` e `mercado_id` casem com
+`^[a-z0-9][a-z0-9-]{0,99}$`. A triagem do app (`avaliarEnvio`) faz a mesma
+checagem de formato. Então o formulário manda texto livre convertido por
+`slugParaIdFarmacia` (`src/farmacia.ts`):
+
+- remédio "Dipirona 500mg 20cp" → produto `farma-dipirona-500mg-20cp`;
+- farmácia "São João" → mercado `farma-sao-joao`.
+
+O prefixo `farma-` separa os envios de farmácia dos de mercado na mesma tabela
+e faz a confirmação por 2ª pessoa funcionar dentro da Medivel (ela casa por
+produto+mercado). Como não há base de preços de farmácia, `precoDeReferencia`
+vai `null`: a triagem pula a comparação de faixa (no app e no trigger) e o
+preço vale por confirmação de outra pessoa, como no Mercavel. O formulário não
+tem o campo de nota fiscal (v1 enxuta: remédio, farmácia, preço, foto, aceite).
+A câmera (`CameraPreco`) é a mesma do `/contribuir` e mantém os botões verdes
+— é um componente compartilhado, não foi duplicado pra trocar a cor.
+
+## Nome da aba: Medivel (antes Farmavel)
+
+Já existe uma "Farmácia Farmavel" em Cascavel (R. Gen. Osório 3633, só
+Instagram, sem site). Por isso o Gabriel decidiu em 07/12/2026 renomear a
+aba para "Medivel" — não há farmácia ou empresa "Medivel" em Cascavel
+(existe uma clínica "Medvel", grafia diferente, outro ramo).
+
+## SEO
+
+`/bomba` e `/medivel` estão em `PAGINAS_FIXAS` (`src/seo.ts`) e entram no
+sitemap com as demais páginas fixas.
