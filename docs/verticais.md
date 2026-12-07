@@ -44,10 +44,12 @@ Com o JSON vazio (`[]`), a página mostra estado vazio honesto — nenhum valor
 
 A aba nasce com duas fontes de preço, e nenhuma inventa dado:
 
-1. **Preços raspados** (`src/data/farmacia-precos.json`): `{"ean", "nome",
-   "marca", "farmacia", "preco", "dataColeta"}`. Só aparece o que está no JSON;
-   farmácia sem cobertura não é listada e nenhum nome é fixo no código — a
-   lista que a página mostra deriva só do JSON (`farmaciasComPrecos`).
+1. **Preços raspados** (4 arquivos em `src/data/`, um por farmácia:
+   `farmacia-precos-estrela.json`, `-sao-joao.json`, `-preco-popular.json` e
+   `-pague-menos.json`): `{"ean", "nome", "marca", "farmacia", "preco",
+   "dataColeta"}`. Só aparece o que está nos JSONs; farmácia sem cobertura
+   não é listada e nenhum nome é fixo no código — a lista que a página mostra
+   deriva só dos JSONs (`farmaciasComPrecos`).
    Cobertura real da coleta de 07/12/2026: **74.070 preços** em 4 farmácias —
    São João (VTEX) 21.730, Estrela 9.495, Preço Popular (VTEX) 16.196, Pague
    Menos (VTEX) 26.649. CEP validado: a simulação de carrinho no CEP
@@ -56,16 +58,19 @@ A aba nasce com duas fontes de preço, e nenhuma inventa dado:
    filial), Drogasil e Panvel (WAF 403). Farmácia Forte não tem loja em
    Cascavel e Mini Preço não tem catálogo: nenhuma das duas aparece em nada.
 
-   **Tamanho — a página não baixa a base inteira.** O JSON final tem 15,5 MB
-   (74.070 registros), então a busca roda no servidor, na rota
-   `GET /api/medivel-precos` (`src/app/api/medivel-precos/route.ts`): o JSON
-   é importado no servidor, validado uma vez e guardado em memória, e a página
-   só recebe uma página de 20 itens (no máximo 50) por vez, com `q`, `farmacia`
-   e `page` na query. A ordenação é fixa (nome, farmácia, preço) pra paginação
-   não embaralhar. O JSON não entra no bundle do cliente. O arquivo com os
-   dados reais chega na fase 2 (está em staging em
-   `~/workspace/vel-expansao/farmacia/src/data/farmacia-precos.json`); até lá
-   o placeholder `[]` continua no repo e a página mostra estado vazio honesto.
+   **Tamanho — a página não baixa a base inteira.** A base tem 74.070
+   registros, então a busca roda no servidor, na rota
+   `GET /api/medivel-precos` (`src/app/api/medivel-precos/route.ts`): os 4
+   JSONs são importados no servidor, validados uma vez e guardados em
+   memória, e a página só recebe uma página de 20 itens (no máximo 50) por
+   vez, com `q`, `farmacia` e `page` na query. A ordenação é fixa (nome,
+   farmácia, preço) pra paginação não embaralhar. Os JSONs não entram no
+   bundle do cliente. A base é dividida em 4 arquivos minificados (~11,8 MB
+   no total; o maior, Pague Menos, ~4,4 MB) porque o arquivo único de 15,5 MB
+   não sobe pela API do GitHub (HTTP 413) — e o arquivo único foi removido do
+   repo. O script `scripts/montar-farmacia-precos.mjs` já gera os 4 arquivos
+   divididos a cada coleta, e a rota lê os 4 (a lista espelha os slugs do
+   script); farmácia nova = arquivo novo nos dois lugares.
 
    **Anomalias registradas, não corrigidas:** Pague Menos tem ~266 itens fora
    do teto VTEX de 2.450 por consulta; São João tem 59 itens acima de
