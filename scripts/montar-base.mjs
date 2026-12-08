@@ -36,6 +36,7 @@ import { casarOrfaos, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from '
 import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
 import { eMelhor, escolherSobrevivente, fundirOfertas, gruposDoMatcher, gruposEstritos } from './lib/fundir.mjs'
 import {
+  diaDeBrasilia,
   gravarHistorico,
   lerHistorico,
   manterProdutos,
@@ -44,7 +45,7 @@ import {
   registrarColeta,
   ultimoDia,
 } from './lib/historico.mjs'
-import { lerArquivoDoCatalogo } from './lib/leitura.mjs'
+import { arquivoVencido, lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ehIdProprio } from './lib/mercafacil.mjs'
 import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
 import { mercadosCompativeis, problemasDaColeta } from './lib/qualidade.mjs'
@@ -58,10 +59,14 @@ async function lerCatalogos() {
   const porEan = new Map() // ean -> { mercado -> item }
   const lidos = {}
   const coletas = {} // mercado -> coleta mais recente
+  const agora = new Date()
   for (const mercado of ORDEM_DOS_MERCADOS) {
     const arquivos = await readdir(join(CATALOGO, mercado)).catch(() => [])
     lidos[mercado] = 0
     let ruins = 0
+    let frescos = 0 // coletados hoje
+    let herdados = 0 // ultima coleta boa (cache do Actions), ainda na validade
+    let vencidos = 0
     for (const arquivo of arquivos.filter((a) => a.endsWith('.json'))) {
       let lido
       try {
@@ -72,6 +77,14 @@ async function lerCatalogos() {
         continue
       }
       const { itens, coletadoEm, descartados: invalidos } = lido
+      // passou da validade (ou sem data): nao entra na base
+      if (arquivoVencido(coletadoEm, agora)) {
+        vencidos++
+        console.warn(`  aviso: ${mercado}/${arquivo} vencido (coletado em ${coletadoEm ?? 'data desconhecida'})`)
+        continue
+      }
+      if (diaDeBrasilia(coletadoEm) === diaDeBrasilia(agora)) frescos++
+      else herdados++
       if (invalidos > 0) console.warn(`  aviso: ${mercado}/${arquivo}: ${invalidos} itens invalidos descartados`)
       if (itens.length > 0 && coletadoEm && !(coletas[mercado] >= coletadoEm)) coletas[mercado] = coletadoEm
       for (const item of itens) {
@@ -82,7 +95,7 @@ async function lerCatalogos() {
         lidos[mercado]++
       }
     }
-    console.log(`${mercado}: ${arquivos.length} arquivos, ${ruins} ignorados, ${lidos[mercado]} itens`)
+    console.log(`${mercado}: ${arquivos.length} arquivos (${frescos} frescos de hoje, ${herdados} herdados, ${vencidos} vencidos ignorados), ${ruins} ilegiveis, ${lidos[mercado]} itens`)
   }
   return { porEan, lidos, coletas }
 }
