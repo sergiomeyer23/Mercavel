@@ -40,12 +40,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # ultima coleta boa desta fatia: o varrer apaga o que passou de 3 dias e o que nao for coletado hoje fica como herdado.
+      # a chave e' unica por tentativa (cache nao se sobrescreve) e o restore pega o mais recente da fatia
+      - name: Restaurar a última coleta boa
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/catalogo/${{ matrix.mercado }}
+          key: catalogo-${{ matrix.nome }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: catalogo-${{ matrix.nome }}-
       # valores da matrix passam por env: nada de ${{ }} dentro do script do shell
       - name: Varrer
         env:
           MERCADO: ${{ matrix.mercado }}
           PARTE: ${{ matrix.parte }}
         run: node scripts/varrer-catalogo.mjs --mercado "$MERCADO" --parte "$PARTE"
+      # guarda mesmo se a varredura falhou: a pasta tem o fresco e o herdado ainda valido (o vencido ja saiu)
+      - name: Guardar a coleta para a próxima falha
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: dados/catalogo/${{ matrix.mercado }}
+          key: catalogo-${{ matrix.nome }}-${{ github.run_id }}-${{ github.run_attempt }}
       # sobe o que deu pra coletar mesmo se a varredura falhou no meio
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
