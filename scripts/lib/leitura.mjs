@@ -3,6 +3,18 @@
 
 const ehTexto = (valor) => typeof valor === 'string' && valor.length > 0
 
+// quanto tempo um arquivo do catalogo continua valendo: o que nao foi coletado hoje herda a ultima coleta boa
+export const VALIDADE_DIAS = 3
+const MS_POR_DIA = 24 * 60 * 60 * 1000
+
+/** true se o arquivo passou da validade ou nao tem data. agora: Date (injetado, para teste). */
+export function arquivoVencido(coletadoEm, agora, dias = VALIDADE_DIAS) {
+  if (typeof coletadoEm !== 'string') return true
+  const coletado = Date.parse(coletadoEm)
+  if (Number.isNaN(coletado)) return true
+  return agora.getTime() - coletado > dias * MS_POR_DIA
+}
+
 /** Item minimo aceito: EAN em texto, nome em texto e preco numerico finito (preco <= 0 e' filtrado depois). */
 export function itemValido(item) {
   return (

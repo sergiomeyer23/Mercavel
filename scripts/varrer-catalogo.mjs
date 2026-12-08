@@ -9,9 +9,10 @@
  *   --parte i/n     so a fatia i de n das categorias, pra rodar em paralelo
  */
 
-import { access, mkdir, writeFile } from 'node:fs/promises'
+import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { VALIDADE_DIAS, arquivoVencido } from './lib/leitura.mjs'
 import { MERCADOS } from './lib/mercados.mjs'
 import { criarClienteMercafacil } from './lib/mercafacil.mjs'
 import { criarClienteVtex } from './lib/vtex.mjs'
@@ -57,9 +58,35 @@ async function categoriasParaVarrer() {
 
 const jaExiste = (arquivo) => access(arquivo).then(() => true, () => false)
 
+// data de coleta de cada arquivo da pasta; arquivo ilegivel ou sem data fica com null (conta como vencido)
+async function coletasDaPasta() {
+  const arquivos = (await readdir(pasta)).filter((a) => a.endsWith('.json'))
+  return Promise.all(
+    arquivos.map(async (arquivo) => {
+      try {
+        const { coletadoEm } = JSON.parse(await readFile(join(pasta, arquivo), 'utf8'))
+        return { arquivo, coletadoEm }
+      } catch {
+        return { arquivo, coletadoEm: null }
+      }
+    }),
+  )
+}
+
 // pasta criada antes de tudo: mesmo se a coleta falhar, o upload do artefato nao quebra por falta dela
 const pasta = join(RAIZ, 'dados/catalogo', nomeDoMercado)
 await mkdir(pasta, { recursive: true })
+
+// o que ja esta na pasta veio do cache do Actions (ultima coleta boa): fica se ainda vale, sai se venceu.
+// a categoria que coletar bem hoje sobrescreve o arquivo herdado; a que falhar mantem o herdado.
+const agora = new Date()
+let vencidos = 0
+for (const { arquivo, coletadoEm } of await coletasDaPasta()) {
+  if (!arquivoVencido(coletadoEm, agora)) continue
+  await rm(join(pasta, arquivo))
+  vencidos++
+}
+if (vencidos > 0) console.log(`${nomeDoMercado}: ${vencidos} arquivos vencidos (mais de ${VALIDADE_DIAS} dias) removidos`)
 
 let todas
 try {
@@ -83,6 +110,16 @@ console.log(`${nomeDoMercado}: ${todas.length} categorias, ${todas.reduce((soma,
 
 const categorias = todas.filter((_, i) => i % totalDePartes === parte - 1)
 if (totalDePartes > 1) console.log(`${nomeDoMercado}: parte ${parte}/${totalDePartes}, ${categorias.length} categorias`)
+
+// a arvore pode mudar de um dia pro outro e a categoria trocar de fatia: o herdado de outra fatia sai,
+// senao o montar receberia dois arquivos com o mesmo nome (o herdado velho e o fresco da outra fatia)
+if (totalDePartes > 1) {
+  const minhas = new Set(categorias.map((c) => `${c.id}.json`))
+  const deTodas = new Set(todas.map((c) => `${c.id}.json`))
+  for (const { arquivo } of await coletasDaPasta()) {
+    if (deTodas.has(arquivo) && !minhas.has(arquivo)) await rm(join(pasta, arquivo))
+  }
+}
 
 const coletadoEm = new Date().toISOString()
 let gravadas = 0
@@ -110,6 +147,15 @@ for (const categoria of categorias) {
 }
 
 console.log(`${nomeDoMercado}: ${gravadas} categorias gravadas, ${itensGravados} itens`)
+
+// herdadas = arquivos que ficaram da coleta anterior (cache) e ainda estao na validade
+const herdadas = (await coletasDaPasta()).filter((c) => c.coletadoEm !== coletadoEm)
+if (herdadas.length > 0) {
+  const maisVelha = Math.max(...herdadas.map((c) => agora.getTime() - Date.parse(c.coletadoEm)))
+  console.log(`${nomeDoMercado}: ${gravadas} categorias frescas, ${herdadas.length} herdadas (ate ${Math.floor(maisVelha / 86400000)} dias)`)
+} else {
+  console.log(`${nomeDoMercado}: ${gravadas} categorias frescas, 0 herdadas`)
+}
 
 // falha parcial segue (o montar usa o que veio); coleta sem nenhuma categoria e' erro
 if (gravadas === 0 && categorias.length > 0) {
