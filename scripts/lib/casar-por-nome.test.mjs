@@ -6,6 +6,7 @@ import {
   tamanhoBase,
   tamanhoExplicito,
   tokensDoNome,
+  UNID,
 } from './casar-por-nome.mjs'
 
 describe('tamanhoExplicito', () => {
@@ -16,6 +17,15 @@ describe('tamanhoExplicito', () => {
   })
   it('devolve null sem tamanho', () => {
     expect(tamanhoExplicito('Banana prata')).toBeNull()
+  })
+  it('reconhece toda unidade do mapa UNID (unidade na regex sem entrada no mapa nao existe mais)', () => {
+    for (const unidade of Object.keys(UNID)) {
+      expect(tamanhoExplicito(`Produto 2 ${unidade}`), unidade).not.toBeNull()
+    }
+  })
+  it('a unidade mais longa ganha da curta ("2 litros" e 2000 ml, nao 2 l)', () => {
+    expect(tamanhoExplicito('Agua 2 litros')).toEqual({ tipo: 'volume', valor: 2000 })
+    expect(tamanhoExplicito('Agua 2 litro')).toEqual({ tipo: 'volume', valor: 2000 })
   })
   it('entende "8 Unidades" como tamanho', () => {
     expect(tamanhoExplicito('Absorvente Intimus Super 8 Unidades')).toEqual({ tipo: 'unid', valor: 8 })

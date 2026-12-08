@@ -28,11 +28,15 @@ const CRITICAS = new Set([
   'organico', 'organica', 'gratis', 'desconto', 'fit', 'kids', 'infantil', 'refil', 'concentrado', 'descafeinado', 'cafeina',
 ])
 
-const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1], unidade: ['unid', 1], unidades: ['unid', 1] }
+export const UNID = { kg: ['massa', 1000], g: ['massa', 1], mg: ['massa', 0.001], l: ['volume', 1000], lt: ['volume', 1000], litro: ['volume', 1000], litros: ['volume', 1000], ml: ['volume', 1], un: ['unid', 1], und: ['unid', 1], unid: ['unid', 1], unidade: ['unid', 1], unidades: ['unid', 1] }
+
+// regex gerada das chaves de UNID (maiores primeiro, para "litros" ganhar de "l"): unidade nova entra so no mapa
+const UNIDADES_NO_NOME = Object.keys(UNID).sort((a, b) => b.length - a.length).join('|')
+const TAMANHO_NO_NOME = new RegExp(`(\\d+(?:[.,]\\d+)?)\\s?(${UNIDADES_NO_NOME})\\b`, 'g')
 
 /** Tamanho escrito no nome ("500g", "1,5 L", "12 un") em unidade-base, ou null se nao tiver. */
 export function tamanhoExplicito(nome) {
-  const achados = [...semAcento(nome).matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|mg|g|ml|lt|litros?|l|unidades?|unid|und|un)\b/g)]
+  const achados = [...semAcento(nome).matchAll(TAMANHO_NO_NOME)]
   const m = achados[achados.length - 1]
   if (!m) return null
   const [tipo, fator] = UNID[m[2]]
