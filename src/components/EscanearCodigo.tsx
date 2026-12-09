@@ -1,9 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useNavigate } from '../navegacao'
 import LeitorCodigo, { temLeitor } from '../colaboracao/LeitorCodigo'
 import { idDoProdutoPorEan } from '../ean'
+
+// o suporte a leitura de código não muda enquanto a página está aberta: nada a assinar
+const semAssinatura = () => () => {}
 
 // linhas verticais de um código de barras
 function IconeCodigo({ className }: { className?: string }) {
@@ -26,21 +29,20 @@ function IconeCodigo({ className }: { className?: string }) {
 // site já tem, sem backend e sem login.
 export default function EscanearCodigo({ variante = 'padrao' }: { variante?: 'hero' | 'padrao' }) {
   const navigate = useNavigate()
-  const [temSuporte, setTemSuporte] = useState(false)
   const [lendo, setLendo] = useState(false)
   const [procurando, setProcurando] = useState(false)
   const [aviso, setAviso] = useState<string | null>(null)
 
   // o suporte só dá pra saber no navegador (o `window` não existe na renderização do
-  // servidor), então o botão só aparece depois de montar — sem ele, nada é renderizado
-  useEffect(() => {
-    setTemSuporte(temLeitor())
-  }, [])
+  // servidor): no servidor (e na hidratação) vale "sem suporte" e o botão só aparece depois de montar
+  const temSuporte = useSyncExternalStore(semAssinatura, temLeitor, () => false)
 
   // o navigate muda de identidade a cada render; o ref mantém o buscar (e o leitor)
   // estável pra câmera não reiniciar no meio da leitura
   const navegarRef = useRef(navigate)
-  navegarRef.current = navigate
+  useEffect(() => {
+    navegarRef.current = navigate
+  })
 
   const buscar = useCallback(async (codigo: string) => {
     setLendo(false)

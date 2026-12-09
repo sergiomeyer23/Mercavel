@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "varrer": "node scripts/varrer-catalogo.mjs",
     "montar": "node scripts/montar-base.mjs",
     "historico": "node scripts/historico-do-git.mjs"
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.6.1",
     "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^17.13.0",
     "playwright": "^1.63.0",

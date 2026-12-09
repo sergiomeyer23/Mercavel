@@ -104,7 +104,7 @@ export default function Cesta() {
           <p className="text-3xl">🧺</p>
           <p className="mt-2 font-semibold text-gray-700">sua cesta tá vazia</p>
           <p className="mt-1 text-sm text-gray-500">
-            adiciona produtos pelo botão "+ cesta" nas listagens, ou usa a cesta de exemplo aqui embaixo
+            adiciona produtos pelo botão &quot;+ cesta&quot; nas listagens, ou usa a cesta de exemplo aqui embaixo
           </p>
           <button
             onClick={() => cestaModelo.forEach((id) => adicionar(id))}

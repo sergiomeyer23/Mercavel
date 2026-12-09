@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from '../navegacao'
 import { lojaDaFarmacia, slugParaIdFarmacia } from '../farmacia'
@@ -31,21 +31,26 @@ function formatarData(iso: string) {
   return ano && mes && dia ? `${dia}/${mes}/${ano}` : iso
 }
 
+// a URL não muda sozinha enquanto a tela está aberta: nada a assinar
+const semAssinatura = () => () => {}
+
 export default function Medivel() {
   // A lista vem da API paginada (/api/medivel-precos): o navegador só recebe
   // 20 preços por vez, nunca a base inteira (74 mil preços, 15,5 MB).
-  const [filtro, setFiltro] = useState('')
+  // a URL é lida via useSyncExternalStore: no servidor (e na hidratação) é vazia, e no navegador vale ?q= e ?categoria=
+  const queryDaUrl = useSyncExternalStore(semAssinatura, () => window.location.search, () => '')
+  const paramsDaUrl = new URLSearchParams(queryDaUrl)
   // vindo da busca única do site (/busca), o termo chega em ?q= e já entra no filtro
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const q = params.get('q')
-    if (q) setFiltro(q.slice(0, 80))
-    // vindo da tela Categorias, a categoria chega em ?categoria=
-    const categoria = params.get('categoria')
-    if (categoria && CATEGORIAS_FARMACIA.some((c) => c.id === categoria)) setCategoriaFiltro(categoria)
-  }, [])
+  const filtroDaUrl = (paramsDaUrl.get('q') ?? '').slice(0, 80)
+  // vindo da tela Categorias, a categoria chega em ?categoria=
+  const categoriaDaUrl = paramsDaUrl.get('categoria') ?? ''
+  const categoriaValidaDaUrl = CATEGORIAS_FARMACIA.some((c) => c.id === categoriaDaUrl) ? categoriaDaUrl : ''
+  // null = a pessoa ainda não mexeu: vale o que veio na URL; depois que ela mexe, vale o que ela escolheu
+  const [filtroDigitado, setFiltro] = useState<string | null>(null)
+  const [categoriaEscolhida, setCategoriaFiltro] = useState<string | null>(null)
+  const filtro = filtroDigitado ?? filtroDaUrl
+  const categoriaFiltro = categoriaEscolhida ?? categoriaValidaDaUrl
   const [farmaciaFiltro, setFarmaciaFiltro] = useState('')
-  const [categoriaFiltro, setCategoriaFiltro] = useState('')
   const [pagina, setPagina] = useState(1)
   const [tentativa, setTentativa] = useState(0)
   const [resultadoBusca, setResultadoBusca] = useState<{
@@ -55,7 +60,10 @@ export default function Medivel() {
     ultimaAtualizacao: string | null
     totalPaginas: number
   } | null>(null)
-  const [carregando, setCarregando] = useState(true)
+  // chave da última busca que terminou (com ou sem erro): "carregando" é quando a busca atual ainda não terminou
+  const [buscaTerminada, setBuscaTerminada] = useState<string | null>(null)
+  const chaveDaBusca = JSON.stringify([filtro, farmaciaFiltro, categoriaFiltro, pagina, tentativa])
+  const carregando = buscaTerminada !== chaveDaBusca
   const [erroCarregar, setErroCarregar] = useState(false)
 
   const [repo] = useState<Repositorio>(() => {
@@ -74,7 +82,6 @@ export default function Medivel() {
   // busca com espera de 300 ms enquanto digita, pra não pedir uma página por tecla
   useEffect(() => {
     let ativo = true
-    setCarregando(true)
     const espera = setTimeout(() => {
       const params = new URLSearchParams({ q: filtro, farmacia: farmaciaFiltro, categoria: categoriaFiltro, page: String(pagina), perPage: '20' })
       fetch(`/api/medivel-precos?${params}`)
@@ -86,19 +93,19 @@ export default function Medivel() {
           if (!ativo) return
           setResultadoBusca(dados)
           setErroCarregar(false)
-          setCarregando(false)
+          setBuscaTerminada(chaveDaBusca)
         })
         .catch(() => {
           if (!ativo) return
           setErroCarregar(true)
-          setCarregando(false)
+          setBuscaTerminada(chaveDaBusca)
         })
     }, 300)
     return () => {
       ativo = false
       clearTimeout(espera)
     }
-  }, [filtro, farmaciaFiltro, categoriaFiltro, pagina, tentativa])
+  }, [filtro, farmaciaFiltro, categoriaFiltro, pagina, tentativa, chaveDaBusca])
 
   const precos = resultadoBusca?.itens ?? []
   const total = resultadoBusca?.total ?? 0

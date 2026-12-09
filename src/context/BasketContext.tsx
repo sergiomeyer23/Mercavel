@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { acharProduto, aoCarregarDados } from '../data'
 
@@ -73,44 +73,68 @@ export function atualizarIds(itens: ItemCesta[], achar: (id: string) => { id: st
   )
 }
 
+// A cesta mora aqui, fora do React, e o localStorage é a fonte da verdade: o useSyncExternalStore
+// lê daqui. Nada é lido do localStorage antes de alguém precisar (no servidor nunca), e só se grava
+// quando a cesta muda — então ler a guardada nunca apaga a cesta da pessoa.
+const CESTA_VAZIA: ItemCesta[] = []
+let cestaEmMemoria: ItemCesta[] | null = null // null = ainda não leu do localStorage
+const ouvintes = new Set<() => void>()
+
+function cestaAtual(): ItemCesta[] {
+  if (cestaEmMemoria === null) cestaEmMemoria = lerCesta()
+  return cestaEmMemoria
+}
+
+function assinarCesta(avisar: () => void) {
+  ouvintes.add(avisar)
+  return () => {
+    ouvintes.delete(avisar)
+  }
+}
+
+function mesmosItens(a: ItemCesta[], b: ItemCesta[]) {
+  return a.length === b.length && a.every((i, n) => i.productId === b[n].productId && i.qtd === b[n].qtd)
+}
+
+// aplica a mudança na forma funcional (atual => novo): o mesmo clique pode chamar isto várias vezes
+// seguidas, e cada chamada precisa enxergar o resultado da anterior
+function atualizarCesta(mudar: (atual: ItemCesta[]) => ItemCesta[]) {
+  const atual = cestaAtual()
+  const novo = mudar(atual)
+  if (mesmosItens(atual, novo)) return
+  cestaEmMemoria = novo
+  try {
+    localStorage.setItem('cesta', JSON.stringify(novo))
+  } catch {
+    // armazenamento indisponível ou cheio: a cesta continua funcionando na sessão
+  }
+  ouvintes.forEach((avisar) => avisar())
+}
+
 export function CestaProvider({ children }: { children: ReactNode }) {
-  // começa vazia (igual no servidor e no navegador, sem erro de hidratação) e lê a cesta guardada
-  // logo depois de abrir. Se a página já trocou a cesta (link compartilhado), fica a da página
-  const [itens, setItens] = useState<ItemCesta[]>([])
-  const [leuGuardada, setLeuGuardada] = useState(false)
-  useEffect(() => {
-    setItens((atual) => (atual.length > 0 ? atual : lerCesta()))
-    setLeuGuardada(true)
-  }, [])
+  // no servidor e na hidratação a cesta é vazia (igual nos dois, sem erro de hidratação); logo
+  // depois de abrir, o React troca pela cesta guardada. Se a página já trocou a cesta (link
+  // compartilhado), ela já está em memória e é a da página que vale
+  const itens = useSyncExternalStore(assinarCesta, cestaAtual, () => CESTA_VAZIA)
 
   // a base é baixada sob demanda: a cesta guardada só é conferida quando ela chegar
   // (sem pedir o download, pra home continuar leve)
   useEffect(() => {
     let ativo = true
     void aoCarregarDados().then(() => {
-      if (ativo) setItens((atual) => atualizarIds(atual, acharProduto))
+      if (ativo) atualizarCesta((atual) => atualizarIds(atual, acharProduto))
     })
     return () => {
       ativo = false
     }
   }, [])
 
-  useEffect(() => {
-    // antes de ler a guardada, gravar apagaria a cesta da pessoa
-    if (!leuGuardada) return
-    try {
-      localStorage.setItem('cesta', JSON.stringify(itens))
-    } catch {
-      // armazenamento indisponível ou cheio: a cesta continua funcionando na sessão
-    }
-  }, [itens, leuGuardada])
-
   // tudo aqui atualiza a cesta pela forma funcional (atual => ...) porque o
   // mesmo clique pode chamar essas funções várias vezes seguidas - o botão da
   // cesta de exemplo adiciona 8 produtos de uma vez. lendo "itens" direto, todas
   // as chamadas enxergariam a mesma lista velha e só a última valeria.
   function adicionar(productId: string) {
-    setItens((atual) => {
+    atualizarCesta((atual) => {
       const jaTem = atual.find((i) => i.productId === productId)
       if (!jaTem) {
         return [...atual, { productId, qtd: 1 }]
@@ -120,7 +144,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   }
 
   function remover(productId: string) {
-    setItens((atual) => atual.filter((i) => i.productId !== productId))
+    atualizarCesta((atual) => atual.filter((i) => i.productId !== productId))
   }
 
   function mudarQtd(productId: string, qtd: number) {
@@ -128,15 +152,15 @@ export function CestaProvider({ children }: { children: ReactNode }) {
       remover(productId)
       return
     }
-    setItens((atual) => atual.map((i) => (i.productId === productId ? { ...i, qtd } : i)))
+    atualizarCesta((atual) => atual.map((i) => (i.productId === productId ? { ...i, qtd } : i)))
   }
 
   function limpar() {
-    setItens([])
+    atualizarCesta(() => [])
   }
 
   function substituir(novos: ItemCesta[]) {
-    setItens(limparItens(novos))
+    atualizarCesta(() => limparItens(novos))
   }
 
   const qtdItens = itens.reduce((total, i) => total + i.qtd, 0)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from '../navegacao'
 import { carregarPostos, categories, postos, products } from '../data'
 import Chip from '../components/Chip'
@@ -85,19 +85,20 @@ export default function Busca() {
       ativo = false
     }
   }, [])
-  const combustiveis = useMemo(
-    () => (postosProntos && q.trim() ? buscarCombustiveis(postos, q) : []),
-    [postosProntos, q],
-  )
+  // `postos` é preenchido quando a base chega (postosProntos): lido direto, sem useMemo, pra o resultado
+  // sempre acompanhar a base atual (a lista de postos é pequena, o custo por renderização é desprezível)
+  const combustiveis = postosProntos && q.trim() ? buscarCombustiveis(postos, q) : []
 
   // ---------- Medivel: a base tem 74 mil preços, então vem da API, só o que cabe na tela ----------
   const [farmacia, setFarmacia] = useState<RespostaFarmacia | null>(null)
-  const [erroFarmacia, setErroFarmacia] = useState(false)
+  // guarda de qual consulta (termo + quantidade) veio a falha: ao mudar a consulta, o erro deixa de valer
+  const [consultaComErro, setConsultaComErro] = useState<string | null>(null)
   const quantosRemedios = vista === 'medivel' ? COMPLETO_REMEDIO : RESUMO_REMEDIO
+  const consultaAtual = `${q}|${quantosRemedios}`
+  const erroFarmacia = consultaComErro === consultaAtual
   useEffect(() => {
     if (!q.trim()) return
     let ativo = true
-    setErroFarmacia(false)
     const consulta = new URLSearchParams({ q, perPage: String(quantosRemedios) })
     fetch(`/api/medivel-precos?${consulta}`)
       .then((r) => {
@@ -105,7 +106,7 @@ export default function Busca() {
         return r.json()
       })
       .then((dados: RespostaFarmacia) => ativo && setFarmacia(dados))
-      .catch(() => ativo && setErroFarmacia(true))
+      .catch(() => ativo && setConsultaComErro(`${q}|${quantosRemedios}`))
     return () => {
       ativo = false
     }
@@ -225,7 +226,7 @@ export default function Busca() {
             <p role="status" className="text-sm text-gray-500">carregando preços dos postos...</p>
           ) : combustiveis.length === 0 ? (
             <p className="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center text-sm text-gray-500">
-              Nenhum combustível ou posto com esse nome. Tente "gasolina", "etanol", "diesel" ou o nome de um posto.
+              Nenhum combustível ou posto com esse nome. Tente &quot;gasolina&quot;, &quot;etanol&quot;, &quot;diesel&quot; ou o nome de um posto.
             </p>
           ) : (
             <>

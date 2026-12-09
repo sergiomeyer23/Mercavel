@@ -14,13 +14,17 @@ const formatar = (valor: number) => valor.toLocaleString('pt-BR', { maximumFract
 // Tabela nutricional do Open Food Facts, buscada pelo código de barras quando a página abre.
 // Sem EAN, fora das categorias de comida, ou sem dados lá, não mostra nada — nunca inventa valor.
 export default function TabelaNutricional({ ean, categoria }: { ean: string | null; categoria: string }) {
+  // a key reinicia o componente quando o produto (ou a categoria) muda
+  return <TabelaDoProduto key={`${ean}|${categoria}`} ean={ean} categoria={categoria} />
+}
+
+function TabelaDoProduto({ ean, categoria }: { ean: string | null; categoria: string }) {
   const [tabela, setTabela] = useState<TabelaNutricional | null>(null)
-  const [carregando, setCarregando] = useState(false)
+  const [carregando, setCarregando] = useState(Boolean(ean) && CATEGORIAS_COM_TABELA.has(categoria))
 
   useEffect(() => {
     if (!ean || !CATEGORIAS_COM_TABELA.has(categoria)) return
     let vivo = true
-    setCarregando(true)
     fetch(`https://world.openfoodfacts.org/api/v0/product/${ean}.json`)
       .then((resposta) => resposta.json())
       .then((resposta) => {

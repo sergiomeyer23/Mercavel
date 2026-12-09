@@ -28,14 +28,17 @@ function diaDaUltimaColeta() {
 // uma linha só, o menor preço do dia entre os mercados: é a pergunta que o gráfico responde
 // ("está barato hoje?"). o detalhe por mercado fica na tabela; tocar num mercado destaca a linha dele
 export default function HistoricoPrecos({ produtoId }: { produtoId: string }) {
+  // a key reinicia o componente (erro, destaque e histórico carregado) quando o produto muda
+  return <HistoricoDoProdutoAtual key={produtoId} produtoId={produtoId} />
+}
+
+function HistoricoDoProdutoAtual({ produtoId }: { produtoId: string }) {
   const [carregado, setCarregado] = useState<{ id: string; historico: HistoricoDoProduto } | null>(null)
   const [erro, setErro] = useState(false)
   const [destaque, setDestaque] = useState<string | null>(null)
 
   useEffect(() => {
     let ativo = true
-    setErro(false)
-    setDestaque(null)
     carregarHistoricoDoProduto(produtoId).then(
       (historico) => ativo && setCarregado({ id: produtoId, historico }),
       () => ativo && setErro(true),

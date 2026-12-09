@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { Product } from '../types'
 import ProductCard from './ProductCard'
 
@@ -7,12 +7,15 @@ const PASSO = 48
 // com milhares de produtos não dá pra desenhar tudo de uma vez: mostra 48 e libera mais a pedido
 // `chave` identifica a lista (outra busca, outro filtro): quando muda, volta pro começo
 export function useLimite<T>(lista: T[], chave: string, passo = PASSO) {
-  const [limite, setLimite] = useState(passo)
-  useEffect(() => setLimite(passo), [chave, passo])
+  // guarda quanto foi liberado a mais POR lista: quando a chave (ou o passo) muda, o extra deixa de valer
+  // e o limite volta ao passo, sem efeito nem estado atrasado
+  const [liberado, setLiberado] = useState({ chave, passo, extra: 0 })
+  const extra = liberado.chave === chave && liberado.passo === passo ? liberado.extra : 0
+  const limite = passo + extra
   return {
     visiveis: lista.slice(0, limite),
     restam: Math.max(0, lista.length - limite),
-    maisUm: () => setLimite((l) => l + passo),
+    maisUm: () => setLiberado({ chave, passo, extra: extra + passo }),
   }
 }
 
