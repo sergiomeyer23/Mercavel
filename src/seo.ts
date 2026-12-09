@@ -8,7 +8,7 @@ export function urlDoSite(env: Record<string, string | undefined> = process.env)
   return 'http://localhost:3000'
 }
 
-const PAGINAS_FIXAS = ['/', '/supermercados', '/bomba', '/medivel', '/categorias', '/mercados', '/cesta', '/dashboard', '/precificacao', '/contribuir', '/privacidade', '/gasolina-mais-barata-cascavel', '/etanol-cascavel', '/gas-de-cozinha-cascavel']
+const PAGINAS_FIXAS = ['/', '/supermercados', '/bomba', '/medivel', '/categorias', '/mercados', '/cesta', '/dashboard', '/precificacao', '/contribuir', '/privacidade', '/creditos', '/gasolina-mais-barata-cascavel', '/etanol-cascavel', '/gas-de-cozinha-cascavel']
 
 export interface EntradaDoSitemap {
   url: string

@@ -10,6 +10,7 @@ import type { ResumoFarmacias, ResumoPostos } from '../resumo-verticais'
 import type { Product } from '../types'
 import { brl, dataHora, dia, mediaValores, precosDoProduto } from '../utils'
 import { BOMBAVEL, MEDIVEL, MERCAVEL } from '../verticais'
+import { FaixaDasVerticais } from '../components/FotosDaPagina'
 
 function Cartao({ rotulo, valor, destaque = false }: { rotulo: string; valor: string; destaque?: boolean }) {
   return (
@@ -303,6 +304,7 @@ export default function Dashboard({ postos, farmacias }: { postos: ResumoPostos;
           números gerais dos preços: sites dos mercados e das farmácias, e a pesquisa semanal da ANP nos postos
         </p>
       </div>
+      <FaixaDasVerticais />
       <AbasVerticais aba={aba} aoEscolher={setAba} />
 
       {mostra('mercavel') && (

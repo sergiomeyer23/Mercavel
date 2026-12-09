@@ -24,6 +24,7 @@ import LogoMarca from '../components/LogoMarca'
 import { marcaDaFarmacia } from '../marcas'
 import { Carregando } from '../components/ComDados'
 import { CATEGORIAS_FARMACIA } from '../categorias-farmacia'
+import { FundoCarrossel } from '../components/FotosDaPagina'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
 function formatarData(iso: string) {
@@ -175,7 +176,8 @@ export default function Medivel() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl bg-farma-700 px-6 py-10 text-white sm:px-10 sm:py-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-farma-700 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+        <FundoCarrossel vertical="medivel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-farma-200">
           <IconeMedivel className="h-6 w-6" />
           Medivel · farmácias de Cascavel/PR

@@ -14,6 +14,7 @@ import { marcaDaFarmacia, marcaDoPosto } from '../marcas'
 import type { ResumoFarmacias, ResumoPostos } from '../resumo-verticais'
 import { dataHora, dia } from '../utils'
 import { BOMBAVEL, MEDIVEL, MERCAVEL } from '../verticais'
+import { FaixaDasVerticais } from '../components/FotosDaPagina'
 
 function Supermercados() {
   const comPrecos = markets.filter((m) => prices.some((p) => p.marketId === m.id)).length
@@ -71,6 +72,7 @@ export default function Mercados({ postos, farmacias }: { postos: ResumoPostos; 
           supermercados, postos de combustível e redes de farmácia de Cascavel que têm preços no site
         </p>
       </div>
+      <FaixaDasVerticais />
       <AbasVerticais aba={aba} aoEscolher={setAba} />
 
       {mostra('mercavel') && (

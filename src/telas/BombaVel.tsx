@@ -16,6 +16,7 @@ import { URL_MERCAVEL, linkAchadoCombustivel } from '../compartilhar'
 import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDoPosto } from '../marcas'
+import { FundoCarrossel } from '../components/FotosDaPagina'
 
 // tanque de referência para a conta de economia (carro de passeio comum)
 const LITROS_DO_TANQUE = 40
@@ -103,7 +104,8 @@ export default function BombaVel() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl bg-bomba-800 px-6 py-10 text-white sm:px-10 sm:py-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-bomba-800 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+        <FundoCarrossel vertical="bombavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bomba-amarelo">
           <IconeBombaVel className="h-6 w-6 text-white" />
           BombaVel · preços da ANP · Cascavel/PR

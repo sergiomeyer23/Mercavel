@@ -133,6 +133,9 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link to="/privacidade" className="underline hover:text-gray-700">
               Privacidade
             </Link>
+            <Link to="/creditos" className="underline hover:text-gray-700">
+              Créditos das imagens
+            </Link>
           </p>
         </div>
       </footer>

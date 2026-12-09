@@ -16,6 +16,8 @@ import { adicionarSalvo, LIMITE_SALVOS_GRATIS, validarSalvos } from '../precific
 import type { CalculoSalvo } from '../precificacao-pagina'
 import type { Product } from '../types'
 import { brl } from '../utils'
+import { FaixaDeFoto } from '../components/FotosDaPagina'
+import { FOTOS_POR_VERTICAL } from '../imagens'
 
 const CHAVE_SALVOS = 'mercavel-precificacao-salvos'
 
@@ -272,6 +274,7 @@ export default function Precificacao() {
 
   return (
     <div className="space-y-6">
+      <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={2} />
       <div>
         <h1 className="text-2xl font-extrabold text-gray-900">Precificação para lojistas</h1>
         <p className="mt-1 text-sm text-gray-600">

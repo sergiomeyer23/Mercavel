@@ -18,8 +18,11 @@ export default function RodapeDoPortal() {
         loja física.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-slate-300">
-        Vídeo de fundo montado com fotos de Cascavel do Wikimedia Commons: Fabio Covaleski (CC BY-SA 4.0), Claiton Biaggi
-        (domínio público) e o usuário 7246301@N05 do Flickr (CC BY-SA 2.0).
+        Fotos e vídeo de fundo do Wikimedia Commons (licenças livres); as fotos de postos e farmácias são ilustrativas.{' '}
+        <Link to="/creditos" className="underline hover:text-white">
+          Créditos das imagens
+        </Link>
+        .
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <a href={LINK_AVISAR_ERRO} className="font-semibold text-slate-200 underline hover:text-white">

@@ -15,6 +15,8 @@ import SeletorDeProduto from '../colaboracao/SeletorDeProduto'
 import { MENSAGEM_DO_STATUS } from '../colaboracao/status'
 import type { Envio } from '../colaboracao/tipos'
 import { brl, precosDoProduto } from '../utils'
+import { FaixaDeFoto } from '../components/FotosDaPagina'
+import { FOTOS_POR_VERTICAL } from '../imagens'
 
 export default function Contribuir() {
   const [repo] = useState<Repositorio>(() => {
@@ -123,6 +125,7 @@ export default function Contribuir() {
 
   return (
     <form onSubmit={enviar} className="mx-auto max-w-xl space-y-5">
+      <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={0} />
       <div>
         <h1 className="text-xl font-bold text-gray-900">Enviar um preço de gôndola</h1>
         <p className="mt-1 text-sm text-gray-500">

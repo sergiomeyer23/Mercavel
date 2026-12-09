@@ -21,6 +21,8 @@ import {
   vetorDePrecos,
   vetorDeQuantidades,
 } from '../vetor'
+import { FaixaDeFoto } from '../components/FotosDaPagina'
+import { FOTOS_POR_VERTICAL } from '../imagens'
 
 // cesta de exemplo pra não começar do zero: itens básicos que têm preço em 2+ mercados
 const padroesModelo = [
@@ -99,6 +101,7 @@ export default function Cesta() {
   if (itens.length === 0) {
     return (
       <div className="space-y-4">
+        <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
         <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
         <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
           <p className="text-3xl">🧺</p>
@@ -148,6 +151,7 @@ export default function Cesta() {
 
   return (
     <div className="space-y-6">
+      <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
         {temPrecoDeLoja && (

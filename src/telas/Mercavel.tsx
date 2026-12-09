@@ -11,6 +11,7 @@ import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
 import { IconeMercavel } from '../components/LogosVerticais'
+import { FundoCarrossel } from '../components/FotosDaPagina'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
 // pelo servidor (src/app/page.tsx com src/resumo-home.ts). A base só é baixada quando a pessoa abre outra página
@@ -37,7 +38,8 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl bg-tinta-900 px-6 py-10 text-white sm:px-10 sm:py-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-tinta-900 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+        <FundoCarrossel vertical="mercavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-marca-300">
           <IconeMercavel className="h-6 w-6 shrink-0 text-white" />
           protótipo · preços coletados nos sites dos mercados · Cascavel/PR

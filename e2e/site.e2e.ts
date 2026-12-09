@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
+import type { Page } from 'playwright/test'
 
 // a base real, lida direto dos jsons, pra conferir as contas que a tela mostra
 interface Preco {
@@ -312,4 +313,75 @@ test('o achado de um produto, de um combustível e de um remédio tem botão de 
   await page.goto('/medivel')
   await expect(page.getByRole('link', { name: /Compartilhar no WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me/)
   await expect(page.getByRole('link', { name: /Preço diferente na loja/ }).first()).toHaveAttribute('href', /^mailto:/)
+})
+
+test('cada página mostra as fotos do seu assunto e a página de créditos lista as fotos', async ({ page }) => {
+  // rota -> quantas fotos de public/fotos ela carrega (o carrossel de cada vertical tem 3; a home e as páginas
+  // gerais têm um carrossel por vertical)
+  const rotas: [string, number][] = [
+    ['/', 9],
+    ['/supermercados', 3],
+    ['/bomba', 3],
+    ['/medivel', 3],
+    ['/mercados', 9],
+    ['/categorias', 9],
+    ['/dashboard', 9],
+    ['/cesta', 3],
+    ['/contribuir', 3],
+    ['/precificacao', 3],
+    ['/mercado/festval', 1], // a loja do mercado: uma foto só, parada
+    ['/mercado/riviera', 0], // sem foto desse mercado: nada de foto trocada
+  ]
+  for (const [rota, quantas] of rotas) {
+    await page.goto(rota)
+    const fotos = page.locator('img[src^="/fotos/"]')
+    await expect(fotos, rota).toHaveCount(quantas)
+    for (let i = 0; i < quantas; i++) {
+      const foto = fotos.nth(i)
+      await foto.scrollIntoViewIfNeeded()
+      await expect.poll(() => foto.evaluate((img: HTMLImageElement) => img.naturalWidth), { message: `${rota} foto ${i}` }).toBeGreaterThan(0)
+    }
+  }
+
+  await page.goto('/creditos')
+  await expect(page.getByRole('heading', { name: 'Créditos das imagens' })).toBeVisible()
+  await expect(page.getByText('Festval, Av. Brasil, Cascavel (PR)')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'ver no Google Maps' })).toHaveCount(10)
+  await expect(page.getByRole('link', { name: 'ver no Commons' })).toHaveCount(5)
+})
+
+// a foto que está à vista no destaque: a única com opacidade 1 (as outras ficam transparentes por baixo)
+const fotoAVista = (page: Page) =>
+  page.locator('section img[src^="/fotos/"]').evaluateAll((imgs) => imgs.filter((i) => getComputedStyle(i).opacity === '1').map((i) => i.getAttribute('src')))
+
+test('o destaque troca de foto sozinho, os pontos escolhem a foto e a pausa segura a troca', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/supermercados')
+  await expect.poll(() => fotoAVista(page)).toEqual(['/fotos/mercado-festval.jpg'])
+
+  await page.clock.runFor(6100)
+  await expect.poll(() => fotoAVista(page)).toEqual(['/fotos/mercado-muffato.jpg'])
+  await expect(page.getByText('Foto: Super Muffato, Av. Brasil, Cascavel (PR)')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Mostrar a foto 3 de 3' }).click()
+  await expect.poll(() => fotoAVista(page)).toEqual(['/fotos/mercado-irani.jpg'])
+
+  await page.getByRole('button', { name: 'Pausar fotos' }).first().click()
+  await page.clock.runFor(13000)
+  await page.waitForTimeout(1300)
+  expect(await fotoAVista(page)).toEqual(['/fotos/mercado-irani.jpg'])
+
+  await page.getByRole('button', { name: 'Retomar fotos' }).first().click()
+  await page.clock.runFor(6100)
+  await expect.poll(() => fotoAVista(page)).toEqual(['/fotos/mercado-festval.jpg'])
+})
+
+test('com "reduzir movimento" ligado as fotos não trocam sozinhas', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.install()
+  await page.goto('/bomba')
+  await expect(page.getByRole('button', { name: 'Retomar fotos' }).first()).toBeVisible()
+  await page.clock.runFor(13000)
+  await page.waitForTimeout(1300)
+  expect(await fotoAVista(page)).toEqual(['/fotos/posto-ipiranga.jpg'])
 })

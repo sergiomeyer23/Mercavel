@@ -8,6 +8,8 @@ import { BotaoMais } from '../components/GradeProdutos'
 import { categories, markets, prices, products } from '../data'
 import NaoEncontrada from './NaoEncontrada'
 import { brl, corDoPreco, dataHora, mediaValores, nomeDoPreco } from '../utils'
+import { FaixaDeFoto } from '../components/FotosDaPagina'
+import { FOTO_DO_MERCADO } from '../imagens'
 
 export default function Mercado() {
   const { slug } = useParams()
@@ -56,6 +58,8 @@ export default function Mercado() {
         {' / '}
         <span className="text-gray-600">{mercado.name}</span>
       </p>
+
+      {FOTO_DO_MERCADO[mercado.slug] && <FaixaDeFoto ids={[FOTO_DO_MERCADO[mercado.slug]]} />}
 
       <div className="rounded-xl border border-gray-200 bg-white p-5">
         <div className="flex items-center gap-3">

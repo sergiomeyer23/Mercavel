@@ -9,6 +9,8 @@ import { PAGINAS_COMBUSTIVEL, diaCompleto } from '../paginas-combustivel'
 import type { DadosDaPagina } from '../paginas-combustivel'
 import { linkGoogleMaps } from '../postos'
 import { BOMBAVEL } from '../verticais'
+import { FaixaDeFoto } from '../components/FotosDaPagina'
+import { FOTOS_POR_VERTICAL } from '../imagens'
 
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const LITROS_DO_TANQUE = 40
@@ -41,6 +43,8 @@ export default function PaginaCombustivel({ dados }: { dados: DadosDaPagina }) {
           O mais caro cobra {reais(maior.preco)}. Coletas da ANP até {diaCompleto(ultimaColeta)}, cada posto com a sua data.
         </p>
       </header>
+
+      <FaixaDeFoto ids={FOTOS_POR_VERTICAL.bombavel} inicio={1} />
 
       <section className={`rounded-2xl border p-5 ${BOMBAVEL.cartao}`} aria-label="menor preço">
         <p className={`text-xs font-semibold uppercase tracking-wider ${BOMBAVEL.titulo}`}>menor preço</p>

@@ -15,6 +15,7 @@ import { lojaDaFarmacia } from '../farmacia'
 import type { PrecoFarmacia } from '../farmacia'
 import { unidadeDoCombustivel } from '../postos'
 import { brl, precosDoProduto, semAcento } from '../utils'
+import { FaixaDasVerticais } from '../components/FotosDaPagina'
 
 type Ordem = 'relevancia' | 'menor' | 'nome'
 
@@ -142,6 +143,7 @@ export default function Busca() {
         <h1 className="text-xl font-bold text-gray-900">{q ? `Resultados pra "${q}"` : 'Todos os produtos'}</h1>
         {q.trim() && abas()}
       </div>
+      <FaixaDasVerticais />
 
       {mostrarMercavel && (
         <section className="space-y-4" aria-labelledby="busca-mercavel">

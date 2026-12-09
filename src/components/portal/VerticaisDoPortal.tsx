@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { useCarrossel } from '../../carrossel'
+import { FotoDoCartao } from '../FotosDaPagina'
+import type { Vertical } from '../../imagens'
 import { Link } from '../../navegacao'
 import type { ResumoPortal } from '../../resumo-portal'
 import { brl } from '../../utils'
@@ -9,6 +12,7 @@ import { IconeBombaPetrobras, IconeCapsula, IconeCarrinhoVerde } from './Icones'
 interface Cartao {
   to: string
   nome: string
+  vertical: Vertical
   selo: string
   icone: ReactNode
   faixa: string
@@ -23,11 +27,14 @@ const base =
   'transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0'
 
 export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) {
+  // as três fotos dos cartões trocam juntas (uma a cada 6 s), cada cartão um passo à frente do vizinho
+  const { indice, pausado, alternarPausa } = useCarrossel(3)
   const { mercavel, bombavel, medivel } = resumo
   const cartoes: Cartao[] = [
     {
       to: '/supermercados',
       nome: 'Mercavel',
+      vertical: 'mercavel',
       selo: 'Supermercados',
       icone: <IconeCarrinhoVerde className="h-11 w-11" />,
       faixa: 'bg-emerald-500',
@@ -39,6 +46,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
     {
       to: '/bomba',
       nome: 'BombaVel',
+      vertical: 'bombavel',
       selo: 'Combustíveis',
       icone: <IconeBombaPetrobras className="h-11 w-11" />,
       faixa: 'bg-gradient-to-r from-[#008542] to-[#FDB913]',
@@ -52,6 +60,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
     {
       to: '/medivel',
       nome: 'Medivel',
+      vertical: 'medivel',
       selo: 'Medicamentos',
       icone: <IconeCapsula className="h-11 w-11" />,
       faixa: 'bg-red-500',
@@ -67,10 +76,24 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
       <h2 id="verticais-titulo" className="sr-only">
         Compare preços em Cascavel
       </h2>
+      <div className="mb-2 flex justify-end">
+        <button
+          type="button"
+          onClick={alternarPausa}
+          aria-pressed={pausado}
+          className="rounded-full px-2 py-1 text-sm font-semibold text-slate-200 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] hover:text-white"
+        >
+          {pausado ? 'Retomar fotos' : 'Pausar fotos'}
+        </button>
+      </div>
       <div className="grid gap-4 md:grid-cols-3">
-        {cartoes.map((c) => (
+        {cartoes.map((c, n) => (
           <Link key={c.to} to={c.to} className={base}>
-            <span aria-hidden="true" className={'absolute inset-x-0 top-0 h-0.5 ' + c.faixa} />
+            <span aria-hidden="true" className={'absolute inset-x-0 top-0 z-10 h-0.5 ' + c.faixa} />
+            <div aria-hidden="true" className="relative -mx-6 -mt-6 mb-5 h-32 overflow-hidden">
+              <FotoDoCartao vertical={c.vertical} passo={n} indice={indice} className="absolute inset-0" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12191d] via-[#12191d]/35 to-[#0b1114]/25" />
+            </div>
             <div className="flex items-center gap-3">
               {c.icone}
               <div className="min-w-0">

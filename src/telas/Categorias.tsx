@@ -12,6 +12,7 @@ import { fotoDaCategoria } from '../resumo-home'
 import type { ResumoFarmacias, ResumoPostos } from '../resumo-verticais'
 import { brl, mediaValores } from '../utils'
 import { BOMBAVEL, MEDIVEL, MERCAVEL } from '../verticais'
+import { FaixaDasVerticais } from '../components/FotosDaPagina'
 
 function CategoriasDeSupermercado() {
   const porProduto = agruparPorProduto(prices)
@@ -60,6 +61,7 @@ export default function Categorias({ postos, farmacias }: { postos: ResumoPostos
           farmácia
         </p>
       </div>
+      <FaixaDasVerticais />
       <AbasVerticais aba={aba} aoEscolher={setAba} />
 
       {mostra('mercavel') && (
