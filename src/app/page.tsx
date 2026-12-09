@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Portal from '../telas/Portal'
-import { resumoPortalNoServidor } from '../servidor-portal'
+import { dadosDoPortalNoServidor } from '../servidor-portal'
 
 export const metadata: Metadata = {
   title: 'Mercavel, BombaVel e Medivel - Compare preços em Cascavel (PR)',
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
 }
 
-// página estática: os números dos três cartões são calculados no build, então a home não baixa base nenhuma
+// página estática: os números dos cartões e do radar são calculados no build, então a home não baixa base nenhuma
 export default function PaginaInicial() {
-  return <Portal resumo={resumoPortalNoServidor()} />
+  return <Portal dados={dadosDoPortalNoServidor()} />
 }

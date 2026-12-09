@@ -1,0 +1,102 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { VideoDoPortal } from '../../servidor-portal'
+
+// Fundo da página inteira: imagem escura de placeholder (sempre), por cima o vídeo ambiente de Cascavel
+// (só se houver arquivo em public/video/, ver docs/video-ambiente.md) e um gradiente escuro pra manter
+// o contraste do texto. O botão de pausa só aparece quando há vídeo de verdade tocando: nada de controle
+// pra um vídeo que não existe. Com "reduzir movimento" ligado no sistema, o vídeo já abre pausado.
+const REDUZIR_MOVIMENTO = '(prefers-reduced-motion: reduce)'
+
+function assinarMovimentoReduzido(avisar: () => void) {
+  const consulta = window.matchMedia(REDUZIR_MOVIMENTO)
+  consulta.addEventListener('change', avisar)
+  return () => consulta.removeEventListener('change', avisar)
+}
+
+export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal | null }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [pronto, setPronto] = useState(false)
+  // "reduzir movimento" no sistema: no servidor (e na hidratação) vale falso; no navegador vale o que a pessoa ligou
+  const reduzirMovimento = useSyncExternalStore(
+    assinarMovimentoReduzido,
+    () => window.matchMedia(REDUZIR_MOVIMENTO).matches,
+    () => false,
+  )
+  // null = segue o sistema; depois que a pessoa aperta o botão, vale a escolha dela
+  const [escolha, setEscolha] = useState<boolean | null>(null)
+  const pausado = escolha ?? reduzirMovimento
+
+  useEffect(() => {
+    const el = video.current
+    if (!el) return
+    // o atributo "muted" do React não vale pro autoplay em todo navegador: define na propriedade
+    el.muted = true
+  }, [])
+
+  // o vídeo pode já ter carregado antes da hidratação (o evento não vem de novo): confere pelo ref
+  const marcarSeCarregado = useCallback((el: HTMLVideoElement | null) => {
+    video.current = el
+    if (el && el.readyState >= 2) setPronto(true)
+  }, [])
+
+  // pausa quando o sistema pede menos movimento (ou a pessoa pausou); retomar é feito no clique
+  useEffect(() => {
+    if (pausado) video.current?.pause()
+  }, [pausado])
+
+  function alternar() {
+    const el = video.current
+    if (!el) return
+    const novo = !pausado
+    setEscolha(novo)
+    if (!novo) void el.play()
+  }
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-30 bg-[#0b1114] bg-cover bg-bottom"
+        style={{ backgroundImage: "url('/fundo/cascavel-noite.svg')" }}
+      />
+      {arquivo && (
+        <video
+          ref={marcarSeCarregado}
+          aria-hidden="true"
+          tabIndex={-1}
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          preload="auto"
+          onLoadedData={() => setPronto(true)}
+          className="fixed inset-0 -z-20 h-full w-full object-cover"
+        >
+          {arquivo.fontes.map((v) => (
+            <source key={v.src} src={v.src} type={v.type} />
+          ))}
+        </video>
+      )}
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-r from-[#0b1114]/45 via-transparent to-transparent" />
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-b from-[#0b1114]/68 via-[#0b1114]/55 to-[#0b1114]/88" />
+
+      {pronto && arquivo && (
+        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-white/10 bg-[#12191d]/80 py-1 pl-3 pr-1 text-sm text-slate-200 backdrop-blur-md">
+          <span aria-hidden="true" className={'h-1.5 w-1.5 rounded-full ' + (pausado ? 'bg-slate-500' : 'bg-emerald-400')} />
+          <span>{arquivo.legenda}</span>
+          <button
+            type="button"
+            onClick={alternar}
+            aria-pressed={pausado}
+            className="rounded-full px-2.5 py-1 font-medium text-white hover:bg-white/10"
+          >
+            {pausado ? 'Retomar vídeo' : 'Pausar vídeo'}
+          </button>
+        </div>
+      )}
+    </>
+  )
+}

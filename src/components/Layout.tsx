@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
@@ -48,6 +49,9 @@ const links = [
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const { qtdItens } = useCesta()
+
+  // a home (portal) tem topo, fundo e rodapé próprios, em tema escuro: aqui não entra o cabeçalho claro
+  if (usePathname() === '/') return <>{children}</>
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 bg-[radial-gradient(circle_at_1px_1px,theme(colors.marca.200/0.45)_1px,transparent_0)] [background-size:22px_22px]">

@@ -21,6 +21,7 @@ export const produtosDoServidor = expandirProdutos(
   eansJson as Record<string, string>,
 )
 const precos = expandirPrecos(pricesJson as PrecoCompacto[], coletasDoServidor)
+export const precosDoServidor = precos
 const porProduto = agruparPorProduto(precos)
 const porId = new Map(produtosDoServidor.map((p) => [p.id, p]))
 
