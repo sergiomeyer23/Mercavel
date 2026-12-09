@@ -13,22 +13,25 @@ export default function RodapeDoPortal() {
           cada preço mostra a data da coleta.
         </span>
       </p>
-      <p className="mt-4 text-sm leading-relaxed text-slate-300">
-        Os preços de supermercado são coletados automaticamente nos sites dos mercados: são preços de e-commerce, não da
-        loja física.
-      </p>
-      <p className="mt-2 text-sm leading-relaxed text-slate-300">
-        Fotos e vídeo de fundo do Wikimedia Commons (licenças livres); as fotos de postos e farmácias são ilustrativas.{' '}
-        <Link to="/creditos" className="underline hover:text-white">
-          Créditos das imagens
-        </Link>
-        .
-      </p>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <a href={LINK_AVISAR_ERRO} className="font-semibold text-slate-200 underline hover:text-white">
+      <div className="mt-4 space-y-3 rounded-xl border border-amber-300/50 bg-[#0f1518]/90 px-4 py-4 text-base leading-relaxed text-white">
+        <p>
+          <strong className="font-bold text-amber-200">Os preços de supermercado são coletados automaticamente nos sites dos mercados:</strong>{' '}
+          são preços de e-commerce, não da loja física.
+        </p>
+        <p>
+          <strong className="font-bold text-amber-200">Fotos das lojas:</strong> imagens do Google Maps de estabelecimentos de Cascavel, com os
+          direitos do Google e de quem as enviou. O vídeo de fundo usa fotos do Wikimedia Commons (licenças livres).{' '}
+          <Link to="/creditos" className="font-semibold underline hover:text-amber-200">
+            Créditos das imagens
+          </Link>
+          .
+        </p>
+      </div>
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-base">
+        <a href={LINK_AVISAR_ERRO} className="font-bold text-white underline">
           Avisar um erro
         </a>
-        <Link to="/privacidade" className="text-slate-200 underline hover:text-white">
+        <Link to="/privacidade" className="text-white underline">
           Privacidade
         </Link>
       </p>

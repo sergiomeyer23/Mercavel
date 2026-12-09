@@ -50,8 +50,8 @@ function CategoriasDeSupermercado() {
 }
 
 export default function Categorias({ postos, farmacias }: { postos: ResumoPostos; farmacias: ResumoFarmacias }) {
-  const [aba, setAba] = useState<Aba>('todos')
-  const mostra = (id: Aba) => aba === 'todos' || aba === id
+  const [aba, setAba] = useState<Aba>('mercavel')
+  const mostra = (id: Aba) => aba === id
   return (
     <div className="space-y-6">
       <div className="space-y-2">

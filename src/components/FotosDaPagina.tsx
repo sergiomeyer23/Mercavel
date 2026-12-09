@@ -142,7 +142,7 @@ export function FaixaDasVerticais({ className = '' }: { className?: string }) {
       </div>
       <div className="mt-1 flex flex-wrap items-center justify-end gap-x-3 text-[12px] text-gray-500">
         <span>
-          Fotos ilustrativas ·{' '}
+          Fotos de lojas de Cascavel (Google Maps) ·{' '}
           <Link to="/creditos" className="underline hover:text-gray-700">
             créditos
           </Link>

@@ -250,18 +250,21 @@ test('a página de privacidade existe e o rodapé leva a ela e ao aviso de erro'
   await expect(page.getByRole('link', { name: 'Avisar um erro' })).toHaveAttribute('href', /^mailto:/)
 })
 
-test('Categorias, Mercados e Dashboard mostram as três verticais e as abas filtram', async ({ page }) => {
+test('Categorias, Mercados e Dashboard mostram uma vertical por vez e as abas trocam', async ({ page }) => {
+  await expect(page.getByRole('button', { name: 'Tudo', exact: true })).toHaveCount(0)
+
   await page.goto('/categorias')
-  await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Gasolina Comum' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Categorias de remédios e produtos de farmácia' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Categorias de supermercado' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Tudo', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Categorias de supermercado' })).toBeVisible() // abre em Supermercados
+  await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Combustíveis' }).click()
+  await expect(page.getByRole('heading', { name: 'Gasolina Comum' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Categorias de remédios e produtos de farmácia' })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Tipos de combustível' })).toBeVisible()
 
   // cada categoria de farmácia leva ao Medivel já filtrado
   await page.getByRole('button', { name: 'Remédios' }).click()
+  await expect(page.getByRole('heading', { name: 'Categorias de remédios e produtos de farmácia' })).toBeVisible()
   await page.getByRole('link', { name: /Cuidados com a pele/ }).click()
   await expect(page).toHaveURL(/\/medivel\?categoria=pele$/)
   await expect(page.getByLabel('filtrar por categoria')).toHaveValue('pele')
@@ -269,16 +272,23 @@ test('Categorias, Mercados e Dashboard mostram as três verticais e as abas filt
   await expect(page.getByText(/protetor|hidratante|sérum|serum|facial|creme/i).first()).toBeVisible()
 
   await page.goto('/mercados')
+  await expect(page.getByRole('button', { name: 'Tudo', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Postos de combustível' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Combustíveis' }).click()
   await expect(page.getByRole('heading', { name: 'Postos de combustível' })).toBeVisible()
   await expect(page.getByRole('link', { name: /Google Maps/ }).first()).toHaveAttribute('href', /google\.com\/maps/)
+  await page.getByRole('button', { name: 'Remédios' }).click()
   await expect(page.getByRole('heading', { name: 'Redes de farmácia' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Pague Menos' })).toBeVisible()
 
   await page.goto('/dashboard')
+  await expect(page.getByRole('button', { name: 'Tudo', exact: true })).toHaveCount(0)
+  await expect(page.getByText('maior diferença encontrada').first()).toBeVisible() // abre em Supermercados
+  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Combustíveis' }).click()
   await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Preços coletados por rede' })).toBeVisible()
-  await expect(page.getByText('maior diferença encontrada').first()).toBeVisible()
   await page.getByRole('button', { name: 'Remédios' }).click()
+  await expect(page.getByRole('heading', { name: 'Preços coletados por rede' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
 })
 
