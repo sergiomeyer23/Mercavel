@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIAS_FARMACIA, categoriaDoProduto } from './categorias-farmacia'
+import { CATEGORIAS_FARMACIA, categoriaDoProduto, categoriaInicial } from './categorias-farmacia'
 
 describe('categoriaDoProduto', () => {
   const casos: [string, string, string][] = [
@@ -34,5 +34,36 @@ describe('categoriaDoProduto', () => {
   it('o resultado é sempre uma categoria conhecida', () => {
     const ids = new Set(CATEGORIAS_FARMACIA.map((c) => c.id))
     for (const [nome, marca] of casos) expect(ids.has(categoriaDoProduto(nome, marca))).toBe(true)
+  })
+})
+
+describe('categoriaInicial (com que categoria o Medivel abre)', () => {
+  const url = (query: string) => new URLSearchParams(query)
+
+  it('sem nada na URL e sem busca, abre em Medicamentos', () => {
+    expect(categoriaInicial(url(''), '')).toBe('medicamentos')
+  })
+
+  it('com categoria na URL, vale a da URL', () => {
+    expect(categoriaInicial(url('categoria=pele'), '')).toBe('pele')
+    expect(categoriaInicial(url('categoria=perfumes'), '')).toBe('perfumes')
+  })
+
+  it('categoria desconhecida na URL vira "todas as categorias" (como antes)', () => {
+    expect(categoriaInicial(url('categoria=nao-existe'), '')).toBe('')
+    expect(categoriaInicial(url('categoria='), '')).toBe('')
+  })
+
+  it('com texto de busca (?q= ou digitado) não há categoria padrão: a busca vale em todas', () => {
+    expect(categoriaInicial(url('q=dipirona'), 'dipirona')).toBe('')
+    expect(categoriaInicial(url(''), 'protetor solar')).toBe('')
+  })
+
+  it('categoria na URL vale mesmo com busca', () => {
+    expect(categoriaInicial(url('categoria=pele&q=sol'), 'sol')).toBe('pele')
+  })
+
+  it('o padrão é uma categoria que existe', () => {
+    expect(CATEGORIAS_FARMACIA.some((c) => c.id === categoriaInicial(url(''), ''))).toBe(true)
   })
 })

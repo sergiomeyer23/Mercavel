@@ -292,6 +292,25 @@ test('Categorias, Mercados e Dashboard mostram uma vertical por vez e as abas tr
   await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
 })
 
+test('o Medivel abre em Medicamentos, e a URL e a busca continuam valendo', async ({ page }) => {
+  const categoria = page.getByLabel('filtrar por categoria')
+  // sem nada na URL: Medicamentos, e o primeiro preço não é de perfume
+  await page.goto('/medivel')
+  await expect(categoria).toHaveValue('medicamentos')
+  await expect(page.getByText(/Preços coletados \(/)).toBeVisible()
+  await expect(page.getByText(/Paco Rabanne/i)).toHaveCount(0)
+  // a pessoa pode trocar para todas as categorias
+  await categoria.selectOption('')
+  await expect(categoria).toHaveValue('')
+  // categoria na URL: vale a da URL
+  await page.goto('/medivel?categoria=perfumes')
+  await expect(categoria).toHaveValue('perfumes')
+  // busca vinda da busca única: sem categoria padrão
+  await page.goto('/medivel?q=dipirona')
+  await expect(categoria).toHaveValue('')
+  await expect(page.getByLabel('filtrar por categoria')).toBeVisible()
+})
+
 test('páginas de combustível: preço real por posto, mapa e compartilhar', async ({ page }) => {
   for (const [rota, titulo] of [
     ['/gasolina-mais-barata-cascavel', 'Gasolina mais barata em Cascavel (PR)'],

@@ -23,7 +23,7 @@ import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDaFarmacia } from '../marcas'
 import { Carregando } from '../components/ComDados'
-import { CATEGORIAS_FARMACIA } from '../categorias-farmacia'
+import { CATEGORIAS_FARMACIA, categoriaInicial } from '../categorias-farmacia'
 import { FundoCarrossel } from '../components/FotosDaPagina'
 
 // data ISO (AAAA-MM-DD) -> DD/MM/AAAA, sem fuso: a data da coleta é um dia, não um instante
@@ -43,14 +43,12 @@ export default function Medivel() {
   const paramsDaUrl = new URLSearchParams(queryDaUrl)
   // vindo da busca única do site (/busca), o termo chega em ?q= e já entra no filtro
   const filtroDaUrl = (paramsDaUrl.get('q') ?? '').slice(0, 80)
-  // vindo da tela Categorias, a categoria chega em ?categoria=
-  const categoriaDaUrl = paramsDaUrl.get('categoria') ?? ''
-  const categoriaValidaDaUrl = CATEGORIAS_FARMACIA.some((c) => c.id === categoriaDaUrl) ? categoriaDaUrl : ''
   // null = a pessoa ainda não mexeu: vale o que veio na URL; depois que ela mexe, vale o que ela escolheu
   const [filtroDigitado, setFiltro] = useState<string | null>(null)
   const [categoriaEscolhida, setCategoriaFiltro] = useState<string | null>(null)
   const filtro = filtroDigitado ?? filtroDaUrl
-  const categoriaFiltro = categoriaEscolhida ?? categoriaValidaDaUrl
+  // vindo da tela Categorias, a categoria chega em ?categoria=; sem nada na URL e sem busca, abre em Medicamentos
+  const categoriaFiltro = categoriaEscolhida ?? categoriaInicial(paramsDaUrl, filtro)
   const [farmaciaFiltro, setFarmaciaFiltro] = useState('')
   const [pagina, setPagina] = useState(1)
   const [tentativa, setTentativa] = useState(0)

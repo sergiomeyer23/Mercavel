@@ -85,3 +85,16 @@ export function categoriaDoProduto(nome: string, marca = ''): string {
   if (remedio || forma || (dose && lab) || lab) return 'medicamentos'
   return 'outros'
 }
+
+/**
+ * Categoria com que o Medivel abre. Vale a da URL (?categoria=, ou todas se ela não existe); sem categoria na URL, a página
+ * abre em Medicamentos, porque a lista inteira em ordem alfabética começa por perfumes de nome numérico ("1 Million...").
+ * Com um texto de busca (?q= ou digitado) não há categoria padrão: a busca vale em todas, como sempre valeu.
+ */
+export function categoriaInicial(params: URLSearchParams, busca: string): string {
+  if (params.has('categoria')) {
+    const id = params.get('categoria')
+    return CATEGORIAS_FARMACIA.some((c) => c.id === id) ? (id as string) : ''
+  }
+  return busca ? '' : 'medicamentos'
+}
