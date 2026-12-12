@@ -47,9 +47,10 @@ export const FOTOS = {
     posicao: 'center 35%',
   },
   'mercado-puppo': {
-    ...DO_MAPS,
+    autor: 'Super Puppo',
+    licenca: '© Super Puppo',
     legenda: 'Super Puppo, Jd. Presidente, Cascavel (PR)',
-    fonte: maps('Super Puppo R. Mario Katuo Kato 990 Cascavel PR'),
+    fonte: 'https://superpuppo.com.br/lojas',
     ilustrativa: false,
     posicao: 'center 40%',
   },
@@ -89,11 +90,12 @@ export const FOTOS = {
     posicao: 'center 22%',
   },
   'farmacia-panvel': {
-    ...DO_MAPS,
+    autor: 'Guia Cascavel',
+    licenca: '© cascavel.net.br',
     legenda: 'Panvel Farmácias, Centro, Cascavel (PR)',
-    fonte: maps('Panvel Farmácias R. Paraná 2962 Cascavel PR'),
+    fonte: 'https://cascavel.net.br/sobre/panvel-farmacias-cascavel-pr2',
     ilustrativa: false,
-    posicao: 'center 28%',
+    posicao: 'center 40%',
   },
 } satisfies Record<string, Foto>
 
