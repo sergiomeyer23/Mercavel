@@ -35,7 +35,6 @@
   "agua-mineral-sferrie-510ml-com-gas-8e78b5": "agua-mineral-sferrie-com-gas-510ml-7b7b49",
   "refrigerante-coca-cola-sem-acucar-1l-9d6c2e": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
   "espumante-rose-zero-alcool-aurora-750ml-1201f8": "espumante-aurora-zero-alcool-750ml-4aeffa",
-  "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-31cab6": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400-ml-3ebf6b",
   "creme-dental-total-original-mint-90g-f8af4b": "creme-dental-colgate-total-original-mint-90g-d5578b",
   "creme-dental-colgate-total-12-90g-whitening-c60a4e": "creme-dental-colgate-total-12-whitening-90g-a48a33",
   "creme-dental-colgate-total-12-90g-carvao-ativado-ba4296": "creme-dental-colgate-total-12-carvao-ativado-90g-95b23f",
@@ -47,7 +46,17 @@
   "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-3b81a1": "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b",
   "nozes-sem-casca-la-violetera-100g-5ba76b": "nozes-sem-casca-la-violetera-100g-3cbb57",
   "lasanha-bolonhesa-perdigao-600g-b8a178": "lasanha-bolonhesa-600g-perdigao-44c3cf",
-  "feijao-preto-itasa-1kg-02b5d5": "feijao-preto-itasa-1kg-1931db"
+  "feijao-preto-itasa-1kg-02b5d5": "feijao-preto-itasa-1kg-1931db",
+  "queijo-prato-president-fatiado-150g-9f7cef": "queijo-prato-president-fatiado-150g-32ff4d",
+  "biscoito-isabela-tortinhas-140g-torta-de-limao-64364d": "biscoito-isabela-tortinhas-torta-de-limao-140g-d50dc2",
+  "biscoito-isabela-tortinhas-140g-morango-9285e9": "biscoito-isabela-tortinhas-morango-140g-ec5386",
+  "macarrao-talharim-99g-frango-e3bdd4": "macarrao-instantaneo-nissin-talharim-frango-99g-1cd2f1",
+  "chocolate-garoto-baton-16g-ao-leite-cae912": "chocolate-garoto-baton-ao-leite-16g-faa231",
+  "molho-de-tomate-tradicional-heinz-sache-240g-f430f3": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
+  "vinagre-castelo-750ml-alcool-153781": "vinagre-de-alcool-castelo-750ml-c7f985",
+  "chocottone-bauducco-maxi-450g-gotas-e-pedacos-ac240e": "chocottone-bauducco-gotas-e-pedacos-450g-7a764c",
+  "biscoito-garoto-choco-biscuit-branco-78g-c4d1d7": "biscoito-choco-biscuit-garoto-78g-7dbbe9",
+  "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-3ebf6b": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-31cab6"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
@@ -63,11 +72,14 @@
   "7894900701166": "refrigerante-coca-cola-sem-acucar-310ml-5131b7",
   "7894900531008": "agua-mineral-crystal-com-gas-500ml-5fb949",
   "7891141037856": "espumante-aurora-zero-alcool-750ml-4aeffa",
-  "7891150060975": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400-ml-3ebf6b",
   "4005808816118": "antitranspirante-roll-on-nivea-men-active-dry-impact-50ml-302b46",
   "7896007542871": "absorvente-interno-intimus-super-caixa-8-unidades-1dd1d9",
   "7500435155540": "escova-dental-macia-35-oral-b-indicator-color-collection-4-u-6feea8",
   "4005900633293": "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b",
-  "7891089061449": "nozes-sem-casca-la-violetera-100g-3cbb57"
+  "7891089061449": "nozes-sem-casca-la-violetera-100g-3cbb57",
+  "7898955617519": "queijo-prato-president-fatiado-150g-32ff4d",
+  "7896102503814": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
+  "7891000474297": "biscoito-choco-biscuit-garoto-78g-7dbbe9",
+  "7891150014138": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-31cab6"
  }
 }
