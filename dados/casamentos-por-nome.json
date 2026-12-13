@@ -30,21 +30,6 @@
   ]
  },
  {
-  "produto": "limpador-multiuso-veja-gold-original-500ml-6adb98",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891035210013",
-    "nome": "Limpador Multiuso Veja Gold Original 500ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891035210006",
-    "nome": "Limpador Multiuso Veja Gold Original 500ml"
-   }
-  ]
- },
- {
   "produto": "desinfetante-bak-ype-lavanda-5l-b87c38",
   "itens": [
    {
@@ -56,21 +41,6 @@
     "mercado": "irani",
     "ean": "mf-irani-599329",
     "nome": "Desinfetante Líquido Ypê Bak 5L Lavanda"
-   }
-  ]
- },
- {
-  "produto": "papel-higienico-neve-supreme-folha-tripla-neutro-20m-leve-12-dc6f11",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891172523472",
-    "nome": "Papel Higiênico Neve Supreme Folha Tripla Neutro 20m Leve 12un Pague 11un"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896018704282",
-    "nome": "Papel Higiênico Folha Tripla Neutro Neve Supreme 20m Pacote Leve 12 Pague 11 Unidades"
    }
   ]
  },
@@ -331,21 +301,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4166",
     "nome": "Limpador Perfumado Facille 1l Lavanda Viva"
-   }
-  ]
- },
- {
-  "produto": "tira-manchas-vanish-karpex-500ml-para-tapetes-e-cortinas-e575b6",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891035200007",
-    "nome": "Tira Manchas Vanish Karpex 500ml para Tapetes e Cortinas"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891035200038",
-    "nome": "Tira Manchas Vanish Karpex 500ml para tapetes e cortinas"
    }
   ]
  },
@@ -700,17 +655,17 @@
   ]
  },
  {
-  "produto": "margarina-cremosa-sem-sal-doriana-500g-7f848c",
+  "produto": "queijo-quata-coalho-tradicional-espeto-300g-0e69d1",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7894904571963",
-    "nome": "Margarina Cremosa Sem Sal Doriana 500g"
+    "ean": "7898598750505",
+    "nome": "Queijo Quata Coalho Tradicional Espeto 300g"
    },
    {
-    "mercado": "festval",
-    "ean": "7894904590940",
-    "nome": "Margarina Cremosa Sem Sal Doriana 500g"
+    "mercado": "irani",
+    "ean": "mf-irani-571563",
+    "nome": "Queijo Coalho Espeto Quatá 300g Tradicional"
    }
   ]
  },
@@ -726,36 +681,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-8417",
     "nome": "Margarina Delicia C/S 250g Com Sal Creme Leite"
-   }
-  ]
- },
- {
-  "produto": "margarina-becel-manteiga-com-sal-500g-a37c05",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891515555344",
-    "nome": "Margarina Becel Manteiga com sal 500g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891700206891",
-    "nome": "Margarina Becel Manteiga Com Sal 500g"
-   }
-  ]
- },
- {
-  "produto": "queijo-prato-president-fatiado-150g-32ff4d",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "77527944",
-    "nome": "Queijo Prato Président Fatiado 150g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569568",
-    "nome": "Queijo Prato President 150g Fatiado"
    }
   ]
  },
@@ -1065,17 +990,37 @@
   ]
  },
  {
-  "produto": "mistura-para-bolo-apti-chocolate-400g-883c49",
+  "produto": "mistura-para-bolo-fleischmann-cremoso-coco-390g-5fb234",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7896327511984",
-    "nome": "Mistura para Bolo Apti Chocolate 400g"
+    "ean": "7898331012556",
+    "nome": "Mistura para Bolo Fleischmann Cremoso Coco 390g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570393",
+    "nome": "Mistura para Bolo Fleischmann 390g Coco"
    },
    {
     "mercado": "riviera",
-    "ean": "mf-riviera-4140",
-    "nome": "Mistura Bolo Apti 400g Chocolate"
+    "ean": "mf-riviera-11475",
+    "nome": "Mistura Bolo Fleischmann 390g Coco"
+   }
+  ]
+ },
+ {
+  "produto": "mistura-para-bolo-fleischmann-390g-milho-a58480",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570395",
+    "nome": "Mistura para Bolo Fleischmann 390g Milho"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12376",
+    "nome": "Mistura Bolo Fleischmann 390g Milho Cremoso"
    }
   ]
  },
@@ -1106,56 +1051,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-10324",
     "nome": "Mistura Bolo Apti 400g Festa"
-   }
-  ]
- },
- {
-  "produto": "mistura-para-bolo-fleischmann-cremoso-coco-390g-5fb234",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898331012556",
-    "nome": "Mistura para Bolo Fleischmann Cremoso Coco 390g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570393",
-    "nome": "Mistura para Bolo Fleischmann 390g Coco"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-11475",
-    "nome": "Mistura Bolo Fleischmann 390g Coco"
-   }
-  ]
- },
- {
-  "produto": "mistura-para-bolo-fleischmann-limao-390g-72aa08",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898331012532",
-    "nome": "Mistura para Bolo Fleischmann Limão 390g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-5735",
-    "nome": "Mistura Bolo Fleischmann 390g Limao"
-   }
-  ]
- },
- {
-  "produto": "mistura-para-bolo-fleischmann-390g-milho-a58480",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570395",
-    "nome": "Mistura para Bolo Fleischmann 390g Milho"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12376",
-    "nome": "Mistura Bolo Fleischmann 390g Milho Cremoso"
    }
   ]
  },
@@ -1445,21 +1340,6 @@
   ]
  },
  {
-  "produto": "macarrao-instantanea-nissin-lamen-picanha-85g-ea606e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891079011775",
-    "nome": "Macarrão Instantânea Nissin Lámen Picanha 85g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-527",
-    "nome": "Macarrao Nissin Lamen 85g Picanha"
-   }
-  ]
- },
- {
   "produto": "macarrao-instantaneo-nissin-lamen-85g-bacon-d8ff02",
   "itens": [
    {
@@ -1501,21 +1381,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-59",
     "nome": "Macarrao Nissin Lamen 85g Carne"
-   }
-  ]
- },
- {
-  "produto": "macarrao-de-semola-penne-rigate-barilla-500g-fea9ad",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "8076802085738",
-    "nome": "Macarrão de Sêmola Penne Rigate Barilla 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602137",
-    "nome": "Macarrão Barilla 500g Penne Rigate"
    }
   ]
  },
@@ -1580,6 +1445,21 @@
   ]
  },
  {
+  "produto": "oleo-composto-maria-tradicional-500ml-e81602",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896036096437",
+    "nome": "Óleo Composto Maria Tradicional 500ml"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7896036092934",
+    "nome": "Óleo Composto Maria Tradicional 500ml"
+   }
+  ]
+ },
+ {
   "produto": "polvilho-azedo-pinduca-500g-578b24",
   "itens": [
    {
@@ -1625,32 +1505,17 @@
   ]
  },
  {
-  "produto": "arroz-parboilizado-prato-fino-tipo-1-5kg-2acf97",
+  "produto": "massa-tapioca-1kg-pinduca-ae136d",
   "itens": [
    {
-    "mercado": "muffato",
-    "ean": "7896290300332",
-    "nome": "Arroz Parboilizado Prato Fino Tipo 1 5kg"
+    "mercado": "irani",
+    "ean": "mf-irani-569211",
+    "nome": "Massa Tapioca 1kg Pinduca"
    },
    {
-    "mercado": "festval",
-    "ean": "7896290300349",
-    "nome": "Arroz Parboilizado Prato Fino 5kg"
-   }
-  ]
- },
- {
-  "produto": "cafe-em-capsula-espresso-sontuoso-l-or-caixa-52g-10-unidades-798caf",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "8711000362556",
-    "nome": "Café em Cápsula Espresso Sontuoso L'or Caixa 52g 10 Unidades"
-   },
-   {
-    "mercado": "festval",
-    "ean": "8711000362563",
-    "nome": "Café em Cápsula Torrado e Moído Espresso Sontuoso L'or Caixa 52g 10 Unidades"
+    "mercado": "riviera",
+    "ean": "mf-riviera-3406",
+    "nome": "Massa Tapioca Pinduca 1kg"
    }
   ]
  },
@@ -1720,21 +1585,6 @@
   ]
  },
  {
-  "produto": "biscoito-de-especiarias-nestle-tostines-gingerbread-150g-8cd853",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891000436110",
-    "nome": "Biscoito de Especiarias Nestlé Tostines Gingerbread 150g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-600812",
-    "nome": "Biscoito Nestlé Tostines 150g Especiarias"
-   }
-  ]
- },
- {
   "produto": "granola-vitao-cacau-e-coco-250g-6cd9ae",
   "itens": [
    {
@@ -1746,21 +1596,6 @@
     "mercado": "irani",
     "ean": "mf-irani-587084",
     "nome": "Granola Tradicional Vitão 250g Cacau e Coco"
-   }
-  ]
- },
- {
-  "produto": "granola-tradicional-original-vitao-250g-501ba5",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896063240124",
-    "nome": "Granola Tradicional Original Vitao 250g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-587278",
-    "nome": "Granola Vitão 250g Tradicional Original"
    }
   ]
  },
@@ -1870,21 +1705,6 @@
   ]
  },
  {
-  "produto": "macarrao-integral-urbano-pena-500g-6e8ad2",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896038306190",
-    "nome": "Macarrão Integral Urbano Pena 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602151",
-    "nome": "Macarrão Arroz Urbano 500g Integral Pena"
-   }
-  ]
- },
- {
   "produto": "macarrao-integral-de-arroz-urbano-espaguete-500g-aeed0d",
   "itens": [
    {
@@ -1896,6 +1716,21 @@
     "mercado": "irani",
     "ean": "mf-irani-602153",
     "nome": "Macarrão Arroz Urbano 500g Integral Espaguete"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-integral-urbano-pena-500g-6e8ad2",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896038306190",
+    "nome": "Macarrão Integral Urbano Pena 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602151",
+    "nome": "Macarrão Arroz Urbano 500g Integral Pena"
    }
   ]
  },
@@ -1945,36 +1780,6 @@
   ]
  },
  {
-  "produto": "pasta-de-amendoim-guimaraes-crocante-integral-450g-9d4548",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896775102383",
-    "nome": "Pasta de Amendoim Guimarães Crocante Integral 450g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896775101287",
-    "nome": "Pasta de Amendoim Guimarães Integral 450g"
-   }
-  ]
- },
- {
-  "produto": "pasta-de-amendoim-guimaraes-cacau-e-coco-450g-01d7c7",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896775102468",
-    "nome": "Pasta de Amendoim Guimarães Cacau e Coco 450g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896775101881",
-    "nome": "Pasta de Amendoim Guimarães Cacau 450g"
-   }
-  ]
- },
- {
   "produto": "oleo-de-coco-copra-sem-sabor-200ml-ffc977",
   "itens": [
    {
@@ -1986,21 +1791,6 @@
     "mercado": "irani",
     "ean": "mf-irani-588876",
     "nome": "Óleo de Coco Copra 200ml Sem Sabor"
-   }
-  ]
- },
- {
-  "produto": "chocolate-milka-oreo-white-100g-190bcb",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7622201109615",
-    "nome": "Chocolate Milka Oreo White 100g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7622210544926",
-    "nome": "Chocolate Milka Oreo White 100g"
    }
   ]
  },
@@ -2085,21 +1875,6 @@
   ]
  },
  {
-  "produto": "marshmallow-fini-coracao-80g-0b03fa",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898279794699",
-    "nome": "Marshmallow Fini Coração 80g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569510",
-    "nome": "Marshmallow Fini 80g Coração"
-   }
-  ]
- },
- {
   "produto": "marshmallow-fini-80g-torcao-6f78fc",
   "itens": [
    {
@@ -2180,51 +1955,6 @@
   ]
  },
  {
-  "produto": "bala-tutti-frutti-mentos-pacote-37-5g-5bb526",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7895144603223",
-    "nome": "Bala Tutti Frutti Mentos Pacote 37,5g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12372",
-    "nome": "Bala Mentos 37,5g Tutti Frutti"
-   }
-  ]
- },
- {
-  "produto": "caixa-de-bombons-chocolate-lindt-lindor-ao-leite-37g-com-3-u-e34d5d",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "8003340005003",
-    "nome": "Caixa de Bombons Chocolate Lindt Lindor Ao Leite 37g Com 3 unidades"
-   },
-   {
-    "mercado": "festval",
-    "ean": "8003340098869",
-    "nome": "Caixa de Bombons Chocolate Lindt Lindor Ao Leite 37g Com 3 unidades"
-   }
-  ]
- },
- {
-  "produto": "chocolate-lindt-excellence-tablete-extra-cremoso-ao-leite-10-b210a0",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7610400010481",
-    "nome": "Chocolate Lindt Excellence Tablete Extra Cremoso ao Leite 100g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7610400271639",
-    "nome": "Chocolate Extra Cremoso Lindt Excellence ao Leite 100g"
-   }
-  ]
- },
- {
   "produto": "bala-dori-pescoco-de-girafa-morango-30g-1add33",
   "itens": [
    {
@@ -2290,21 +2020,6 @@
   ]
  },
  {
-  "produto": "extrato-de-tomate-quero-130g-104a97",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896102502183",
-    "nome": "Extrato de Tomate Quero 130g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896102515718",
-    "nome": "Extrato de Tomate Quero Caixa 130g"
-   }
-  ]
- },
- {
   "produto": "goiabada-oliveira-300g-c755bb",
   "itens": [
    {
@@ -2316,36 +2031,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5811",
     "nome": "Goiabada Oliveira 300g"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102593051",
-    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568893",
-    "nome": "Molho de Tomate Heinz 240g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-heinz-bolonhesa-sache-240g-5de85e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102592603",
-    "nome": "Molho de Tomate Heinz Bolonhesa Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568796",
-    "nome": "Molho de Tomate Quero 240g Sachê Bolonhesa"
    }
   ]
  },
@@ -2410,17 +2095,17 @@
   ]
  },
  {
-  "produto": "canjica-vapza-cozida-no-vapor-500g-1b6f64",
+  "produto": "atum-ralado-pescador-oleo-140g-a9addc",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7897122600521",
-    "nome": "Canjica Vapza Cozida no Vapor 500g"
+    "ean": "7896114990190",
+    "nome": "Atum Ralado Pescador Óleo 140g"
    },
    {
-    "mercado": "festval",
-    "ean": "7897122600682",
-    "nome": "Canjica Cozida no Vapor Vapza 500g"
+    "mercado": "riviera",
+    "ean": "mf-riviera-11077",
+    "nome": "Atum Pescador Ralado 140g Oleo"
    }
   ]
  },
@@ -2451,36 +2136,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568640",
     "nome": "Shoyu Cereja Suave 500ml"
-   }
-  ]
- },
- {
-  "produto": "molho-aji-no-shoyu-500-ml-0a7276",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896007800025",
-    "nome": "Molho Aji-no Shoyu 500 ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568062",
-    "nome": "Shoyu Aji No Shoyu 500ml"
-   }
-  ]
- },
- {
-  "produto": "sumo-de-limao-castelo-500ml-ded2a9",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896048285270",
-    "nome": "Sumo de Limão Castelo 500ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7898922618204",
-    "nome": "Sumo de Limão Castelo 500ml"
    }
   ]
  },
@@ -2840,21 +2495,6 @@
   ]
  },
  {
-  "produto": "cerveja-long-neck-heineken-330ml-e7e501",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896045506613",
-    "nome": "Cerveja Long Neck Heineken 330ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6031",
-    "nome": "Cerveja Heineken 330ml Long Neck"
-   }
-  ]
- },
- {
   "produto": "refrigerante-coca-cola-garrafa-200ml-0b1c67",
   "itens": [
    {
@@ -2866,36 +2506,6 @@
     "mercado": "atacadao",
     "ean": "57474968",
     "nome": "Refrigerante Coca-Cola 200ml"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-sem-acucar-coca-cola-200ml-5a6555",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900702217",
-    "nome": "Refrigerante sem Açúcar Coca-Cola 200ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569747",
-    "nome": "Refrigerante Coca-Cola Sem Açúcar 200ml"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-original-coca-cola-garrafa-200ml-198b71",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900012569",
-    "nome": "Refrigerante Original Coca-Cola Garrafa 200ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569746",
-    "nome": "Refrigerante Coca-Cola Pet 200ml Original"
    }
   ]
  },
@@ -3045,36 +2655,6 @@
   ]
  },
  {
-  "produto": "cerveja-michelob-ultra-long-neck-330ml-4a8809",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891991299619",
-    "nome": "Cerveja Michelob Ultra Long Neck 330ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891991299626",
-    "nome": "Cerveja Michelob Ultra Long Neck 330ml"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-schweppes-citrus-original-350ml-e9f641",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7894900180503",
-    "nome": "Refrigerante Schweppes Citrus Original 350ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7894900370041",
-    "nome": "Refrigerante Schweppes Citrus Original Lata 350ml"
-   }
-  ]
- },
- {
   "produto": "refrigerante-coca-cola-sem-acucar-220ml-95b014",
   "itens": [
    {
@@ -3090,51 +2670,6 @@
   ]
  },
  {
-  "produto": "refrigerante-original-coca-cola-lata-220ml-d5aa19",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900011302",
-    "nome": "Refrigerante Original Coca-Cola Lata 220ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569446",
-    "nome": "Refrigerante Coca-Cola 220ml Unidade Original"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-coca-cola-original-2l-refrigerante-fanta-guaran-69cb32",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7894900027334",
-    "nome": "Refrigerante Coca-Cola Original 2L + Refrigerante Fanta Guaraná 2L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569482",
-    "nome": "Refrigerante Fanta Guaraná 2L Guaraná"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-zero-acucar-coca-cola-2l-f9e8a5",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900701562",
-    "nome": "Refrigerante Zero Açúcar Coca-Cola 2L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592802",
-    "nome": "Refrigerante Sprite 2L Zero Açúcar"
-   }
-  ]
- },
- {
   "produto": "refrigerante-coca-cola-2l-7a209d",
   "itens": [
    {
@@ -3146,81 +2681,6 @@
     "mercado": "irani",
     "ean": "mf-irani-567946",
     "nome": "Refrigerante Coca-Cola 2 Litros"
-   }
-  ]
- },
- {
-  "produto": "drink-pronto-beats-senses-269ml-lata-7a7d5d",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891149105564",
-    "nome": "Drink Pronto Beats Senses 269ml Lata"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891149105571",
-    "nome": "Drink Pronto Beats Senses Lata 269ml"
-   }
-  ]
- },
- {
-  "produto": "drink-pronto-beats-gt-sabor-gin-tonica-long-neck-269ml-aba496",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891991301114",
-    "nome": "Drink Pronto Beats GT Sabor Gin&Tônica Long Neck 269ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891991301121",
-    "nome": "Drink Pronto Beats GT Sabor Gin&Tônica Long Neck 269ml"
-   }
-  ]
- },
- {
-  "produto": "isotonico-powerade-frutas-tropicais-garrafa-500ml-551cb5",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7894900508017",
-    "nome": "Isotônico Powerade Frutas Tropicais Garrafa  500ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7894900508024",
-    "nome": "Isotonico Powerade Frutas Tropicais PET 500ml"
-   }
-  ]
- },
- {
-  "produto": "aperitivo-aperol-garrafa-750ml-c0a33c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891136057012",
-    "nome": "Aperitivo Aperol Garrafa 750ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896010006292",
-    "nome": "Aperitivo Aperol Garrafa 750ml"
-   }
-  ]
- },
- {
-  "produto": "cerveja-budweiser-zero-alcool-long-neck-330ml-d235c1",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891991298421",
-    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891991298445",
-    "nome": "Cerveja Budweiser Zero Álcool Long Neck 330ml"
    }
   ]
  },
@@ -3305,66 +2765,6 @@
   ]
  },
  {
-  "produto": "coquetel-alcoolico-corote-baunilha-com-limao-500ml-228f4f",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896547501444",
-    "nome": "Coquetel Alcóolico Corote Baunilha com Limão 500ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4999",
-    "nome": "Coquetel Alcoolico Corote 500ml Limao"
-   }
-  ]
- },
- {
-  "produto": "energetico-red-bull-energy-drink-250ml-9eae31",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "9002490225216",
-    "nome": "Energético Red Bull Energy Drink 250ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4541",
-    "nome": "Energetico Red Bull Lt 250ml Energy Drink"
-   }
-  ]
- },
- {
-  "produto": "energetico-red-bull-morango-e-pessego-250ml-129efb",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "9002490269128",
-    "nome": "Energético Red Bull Morango e Pêssego 250ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "9002490258825",
-    "nome": "Energético Red Bull Morango e Pêssego 250ml"
-   }
-  ]
- },
- {
-  "produto": "energetico-red-bull-pomelo-sem-acucar-250ml-543b95",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "9002490280925",
-    "nome": "Energético Red Bull Pomelo Sem Açúcar 250ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "9002490280901",
-    "nome": "Energético Red Bull Pomelo Sem Açúcar 250ml"
-   }
-  ]
- },
- {
   "produto": "whisky-black-white-1l-6b7df7",
   "itens": [
    {
@@ -3391,36 +2791,6 @@
     "mercado": "atacadao",
     "ean": "7891050000606",
     "nome": "Rum Montilla Carta Branca 1L"
-   }
-  ]
- },
- {
-  "produto": "energetico-red-bull-energy-drink-355ml-1c0b21",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "9002490209346",
-    "nome": "Energético Red Bull Energy Drink 355ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "9002490225353",
-    "nome": "Energético Red Bull Energy Drink 355ml"
-   }
-  ]
- },
- {
-  "produto": "whisky-ballantine-s-finest-blended-escoces-1-litro-777030",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "5010106111956",
-    "nome": "Whisky Ballantine's Finest Blended Escocês 1 Litro"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891050005199",
-    "nome": "Whisky Finest Blended Escocês Ballantine's 1L"
    }
   ]
  },
@@ -3580,21 +2950,6 @@
   ]
  },
  {
-  "produto": "mac-n-cheese-cheddar-calabresa-sadia-pote-300g-e1c0f4",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891515605704",
-    "nome": "Mac'n Cheese Cheddar&Calabresa Sadia Pote 300g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-583558",
-    "nome": "Mac`n Cheese Sadia 300g Calabresa"
-   }
-  ]
- },
- {
   "produto": "lasanha-calabresa-sadia-pacote-600g-8038ff",
   "itens": [
    {
@@ -3621,36 +2976,6 @@
     "mercado": "irani",
     "ean": "mf-irani-570136",
     "nome": "Creme Dental Colgate Total 12 180g"
-   }
-  ]
- },
- {
-  "produto": "desodorante-antitranspirante-aerosol-dove-original-150ml-d013d9",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7506306241183",
-    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891150007697",
-    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
-   }
-  ]
- },
- {
-  "produto": "creme-dental-em-gel-closeup-protecao-360-fresh-red-hot-90g-6ae780",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891037744356",
-    "nome": "Creme Dental em Gel Closeup Proteção 360º Fresh Red Hot 90g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891150061736",
-    "nome": "Close Up Gel Dental Proteção 360º Fresh Red Hot 90 g"
    }
   ]
  },
@@ -3861,51 +3186,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-8326",
     "nome": "Esmalte Risque Cremoso 8ml Gabriela"
-   }
-  ]
- },
- {
-  "produto": "esmalte-cremoso-po-de-arroz-risque-8ml-d4cfbc",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891182018739",
-    "nome": "Esmalte Cremoso Pó de Arroz Risqué 8ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3159",
-    "nome": "Esmalte Risque Cremoso 8ml Po De Arroz"
-   }
-  ]
- },
- {
-  "produto": "esmalte-cremoso-paris-risque-8ml-62e550",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891182001762",
-    "nome": "Esmalte Cremoso Paris Risqué 8ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-11722",
-    "nome": "Esmalte Risque Cremoso 8ml Paris"
-   }
-  ]
- },
- {
-  "produto": "esmalte-cintilante-mini-saia-risque-8ml-c00d8f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891182018814",
-    "nome": "Esmalte Cintilante Mini Saia Risqué 8ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-9599",
-    "nome": "Esmalte Risque Cintilante 8ml Mini Saia"
    }
   ]
  },
@@ -4240,126 +3520,6 @@
   ]
  },
  {
-  "produto": "creme-dental-sensodyne-sensibilidade-gengivas-100g-195c6f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896015591786",
-    "nome": "Creme Dental Sensodyne Sensibilidade & Gengivas 100g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593468",
-    "nome": "Creme Dental Sensodyne 100g Sensibilidade e Gengivas"
-   }
-  ]
- },
- {
-  "produto": "creme-dental-sensibilidade-esmalte-sensodyne-menta-100g-071fef",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896009498572",
-    "nome": "Creme Dental Sensibilidade & Esmalte Sensodyne Menta 100g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593519",
-    "nome": "Creme Dental Sensodyne 100g Menta Sensibilidade e Esmalte"
-   }
-  ]
- },
- {
-  "produto": "spray-reconstrutor-bio-extratus-be-use-210ml-44c15c",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7908909600938",
-    "nome": "Spray Reconstrutor Bio Extratus Be.use 210ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592025",
-    "nome": "Be Use Bio Extratus 210ml Spray Reconstrutor"
-   }
-  ]
- },
- {
-  "produto": "finalizador-antiencolhimento-be-use-bio-extratus-250g-cbe62f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7908909601096",
-    "nome": "Finalizador Antiencolhimento Be.use Bio Extratus 250g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592026",
-    "nome": "Be Use Bio Extratus 250g Antiencolhimento"
-   }
-  ]
- },
- {
-  "produto": "bio-extratus-hidratante-corporal-200g-camelina-e-coco-3256a7",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898132983628",
-    "nome": "Bio Extratus Hidratante Corporal 200g Camelina e Coco"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593778",
-    "nome": "Hidratante Corporal Bio Extratus 200g Corporal Camelina"
-   }
-  ]
- },
- {
-  "produto": "hidratante-corporal-bio-extratus-avela-e-coco-200g-453150",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898132983611",
-    "nome": "Hidratante Corporal Bio Extratus Avelã e Coco 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593777",
-    "nome": "Hidratante Corporal Bio Extratus 200g Corporal Avelã e Coco"
-   }
-  ]
- },
- {
-  "produto": "pomada-de-fixacao-cabelo-e-barba-homem-bio-extratus-65g-c11b46",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898132988180",
-    "nome": "Pomada de Fixação Cabelo e Barba Homem Bio Extratus 65G"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-589741",
-    "nome": "Pomada Bio Extratus 65g Homem Cabelo e Barba"
-   }
-  ]
- },
- {
-  "produto": "condicionador-bio-extratus-homem-cabelo-e-barba-300ml-19bde9",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898126409493",
-    "nome": "Condicionador Bio Extratus Homem Cabelo e Barba 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592220",
-    "nome": "Condicionador Bio Extratus 300ml Homem Cabelo e Barba"
-   }
-  ]
- },
- {
   "produto": "shampoo-seda-pretos-luminosos-325ml-cbb06c",
   "itens": [
    {
@@ -4450,51 +3610,6 @@
   ]
  },
  {
-  "produto": "chocolate-nestle-negresco-recheado-90g-tablete-932e40",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891000435267",
-    "nome": "Chocolate Nestlé Negresco Recheado 90g Tablete"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-336",
-    "nome": "Chocolate Nestle 90g Negresco Recheado"
-   }
-  ]
- },
- {
-  "produto": "chocolate-nestle-prestigio-recheado-90g-tablete-91c563",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891000435458",
-    "nome": "Chocolate Nestlé Prestígio Recheado 90g Tablete"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-383",
-    "nome": "Chocolate Prestigio Recheado 90g Prestigio"
-   }
-  ]
- },
- {
-  "produto": "chocolate-recheado-nestle-chokito-90g-8d3da0",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891000476482",
-    "nome": "Chocolate Recheado Nestlé Chokito 90g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-600847",
-    "nome": "Chocolate Barra Nestlé 90g Recheado Chokito"
-   }
-  ]
- },
- {
   "produto": "chocolate-nestle-prestigio-maxi-90g-c0643d",
   "itens": [
    {
@@ -4555,201 +3670,6 @@
   ]
  },
  {
-  "produto": "requeijao-cremoso-light-aviacao-copo-250g-811eb9",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896331100471",
-    "nome": "Requeijão Cremoso Light Aviação Copo 250g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570882",
-    "nome": "Requeijão Cremoso Aviação 250g Light"
-   }
-  ]
- },
- {
-  "produto": "tomate-sweet-heaven-bertolin-300g-3e1561",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580655",
-    "nome": "Tomate Sweet Heaven Bertolin 300g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569998",
-    "nome": "Tomate Sweet Heaven Bertolin 300g"
-   }
-  ]
- },
- {
-  "produto": "vagem-sem-fios-bertolin-300g-a50202",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580068",
-    "nome": "Vagem sem Fios Bertolin 300g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570085",
-    "nome": "Vagem Sem Fios Bertolin 300g"
-   }
-  ]
- },
- {
-  "produto": "tomate-sweet-grape-bertolin-uva-180g-d876fc",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580440",
-    "nome": "Tomate Sweet Grape Bertolin Uva 180g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569997",
-    "nome": "Tomate Sweet Grape Bertolin 180g"
-   }
-  ]
- },
- {
-  "produto": "tomatinho-bertolin-150g-a27570",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580860",
-    "nome": "Tomatinho Bertolin 150g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569999",
-    "nome": "Tomatinho Bertolin 150g"
-   }
-  ]
- },
- {
-  "produto": "pimentao-misto-bertolin-500g-bb5442",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898342580297",
-    "nome": "Pimentão Misto Bertolin 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569995",
-    "nome": "Pimentão Misto Bertolin 500g"
-   }
-  ]
- },
- {
-  "produto": "uva-passa-escura-sem-semente-la-violetera-200g-06f8f6",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891089061692",
-    "nome": "Uva Passa Escura Sem Semente La Violetera 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568415",
-    "nome": "Uva Passa La Violetera 200g Escura S/Semente"
-   }
-  ]
- },
- {
-  "produto": "ameixa-importada-ksbig-500g-1f97d8",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898902650217",
-    "nome": "Ameixa Importada KSBIG 500G"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571597",
-    "nome": "Ameixa Importada Ks Big 500g"
-   }
-  ]
- },
- {
-  "produto": "snack-castanha-de-caju-torrada-e-salgada-la-violetera-40g-29bcd1",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891089456030",
-    "nome": "Snack Castanha de Caju Torrada e Salgada La Violetera 40g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-594437",
-    "nome": "Castanha de Cajú 40g La Violetera Torrada e Salgada"
-   }
-  ]
- },
- {
-  "produto": "vinho-chileno-santa-ema-select-terroir-chardonnay-reserva-75-2d447f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319006004",
-    "nome": "Vinho Chileno Santa Ema Select Terroir Chardonnay Reserva 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602487",
-    "nome": "Vinho Chileno Santa Ema 750ml Select Reserva Chardonnay"
-   }
-  ]
- },
- {
-  "produto": "vinho-rose-chileno-select-terroir-reserva-santa-ema-750ml-554523",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319009685",
-    "nome": "Vinho Rosé Chileno Select Terroir Reserva Santa Ema 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602489",
-    "nome": "Vinho Chileno Santa Ema 750ml Select Reserva Rosê"
-   }
-  ]
- },
- {
-  "produto": "vinho-merlot-gran-reserva-chileno-santa-ema-750ml-4ca139",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319009012",
-    "nome": "Vinho Merlot Gran Reserva Chileno Santa Ema 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602490",
-    "nome": "Vinho Chileno Santa Ema Gran Reserva 750ml Merlot"
-   }
-  ]
- },
- {
-  "produto": "espumante-arte-brut-brasileiro-casa-valduga-750ml-4ace3d",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898276971000",
-    "nome": "Espumante Arte Brut Brasileiro Casa Valduga 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570740",
-    "nome": "Espumante Casa Valduga Arte 750ml Brut"
-   }
-  ]
- },
- {
   "produto": "vinho-italiano-freixenet-chianti-750ml-0a43d0",
   "itens": [
    {
@@ -4761,96 +3681,6 @@
     "mercado": "irani",
     "ean": "mf-irani-571183",
     "nome": "Vinho Italiano Freixenet 750ml Chianti Doc"
-   }
-  ]
- },
- {
-  "produto": "cerveja-classica-long-neck-quilmes-340ml-3adc13",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7792798007547",
-    "nome": "Cerveja Clássica Long Neck Quilmes 340ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602482",
-    "nome": "Cerveja Quilmes 340ml Long Neck Unidade"
-   }
-  ]
- },
- {
-  "produto": "vinho-branco-refrescante-portugues-mateus-750ml-02a81a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "5601012021509",
-    "nome": "Vinho Branco Refrescante Português Mateus 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571223",
-    "nome": "Vinho Português Mateus 750ml Branco"
-   }
-  ]
- },
- {
-  "produto": "vinho-tinto-seco-brasileiro-country-wine-750ml-9509d7",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891141024573",
-    "nome": "Vinho Tinto Seco Brasileiro Country Wine 750ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891141016882",
-    "nome": "Vinho Country Wine Tinto Seco 750ml"
-   }
-  ]
- },
- {
-  "produto": "meio-da-asa-iqf-coopavel-1kg-3a2c98",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896448001951",
-    "nome": "Meio da Asa IQF Coopavel 1KG"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10393",
-    "nome": "Meio Da Asa Coopavel 1kg Iqf"
-   }
-  ]
- },
- {
-  "produto": "steak-de-frango-perdigao-100g-a41a56",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891515975920",
-    "nome": "Steak de Frango Perdigão 100g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591775",
-    "nome": "Steak Perdigão Frango 100g"
-   }
-  ]
- },
- {
-  "produto": "peito-de-frango-defumado-fatiado-ceratti-100g-ea2a31",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898907632645",
-    "nome": "Peito de Frango Defumado Fatiado Ceratti  100g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-8503",
-    "nome": "Peito Frango Defumado Ceratti 100g"
    }
   ]
  },
@@ -4886,51 +3716,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-15458",
     "nome": "Presunto Espanhol Ceratti 100g Cru"
-   }
-  ]
- },
- {
-  "produto": "refrigerante-sem-acucar-coca-cola-lata-310ml-2ccfde",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900701166",
-    "nome": "Refrigerante Sem Açúcar Coca-Cola Lata 310ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569749",
-    "nome": "Refrigerante Coca-Cola Lata 310ml Sem Açúcar"
-   }
-  ]
- },
- {
-  "produto": "isotonico-gatorade-morango-com-maracuja-500ml-7c887a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7892840808440",
-    "nome": "Isotônico Gatorade Morango com Maracujá 500ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7892840808174",
-    "nome": "Isotônico Gatorade Morango com Maracujá 500ml"
-   }
-  ]
- },
- {
-  "produto": "cha-ice-tea-limao-lipton-garrafa-1-5l-cb83f6",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891042102547",
-    "nome": "Chá Ice Tea Limão Lipton Garrafa 1,5L"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891042000201",
-    "nome": "Chá Lipton Ice Tea Limão 1,5L"
    }
   ]
  },
@@ -4991,126 +3776,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4546",
     "nome": "Cafe Bom Jesus Vacuo 500g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "aveia-quaker-flocos-regular-450g-6e6503",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894321611112",
-    "nome": "Aveia Quaker Flocos Regular 450g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569002",
-    "nome": "Aveia Flocos Quaker 450g Regular"
-   }
-  ]
- },
- {
-  "produto": "doce-de-leite-ilolay-400g-56f9db",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7790787153664",
-    "nome": "Doce de Leite Ilolay 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7015",
-    "nome": "Doce Leite Ilolay 400g Pote"
-   }
-  ]
- },
- {
-  "produto": "bombom-nestle-especialidades-10-gratis-220g-a5e737",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891000474990",
-    "nome": "Bombom Nestlé Especialidades 10% Grátis 220g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602669",
-    "nome": "Bombom 220g Nestlé 10% Grátis Especialidades"
-   }
-  ]
- },
- {
-  "produto": "bala-gelatina-beijos-de-morango-fini-90g-553ba7",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "8410525116704",
-    "nome": "Bala Gelatina Beijos de Morango Fini 90g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568486",
-    "nome": "Bala Gelatina Fini 90g Beijos De Morango"
-   }
-  ]
- },
- {
-  "produto": "bala-gelatina-dentaduras-fini-90g-06e4ea",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "8410525122903",
-    "nome": "Bala Gelatina Dentaduras Fini 90g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568485",
-    "nome": "Bala Gelatina Fini 90g Dentaduras"
-   }
-  ]
- },
- {
-  "produto": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7622210674029",
-    "nome": "Chocolate ao Leite Lacta Pacote 80g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6257",
-    "nome": "Chocolate Lacta 80g+Ao Leite"
-   }
-  ]
- },
- {
-  "produto": "batata-palha-tradicional-huber-120g-3e7319",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896252207594",
-    "nome": "Batata Palha Tradicional Huber 120g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-14050",
-    "nome": "Batata Palha Huber 120g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "extrato-de-tomate-concentrado-fugini-sache-300g-69b87d",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7897517206284",
-    "nome": "Extrato de Tomate Concentrado Fugini Sachê 300g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-912",
-    "nome": "Extrato Tomate Fugini Sache 300g Concentrado"
    }
   ]
  },
@@ -5195,21 +3860,6 @@
   ]
  },
  {
-  "produto": "cookies-chocolate-bauducco-100g-ee595e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891962054117",
-    "nome": "Cookies Chocolate Bauducco 100g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-584996",
-    "nome": "Cookies Bauducco 100g+Chocolate"
-   }
-  ]
- },
- {
   "produto": "biscoito-cookies-bauducco-chocolate-100g-7179e3",
   "itens": [
    {
@@ -5221,51 +3871,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-3616",
     "nome": "Biscoito Cookies Bauducco 100g Chocolate"
-   }
-  ]
- },
- {
-  "produto": "bala-tubes-morango-fini-15g-c84afa",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898591459511",
-    "nome": "Bala Tubes Morango Fini 15g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569223",
-    "nome": "Bala Gelatina Fini 15g Tubes Morango"
-   }
-  ]
- },
- {
-  "produto": "biscoito-de-arroz-integral-rampinelli-150g-71fc4d",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896546160017",
-    "nome": "Biscoito de Arroz Integral Rampinelli 150g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602481",
-    "nome": "Biscoito Arroz Rampinelli 150g Integral C/Milho"
-   }
-  ]
- },
- {
-  "produto": "doce-de-leite-borrazopolis-160g-7f3940",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898136090100",
-    "nome": "Doce de Leite Borrazópolis 160g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571528",
-    "nome": "Doce Leite Borrazopolis 160g"
    }
   ]
  },
@@ -5285,21 +3890,6 @@
   ]
  },
  {
-  "produto": "amendoim-salgado-da-nona-150g-682a99",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898552950040",
-    "nome": "Amendoim Salgado Da Nona 150g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7002",
-    "nome": "Amendoim Da Nona Salgado 150g"
-   }
-  ]
- },
- {
   "produto": "pe-de-moca-50g-da-nona-96e33e",
   "itens": [
    {
@@ -5311,21 +3901,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5481",
     "nome": "Pe De Moça Da Nona 50g Unidade"
-   }
-  ]
- },
- {
-  "produto": "salgadinho-cegonha-queijo-170g-5108e3",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896461300307",
-    "nome": "Salgadinho Cegonha Queijo 170g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569199",
-    "nome": "Salgadinho Cegonha 170g Queijo"
    }
   ]
  },
@@ -5361,96 +3936,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569237",
     "nome": "Arroz Rampinelli 5kg"
-   }
-  ]
- },
- {
-  "produto": "sal-marinho-vitao-1kg-041038",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896063243026",
-    "nome": "Sal Marinho Vitao 1kg"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568004",
-    "nome": "Sal Marinho Vitao 1kg"
-   }
-  ]
- },
- {
-  "produto": "molho-4-queijos-elege-caixa-200g-fa8bfd",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891515935542",
-    "nome": "Molho 4 Queijos Elegê Caixa 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568775",
-    "nome": "Molho Elege 200g 4 Queijos"
-   }
-  ]
- },
- {
-  "produto": "molho-elege-branco-200g-c58a3a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896079513915",
-    "nome": "Molho Elegê Branco 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591152",
-    "nome": "Molho Elegê 200g Branco"
-   }
-  ]
- },
- {
-  "produto": "vinagre-de-alcool-koller-750ml-1ee7d3",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896399300073",
-    "nome": "Vinagre de Álcool Koller 750ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12143",
-    "nome": "Vinagre Koller Alcool 750ml Vinagre De Alcool"
-   }
-  ]
- },
- {
-  "produto": "vinagre-de-maca-koller-750ml-da68e4",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896399300196",
-    "nome": "Vinagre de Maçã Koller 750ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-2160",
-    "nome": "Vinagre Koller Maca 750ml Maca"
-   }
-  ]
- },
- {
-  "produto": "pipoca-tradicional-zaeli-500g-cd4d0e",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896183909123",
-    "nome": "Pipoca Tradicional Zaeli 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569374",
-    "nome": "Pipoca Zaeli 500g Tradicional"
    }
   ]
  },
@@ -5541,36 +4026,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-396",
     "nome": "Farofa Zaeli Mandioca 500g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "pate-atum-tradicional-sache-coqueiro-170g-50a58a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894321841014",
-    "nome": "Patê Atum Tradicional Sachê Coqueiro 170g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896009301193",
-    "nome": "Patê de Atum Coqueiro Tradicional 170g"
-   }
-  ]
- },
- {
-  "produto": "palitinho-de-vegetais-organico-tomate-e-manjericao-sem-glute-4c5504",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898969895064",
-    "nome": "Palitinho de Vegetais Orgânico Tomate e Manjericão sem Glúten Papapá Pacote 20g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-597944",
-    "nome": "Palitinho Vegetais Orgânico Papapá S/Gluten 20g Tomate e Manjericão"
    }
   ]
  },
@@ -5785,21 +4240,6 @@
   ]
  },
  {
-  "produto": "paprica-defumada-geriba-50g-292f34",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896232802672",
-    "nome": "Páprica Defumada Geriba 50g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570155",
-    "nome": "Páprica Defumada Geriba 50g"
-   }
-  ]
- },
- {
   "produto": "acucar-baunilha-geriba-50g-529fb0",
   "itens": [
    {
@@ -5950,21 +4390,6 @@
   ]
  },
  {
-  "produto": "ketchup-squeeze-elefante-350g-442168",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896036099551",
-    "nome": "Ketchup Squeeze Elefante 350g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896036001059",
-    "nome": "Ketchup Elefante Squeeze 350g"
-   }
-  ]
- },
- {
   "produto": "farinha-milho-biju-sao-raimundo-1kg-amarelo-d15cb5",
   "itens": [
    {
@@ -5980,21 +4405,6 @@
   ]
  },
  {
-  "produto": "arroz-parboilizado-rampinelli-1kg-0ae5e0",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896546110012",
-    "nome": "Arroz Parboilizado Rampinelli 1kg"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6723",
-    "nome": "Arroz Rampinelli Parboilizado 1kg Tipo 1"
-   }
-  ]
- },
- {
   "produto": "bicarbonato-de-sodio-geriba-250g-a817bb",
   "itens": [
    {
@@ -6006,21 +4416,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-13798",
     "nome": "Bicarbonato De Sodio Geriba 250g"
-   }
-  ]
- },
- {
-  "produto": "fuba-medio-sinha-1kg-9e80dd",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7892300002999",
-    "nome": "Fubá Médio Sinhá 1kg"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4848",
-    "nome": "Fuba Sinha Medio 1kg Pacote"
    }
   ]
  },
@@ -6311,6 +4706,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-12245",
     "nome": "Rosca De Calda Morango 250 g Morango"
+   }
+  ]
+ },
+ {
+  "produto": "azeitona-verde-la-violetera-fatiada-120g-4dcdbc",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891089447953",
+    "nome": "Azeitona Verde La Violetera Fatiada 120g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569847",
+    "nome": "Azeitona Verde 120g La Violetera Fatiada Sch"
    }
   ]
  },
@@ -6770,7 +5180,7 @@
    {
     "mercado": "irani",
     "ean": "mf-irani-584997",
-    "nome": "Wafer Isabela 100g Morango"
+    "nome": "Wafer Isabela 100g+Morango"
    },
    {
     "mercado": "riviera",
@@ -7036,21 +5446,6 @@
     "mercado": "irani",
     "ean": "mf-irani-590047",
     "nome": "Creme Leite Piracanjuba 1.03kg"
-   }
-  ]
- },
- {
-  "produto": "massa-tapioca-1kg-pinduca-ae136d",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569211",
-    "nome": "Massa Tapioca 1kg Pinduca"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3406",
-    "nome": "Massa Tapioca Pinduca 1kg"
    }
   ]
  },
@@ -7395,21 +5790,6 @@
   ]
  },
  {
-  "produto": "maionese-quero-495g-7ede22",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896102584998",
-    "nome": "Maionese Quero 495g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-1957",
-    "nome": "Maionese Quero 495g Pote"
-   }
-  ]
- },
- {
   "produto": "sal-refinado-marfim-1kg-e609b4",
   "itens": [
    {
@@ -7421,6 +5801,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-640",
     "nome": "Sal Refinado Marfim 1kg"
+   }
+  ]
+ },
+ {
+  "produto": "maionese-quero-495g-7ede22",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896102584998",
+    "nome": "Maionese Quero 495g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-1957",
+    "nome": "Maionese Quero 495g Pote"
    }
   ]
  },
@@ -7485,6 +5880,21 @@
   ]
  },
  {
+  "produto": "iogurte-com-pedacos-carolina-morango-450g-75f039",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896691103860",
+    "nome": "Iogurte com Pedaços Carolina Morango 450g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3832",
+    "nome": "Iogurte Carolina Pedacos 450g Morango"
+   }
+  ]
+ },
+ {
   "produto": "iogurte-grego-carolina-flocos-450g-ab83dc",
   "itens": [
    {
@@ -7511,21 +5921,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-10434",
     "nome": "Iogurte Carolina Pedacos 450g Abacaxi C/ Coco"
-   }
-  ]
- },
- {
-  "produto": "iogurte-com-pedacos-carolina-morango-450g-75f039",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896691103860",
-    "nome": "Iogurte com Pedaços Carolina Morango 450g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3832",
-    "nome": "Iogurte Carolina Pedacos 450g Morango"
    }
   ]
  },
