@@ -75,21 +75,6 @@
   ]
  },
  {
-  "produto": "desinfetante-bak-ype-lavanda-5l-b87c38",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896098903520",
-    "nome": "Desinfetante Bak Ypê Lavanda 5L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599329",
-    "nome": "Desinfetante Líquido Ypê Bak 5L Lavanda"
-   }
-  ]
- },
- {
   "produto": "sabao-em-barra-ype-coco-e-aveia-160g-1873ec",
   "itens": [
    {
@@ -865,6 +850,21 @@
   ]
  },
  {
+  "produto": "gelatina-apti-morango-20g-05cd99",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896327516118",
+    "nome": "Gelatina Apti Morango 20g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10043",
+    "nome": "Gelatina Apti 20g Morango"
+   }
+  ]
+ },
+ {
   "produto": "gelatina-dr-oetker-maracuja-20g-0295d2",
   "itens": [
    {
@@ -1111,6 +1111,21 @@
     "mercado": "irani",
     "ean": "mf-irani-568895",
     "nome": "Pudim Dr. Oetker 50g Baunilha"
+   }
+  ]
+ },
+ {
+  "produto": "mistura-para-bolo-apti-laranja-400g-e27b57",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896327511342",
+    "nome": "Mistura para Bolo Apti Laranja 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9610",
+    "nome": "Mistura Bolo Apti 400g Laranja"
    }
   ]
  },
@@ -1621,6 +1636,21 @@
     "mercado": "festval",
     "ean": "7896290300349",
     "nome": "Arroz Parboilizado Prato Fino 5kg"
+   }
+  ]
+ },
+ {
+  "produto": "cafe-em-capsula-ristretto-espresso-l-or-caixa-52g-10-unidade-d59315",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "8711000362747",
+    "nome": "Café em Cápsula Ristretto Espresso L'or Caixa 52g 10 Unidades"
+   },
+   {
+    "mercado": "festval",
+    "ean": "8711000362754",
+    "nome": "Café em Cápsula Ristretto Espresso L'or Caixa 52g 10 Unidades"
    }
   ]
  },
@@ -3285,21 +3315,6 @@
   ]
  },
  {
-  "produto": "lasanha-perdigao-bolonhesa-1kg-d1483b",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891515496241",
-    "nome": "Lasanha Perdigão Bolonhesa 1kg"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591876",
-    "nome": "Lasanha Bolonhesa Perdigão 1kg"
-   }
-  ]
- },
- {
   "produto": "lasanha-bolonhesa-perdigao-600g-b8a178",
   "itens": [
    {
@@ -3326,6 +3341,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4023",
     "nome": "Lasanha Perdigao 600g Calabresa"
+   }
+  ]
+ },
+ {
+  "produto": "lasanha-perdigao-bolonhesa-1kg-d1483b",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891515496241",
+    "nome": "Lasanha Perdigão Bolonhesa 1kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591876",
+    "nome": "Lasanha Bolonhesa Perdigão 1kg"
    }
   ]
  },
@@ -5015,6 +5045,21 @@
   ]
  },
  {
+  "produto": "pipoca-doce-cegonha-150g-493b1f",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896461300048",
+    "nome": "Pipoca Doce Cegonha 150g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568241",
+    "nome": "Pipoca Doce Cegonha 150g"
+   }
+  ]
+ },
+ {
   "produto": "amendoim-salgado-da-nona-150g-682a99",
   "itens": [
    {
@@ -5026,6 +5071,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-7002",
     "nome": "Amendoim Da Nona Salgado 150g"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-pit-stop-marilan-pao-na-chapa-137g-64de13",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896003739428",
+    "nome": "Biscoito Pit Stop Marilan Pão na Chapa 137g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585584",
+    "nome": "Biscoito Marilan Pit Stop 137g Pão na Chapa"
    }
   ]
  },
@@ -5056,6 +5116,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5481",
     "nome": "Pe De Moça Da Nona 50g Unidade"
+   }
+  ]
+ },
+ {
+  "produto": "salgadinho-cegonha-queijo-170g-5108e3",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896461300307",
+    "nome": "Salgadinho Cegonha Queijo 170g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569199",
+    "nome": "Salgadinho Cegonha 170g Queijo"
    }
   ]
  },
@@ -5310,6 +5385,26 @@
   ]
  },
  {
+  "produto": "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896183901783",
+    "nome": "Farofa de Mandioca Zaeli Tradicional 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568073",
+    "nome": "Farofa de Mandioca Zaeli 500g Tradicional"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-396",
+    "nome": "Farofa Zaeli Mandioca 500g Tradicional"
+   }
+  ]
+ },
+ {
   "produto": "farofa-de-milho-zaeli-500g-81c6dc",
   "itens": [
    {
@@ -5366,21 +5461,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-6869",
     "nome": "Canjica Amarela Zaeli 500g"
-   }
-  ]
- },
- {
-  "produto": "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568073",
-    "nome": "Farofa de Mandioca Zaeli 500g Tradicional"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-396",
-    "nome": "Farofa Zaeli Mandioca 500g Tradicional"
    }
   ]
  },
@@ -7700,21 +7780,6 @@
   ]
  },
  {
-  "produto": "torrada-bauducco-integral-284g-f6d360",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891962053257",
-    "nome": "Torrada Bauducco Integral 284g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569875",
-    "nome": "Torrada Bauducco 284g Integral"
-   }
-  ]
- },
- {
   "produto": "pao-de-forma-visconti-integral-400g-52c881",
   "itens": [
    {
@@ -7876,6 +7941,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5997",
     "nome": "Sabonete Maran 80g Erva Doce"
+   }
+  ]
+ },
+ {
+  "produto": "desinfetante-bak-ype-lavanda-5l-b87c38",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896098903520",
+    "nome": "Desinfetante Bak Ypê Lavanda 5L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-599329",
+    "nome": "Desinfetante Líquido Ypê Bak 5L Lavanda"
    }
   ]
  },
