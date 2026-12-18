@@ -32,7 +32,7 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { casarOrfaos, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from './lib/casar-por-nome.mjs'
+import { casarOrfaos, marcaPeloNome, marcasConhecidas, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from './lib/casar-por-nome.mjs'
 import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
 import { eMelhor, escolherSobrevivente, fundirOfertas, gruposDoMatcher, gruposEstritos } from './lib/fundir.mjs'
 import {
@@ -193,6 +193,12 @@ function tamanhoDoRegistro(nome, medida) {
   return tamanhoBase(tamanho.quantidade, tamanho.unidade)
 }
 
+// marcas dos mercados com codigo de barras: as lojas Mercafacil mandam o fabricante no campo marca
+// (ver marcaPeloNome), entao a marca delas e' reconstruida pelo nome antes do 2o passe
+const marcaConhecida = marcasConhecidas(
+  [...porEan].flatMap(([ean, ofertas]) => (ehIdProprio(ean) ? [] : Object.values(ofertas).map((o) => o.marca))),
+)
+
 // 1o passe: mesmo EAN em 2+ mercados
 const semPar = []
 for (const [ean, ofertas] of porEan) {
@@ -200,7 +206,8 @@ for (const [ean, ofertas] of porEan) {
   if (mercados.length >= 2) adicionarProduto(ean, ofertas)
   else if (mercados.length === 1) {
     const { nome, marca, medida } = ofertas[mercados[0]]
-    semPar.push({ mercado: mercados[0], ean, nome, marca, medida, tamanho: tamanhoDoRegistro(nome, medida) })
+    const marcaDoCasamento = ehIdProprio(ean) ? marcaPeloNome(nome, marca, marcaConhecida) : marca
+    semPar.push({ mercado: mercados[0], ean, nome, marca: marcaDoCasamento, medida, tamanho: tamanhoDoRegistro(nome, medida) })
   }
 }
 const casadosPorEan = produtos.length

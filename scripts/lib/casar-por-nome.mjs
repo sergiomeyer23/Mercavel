@@ -21,6 +21,8 @@ const UNIDADES_SOLTAS = new Set(['kg', 'g', 'mg', 'ml', 'l', 'lt', 'un', 'und', 
 const VAZIAS = new Set([
   'de', 'da', 'do', 'das', 'dos', 'com', 'e', 'em', 'a', 'o', 'para', 'pacote', 'caixa', 'lata', 'garrafa',
   'pet', 'sache', 'pote', 'unidade', 'tipo', 'pct', 'cx', 'fardo', 'embalagem', 'sem',
+  // enfeite que um mercado escreve e o outro omite ("Detergente Liquido Limpol" x "Detergente Limpol")
+  'liquido', 'liquida', 'liq', 'tradicional', 'original', 'classico', 'classica', 'frasco',
 ])
 // Se so um dos nomes tem uma dessas, nao e' o mesmo item.
 const CRITICAS = new Set([
@@ -55,6 +57,45 @@ export function tamanhoBase(quantidade, unidade) {
   if (u === 'ML') return { tipo: 'volume', valor: Math.round(quantidade * 1000) / 1000 }
   if (u === 'UN') return { tipo: 'unid', valor: Math.round(quantidade * 1000) / 1000 }
   return null
+}
+
+// Lojas Mercafacil (Irani, Riviera) as vezes mandam o FABRICANTE no campo marca ("Km Ind Quimica" para
+// "Amaciante Vida Macia", "Anhembi S/A" para "Agua Sanitaria Qboa"). Como o 2o passe exige marca igual,
+// esses itens nunca casavam. Aqui a marca vira a marca que aparece no nome, quando ela e' uma das marcas
+// ja conhecidas dos mercados com codigo de barras. Sem achado, mantem a marca que veio.
+const compacta = (t) => palavras(t).join('')
+const MARCAS_GENERICAS = new Set(['geral', 'marcaexemplo', 'festval', 'muffato', 'atacadao', 'irani', 'riviera', 'diversos', 'importado', 'natural'])
+
+/** Mapa marca compacta ("vidamacia") -> marca como veio, so das marcas usaveis. */
+export function marcasConhecidas(marcas) {
+  const mapa = new Map()
+  for (const marca of marcas) {
+    const chave = compacta(marca ?? '')
+    if (chave.length < 3 || MARCAS_GENERICAS.has(chave) || mapa.has(chave)) continue
+    mapa.set(chave, marca)
+  }
+  return mapa
+}
+
+/**
+ * Marca do item para o casamento. Se a marca recebida ja aparece no nome, vale ela. Senao, a maior
+ * marca conhecida que aparece no nome (ate 3 palavras seguidas). Sem achado, a marca recebida.
+ */
+export function marcaPeloNome(nome, marca, conhecidas) {
+  const toks = palavras(nome)
+  const dela = palavras(marca ?? '')
+  const texto = ` ${toks.join(' ')} `
+  if (dela.length > 0 && texto.includes(` ${dela.join(' ')} `)) return marca
+  for (let tamanho = 3; tamanho >= 1; tamanho--) {
+    for (let i = 0; i + tamanho <= toks.length; i++) {
+      const janela = toks.slice(i, i + tamanho)
+      const chave = janela.join('')
+      if (tamanho === 1 && chave.length < 4) continue
+      if (/^\d+$/.test(chave) || SO_TAMANHO.test(chave)) continue
+      if (conhecidas.has(chave)) return conhecidas.get(chave)
+    }
+  }
+  return marca
 }
 
 export function tokensDoNome(nome, marca) {

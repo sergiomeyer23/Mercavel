@@ -107,7 +107,8 @@ de onde vem o preço em cada mercado:
   a API delas não traz código de barras, então esses itens só casam com os outros mercados pelo segundo
   passe (marca + tamanho + nome). se o site do Irani bloquear a coleta, o varrer usa as ofertas do dia de
   superirani.com.br. o preço do clube não entra na comparação (só o normal ou a promoção aberta).
-- Irani: fora da base. só tem loja renderizada, sem API, e o `robots.txt` dele bloqueia a busca.
+  essas lojas às vezes mandam o fabricante no campo marca ("Km Ind Quimica" no lugar de "Vida Macia"), então
+  a marca do casamento é achada pelo nome, entre as marcas dos mercados com código de barras (`marcaPeloNome`).
 - Puppo: fora da base. só publica encarte em PDF.
 - Nota Paraná (Menor Preço): não uso. não achei API oficial e o uso automatizado parece não ser permitido.
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   casarOrfaos,
+  marcaPeloNome,
+  marcasConhecidas,
   saborEmSubconjunto,
   semContradicao,
   tamanhoBase,
@@ -85,6 +87,48 @@ describe('semContradicao', () => {
 describe('tokensDoNome', () => {
   it('tira marca, tamanho e palavras vazias', () => {
     expect(tokensDoNome('Café Pilão Torrado e Moído 500g', 'Pilão')).toEqual(['cafe', 'torrado', 'moido'])
+  })
+})
+
+describe('marcaPeloNome (loja Mercafacil que manda o fabricante no lugar da marca)', () => {
+  const conhecidas = marcasConhecidas(['Vida Macia', 'Qboa', 'Ypê', 'Festval', 'Geral', 'Ab'])
+  it('troca o fabricante pela marca conhecida que aparece no nome', () => {
+    expect(marcaPeloNome('Amaciante Vida Macia Infantil 500ml', 'Km Ind Quimica', conhecidas)).toBe('Vida Macia')
+    expect(marcaPeloNome('Água Sanitária Q-BOA 2L', 'Anhembi S/A', conhecidas)).toBe('Qboa')
+  })
+  it('mantém a marca que já aparece no nome', () => {
+    expect(marcaPeloNome('Detergente Líquido YPÊ 500ml', 'Ypê', conhecidas)).toBe('Ypê')
+  })
+  it('sem marca conhecida no nome, mantém a que veio', () => {
+    expect(marcaPeloNome('Cera Liquida Bilho Facil 750ml', 'Km Ind Quimica', conhecidas)).toBe('Km Ind Quimica')
+  })
+  it('ignora marca genérica ou curta demais', () => {
+    expect(marcaPeloNome('Flor Geral Ab Festval 1un', 'X', conhecidas)).toBe('X')
+  })
+})
+
+describe('casarOrfaos com a marca do fabricante corrigida', () => {
+  it('casa o item do Irani com o do Muffato depois de achar a marca pelo nome', () => {
+    const conhecidas = marcasConhecidas(['Vida Macia'])
+    const irani = { mercado: 'irani', ean: 'mf-irani-1', nome: 'Amaciante Vida Macia 500ml Camomila', marca: 'Km Ind Quimica' }
+    const muffato = { mercado: 'muffato', ean: '7891', nome: 'Amaciante Vida Macia Camomila 500ml', marca: 'Vida Macia' }
+    expect(casarOrfaos([irani, muffato])).toHaveLength(0)
+    expect(casarOrfaos([{ ...irani, marca: marcaPeloNome(irani.nome, irani.marca, conhecidas) }, muffato])).toHaveLength(1)
+  })
+  it('palavras de enfeite (líquido, tradicional) não impedem o casamento', () => {
+    const grupos = casarOrfaos([
+      item('irani', 'mf-1', 'Detergente Líquido Limpol 500ml Neutro', 'Limpol'),
+      item('muffato', '2', 'Detergente Limpol 500ml Neutro', 'Limpol'),
+    ])
+    expect(grupos).toHaveLength(1)
+  })
+  it('enfeite não apaga a diferença de sabor', () => {
+    expect(
+      casarOrfaos([
+        item('irani', 'mf-1', 'Detergente Líquido Limpol 500ml Coco', 'Limpol'),
+        item('muffato', '2', 'Detergente Limpol 500ml Neutro', 'Limpol'),
+      ]),
+    ).toHaveLength(0)
   })
 })
 
