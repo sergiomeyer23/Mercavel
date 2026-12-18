@@ -104,7 +104,7 @@ export default function BombaVel() {
 
   return (
     <div className="space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-bomba-800 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-bomba-800 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="bombavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bomba-amarelo">
           <IconeBombaVel className="h-6 w-6 text-white" />

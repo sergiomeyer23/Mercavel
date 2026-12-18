@@ -72,16 +72,16 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
   ]
 
   return (
-    <section aria-labelledby="verticais-titulo" className="mt-10 sm:mt-14">
-      <h2 id="verticais-titulo" className="sr-only">
-        Compare preços em Cascavel
-      </h2>
-      <div className="mb-2 flex justify-end">
+    <section aria-labelledby="verticais-titulo" className="mt-8 sm:mt-10">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 id="verticais-titulo" className="text-lg font-bold tracking-tight text-white sm:text-2xl">
+          Por categoria
+        </h2>
         <button
           type="button"
           onClick={alternarPausa}
           aria-pressed={pausado}
-          className="rounded-full px-2 py-1 text-sm font-semibold text-slate-200 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] hover:text-white"
+          className="rounded-full px-2 py-2 text-sm font-semibold text-slate-200 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] hover:text-white"
         >
           {pausado ? 'Retomar fotos' : 'Pausar fotos'}
         </button>
@@ -106,7 +106,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
             <p className="mt-5 text-base font-bold leading-snug text-white">{c.dado}</p>
             <p className="mt-1.5 flex-1 text-sm leading-snug text-slate-300">{c.apoio}</p>
             <span className={'mt-5 inline-flex w-fit items-center rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ' + c.botao}>
-              Ver Preços <span aria-hidden="true" className="ml-1.5">→</span>
+              Ver preços <span aria-hidden="true" className="ml-1.5">→</span>
             </span>
           </Link>
         ))}

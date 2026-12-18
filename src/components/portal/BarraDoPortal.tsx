@@ -5,9 +5,9 @@ import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
 import { IconeCesta, IconeFechar, IconeMenu, IconePerfil, MarcaMercavel } from './Icones'
 
-// links do topo da home; o primeiro é a própria home (página atual)
+// O logo volta ao portal. Os três primeiros links abrem cada setor.
 const LINKS = [
-  { to: '/', texto: 'Mercavel', atual: true },
+  { to: '/supermercados', texto: 'Mercavel' },
   { to: '/bomba', texto: 'BombaVel' },
   { to: '/medivel', texto: 'Medivel' },
   { to: '/mercados', texto: 'Mercados' },
@@ -29,7 +29,7 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
       >
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-1.5 sm:gap-3 px-4 sm:px-6">
         <Link to="/" aria-label="MERCAVEL, página inicial" className="flex items-center gap-2.5">
           <MarcaMercavel className="h-8 w-8" />
           <span className="text-base font-bold tracking-tight text-white">MERCAVEL</span>
@@ -44,8 +44,7 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
             <Link
               key={l.to}
               to={l.to}
-              aria-current={l.atual ? 'page' : undefined}
-              className={linkBase + (l.atual ? ' bg-white/10 text-white' : ' text-slate-200 hover:bg-white/5 hover:text-white')}
+              className={linkBase + ' text-slate-200 hover:bg-white/5 hover:text-white'}
             >
               {l.texto}
             </Link>
@@ -55,16 +54,16 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <Link
             to="/cesta"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-[#04231a] hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-500 px-2.5 py-2.5 text-sm sm:px-4 font-semibold text-[#04231a] hover:bg-emerald-400"
           >
-            <IconeCesta className="h-4 w-4" />
+            <IconeCesta className="hidden h-4 w-4 min-[360px]:block" />
             Cesta ({qtdItens})
           </Link>
           <Link
             to="/contribuicoes"
             aria-label="Meus envios"
             title="Meus envios"
-            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 hover:text-white sm:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 hover:text-white sm:inline-flex"
           >
             <IconePerfil className="h-5 w-5" />
           </Link>
@@ -73,7 +72,7 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
             aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={aberto}
             onClick={() => setAberto(!aberto)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 lg:hidden"
           >
             {aberto ? <IconeFechar className="h-5 w-5" /> : <IconeMenu className="h-5 w-5" />}
           </button>
@@ -81,7 +80,7 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
       </div>
 
       {aberto && (
-        <nav aria-label="Menu" className="border-t border-white/10 bg-[#0b1114]/95 px-4 py-2 lg:hidden">
+        <nav aria-label="Menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#0b1114]/95 px-4 py-2 lg:hidden">
           {[...LINKS, { to: '/contribuicoes', texto: 'Meus envios' }].map((l) => (
             <Link
               key={l.to}

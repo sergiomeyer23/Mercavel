@@ -86,7 +86,7 @@ export function FundoCarrossel({ vertical, inicio = 0 }: { vertical: Vertical; i
           (assim a loja aparece inteira e o texto fica sobre a cor lisa) */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-44 [mask-image:linear-gradient(to_bottom,black_60%,transparent)] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-auto sm:w-[54%] sm:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
+        className="absolute inset-x-0 top-0 -z-10 h-32 [mask-image:linear-gradient(to_bottom,black_60%,transparent)] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-auto sm:w-[54%] sm:opacity-30 lg:opacity-100 lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.2)_55%,black)]"
       >
         <Fotos ids={ids} indice={indice} sizes="(min-width: 640px) 600px, 100vw" prioridade />
       </div>

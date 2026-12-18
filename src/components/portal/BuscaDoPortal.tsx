@@ -23,22 +23,23 @@ export default function BuscaDoPortal({ gasolina }: { gasolina: number | null })
 
   function procurar(e: FormEvent) {
     e.preventDefault()
-    if (busca.trim()) navigate(caminhoDaBusca(busca))
+    if (!busca.trim()) return campo.current?.focus()
+    navigate(caminhoDaBusca(busca))
   }
 
   return (
     <div>
-      <form onSubmit={procurar} role="search" className="flex max-w-xl items-center gap-1.5 rounded-xl bg-white p-1.5 shadow-xl">
+      <form onSubmit={procurar} role="search" className="flex max-w-xl items-center gap-1.5 rounded-xl bg-white p-1.5 shadow-xl focus-within:ring-4 focus-within:ring-emerald-300">
         <IconeLupa className="ml-2.5 h-5 w-5 shrink-0 text-slate-500" />
         <input
           ref={campo}
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar produto, remédio ou combustível"
-          placeholder="ex: arroz, dipirona, gasolina..."
+          placeholder="Ex. arroz"
           className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
         />
-        <button type="submit" className="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-[#04231a] hover:bg-emerald-400">
+        <button type="submit" className="rounded-lg bg-emerald-500 px-3 py-3 sm:px-5 text-sm font-semibold text-[#04231a] hover:bg-emerald-400">
           Buscar <span aria-hidden="true">→</span>
         </button>
       </form>
@@ -51,7 +52,7 @@ export default function BuscaDoPortal({ gasolina }: { gasolina: number | null })
                 setBusca(c.termo)
                 campo.current?.focus()
               }}
-              className="rounded-full border border-white/15 bg-[#0b1114]/60 px-3.5 py-1.5 text-sm text-slate-100 backdrop-blur-sm hover:bg-[#0b1114]/80"
+              className="rounded-full border border-white/15 bg-[#0b1114]/60 px-3 py-2 text-sm text-slate-100 backdrop-blur-sm hover:bg-[#0b1114]/80"
             >
               {c.rotulo}
             </button>

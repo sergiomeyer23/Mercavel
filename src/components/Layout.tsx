@@ -29,7 +29,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         placeholder="buscar em tudo..."
-        className={(largo ? 'w-full' : 'w-44') + ' rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:border-marca-500 focus:outline-none'}
+        className={(largo ? 'w-full' : 'w-44') + ' rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
       />
     </form>
   )
@@ -54,20 +54,21 @@ export default function Layout({ children }: { children: ReactNode }) {
   if (usePathname() === '/') return <>{children}</>
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 bg-[radial-gradient(circle_at_1px_1px,theme(colors.marca.200/0.45)_1px,transparent_0)] [background-size:22px_22px]">
+    <div className="flex min-h-screen flex-col bg-[#f5f8f7]">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
           <Link to="/" aria-label="página inicial">
-            <Logo />
+            <Logo compacta />
           </Link>
 
-          <nav className="ml-2 hidden items-center gap-1 sm:flex">
+          <nav className="ml-2 hidden items-center gap-1 xl:flex">
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  'rounded-lg px-3 py-1.5 text-sm ' +
+                  'rounded-lg px-2 py-2.5 text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
                 }
               >
@@ -77,17 +78,17 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <CampoBusca />
             </div>
-            <Link to="/cesta" className="rounded-lg bg-marca-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-700">
+            <Link to="/cesta" className="whitespace-nowrap rounded-full bg-marca-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-marca-800">
               Cesta ({qtdItens})
             </Link>
             <button
               type="button"
               aria-label={menuAberto ? 'fechar menu' : 'abrir menu'}
               aria-expanded={menuAberto}
-              className="rounded-lg border border-gray-300 px-2 py-1.5 text-sm sm:hidden"
+              className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm xl:hidden"
               onClick={() => setMenuAberto(!menuAberto)}
             >
               ☰
@@ -96,7 +97,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
 
         {menuAberto && (
-          <nav className="border-t border-gray-200 px-4 py-2 sm:hidden">
+          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 xl:hidden">
             <div className="pb-2">
               <CampoBusca largo aoBuscar={() => setMenuAberto(false)} />
             </div>
@@ -114,7 +115,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+      <main id="conteudo" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
         {children}
       </main>
 

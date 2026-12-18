@@ -45,7 +45,7 @@ test('a página do Mercavel carrega sem baixar a base de preços e a busca acha 
   expect(await resposta!.text()).not.toContain(marcador)
   await expect(page.getByRole('heading', { name: 'Onde sua compra custa menos em Cascavel' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Produtos em destaque' })).toBeVisible()
-  await expect(page.getByText(`${produtos.length} produtos`, { exact: false }).first()).toBeVisible()
+  await expect(page.getByText(`${produtos.length.toLocaleString('pt-BR')} produtos`, { exact: false }).first()).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(scripts.length).toBeGreaterThan(0)
   expect(await baixouABase()).toBe(false)
@@ -151,7 +151,7 @@ test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões
   expect((await Promise.all(scripts)).some((js) => js.includes(marcador))).toBe(false)
 
   await expect(page.getByRole('heading', { name: 'Compare preços em Cascavel antes de comprar' })).toBeVisible()
-  await expect(page.getByText('Agora também com BombaVel e Medivel')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Comparar preços de supermercado' })).toHaveAttribute('href', '/supermercados')
   const cartoes = page.locator('section[aria-labelledby="verticais-titulo"] a')
   await expect(cartoes).toHaveCount(3)
   await expect(cartoes.nth(0)).toContainText(`${produtos.length.toLocaleString('pt-BR')} produtos`)

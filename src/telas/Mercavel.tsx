@@ -38,11 +38,11 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
 
   return (
     <div className="space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-tinta-900 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-tinta-900 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="mercavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-marca-300">
           <IconeMercavel className="h-6 w-6 shrink-0 text-white" />
-          protótipo · preços coletados nos sites dos mercados · Cascavel/PR
+          Supermercados · Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
           Onde sua compra custa menos em Cascavel
@@ -55,25 +55,24 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             aria-label="Buscar produto"
-            placeholder="ex: arroz, leite, detergente..."
+            placeholder="Ex. arroz"
             className="min-w-0 flex-1 rounded-xl border-0 px-4 py-3 text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-marca-300"
           />
-          <button type="submit" className="rounded-xl bg-marca-500 px-6 py-3 text-base font-semibold text-tinta-900 hover:bg-marca-400">
+          <button type="submit" className="rounded-xl bg-marca-500 px-4 py-3 text-base font-semibold text-tinta-900 hover:bg-marca-400">
             Buscar
           </button>
         </form>
         <div className="mt-3">
           <EscanearCodigo variante="hero" />
         </div>
-        <p className="mt-4 text-xs text-gray-500">
-          {markets.length} mercados · {mercadosComPrecos.length} com preços · {resumo.totalProdutos} produtos ·{' '}
-          {resumo.totalPrecos} preços coletados
+        <p className="mt-4 text-sm text-slate-200">
+          {markets.length} mercados · {mercadosComPrecos.length} com preços · {resumo.totalProdutos.toLocaleString('pt-BR')} produtos ·{' '}
+          {resumo.totalPrecos.toLocaleString('pt-BR')} preços coletados
         </p>
       </section>
 
-      <p className="rounded-lg bg-amber-50 px-4 py-2 text-xs text-amber-700">
-        os preços são coletados automaticamente nos sites dos mercados. nem todo produto tem preço
-        em todo mercado, porque depende do que cada loja vende online.
+      <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        Preços dos sites dos mercados. Os valores e a disponibilidade podem mudar na loja física.
       </p>
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-marca-200 bg-marca-50 p-5">
@@ -85,26 +84,26 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
         </div>
         <Link
           to="/contribuir"
-          className="rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-marca-700"
+          className="rounded-lg bg-marca-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-marca-800"
         >
-          enviar um preço
+          Enviar um preço
         </Link>
       </section>
 
       <section>
         <h2 className="mb-3 text-lg font-bold text-gray-900">Categorias</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {categories.slice(0, 8).map((cat) => {
             const qtd = resumo.produtosPorCategoria[cat.id] ?? 0
             return (
               <Link
                 key={cat.id}
                 to={`/categoria/${cat.slug}`}
-                className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-marca-300 hover:shadow-md"
+                className="flex flex-col items-start gap-3 rounded-2xl border border-gray-200 bg-white p-3 sm:flex-row sm:items-center shadow-sm transition hover:-translate-y-0.5 hover:border-marca-300 hover:shadow-md"
               >
                 <FotoCategoria imageUrl={resumo.fotoPorCategoria[cat.id]} categoriaId={cat.id} />
                 <div>
-                  <p className="text-sm font-semibold text-gray-800">{cat.name}</p>
+                  <p className="break-words text-sm font-semibold text-gray-800">{cat.name}</p>
                   <p className="text-xs text-gray-500">{qtd} produtos</p>
                 </div>
               </Link>
@@ -136,7 +135,7 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
             >
               <div className="flex items-center gap-2.5">
                 <MarketLogo mercado={m} tamanho="md" />
-                <p className="text-sm font-semibold text-gray-800">{m.name}</p>
+                <p className="break-words text-sm font-semibold text-gray-800">{m.name}</p>
               </div>
               <p className="text-xs text-gray-500">
                 {m.city}/{m.state} · {m.onlineShoppingAvailable ? 'tem site próprio' : 'só loja física'}

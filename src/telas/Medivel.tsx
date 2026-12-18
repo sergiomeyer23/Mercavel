@@ -174,7 +174,7 @@ export default function Medivel() {
 
   return (
     <div className="space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-farma-700 px-6 pb-24 pt-48 text-white sm:px-10 sm:pb-16 sm:pt-14">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-farma-700 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="medivel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-farma-200">
           <IconeMedivel className="h-6 w-6" />

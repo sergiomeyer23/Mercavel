@@ -80,18 +80,18 @@ export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal
           ))}
         </video>
       )}
-      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-r from-[#0b1114]/45 via-transparent to-transparent" />
-      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-b from-[#0b1114]/68 via-[#0b1114]/55 to-[#0b1114]/88" />
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-r from-[#071615]/80 via-[#081617]/50 to-[#081617]/30" />
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-b from-[#0b1114]/60 via-[#0b1114]/40 to-[#0b1114]/90" />
 
       {pronto && arquivo && (
-        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-white/10 bg-[#12191d]/80 py-1 pl-3 pr-1 text-sm text-slate-200 backdrop-blur-md">
+        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#12191d]/80 pl-3 pr-1 text-sm text-slate-200 backdrop-blur-md">
           <span aria-hidden="true" className={'h-1.5 w-1.5 rounded-full ' + (pausado ? 'bg-slate-500' : 'bg-emerald-400')} />
-          <span>{arquivo.legenda}</span>
+          <span className="sr-only sm:not-sr-only">{arquivo.legenda}</span>
           <button
             type="button"
             onClick={alternar}
             aria-pressed={pausado}
-            className="rounded-full px-2.5 py-1 font-medium text-white hover:bg-white/10"
+            className="rounded-full px-2.5 py-2 font-medium text-white hover:bg-white/10"
           >
             {pausado ? 'Retomar vídeo' : 'Pausar vídeo'}
           </button>

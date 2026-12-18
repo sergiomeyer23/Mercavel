@@ -19,28 +19,31 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
 
   return (
     <div className="relative isolate min-h-screen bg-[#0b1114] text-slate-100">
-      <FundoAmbiente video={video} />
       <BarraDoPortal atualizado={atualizadoEm ? formatarAtualizacao(atualizadoEm).slice(0, 5) : null} />
 
-      <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-10 sm:px-6 lg:pt-16">
-        <section className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+      <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 pb-12 pt-4 sm:px-6 lg:pt-7">
+        <div className="mb-4 flex min-h-10 items-center justify-between gap-2 sm:mb-6">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-300">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
+            Cascavel, PR
+          </p>
+          <FundoAmbiente video={video} />
+        </div>
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
           <div>
-            <p className="inline-flex rounded-full border border-emerald-400/25 bg-emerald-950/60 px-3 py-1 text-sm font-semibold tracking-wider text-emerald-300">
-              CASCAVEL / PR • PREÇOS ATUALIZADOS
-            </p>
-            <h1 className="mt-5 max-w-2xl text-balance text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-              Compare preços em Cascavel antes de comprar
+            <h1 className="max-w-2xl text-balance text-[2rem] font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl">
+              Compare preços em Cascavel <span className="text-emerald-300">antes de comprar</span>
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-slate-100 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] sm:text-lg">
-              Pesquise um produto, remédio ou combustível e veja onde custa menos, com a data de cada coleta.
+              Veja onde pagar menos em supermercados, postos e farmácias.
             </p>
-            <div className="mt-7">
+            <div className="mt-5">
               <BuscaDoPortal gasolina={resumo.bombavel.gasolina?.preco ?? null} />
             </div>
-            <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-100 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
+            <p className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-200 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
               <IconeCheck className="h-4 w-4 text-emerald-400" />
               {resumo.estabelecimentos} estabelecimentos
-              {atualizado ? ` • Última atualização: ${atualizado}` : ''}
+              {atualizado && <span className="basis-full sm:basis-auto sm:border-l sm:border-white/40 sm:pl-2">Atualizado em {atualizado}</span>}
             </p>
           </div>
 
