@@ -84,10 +84,13 @@
   "refrigerante-fanta-laranja-600ml-ebc2f4": "refrigerante-fanta-laranja-600ml-0ea307",
   "pao-santa-massa-400g-alho-9be3ee": "pao-de-alho-santa-massa-tradicional-400g-1f2902",
   "hamburguer-sadia-bovino-tradicional-672g-42ddc8": "hamburguer-bovino-sadia-tradicional-672g-c934e8",
-  "sabonete-barra-vegetal-amazonian-phebo-envoltorio-90g-17816a": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a"
+  "sabonete-barra-vegetal-amazonian-phebo-envoltorio-90g-17816a": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
+  "filtro-de-papel-original-melitta-103-caixa-30-unidades-cdf8ee": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995",
+  "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": "refrigerante-fanta-laranja-pet-200ml-da59dc"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
+  "78936478": "refrigerante-fanta-laranja-pet-200ml-da59dc",
   "7896022086381": "biscoito-isabela-tortinhas-chocolate-140g-91235b",
   "7898929966100": "leite-em-po-ccgl-integral-400g-28073f",
   "8410525116704": "bala-de-gelatina-fini-beijos-90g-055901",
@@ -123,6 +126,7 @@
   "7894900150018": "refrigerante-fanta-laranja-zero-350ml-86930d",
   "7894900031607": "refrigerante-fanta-laranja-600ml-0ea307",
   "7893000815667": "hamburguer-bovino-sadia-tradicional-672g-c934e8",
-  "7896512909732": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a"
+  "7896512909732": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
+  "7891021001946": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995"
  }
 }
