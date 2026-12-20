@@ -8,7 +8,7 @@ import { IconeCesta, IconeFechar, IconeMenu, IconePerfil, MarcaMercavel } from '
 // O logo volta ao portal. Os três primeiros links abrem cada setor.
 const LINKS = [
   { to: '/supermercados', texto: 'Mercavel' },
-  { to: '/bomba', texto: 'BombaVel' },
+  { to: '/bomba', texto: 'Bombavel' },
   { to: '/medivel', texto: 'Medivel' },
   { to: '/mercados', texto: 'Mercados' },
   { to: '/clubes', texto: 'Clubes' },

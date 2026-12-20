@@ -1,4 +1,4 @@
-# Verticais: Mercavel, BombaVel e Medivel
+# Verticais: Mercavel, Bombavel e Medivel
 
 O site tem três abas, cada uma na sua identidade, no mesmo `Layout` (o nav vive
 em `src/components/Layout.tsx` e alimenta desktop e mobile). Os tokens estão em
@@ -9,15 +9,15 @@ em `src/components/Layout.tsx` e alimenta desktop e mobile). Os tokens estão em
 | Vertical | Rota | Cores | Hex de destaque |
 | --- | --- | --- | --- |
 | Mercavel | `/supermercados` | navy + verde (não muda) | `#0B1B2A` + `#2FBF71` (`tinta`/`marca`) |
-| BombaVel | `/bomba` | verde e amarelo da Petrobras + azul e amarelo do Ipiranga | `#009444` + `#FFCC00` + `#0057B8` (`bomba`) |
+| Bombavel | `/bomba` | verde e amarelo da Petrobras + azul e amarelo do Ipiranga | `#009444` + `#FFCC00` + `#0057B8` (`bomba`) |
 | Medivel | `/medivel` | tons de vermelho | `#DC2626` (`farma`) |
 
-BombaVel não usa laranja nem âmbar em lugar nenhum — decisão do Gabriel
+Bombavel não usa laranja nem âmbar em lugar nenhum — decisão do Gabriel
 (07/12/2026). As classes de cor são sempre strings literais nos arquivos de
 `src`: o Tailwind só gera a classe quando ela aparece escrita por extenso.
 Nunca monte classe de cor concatenando pedaços.
 
-## BombaVel — dados da ANP
+## Bombavel — dados da ANP
 
 Fonte: `src/data/postos.json`, carregado sob demanda em `src/data.ts`
 (`carregarPostos`, no mesmo padrão de `carregarDados`). O JSON tem um item por
@@ -134,7 +134,7 @@ botijão = GLP), nome do posto, bandeira ou bairro (`src/busca-unificada.ts`); r
 ## Localização da farmácia no mapa (Medivel)
 
 Cada preço de farmácia, no Medivel e na busca única, tem os botões Google Maps e Waze, os mesmos do
-BombaVel (`src/components/LinksDoPosto.tsx`, com `cor="farma"`). A base de farmácia só traz o nome da
+Bombavel (`src/components/LinksDoPosto.tsx`, com `cor="farma"`). A base de farmácia só traz o nome da
 rede (os preços vêm dos sites, sem endereço de loja), então o link procura a rede em Cascavel
 (`lojaDaFarmacia`, em `src/farmacia.ts`) e o mapa mostra a loja mais próxima de quem clica. Não há
 endereço nem coordenada guardados; quando algum coletor passar a trazer o endereço da loja, ele entra

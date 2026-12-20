@@ -107,7 +107,7 @@ export function carregarDados(): Promise<void> {
   return carregamento
 }
 
-// preços de combustível (BombaVel): JSON pequeno, carregado sob demanda no
+// preços de combustível (Bombavel): JSON pequeno, carregado sob demanda no
 // mesmo padrão da base de produtos — import dinâmico, uma vez só, e o arquivo
 // pode estar vazio (a página mostra estado vazio). Linhas fora do formato são
 // descartadas na validação, nunca quebram a página.

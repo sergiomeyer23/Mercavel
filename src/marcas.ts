@@ -1,4 +1,4 @@
-// Logos das marcas que aparecem nos preços do BombaVel (bandeira do posto) e do Medivel (rede da farmácia).
+// Logos das marcas que aparecem nos preços do Bombavel (bandeira do posto) e do Medivel (rede da farmácia).
 // Os arquivos ficam em public/logos/postos e public/logos/farmacias; de onde cada um veio está em
 // docs/verticais.md. Marca sem logo aqui não ganha imagem: o nome sempre aparece em texto do lado.
 

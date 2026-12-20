@@ -37,7 +37,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
 
 const links = [
   { to: '/supermercados', texto: 'Mercavel' },
-  { to: '/bomba', texto: 'BombaVel' },
+  { to: '/bomba', texto: 'Bombavel' },
   { to: '/medivel', texto: 'Medivel' },
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Mercados' },

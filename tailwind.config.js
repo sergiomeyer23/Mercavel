@@ -21,7 +21,7 @@ const config = {
         tinta: {
           900: '#0b1b2a',
         },
-        // BombaVel: verde da Petrobras (#009444), com o amarelo (#FFCC00) e o azul (#0057B8) do Ipiranga
+        // Bombavel: verde da Petrobras (#009444), com o amarelo (#FFCC00) e o azul (#0057B8) do Ipiranga
         bomba: {
           50: '#eafaf1',
           100: '#d3f2de',

@@ -19,7 +19,7 @@ export function IconeMercavel({ className }: IconeProps) {
   )
 }
 
-export function IconeBombaVel({ className }: IconeProps) {
+export function IconeBombavel({ className }: IconeProps) {
   return (
     <svg {...base} className={className}>
       <path {...traco} d="M10 41V9a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v32M7 41h26" />
@@ -69,4 +69,4 @@ export function NomeVertical({ id, className }: { id: keyof typeof NOMES; classN
   )
 }
 
-export const ICONES = { mercavel: IconeMercavel, bombavel: IconeBombaVel, medivel: IconeMedivel } as const
+export const ICONES = { mercavel: IconeMercavel, bombavel: IconeBombavel, medivel: IconeMedivel } as const

@@ -1,4 +1,4 @@
-// Busca única do site: a mesma palavra procura em supermercados (Mercavel), postos (BombaVel) e
+// Busca única do site: a mesma palavra procura em supermercados (Mercavel), postos (Bombavel) e
 // farmácias (Medivel). Supermercado e farmácia já têm a sua busca (`products` na página e a API
 // /api/medivel-precos); aqui fica só a parte de combustível, que o site não tinha.
 import { precosAtuais } from './postos'

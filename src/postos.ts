@@ -1,4 +1,4 @@
-// Preços de combustível dos postos de Cascavel (BombaVel), a partir dos dados
+// Preços de combustível dos postos de Cascavel (Bombavel), a partir dos dados
 // da ANP em `src/data/postos.json`.
 //
 // O JSON tem UM item por linha do CSV: o mesmo posto aparece várias vezes, com

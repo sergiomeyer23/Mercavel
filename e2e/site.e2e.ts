@@ -197,7 +197,7 @@ test('a home escura: radar com números da base, chip preenche a busca e nada es
 
   // o menu do celular abre e leva às verticais
   await page.getByRole('button', { name: 'Abrir menu' }).click()
-  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'BombaVel' }).click()
+  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Bombavel' }).click()
   await expect(page).toHaveURL(/\/bomba$/)
 })
 
@@ -235,7 +235,7 @@ test('a busca única do portal acha combustível e remédio, cada um na sua vert
   await expect(page.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
 })
 
-test('BombaVel: cada menor preço compara com a média e abre o posto no Google Maps e no Waze', async ({ page }) => {
+test('Bombavel: cada menor preço compara com a média e abre o posto no Google Maps e no Waze', async ({ page }) => {
   await page.goto('/bomba')
   const cartao = page.locator('div', { hasText: /^GASOLINA COMUM/ }).last()
   await expect(cartao).toContainText('abaixo da média')
@@ -332,7 +332,7 @@ test('páginas de combustível: preço real por posto, mapa e compartilhar', asy
   // a página aparece com preço no título da aba (é o que o Google mostra)
   await page.goto('/gasolina-mais-barata-cascavel')
   await expect(page).toHaveTitle(/a partir de R\$/)
-  // o BombaVel leva ao ranking
+  // o Bombavel leva ao ranking
   await page.goto('/bomba')
   await page.getByRole('link', { name: 'etanol', exact: true }).click()
   await expect(page).toHaveURL(/\/etanol-cascavel$/)

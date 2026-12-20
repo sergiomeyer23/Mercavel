@@ -80,7 +80,7 @@ export default function Busca() {
   })
   const catsDoResultado = [...new Set(achados.map((p) => p.categoryId))]
 
-  // ---------- BombaVel: a base de postos é pequena e baixada à parte ----------
+  // ---------- Bombavel: a base de postos é pequena e baixada à parte ----------
   const [postosProntos, setPostosProntos] = useState(false)
   useEffect(() => {
     let ativo = true
@@ -276,7 +276,7 @@ export default function Busca() {
                 </button>
               ) : (
                 <Link to="/bomba" className="text-sm font-semibold text-bomba-700 hover:underline">
-                  abrir o BombaVel, com o comparativo com a média →
+                  abrir o Bombavel, com o comparativo com a média →
                 </Link>
               )}
             </>

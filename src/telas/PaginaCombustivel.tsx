@@ -26,7 +26,7 @@ export default function PaginaCombustivel({ dados }: { dados: DadosDaPagina }) {
         <p className="text-xs text-gray-400">
           <Link href="/" className="hover:text-bomba-700">início</Link>
           {' / '}
-          <Link href="/bomba" className="hover:text-bomba-700">BombaVel</Link>
+          <Link href="/bomba" className="hover:text-bomba-700">Bombavel</Link>
         </p>
         <h1 className="text-2xl font-extrabold text-gray-900">{config.h1}</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-gray-600">

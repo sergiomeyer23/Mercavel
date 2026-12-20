@@ -1,4 +1,4 @@
-// Números do BombaVel (postos) e do Medivel (farmácias) para as telas Categorias, Mercados e Dashboard.
+// Números do Bombavel (postos) e do Medivel (farmácias) para as telas Categorias, Mercados e Dashboard.
 // Tudo é calculado no build, no servidor (src/servidor-verticais.ts): o navegador recebe só o resumo pronto,
 // nunca as bases (a de farmácia tem 74 mil preços).
 import { chaveDoPosto, precosAtuais, ultimaAtualizacao as ultimaDosPostos, unidadeDoCombustivel } from './postos'

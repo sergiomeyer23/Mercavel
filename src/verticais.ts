@@ -3,7 +3,7 @@
 // Mercavel (supermercados) não muda: continua navy #0B1B2A + verde #2FBF71
 // (as escalas `tinta` e `marca` do tailwind.config.js).
 //
-// BombaVel (combustível) — verde e amarelo da Petrobras + azul e amarelo do
+// Bombavel (combustível) — verde e amarelo da Petrobras + azul e amarelo do
 // Ipiranga, a pedido do Gabriel. NADA de laranja/âmbar aqui: o verde é o
 // #009444 da Petrobras, o amarelo é o #FFCC00 (Petrobras e Ipiranga) e o azul
 // é o #0057B8 do Ipiranga. A escala `bomba` (verde) e as chaves `amarelo` e
@@ -61,7 +61,7 @@ export const MERCAVEL: TokensDaVertical = {
 
 export const BOMBAVEL: TokensDaVertical = {
   id: 'bombavel',
-  nome: 'BombaVel',
+  nome: 'Bombavel',
   rota: '/bomba',
   tagline: 'Combustível',
   chamada: 'Acompanhe os preços de combustíveis.',

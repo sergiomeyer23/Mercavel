@@ -45,7 +45,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
     },
     {
       to: '/bomba',
-      nome: 'BombaVel',
+      nome: 'Bombavel',
       vertical: 'bombavel',
       selo: 'Combustíveis',
       icone: <IconeBombaPetrobras className="h-11 w-11" />,

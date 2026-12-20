@@ -14,7 +14,7 @@ describe('verticais', () => {
     expect(MERCAVEL.cartao).toContain('border-marca-200')
   })
 
-  it('BombaVel é verde/amarelo da Petrobras + azul/amarelo do Ipiranga, sem laranja nem âmbar', () => {
+  it('Bombavel é verde/amarelo da Petrobras + azul/amarelo do Ipiranga, sem laranja nem âmbar', () => {
     expect(BOMBAVEL.corDestaque).toBe('#009444')
     expect(BOMBAVEL.botao).toContain('bg-bomba-500')
     const tudo = [BOMBAVEL.botao, BOMBAVEL.cartao, BOMBAVEL.selo, BOMBAVEL.fundoClaro, BOMBAVEL.borda].join(' ')
