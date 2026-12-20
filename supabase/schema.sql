@@ -66,7 +66,7 @@ create table if not exists envios (
   preco            numeric(10, 2) not null check (preco > 0),
   preco_referencia numeric(10, 2),  -- mediana que o app calculou na base; null = produto sem preço na base
   criado_em        timestamptz not null default now(),
-  foto_path        text not null,    -- ex.: etiquetas/<usuario_id>/<uuid>.jpg
+  foto_path        text not null,    -- ex.: <usuario_id>/<uuid>.jpg (dentro do bucket etiquetas)
   captura_em       timestamptz not null,
   em_cascavel      boolean,          -- true = dentro de Cascavel, false = fora, null = sem localização
   captura_origem   text not null check (captura_origem in ('camera_app', 'arquivo')),
