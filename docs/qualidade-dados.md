@@ -41,3 +41,13 @@ avaliação própria antes de adaptar (cap. 3–4), curadoria do dado com qualid
 cobertura antes de quantidade (cap. 8) e observabilidade desenhada pros modos de
 falha do sistema (cap. 10). O que o livro chamaria de "AI as a judge" pros pares
 duvidosos fica pra depois: primeiro a régua, depois o juiz.
+
+## Publicação atômica com manifesto
+
+A base do site é dado derivado do catálogo coletado. O `montar` publica cada
+arquivo com gravação atômica (temporário + rename) e grava
+`dados/manifesto-base.json` por último, com o hash de cada arquivo — o
+manifesto é o marcador de commit da publicação. O `npm run qualidade` confere
+o manifesto contra os arquivos atuais e alerta se algo divergir (publicação
+interrompida ou edição manual). Publicar o mesmo conteúdo de novo gera o
+mesmo manifesto: a derivação é idempotente e pode rodar quantas vezes precisar.

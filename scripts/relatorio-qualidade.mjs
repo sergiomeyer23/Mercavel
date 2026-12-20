@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { analisarBase } from './lib/relatorio-qualidade.mjs'
+import { problemasDoManifesto } from './lib/publicacao.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = async (caminho) => JSON.parse(await readFile(join(RAIZ, caminho), 'utf8'))
@@ -14,6 +15,17 @@ const relatorio = analisarBase({
   precos: await ler('src/data/prices.json'),
   coletas: await ler('src/data/coletas.json'),
 })
+
+// integridade da publicacao: manifesto (gravado por ultimo pelo montar) x arquivos
+// atuais. Sem manifesto ainda (base anterior a esta mudanca), nao alerta.
+const manifesto = await ler('dados/manifesto-base.json').catch(() => null)
+if (manifesto) {
+  const conteudos = {}
+  for (const caminho of Object.keys(manifesto.arquivos ?? {})) {
+    conteudos[caminho] = await readFile(join(RAIZ, caminho), 'utf8').catch(() => undefined)
+  }
+  relatorio.alertas.push(...problemasDoManifesto(manifesto, conteudos))
+}
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(relatorio, null, 1))

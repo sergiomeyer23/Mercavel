@@ -31,7 +31,7 @@
  */
 
 import { createHash } from 'node:crypto'
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { casarOrfaos, marcaPeloNome, marcasConhecidas, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from './lib/casar-por-nome.mjs'
@@ -53,6 +53,7 @@ import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
 import { camposDoClube } from './lib/clube.mjs'
 import { aplicarEncartes } from './lib/encartes.mjs'
 import { mercadosCompativeis, problemasDaColeta } from './lib/qualidade.mjs'
+import { gravarAtomico, publicarArquivos } from './lib/publicacao.mjs'
 import { tamanhoDoNome } from './lib/tamanho.mjs'
 import { limparNome, slug } from './lib/texto.mjs'
 
@@ -436,14 +437,22 @@ const historico = manterProdutos(
   produtos.map((p) => p.id),
 )
 
-await writeFile(join(RAIZ, 'src/data/products.json'), JSON.stringify(produtos) + '\n')
+// publicacao atomica com manifesto por ultimo (lib/publicacao.mjs): queda no meio
+// nao deixa base pela metade, e o manifesto prova que a publicacao completou
+const manifesto = await publicarArquivos(
+  {
+    'src/data/products.json': JSON.stringify(produtos) + '\n',
+    'src/data/prices.json': JSON.stringify(precos) + '\n',
+    'src/data/coletas.json': JSON.stringify(coletas, null, 1) + '\n',
+    'src/data/ean-produtos.json': JSON.stringify(eanPorProduto) + '\n',
+    'dados/casamentos-por-nome.json': JSON.stringify(casamentosPorNome, null, 1) + '\n',
+    'dados/fusoes.json': JSON.stringify({ geradoEm: new Date().toISOString(), fusoes }, null, 1) + '\n',
+    'src/data/fusoes.json': JSON.stringify({ porId, porEan: porEanAlias }, null, 1) + '\n',
+  },
+  (caminho, conteudo) => gravarAtomico(join(RAIZ, caminho), conteudo),
+)
 await gravarHistorico(PASTA_HISTORICO, historico)
-await writeFile(join(RAIZ, 'src/data/prices.json'), JSON.stringify(precos) + '\n')
-await writeFile(join(RAIZ, 'src/data/coletas.json'), JSON.stringify(coletas, null, 1) + '\n')
-await writeFile(join(RAIZ, 'src/data/ean-produtos.json'), JSON.stringify(eanPorProduto) + '\n')
-await writeFile(join(RAIZ, 'dados/casamentos-por-nome.json'), JSON.stringify(casamentosPorNome, null, 1) + '\n')
-await writeFile(join(RAIZ, 'dados/fusoes.json'), JSON.stringify({ geradoEm: new Date().toISOString(), fusoes }, null, 1) + '\n')
-await writeFile(join(RAIZ, 'src/data/fusoes.json'), JSON.stringify({ porId, porEan: porEanAlias }, null, 1) + '\n')
+await gravarAtomico(join(RAIZ, 'dados/manifesto-base.json'), JSON.stringify(manifesto, null, 1) + '\n')
 
 console.log(`produtos distintos (EAN): ${porEan.size}`)
 console.log(`casados por EAN: ${casadosPorEan}, por nome: ${casamentosPorNome.length}`)
