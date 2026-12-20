@@ -162,6 +162,8 @@ if (mercado.clube) {
   if (comClube === 0 && itensGravados > 0 && !soCategoria && limiteDeCategorias === Infinity) {
     console.warn(`::warning title=Clube ${nomeDoMercado}::nenhum preco de clube (${mercado.clube}) publicado nesta coleta; confira a fonte`)
   }
+} else if (mercado.clubeNoEncarte) {
+  console.log(`${nomeDoMercado}: preco de clube (${mercado.clubeNoEncarte}) vem do encarte, aplicado no montar`)
 } else {
   console.log(`${nomeDoMercado}: sem fonte publica de preco de clube`)
 }

@@ -1,11 +1,14 @@
 // Mercados coletados. Ordem = preferencia pra escolher nome e categoria do produto na base.
 const CEP_CASCAVEL = '85810-000'
 
-// clube: programa com preco proprio publicado sem login (fontes e pendencias em docs/clubes.md).
+// clube: programa com preco proprio publicado sem login, na mesma pagina que a coleta le.
+// clubeNoEncarte: programa com preco publicado so no encarte oficial (dados/encartes-clube.json).
+// Fontes e pendencias em docs/clubes.md.
 export const MERCADOS = {
   muffato: {
     base: 'https://www.supermuffato.com.br',
     site: 'https://www.supermuffato.com.br',
+    clubeNoEncarte: 'ClubeFato',
   },
   // O catalogo mostra o vendedor padrao (sem estoque em quase tudo). Preco e estoque de Cascavel
   // saem da simulacao de carrinho, com as lojas da regiao.
@@ -19,6 +22,7 @@ export const MERCADOS = {
   atacadao: {
     base: 'https://www.atacadao.com.br/io',
     site: '',
+    clubeNoEncarte: 'Meu Atacadão',
     simulacao: { cep: CEP_CASCAVEL, vendedores: ['1'], descartarSemPreco: true },
   },
   // Lojas da plataforma Mercafacil (sem EAN na API: casam pelo segundo passe, por marca + tamanho + nome).

@@ -110,7 +110,9 @@ de onde vem o preço em cada mercado:
   essas lojas às vezes mandam o fabricante no campo marca ("Km Ind Quimica" no lugar de "Vida Macia"), então
   a marca do casamento é achada pelo nome, entre as marcas dos mercados com código de barras (`marcaPeloNome`).
 - preço de clube: Irani (Clubi) e Riviera (Clube Riviera) publicam sem login, na mesma página que a coleta já lê.
-  ele fica em campos à parte e o preço normal continua sendo o principal da base: médias, histórico, cesta e SEO
+  o do Muffato (ClubeFato) e o do Atacadão (Meu Atacadão) vêm do encarte oficial, lido à mão em
+  `dados/encartes-clube.json`.
+  o preço de clube fica em campos à parte e o preço normal continua sendo o principal da base: médias, histórico, cesta e SEO
   usam só o normal. fontes, regras e mercados pendentes em `docs/clubes.md`.
 - Puppo: fora da base. só publica encarte em PDF.
 - Nota Paraná (Menor Preço): não uso. não achei API oficial e o uso automatizado parece não ser permitido.

@@ -51,6 +51,7 @@ import { arquivoVencido, lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ehIdProprio } from './lib/mercafacil.mjs'
 import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
 import { camposDoClube } from './lib/clube.mjs'
+import { aplicarEncartes } from './lib/encartes.mjs'
 import { mercadosCompativeis, problemasDaColeta } from './lib/qualidade.mjs'
 import { tamanhoDoNome } from './lib/tamanho.mjs'
 import { limparNome, slug } from './lib/texto.mjs'
@@ -114,6 +115,20 @@ const { porEan, lidos, coletas } = await lerCatalogos()
 console.log('itens lidos por mercado:', lidos)
 
 const hojeEmBrasilia = diaDeBrasilia(new Date())
+
+// preco de clube que so sai no encarte. Arquivo ausente ou estragado so avisa: o preco normal segue
+const clubesDeEncarte = Object.fromEntries(
+  ORDEM_DOS_MERCADOS.filter((m) => MERCADOS[m].clubeNoEncarte).map((m) => [m, MERCADOS[m].clubeNoEncarte]),
+)
+try {
+  const dados = JSON.parse(await readFile(join(RAIZ, 'dados/encartes-clube.json'), 'utf8'))
+  const { contagem, avisos } = aplicarEncartes(porEan, dados, clubesDeEncarte, hojeEmBrasilia)
+  console.log('precos de clube vindos de encarte:', contagem)
+  for (const aviso of avisos) console.warn(`::warning title=Clube no encarte::${aviso}`)
+} catch (erro) {
+  console.warn(`::warning title=Clube no encarte::dados/encartes-clube.json nao foi usado: ${erro.message}`)
+}
+
 const produtos = []
 const precos = []
 const eanPorProduto = {}
@@ -346,7 +361,7 @@ if (fusoes.length > LIMITE_FUSOES) {
 }
 
 const clubePorMercado = Object.fromEntries(
-  ORDEM_DOS_MERCADOS.filter((m) => MERCADOS[m].clube).map((m) => [m, precos.filter((p) => p.m === m && p.vc).length]),
+  ORDEM_DOS_MERCADOS.filter((m) => MERCADOS[m].clube || MERCADOS[m].clubeNoEncarte).map((m) => [m, precos.filter((p) => p.m === m && p.vc).length]),
 )
 console.log('precos de clube na base por mercado:', clubePorMercado)
 
