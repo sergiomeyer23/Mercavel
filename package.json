@@ -16,6 +16,8 @@
     "lint:fix": "eslint . --fix",
     "varrer": "node scripts/varrer-catalogo.mjs",
     "montar": "node scripts/montar-base.mjs",
+    "avaliar": "node scripts/avaliar-pareamento.mjs",
+    "qualidade": "node scripts/relatorio-qualidade.mjs",
     "historico": "node scripts/historico-do-git.mjs"
   },
   "keywords": [
