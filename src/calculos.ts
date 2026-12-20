@@ -16,6 +16,26 @@ export function precosDisponiveis(lista: Price[] | undefined, tipo?: PriceType):
   return saida.sort((a, b) => a.price - b.price)
 }
 
+// como a pessoa quer comparar: com tudo, só o que tem preço de clube, ou sem contar clube nenhum
+export type ModoClube = 'todos' | 'so-clube' | 'sem-clube'
+
+// o clube que vale nesse modo (null = o preço a comparar é o normal)
+export function clubeDoPreco(p: Price, modo: ModoClube = 'todos') {
+  return modo === 'sem-clube' ? null : (p.club ?? null)
+}
+
+// preço que entra na comparação: o de clube quando existe (e não está sendo ignorado), senão o normal
+export function precoEfetivo(p: Price, modo: ModoClube = 'todos') {
+  return clubeDoPreco(p, modo)?.price ?? p.price
+}
+
+// como precosDisponiveis, mas ordenado pelo preço que entra na comparação.
+// no "so-clube" ficam só os preços de clube. quem mostra o valor tem que mostrar o selo junto
+export function precosComClube(lista: Price[] | undefined, modo: ModoClube = 'todos', tipo?: PriceType): Price[] {
+  const saida = precosDisponiveis(lista, tipo).filter((p) => modo !== 'so-clube' || p.club)
+  return saida.sort((a, b) => precoEfetivo(a, modo) - precoEfetivo(b, modo))
+}
+
 export function agruparPorProduto(prices: Price[]) {
   const mapa = new Map<string, Price[]>()
   for (const p of prices) {

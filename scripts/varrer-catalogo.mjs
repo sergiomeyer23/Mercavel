@@ -125,6 +125,7 @@ const coletadoEm = new Date().toISOString()
 let gravadas = 0
 let itensGravados = 0
 let falhas = 0
+let comClube = 0
 
 for (const categoria of categorias) {
   if (gravadas >= limiteDeCategorias) break
@@ -139,7 +140,9 @@ for (const categoria of categorias) {
     await writeFile(arquivo, JSON.stringify(conteudo) + '\n')
     gravadas++
     itensGravados += itens.length
-    console.log(`  ${nome}: ${itens.length} itens`)
+    const doClube = itens.filter((i) => i.precoClube > 0).length
+    comClube += doClube
+    console.log(`  ${nome}: ${itens.length} itens${doClube > 0 ? `, ${doClube} com preco de clube` : ''}`)
   } catch (erro) {
     falhas++
     console.error(`  falhou "${nome}": ${erro.message}`)
@@ -147,6 +150,21 @@ for (const categoria of categorias) {
 }
 
 console.log(`${nomeDoMercado}: ${gravadas} categorias gravadas, ${itensGravados} itens`)
+
+// contagem do clube: zero num mercado que publica preco de clube quer dizer que a fonte parou ou mudou.
+// so avisa: a coleta do preco normal continua valendo
+if (mercado.clube) {
+  console.log(`${nomeDoMercado}: ${comClube} produtos com preco de clube (${mercado.clube})`)
+  const falhasDoClube = mercafacil?.falhasDoClube ?? []
+  if (falhasDoClube.length > 0) {
+    console.warn(`::warning title=Clube ${nomeDoMercado}::${falhasDoClube.length} ofertas de clube ilegiveis, gravadas so com o preco normal (ex: ${falhasDoClube[0]})`)
+  }
+  if (comClube === 0 && itensGravados > 0 && !soCategoria && limiteDeCategorias === Infinity) {
+    console.warn(`::warning title=Clube ${nomeDoMercado}::nenhum preco de clube (${mercado.clube}) publicado nesta coleta; confira a fonte`)
+  }
+} else {
+  console.log(`${nomeDoMercado}: sem fonte publica de preco de clube`)
+}
 
 // herdadas = arquivos que ficaram da coleta anterior (cache) e ainda estao na validade
 const herdadas = (await coletasDaPasta()).filter((c) => c.coletadoEm !== coletadoEm)

@@ -8,12 +8,18 @@ interface Preco {
   m: string
   v: number
   a: 0 | 1
+  vc?: number
+  cf?: string
 }
 const lerJson = <T>(arquivo: string): T => JSON.parse(readFileSync(new URL(`../src/data/${arquivo}`, import.meta.url), 'utf8'))
 const precos = lerJson<Preco[]>('prices.json')
 const produtos = lerJson<{ id: string; n: string; b: string | null }[]>('products.json')
 const mercados = lerJson<{ id: string; name: string }[]>('markets.json')
 const brl = (valor: number) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+// o que entra na comparação: o preço de clube enquanto a oferta vale, senão o normal
+const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
+const efetivo = (p: Preco) => (p.vc && (!p.cf || p.cf >= hoje) ? p.vc : p.v)
 
 const emEstoque = (produtoId: string) => precos.filter((p) => p.p === produtoId && p.a === 1)
 
@@ -72,18 +78,18 @@ test('a página do Mercavel carrega sem baixar a base de preços e a busca acha 
 
 test('a página de produto mostra a tabela de preços e o histórico', async ({ page }) => {
   const produto = produtos.find((p) => emEstoque(p.id).length >= 2)!
-  const ofertas = emEstoque(produto.id).sort((a, b) => a.v - b.v)
+  const ofertas = emEstoque(produto.id).sort((a, b) => efetivo(a) - efetivo(b))
 
   await page.goto(`/produto/${produto.id}`)
   await expect(page.getByRole('heading', { level: 1, name: produto.n })).toBeVisible()
   const tabela = page.locator('table').filter({ has: page.getByRole('columnheader', { name: 'fonte' }) })
   await expect(tabela).toBeVisible()
   await expect(tabela.locator('tbody tr')).toHaveCount(ofertas.length)
-  await expect(tabela.locator('tbody tr').first()).toContainText(brl(ofertas[0].v))
+  await expect(tabela.locator('tbody tr').first()).toContainText(brl(efetivo(ofertas[0])))
   await expect(tabela.locator('tbody tr').first()).toContainText('menor preço')
 
   await expect(page.getByRole('heading', { name: /Histórico de preços/ })).toBeVisible()
-  await expect(page.getByRole('img', { name: /evolução do preço/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /evolução do menor preço/ })).toBeVisible()
 })
 
 test('a cesta soma os itens, compara os mercados e sugere a divisão', async ({ page }) => {

@@ -1,8 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { precosDisponiveis } from '../calculos'
+import { precoEfetivo, precosComClube } from '../calculos'
 import ComDados from '../components/ComDados'
+import { DetalheClube, SeloClube } from '../components/PrecoClube'
 import { markets, pricesByProduct, products } from '../data'
 import {
   alertaDeMargem,
@@ -15,7 +16,7 @@ import {
 import { adicionarSalvo, LIMITE_SALVOS_GRATIS, validarSalvos } from '../precificacao-pagina'
 import type { CalculoSalvo } from '../precificacao-pagina'
 import type { Product } from '../types'
-import { brl } from '../utils'
+import { brl, mediaValores } from '../utils'
 import { FaixaDeFoto } from '../components/FotosDaPagina'
 import { FOTOS_POR_VERTICAL } from '../imagens'
 
@@ -98,14 +99,15 @@ function ComparacaoRegional({ resultado }: { resultado: ReturnType<typeof precoS
     return products.filter((p) => p.name.toLowerCase().includes(texto)).slice(0, 8)
   }, [buscaProduto])
 
-  const precosComparados = produtoComparado
-    ? precosDisponiveis(pricesByProduct.get(produtoComparado.id))
-    : []
+  // a referência é o que o cliente do concorrente paga de verdade: o preço de clube, quando existe.
+  // não segue o filtro "ignorar preços de clube" da listagem, que é pra quem compra
+  const precosComparados = produtoComparado ? precosComClube(pricesByProduct.get(produtoComparado.id)) : []
+  const comClube = precosComparados.filter((p) => p.club)
   const comparacao =
     precosComparados.length > 0
       ? posicionamento(
           resultado.preco,
-          precosComparados.map((p) => p.price),
+          precosComparados.map((p) => precoEfetivo(p)),
         )
       : null
 
@@ -146,8 +148,16 @@ function ComparacaoRegional({ resultado }: { resultado: ReturnType<typeof precoS
         <div className="mt-3 text-sm">
           <p className="text-gray-600">
             {produtoComparado.name}: média da região {brl(comparacao.media)} · menor preço{' '}
-            {brl(comparacao.menor)}
+            {brl(comparacao.menor)} {precosComparados[0].club && <SeloClube clube={precosComparados[0].club} />}
           </p>
+          {comClube.length > 0 && (
+            <p role="note" className="mt-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-xs text-violet-800">
+              <strong>Referência com preço de clube.</strong> A média e o menor preço usam o valor que{' '}
+              {comClube.map((p) => markets.find((m) => m.id === p.marketId)?.shortName ?? p.marketId).join(' e ')} cobra de quem é
+              cadastrado no clube. Sem contar o clube, a média seria{' '}
+              {brl(mediaValores(precosComparados.map((p) => p.price)) ?? 0)}.
+            </p>
+          )}
           <p className="mt-1 font-medium text-gray-900">
             {comparacao.posicao === 'abaixo'
               ? `Seu preço sugerido fica ${brl(Math.abs(comparacao.diferenca))} abaixo da média.`
@@ -157,9 +167,12 @@ function ComparacaoRegional({ resultado }: { resultado: ReturnType<typeof precoS
           </p>
           <ul className="mt-2 space-y-1">
             {precosComparados.map((p) => (
-              <li key={p.marketId} className="flex justify-between text-gray-600">
+              <li key={p.marketId} className="flex justify-between gap-3 text-gray-600">
                 <span>{markets.find((m) => m.id === p.marketId)?.shortName ?? p.marketId}</span>
-                <span className="font-medium text-gray-900">{brl(p.price)}</span>
+                <div className="text-right font-medium text-gray-900">
+                  {p.club && <SeloClube clube={p.club} />} {brl(precoEfetivo(p))}
+                  {p.club && <DetalheClube clube={p.club} normal={p.price} />}
+                </div>
               </li>
             ))}
           </ul>

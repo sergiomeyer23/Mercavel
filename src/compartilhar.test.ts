@@ -145,3 +145,15 @@ describe('compartilhar um achado', () => {
     expect(t).toContain('/medivel?q=20Bi%2010Cps')
   })
 })
+
+describe('achado com preço de clube', () => {
+  it('diz o clube, que exige cadastro e o preço sem clube', () => {
+    const link = linkAchadoProduto({
+      id: 'wafer',
+      nome: 'Wafer Bauducco',
+      menor: { mercado: 'Riviera', preco: 3.49, dataColeta: '2026-12-20', clube: 'Clube Riviera', precoNormal: 4.79 },
+    })
+    const texto = decodeURIComponent(link).replaceAll('\u00a0', ' ')
+    expect(texto).toContain('R$ 3,49 no Riviera com o Clube Riviera (exige cadastro, R$ 4,79 sem clube)')
+  })
+})

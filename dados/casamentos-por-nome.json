@@ -3875,21 +3875,6 @@
   ]
  },
  {
-  "produto": "molho-de-tomate-pomarola-manjericao-300g-6c695c",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896036096079",
-    "nome": "Molho de Tomate Pomarola Manjericão 300g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569047",
-    "nome": "Molho Tomate Pomarola 300g Manjericão Fresco"
-   }
-  ]
- },
- {
   "produto": "panettone-classic-trufado-450g-e02ad8",
   "itens": [
    {
@@ -7776,21 +7761,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-11105",
     "nome": "Cerveja Budweiser 350ml Lata"
-   }
-  ]
- },
- {
-  "produto": "vinho-chileno-santa-ema-select-terroir-chardonnay-reserva-75-2d447f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319006004",
-    "nome": "Vinho Chileno Santa Ema Select Terroir Chardonnay Reserva 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602487",
-    "nome": "Vinho Chileno Santa Ema 750ml Select Reserva Chardonnay"
    }
   ]
  },
@@ -12080,21 +12050,6 @@
   ]
  },
  {
-  "produto": "sopao-maggi-carne-de-panela-200g-6bd8e3",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891000097694",
-    "nome": "Sopão Maggi Carne de Panela 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569079",
-    "nome": "Sopão Maggi 200g Carne De Panela"
-   }
-  ]
- },
- {
   "produto": "sopao-maggi-200g-carne-c-legumes-026e85",
   "itens": [
    {
@@ -13635,21 +13590,6 @@
   ]
  },
  {
-  "produto": "condicionador-darling-350ml-ceramidas-7a1204",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-594003",
-    "nome": "Condicionador Darling 350ml Ceramidas"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4519",
-    "nome": "Condicionador Darling 350ml Ceramidas"
-   }
-  ]
- },
- {
   "produto": "creme-tratamento-para-cabelo-pantene-colageno-550ml-ad7cd0",
   "itens": [
    {
@@ -14576,21 +14516,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-6209",
     "nome": "Acafrao Beija Flor 30g"
-   }
-  ]
- },
- {
-  "produto": "chocolate-granulado-beija-flor-50g-c98a62",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591104",
-    "nome": "Chocolate Granulado Beija Flor 50g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-1764",
-    "nome": "Chocolate Beija Flor Granulado 50g"
    }
   ]
  },

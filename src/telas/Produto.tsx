@@ -27,13 +27,18 @@ import {
   precoPorUnidade,
   precoVelho,
   precosDoProduto,
+  precosDoProdutoComClube,
 } from '../utils'
+import { clubeDoPreco, precoEfetivo } from '../calculos'
+import { DetalheClube, FiltroClube, SeloClube } from '../components/PrecoClube'
+import { useModoClube } from '../modo-clube'
 
 export default function Produto() {
   const { id } = useParams()
   const produto = acharProduto(id)
   // filtro por tipo de preço, porque preço online não é o mesmo preço da loja física
   const [tipo, setTipo] = useState<'todos' | PriceType>('todos')
+  const [modoClube, setModoClube] = useModoClube()
   // foto aberta em tela cheia
   const [fotoAberta, setFotoAberta] = useState(false)
 
@@ -41,9 +46,16 @@ export default function Produto() {
   // link antigo, de antes do nome mudar no mercado: leva pro endereço atual
   if (produto.id !== id) return <Navigate to={`/produto/${produto.id}`} replace />
 
-  const precos = precosDoProduto(produto.id, tipo === 'todos' ? undefined : tipo)
-  const menor = precos.length > 0 ? precos[0].price : null
-  const maior = precos.length > 0 ? precos[precos.length - 1].price : null
+  const tipoFiltro = tipo === 'todos' ? undefined : tipo
+  // o filtro de clube só vale aqui se algum mercado tem preço de clube desse produto
+  const temClube = precosDoProduto(produto.id, tipoFiltro).some((p) => p.club)
+  const modo = temClube ? modoClube : 'todos'
+  // ordem: do menor pro maior preço que a pessoa pode pagar (com o clube, se tiver)
+  const precos = precosDoProdutoComClube(produto.id, modo, tipoFiltro)
+  const menor = precos.length > 0 ? precoEfetivo(precos[0], modo) : null
+  const maior = precos.length > 0 ? precoEfetivo(precos[precos.length - 1], modo) : null
+  const clubeDoMenor = precos.length > 0 ? clubeDoPreco(precos[0], modo) : null
+  const menorSemClube = precosDoProduto(produto.id, tipoFiltro)[0]
   const unidadeRotulo = precoPorUnidade(1, produto.quantity, produto.quantityUnit)?.rotulo
   const categoria = categories.find((c) => c.id === produto.categoryId)
   // um link por mercado pra ver o produto lá no site dele (a ficha completa, se tiver, está lá)
@@ -107,6 +119,14 @@ export default function Produto() {
           <div className="rounded-lg bg-marca-50 p-3">
             <p className="text-[11px] font-semibold uppercase text-marca-700">menor preço</p>
             <p className="text-lg font-bold text-marca-700">{menor !== null ? brl(menor) : '—'}</p>
+            {clubeDoMenor && (
+              <>
+                <SeloClube clube={clubeDoMenor} />
+                <p className="mt-1 text-xs text-gray-600">
+                  sem clube: {brl(menorSemClube.price)} no {acharMarket(menorSemClube.marketId)?.shortName}
+                </p>
+              </>
+            )}
           </div>
           <div className="rounded-lg bg-gray-50 p-3">
             <p className="text-[11px] font-semibold uppercase text-gray-400">maior preço</p>
@@ -186,7 +206,7 @@ export default function Produto() {
                 item: produto.name,
                 url: `${URL_MERCAVEL}/produto/${produto.id}`,
                 precoMostrado: precos
-                  .map((p) => `${acharMarket(p.marketId)?.shortName ?? p.marketId} ${brl(p.price)}`)
+                  .map((p) => `${acharMarket(p.marketId)?.shortName ?? p.marketId} ${brl(p.price)}${p.club ? ` (${brl(p.club.price)} no ${p.club.name})` : ''}`)
                   .join(', '),
               })}
             />
@@ -200,15 +220,16 @@ export default function Produto() {
                 nome: produto.name,
                 menor: {
                   mercado: acharMarket(precos[0].marketId)?.shortName ?? precos[0].marketId,
-                  preco: precos[0].price,
+                  preco: precoEfetivo(precos[0], modo),
                   dataColeta: precos[0].collectedAt,
+                  ...(clubeDoMenor ? { clube: clubeDoMenor.name, precoNormal: precos[0].price } : {}),
                 },
                 maior:
                   precos.length > 1
                     ? {
                         mercado:
                           acharMarket(precos[precos.length - 1].marketId)?.shortName ?? precos[precos.length - 1].marketId,
-                        preco: precos[precos.length - 1].price,
+                        preco: precoEfetivo(precos[precos.length - 1], modo),
                       }
                     : undefined,
               })}
@@ -224,6 +245,12 @@ export default function Produto() {
             </div>
           )}
         </div>
+
+        {temClube && (
+          <div className="mb-3">
+            <FiltroClube modo={modo} onMudar={setModoClube} />
+          </div>
+        )}
 
         {precos.length === 0 ? (
           <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
@@ -246,9 +273,12 @@ export default function Produto() {
               <tbody>
                 {precos.map((p) => {
                   const mercado = acharMarket(p.marketId)
-                  const dif = menor !== null ? p.price - menor : 0
+                  const clube = clubeDoPreco(p, modo)
+                  const valor = precoEfetivo(p, modo)
+                  const tipoMostrado = clube ? 'CLUB' : p.priceType
+                  const dif = menor !== null ? valor - menor : 0
                   return (
-                    <tr key={p.id} className={p.price === menor ? 'bg-marca-50' : ''}>
+                    <tr key={p.id} className={valor === menor ? 'bg-marca-50' : ''}>
                       <td className="px-4 py-2.5 font-semibold text-gray-800">
                         {mercado ? (
                           <Link
@@ -265,16 +295,19 @@ export default function Produto() {
                           <p className="mt-0.5 text-[11px] font-normal text-gray-400">{p.marketProductName}</p>
                         )}
                       </td>
-                      <td className="px-4 py-2.5 font-bold text-gray-900">{brl(p.price)}</td>
+                      <td className="px-4 py-2.5 font-bold text-gray-900">
+                        {brl(valor)} {clube && <SeloClube clube={clube} />}
+                        {clube && <DetalheClube clube={clube} normal={p.price} />}
+                      </td>
                       <td className="px-4 py-2.5 text-gray-500">
                         {(() => {
-                          const u = precoPorUnidade(p.price, produto.quantity, produto.quantityUnit)
+                          const u = precoPorUnidade(valor, produto.quantity, produto.quantityUnit)
                           return u ? `${brl(u.valor)}/${u.rotulo}` : '—'
                         })()}
                       </td>
                       <td className="px-4 py-2.5">
-                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${corDoPreco(p.priceType)}`}>
-                          {nomeDoPreco(p.priceType)}
+                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${corDoPreco(tipoMostrado)}`}>
+                          {nomeDoPreco(tipoMostrado)}
                         </span>
                       </td>
                       <td className="px-4 py-2.5 text-gray-500">
@@ -302,7 +335,7 @@ export default function Produto() {
                         </span>
                       </td>
                       <td className="px-4 py-2.5 text-right text-gray-500">
-                        {dif === 0 ? <span className="font-semibold text-marca-700">menor preço</span> : `+${brl(dif)}`}
+                        {dif === 0 ? <span className="font-semibold text-marca-700">{clube ? 'menor preço, com clube' : 'menor preço'}</span> : `+${brl(dif)}`}
                       </td>
                     </tr>
                   )
@@ -312,11 +345,14 @@ export default function Produto() {
           </div>
         )}
         <p className="mt-2 text-xs text-gray-400">
-          preços coletados nos sites e encartes dos mercados (confira o tipo: online, promoção ou clube) · podem mudar a qualquer momento · preços com mais de 7 dias aparecem em destaque
+          preços coletados nos sites e encartes dos mercados (preço de clube só vale pra quem é cadastrado no programa do mercado; nem todo mercado publica o dele) · podem mudar a qualquer momento · preços com mais de 7 dias aparecem em destaque
         </p>
       </div>
 
-      <HistoricoPrecos produtoId={produto.id} />
+      <div>
+        <HistoricoPrecos produtoId={produto.id} />
+        {temClube && <p className="mt-2 text-xs text-gray-400">o histórico acompanha o preço normal, sem clube.</p>}
+      </div>
 
       <EnviosDoProduto produtoId={produto.id} />
 

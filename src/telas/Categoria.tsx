@@ -9,12 +9,26 @@ import FotoCategoria from '../components/FotoCategoria'
 import { fotoDaCategoria } from '../resumo-home'
 import NaoEncontrada from './NaoEncontrada'
 import type { Price, Product } from '../types'
-import { brl, mediaValores, precosDoProduto } from '../utils'
+import { brl, mediaValores, precosDoProduto, precosDoProdutoComClube } from '../utils'
+import { clubeDoPreco, precoEfetivo } from '../calculos'
+import { FiltroClube, SeloClube } from '../components/PrecoClube'
+import { useModoClube } from '../modo-clube'
+import type { ModoClube } from '../calculos'
+
+function PrecoDaCaixa({ preco, modo }: { preco: Price; modo: ModoClube }) {
+  const clube = clubeDoPreco(preco, modo)
+  return (
+    <>
+      {brl(precoEfetivo(preco, modo))} {clube && <SeloClube clube={clube} />}
+    </>
+  )
+}
 
 export default function Categoria() {
   const { slug } = useParams()
   const categoria = categories.find((c) => c.slug === slug)
   const [ordem, setOrdem] = useState<'dif' | 'barato' | 'nome'>('dif')
+  const [modoClube, setModoClube] = useModoClube()
 
   if (!categoria) return <NaoEncontrada />
 
@@ -38,20 +52,24 @@ export default function Categoria() {
   let maisBarato: { produto: Product; preco: Price } | null = null
   let maisCaro: { produto: Product; preco: Price } | null = null
   for (const p of produtosDaCat) {
-    const precos = precosDoProduto(p.id)
+    const precos = precosDoProdutoComClube(p.id, modoClube)
     if (precos.length === 0) continue
-    if (!maisBarato || precos[0].price < maisBarato.preco.price) {
+    if (!maisBarato || precoEfetivo(precos[0], modoClube) < precoEfetivo(maisBarato.preco, modoClube)) {
       maisBarato = { produto: p, preco: precos[0] }
     }
-    if (!maisCaro || precos[precos.length - 1].price > maisCaro.preco.price) {
+    if (!maisCaro || precoEfetivo(precos[precos.length - 1], modoClube) > precoEfetivo(maisCaro.preco, modoClube)) {
       maisCaro = { produto: p, preco: precos[precos.length - 1] }
     }
   }
 
-  const comInfo = produtosDaCat.map((p) => {
-    const precos = precosDoProduto(p.id)
-    const min = precos.length > 0 ? precos[0].price : null
-    const max = precos.length > 0 ? precos[precos.length - 1].price : null
+  const listados =
+    modoClube === 'so-clube' ? produtosDaCat.filter((p) => precosDoProdutoComClube(p.id, modoClube).length > 0) : produtosDaCat
+  const comInfo = listados.map((p) => {
+    const precos = precosDoProdutoComClube(p.id, modoClube)
+    // a diferença é sempre entre todos os mercados, mesmo mostrando só os preços de clube
+    const todos = modoClube === 'so-clube' ? precosDoProdutoComClube(p.id) : precos
+    const min = precos.length > 0 ? precoEfetivo(precos[0], modoClube) : null
+    const max = todos.length > 0 ? precoEfetivo(todos[todos.length - 1], modoClube) : null
     return {
       produto: p,
       min,
@@ -126,7 +144,7 @@ export default function Categoria() {
         </table>
         <p className="border-t border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
           média geral: {mediaGeral !== null ? brl(mediaGeral) : '—'} · não é ranking, cada mercado trabalha com
-          uma quantidade diferente de produtos · preços coletados nos sites dos mercados
+          uma quantidade diferente de produtos · médias com o preço normal, sem clube · preços coletados nos sites dos mercados
         </p>
       </div>
 
@@ -137,7 +155,7 @@ export default function Categoria() {
             <Link to={`/produto/${maisBarato.produto.id}`} className="text-sm font-bold text-gray-900 hover:text-marca-700">
               {maisBarato.produto.name}
             </Link>
-            <p className="text-xs text-gray-500">{brl(maisBarato.preco.price)}</p>
+            <p className="text-xs text-gray-500"><PrecoDaCaixa modo={modoClube} preco={maisBarato.preco} /></p>
           </div>
         )}
         {maisCaro && (
@@ -146,7 +164,7 @@ export default function Categoria() {
             <Link to={`/produto/${maisCaro.produto.id}`} className="text-sm font-bold text-gray-900 hover:text-marca-700">
               {maisCaro.produto.name}
             </Link>
-            <p className="text-xs text-gray-500">{brl(maisCaro.preco.price)}</p>
+            <p className="text-xs text-gray-500"><PrecoDaCaixa modo={modoClube} preco={maisCaro.preco} /></p>
           </div>
         )}
       </div>
@@ -166,6 +184,14 @@ export default function Categoria() {
             </Chip>
           </div>
         </div>
+        <div className="mb-3">
+          <FiltroClube modo={modoClube} onMudar={setModoClube} />
+        </div>
+        {ordenados.length === 0 && (
+          <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
+            nenhum produto dessa categoria tem preço de clube publicado agora
+          </p>
+        )}
         <GradeProdutos produtos={ordenados.map((info) => info.produto)} />
       </div>
     </div>

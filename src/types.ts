@@ -47,11 +47,25 @@ export interface Product {
   description?: string | null
 }
 
+// preço que só vale pra quem é cadastrado no clube de vantagens do mercado
+export interface PrecoDeClube {
+  price: number
+  // nome do programa (ex: "Clubi")
+  name: string
+  // limite por cliente, quantidade mínima... null quando o mercado não informa
+  condition: string | null
+  // último dia da oferta (AAAA-MM-DD, horário de Brasília)
+  until: string | null
+}
+
 export interface Price {
   id: string
   productId: string
   marketId: string
+  // preço normal, que vale pra todo mundo
   price: number
+  // só existe quando o mercado publica um preço de clube menor que o normal
+  club?: PrecoDeClube
   priceType: PriceType
   collectedAt: string
   source: string

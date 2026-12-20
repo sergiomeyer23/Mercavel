@@ -31,6 +31,9 @@ export let mercadosComPrecos: Market[] = []
 // hoje todo preço é de e-commerce; o filtro por tipo só faz sentido quando houver preço de loja
 export let temPrecoDeLoja = false
 
+// o filtro de clube só aparece quando algum mercado publicou preço de clube
+export let temPrecoDeClube = false
+
 let productsById = new Map<string, Product>()
 let porSufixo = new Map<string, Product | null>()
 
@@ -55,6 +58,7 @@ function instalar(
   const idsComPrecos = new Set(prices.map((p) => p.marketId))
   mercadosComPrecos = markets.filter((m) => idsComPrecos.has(m.id))
   temPrecoDeLoja = prices.some((p) => p.priceType === 'PHYSICAL')
+  temPrecoDeClube = prices.some((p) => p.club)
   productsById = new Map(products.map((p) => [p.id, p]))
   apelidosPorId = new Map(Object.entries(fusoes.porId ?? {}))
   apelidosPorEan = new Map(Object.entries(fusoes.porEan ?? {}))

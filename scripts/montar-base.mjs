@@ -26,6 +26,8 @@
  * Formato compacto, porque sao milhares de linhas (src/data.ts expande):
  *   produto { id, n nome, b marca, q quantidade, u unidade, t tamanho, c categoria, s subcategoria, i foto, d descricao }
  *   preco   { p produto, m mercado, v preco, a estoque 0/1, l link, k categoria no mercado, n nome na loja }
+ *           so quando o mercado publica preco de clube (menor que v): vc preco de clube, cl nome do clube,
+ *           cc condicao (limite, quantidade minima), cf ultimo dia de validade
  */
 
 import { createHash } from 'node:crypto'
@@ -48,6 +50,7 @@ import {
 import { arquivoVencido, lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ehIdProprio } from './lib/mercafacil.mjs'
 import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
+import { camposDoClube } from './lib/clube.mjs'
 import { mercadosCompativeis, problemasDaColeta } from './lib/qualidade.mjs'
 import { tamanhoDoNome } from './lib/tamanho.mjs'
 import { limparNome, slug } from './lib/texto.mjs'
@@ -110,6 +113,7 @@ function linkSemDominio(link, mercado) {
 const { porEan, lidos, coletas } = await lerCatalogos()
 console.log('itens lidos por mercado:', lidos)
 
+const hojeEmBrasilia = diaDeBrasilia(new Date())
 const produtos = []
 const precos = []
 const eanPorProduto = {}
@@ -164,6 +168,7 @@ function adicionarProduto(ean, ofertas, idForcado) {
       l: linkSemDominio(oferta.link, mercado),
       k: oferta.caminho,
       n: nomeNaLoja !== nome ? nomeNaLoja : undefined,
+      ...camposDoClube(oferta, MERCADOS[mercado].clube, hojeEmBrasilia),
     })
     precosPorMercado[mercado] = (precosPorMercado[mercado] ?? 0) + 1
   }
@@ -339,6 +344,11 @@ if (fusoes.length > LIMITE_FUSOES) {
     process.exit(1)
   }
 }
+
+const clubePorMercado = Object.fromEntries(
+  ORDEM_DOS_MERCADOS.filter((m) => MERCADOS[m].clube).map((m) => [m, precos.filter((p) => p.m === m && p.vc).length]),
+)
+console.log('precos de clube na base por mercado:', clubePorMercado)
 
 const produtosAntes = await readFile(join(RAIZ, 'src/data/products.json'), 'utf8').then(
   (texto) => JSON.parse(texto).length,

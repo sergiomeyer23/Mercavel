@@ -1,6 +1,7 @@
 // Mercados coletados. Ordem = preferencia pra escolher nome e categoria do produto na base.
 const CEP_CASCAVEL = '85810-000'
 
+// clube: programa com preco proprio publicado sem login (fontes e pendencias em docs/clubes.md).
 export const MERCADOS = {
   muffato: {
     base: 'https://www.supermuffato.com.br',
@@ -27,6 +28,7 @@ export const MERCADOS = {
     base: 'https://www.irani.delivery',
     loja: 'pacaembu',
     site: 'https://www.irani.delivery',
+    clube: 'Clubi',
     ofertasDoDia: true,
   },
   riviera: {
@@ -34,6 +36,7 @@ export const MERCADOS = {
     base: 'https://www.rmaisdelivery.com.br',
     loja: '1',
     site: 'https://www.rmaisdelivery.com.br',
+    clube: 'Clube Riviera',
   },
 }
 

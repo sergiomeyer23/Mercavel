@@ -57,14 +57,17 @@ function diaMes(iso: string): string {
 export function linkAchadoProduto(a: {
   id: string
   nome: string
-  menor: { mercado: string; preco: number; dataColeta: string }
+  /** clube: nome do programa, quando o menor preço só vale pra quem é cadastrado */
+  menor: { mercado: string; preco: number; dataColeta: string; clube?: string; precoNormal?: number }
   /** o mercado mais caro, quando há mais de um preço */
   maior?: { mercado: string; preco: number }
 }): string {
   const dif = a.maior ? a.maior.preco - a.menor.preco : 0
   const comparacao = dif > 0 && a.maior ? `, ${brl(dif)} a menos que no ${a.maior.mercado}` : ''
+  const normal = a.menor.precoNormal === undefined ? '' : `, ${brl(a.menor.precoNormal)} sem clube`
+  const clube = a.menor.clube ? ` com o ${a.menor.clube} (exige cadastro${normal})` : ''
   const texto =
-    `${a.nome}: ${brl(a.menor.preco)} no ${a.menor.mercado}${comparacao} (coleta de ${diaMes(a.menor.dataColeta)}). ` +
+    `${a.nome}: ${brl(a.menor.preco)} no ${a.menor.mercado}${clube}${comparacao} (coleta de ${diaMes(a.menor.dataColeta)}). ` +
     `Compare nos mercados de Cascavel: ${URL_MERCAVEL}/produto/${a.id}`
   return enlace(texto)
 }

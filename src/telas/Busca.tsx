@@ -14,7 +14,10 @@ import type { Vista } from '../busca-unificada'
 import { lojaDaFarmacia } from '../farmacia'
 import type { PrecoFarmacia } from '../farmacia'
 import { unidadeDoCombustivel } from '../postos'
-import { brl, precosDoProduto, semAcento } from '../utils'
+import { brl, precosDoProduto, precosDoProdutoComClube, semAcento } from '../utils'
+import { precoEfetivo } from '../calculos'
+import { FiltroClube } from '../components/PrecoClube'
+import { useModoClube } from '../modo-clube'
 import { FaixaDasVerticais } from '../components/FotosDaPagina'
 
 type Ordem = 'relevancia' | 'menor' | 'nome'
@@ -56,13 +59,16 @@ export default function Busca() {
 
   // ---------- Mercavel: todas as palavras precisam aparecer (em qualquer ordem) ----------
   const palavras = semAcento(q.trim()).split(/\s+/).filter(Boolean)
-  const achados = products.filter((p) => {
+  const [modoClube, setModoClube] = useModoClube()
+  const doNome = products.filter((p) => {
     const texto = semAcento(`${p.name} ${p.brand}`)
     return palavras.every((w) => texto.includes(w))
   })
+  // "só preços de clube" tira da lista o produto que não tem nenhum
+  const achados = modoClube === 'so-clube' ? doNome.filter((p) => precosDoProdutoComClube(p.id, modoClube).length > 0) : doNome
   const filtrados = (categoria === 'todas' ? achados : achados.filter((p) => p.categoryId === categoria)).map((p) => {
-    const ps = precosDoProduto(p.id)
-    return { produto: p, menor: ps[0]?.price ?? null, n: ps.length }
+    const ps = precosDoProdutoComClube(p.id, modoClube)
+    return { produto: p, menor: ps[0] ? precoEfetivo(ps[0], modoClube) : null, n: precosDoProduto(p.id).length }
   })
   // produtos sem preço sempre vão pro fim da lista
   filtrados.sort((a, b) => {
@@ -154,6 +160,8 @@ export default function Busca() {
             <p className="text-sm text-gray-500">{achados.length} produtos encontrados</p>
           </div>
 
+          <FiltroClube modo={modoClube} onMudar={setModoClube} />
+
           {!resumido && (
             <>
               <EscanearCodigo />
@@ -192,7 +200,11 @@ export default function Busca() {
 
           {filtrados.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
-              <p className="text-sm text-gray-500">Nenhum produto de supermercado com esse nome.</p>
+              <p className="text-sm text-gray-500">
+                {doNome.length > 0
+                  ? 'Nenhum desses produtos tem preço de clube publicado agora.'
+                  : 'Nenhum produto de supermercado com esse nome.'}
+              </p>
               {!resumido && (
                 <Link to="/categorias" className="mt-3 inline-block text-sm font-semibold text-marca-700 hover:underline">
                   ver categorias

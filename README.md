@@ -106,9 +106,12 @@ de onde vem o preço em cada mercado:
 - Irani (loja Av. Brasil) e Riviera: lojas Mercafacil, lidas página a página por departamento (`lib/mercafacil.mjs`).
   a API delas não traz código de barras, então esses itens só casam com os outros mercados pelo segundo
   passe (marca + tamanho + nome). se o site do Irani bloquear a coleta, o varrer usa as ofertas do dia de
-  superirani.com.br. o preço do clube não entra na comparação (só o normal ou a promoção aberta).
+  superirani.com.br.
   essas lojas às vezes mandam o fabricante no campo marca ("Km Ind Quimica" no lugar de "Vida Macia"), então
   a marca do casamento é achada pelo nome, entre as marcas dos mercados com código de barras (`marcaPeloNome`).
+- preço de clube: Irani (Clubi) e Riviera (Clube Riviera) publicam sem login, na mesma página que a coleta já lê.
+  ele fica em campos à parte e o preço normal continua sendo o principal da base: médias, histórico, cesta e SEO
+  usam só o normal. fontes, regras e mercados pendentes em `docs/clubes.md`.
 - Puppo: fora da base. só publica encarte em PDF.
 - Nota Paraná (Menor Preço): não uso. não achei API oficial e o uso automatizado parece não ser permitido.
 

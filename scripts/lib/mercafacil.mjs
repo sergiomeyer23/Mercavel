@@ -7,6 +7,8 @@
 //
 // Fallback do Irani: se o site bloquear a coleta (HTTP 403/WAF), le as ofertas do dia em superirani.com.br/ofertas.
 
+import { diaDeBrasilia } from './historico.mjs'
+
 const PAUSA_MS = 400
 const TENTATIVAS = 4
 const PRAZO_MS = 30_000
@@ -85,12 +87,66 @@ export function lerPagina(html) {
   }
 }
 
+const ehObjeto = (valor) => valor !== null && typeof valor === 'object' && !Array.isArray(valor)
+
+/** "limite de 6 por cliente", "a partir de 3 unidades"... null quando a loja nao informa (0 = sem limite). */
+function textoDaCondicao(minimo, maximo) {
+  const partes = []
+  if (minimo > 1) partes.push(`a partir de ${minimo} unidades`)
+  if (maximo > 0) partes.push(`limite de ${maximo} por cliente`)
+  return partes.length > 0 ? partes.join(', ') : null
+}
+
+const diaDaOferta = (data) => {
+  const instante = Date.parse(data)
+  return Number.isNaN(instante) ? null : diaDeBrasilia(instante)
+}
+
+/**
+ * Preco de clube publicado pela loja, com a mesma regra que ela usa pra mostrar o selo "Clube":
+ *   - clubSale: oferta do clube (Irani);
+ *   - showcaseSale com salesChannel PHYGITAL: oferta de vitrine do clube (Riviera).
+ * Vitrine ECOMMERCE e' "exclusivo online", aberta a todos: nao e' clube. Oferta personalizada (por pessoa)
+ * e "leve X pague Y" (nao tem preco unitario) ficam de fora. Devolve null quando nao ha preco de clube e
+ * lanca erro quando a oferta existe mas veio num formato desconhecido.
+ */
+export function lerClube(bruto, agora = new Date()) {
+  const vitrine = bruto.showcaseSale
+  if (vitrine && !ehObjeto(vitrine)) throw new Error('showcaseSale em formato desconhecido')
+  const daVitrine =
+    vitrine &&
+    String(vitrine.salesChannel ?? '').toLowerCase() === 'phygital' &&
+    !vitrine.personalized &&
+    !(vitrine.offer?.take > 0 || vitrine.offer?.pay > 0)
+  if (daVitrine) {
+    if (!(numeroOuNulo(vitrine.discountedPrice) > 0)) throw new Error('showcaseSale sem discountedPrice')
+    // a vitrine pode anunciar antes de comecar
+    if (Date.parse(vitrine.startDate) > agora.getTime()) return null
+    return {
+      preco: vitrine.discountedPrice,
+      condicao: textoDaCondicao(vitrine.offer?.minimumPerPurchase, vitrine.offer?.maximumPerClient),
+      ate: diaDaOferta(vitrine.endDate),
+    }
+  }
+  const oferta = bruto.clubSale
+  if (!oferta) return null
+  if (!ehObjeto(oferta)) throw new Error('clubSale em formato desconhecido')
+  if (!(numeroOuNulo(oferta.priceWithDiscount) > 0)) throw new Error('clubSale sem priceWithDiscount')
+  return {
+    preco: oferta.priceWithDiscount,
+    condicao: textoDaCondicao(oferta.minimunQuantity, oferta.maximunQuantity),
+    ate: diaDaOferta(oferta.endDate),
+  }
+}
+
 /**
  * Converte um produto cru no item do catalogo. Devolve null se nao tem id, nome ou preco usavel.
  * Preco: o do clube so vale com cadastro no clube, entao o preco normal e' o que compara;
  * promocao aberta a todos (sem clube) vira o preco e o normal vira precoLista.
+ * O clube entra a parte (precoClube, clube, condicaoClube, clubeAte) e so quando e' menor que o preco.
+ * Se a leitura do clube falhar, o item segue com o preco normal e aoFalharClube recebe o erro.
  */
-export function normalizarProduto(bruto, mercado, loja, base) {
+export function normalizarProduto(bruto, mercado, loja, base, { clube = null, aoFalharClube, agora } = {}) {
   if (bruto === null || typeof bruto !== 'object') return null
   const id = String(bruto.id ?? '').trim()
   const nome = typeof bruto.name === 'string' ? bruto.name.replace(/�/g, '').replace(/\s+/g, ' ').trim() : ''
@@ -102,7 +158,13 @@ export function normalizarProduto(bruto, mercado, loja, base) {
 
   const promocaoAberta = !bruto.clubSale && comDesconto > 0 && comDesconto < normal
   const preco = promocaoAberta ? comDesconto : normal
-  const precoClube = bruto.clubSale && comDesconto > 0 && comDesconto < normal ? comDesconto : null
+  let oferta = null
+  try {
+    oferta = lerClube(bruto, agora)
+  } catch (erro) {
+    aoFalharClube?.(erro, nome)
+  }
+  const temClube = oferta !== null && oferta.preco < preco
 
   // foto original do produto: a imagem principal do catálogo; sem imagem, o site mostra o emoji
   const imagens = Array.isArray(bruto.images) ? bruto.images : []
@@ -118,7 +180,10 @@ export function normalizarProduto(bruto, mercado, loja, base) {
     marca: typeof bruto.brand === 'string' && bruto.brand.trim() ? bruto.brand.trim() : null,
     preco,
     precoLista: promocaoAberta ? normal : null,
-    precoClube,
+    precoClube: temClube ? oferta.preco : null,
+    ...(temClube && clube ? { clube } : {}),
+    ...(temClube && oferta.condicao ? { condicaoClube: oferta.condicao } : {}),
+    ...(temClube && oferta.ate ? { clubeAte: oferta.ate } : {}),
     disponivel: numeroOuNulo(bruto.stock) > 0,
     medida: bruto.unitOfMeasurement?.abbreviation ?? null,
     multiplicador: null,
@@ -154,7 +219,8 @@ export function lerOfertasDoIrani(html) {
 }
 
 export function criarClienteMercafacil(nomeDoMercado, mercado) {
-  const { base, loja } = mercado
+  const { base, loja, clube } = mercado
+  const falhasDoClube = [] // mensagens, pro resumo da coleta
 
   async function pedir(url) {
     for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
@@ -179,6 +245,8 @@ export function criarClienteMercafacil(nomeDoMercado, mercado) {
     }
     return resposta.text()
   }
+
+  const aoFalharClube = (erro, nome) => falhasDoClube.push(`${nome}: ${erro.message}`)
 
   const urlDaCategoria = (slug, pagina) => `${base}/${loja}/${slug}${pagina > 1 ? `?page=${pagina}` : ''}`
 
@@ -209,7 +277,7 @@ export function criarClienteMercafacil(nomeDoMercado, mercado) {
       if (pagina === 1) totalDePaginas = lida.totalDePaginas ?? 1
       if (lida.produtos.length === 0) break
       for (const bruto of lida.produtos) {
-        const item = normalizarProduto(bruto, nomeDoMercado, loja, base)
+        const item = normalizarProduto(bruto, nomeDoMercado, loja, base, { clube, aoFalharClube })
         if (item && !vistos.has(item.sku)) {
           vistos.add(item.sku)
           itens.push(item)
@@ -242,5 +310,5 @@ export function criarClienteMercafacil(nomeDoMercado, mercado) {
     return itens
   }
 
-  return { planejar, varrerCategoria, ofertasDoDia }
+  return { planejar, varrerCategoria, ofertasDoDia, falhasDoClube }
 }

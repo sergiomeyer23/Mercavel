@@ -5,6 +5,7 @@ import {
   ehIdProprio,
   idDoItem,
   juntarPayload,
+  lerClube,
   lerDepartamentos,
   lerOfertasDoIrani,
   lerPagina,
@@ -209,5 +210,88 @@ describe('integração com o casamento por nome do montar-base', () => {
       { mercado: 'irani', ean: idDoItem('irani', '1'), nome: 'Refrigerante Coca-Cola 350ml', marca: 'Coca-Cola' },
     ])
     expect(grupos).toEqual([])
+  })
+})
+
+describe('preço de clube', () => {
+  const AGORA = new Date('2026-12-20T14:00:00Z')
+  // recorte real do Riviera (20/12/2026): Wafer Bauducco 140g Chocolate
+  const vitrine = (extra = {}) => ({
+    price: 4.79,
+    salesChannel: 'PHYGITAL',
+    discountedPrice: 3.49,
+    type: 'general',
+    personalized: false,
+    startDate: '2026-12-19T03:00:00.000Z',
+    endDate: '2026-12-22T02:59:59.000Z',
+    offer: { minimumPerPurchase: 0, maximumPerClient: 0 },
+    ...extra,
+  })
+  const riviera = (extra, opcoes = {}) =>
+    normalizarProduto(produto({ price: 4.79, ...extra }), 'riviera', '1', 'https://www.rmaisdelivery.com.br', {
+      clube: 'Clube Riviera',
+      agora: AGORA,
+      ...opcoes,
+    })
+
+  it('oferta de vitrine PHYGITAL: grava os dois preços, o nome do clube e o último dia em Brasília', () => {
+    const item = riviera({ showcaseSale: vitrine() })
+    expect(item).toMatchObject({ preco: 4.79, precoLista: null, precoClube: 3.49, clube: 'Clube Riviera', clubeAte: '2026-12-21' })
+    expect(item).not.toHaveProperty('condicaoClube')
+    expect(itemValido(item)).toBe(true)
+  })
+  it('clubSale do Irani leva nome, limite e validade', () => {
+    const item = normalizarProduto(
+      produto({
+        price: 2.49,
+        priceWithDiscount: 1.99,
+        clubSale: { minimunQuantity: 3, maximunQuantity: 6, price: 2.49, priceWithDiscount: 1.99, endDate: '2026-12-20T23:59:59.000Z' },
+      }),
+      'irani', 'pacaembu', BASE, { clube: 'Clubi' },
+    )
+    expect(item).toMatchObject({
+      preco: 2.49,
+      precoClube: 1.99,
+      clube: 'Clubi',
+      condicaoClube: 'a partir de 3 unidades, limite de 6 por cliente',
+      clubeAte: '2026-12-20',
+    })
+  })
+  it('vitrine aberta do e-commerce, oferta personalizada, leve-pague e oferta futura não são preço de clube', () => {
+    for (const extra of [
+      { salesChannel: 'ECOMMERCE' },
+      { personalized: true },
+      { offer: { take: 3, pay: 2 } },
+      { startDate: '2026-12-21T03:00:00.000Z' },
+    ]) {
+      const item = riviera({ showcaseSale: vitrine(extra) })
+      expect(item.preco).toBe(4.79)
+      expect(item.precoClube).toBeNull()
+      expect(item).not.toHaveProperty('clube')
+    }
+  })
+  it('preço de clube igual ao normal: grava só o normal', () => {
+    const item = riviera({ showcaseSale: vitrine({ discountedPrice: 4.79 }) })
+    expect(item.precoClube).toBeNull()
+    expect(item).not.toHaveProperty('clube')
+    expect(item).not.toHaveProperty('clubeAte')
+  })
+  it('fonte mudou de formato: o preço normal continua e o erro é registrado', () => {
+    const falhas = []
+    const aoFalharClube = (erro, nome) => falhas.push(`${nome}: ${erro.message}`)
+    for (const extra of [
+      { showcaseSale: vitrine({ discountedPrice: 'R$ 3,49' }) },
+      { showcaseSale: 'novo' },
+      { clubSale: { valor: 3 } },
+      { clubSale: [1] },
+    ]) {
+      const item = riviera(extra, { aoFalharClube })
+      expect(item.preco).toBe(4.79)
+      expect(item.precoClube).toBeNull()
+    }
+    expect(falhas).toHaveLength(4)
+  })
+  it('sem nenhuma oferta de clube devolve null', () => {
+    expect(lerClube(produto())).toBeNull()
   })
 })

@@ -10,12 +10,16 @@ import NaoEncontrada from './NaoEncontrada'
 import { brl, corDoPreco, dataHora, mediaValores, nomeDoPreco } from '../utils'
 import { FaixaDeFoto } from '../components/FotosDaPagina'
 import { FOTO_DO_MERCADO } from '../imagens'
+import { clubeDoPreco, precoEfetivo } from '../calculos'
+import { DetalheClube, FiltroClube, SeloClube } from '../components/PrecoClube'
+import { useModoClube } from '../modo-clube'
 
 export default function Mercado() {
   const { slug } = useParams()
   const mercado = markets.find((m) => m.slug === slug)
   const [catFiltro, setCatFiltro] = useState('todas')
   const [limite, setLimite] = useState(48)
+  const [modoDoSite, setModoClube] = useModoClube()
   const escolherCategoria = (id: string) => {
     setCatFiltro(id)
     setLimite(48)
@@ -44,8 +48,13 @@ export default function Mercado() {
     .filter((r) => r.qtd > 0)
 
   const obsPorProduto = new Map(obs.map((o) => [o.productId, o]))
-  const produtosFiltrados =
-    catFiltro === 'todas' ? produtos : produtos.filter((p) => p.categoryId === catFiltro)
+  // mercado que não publica preço de clube não tem o que filtrar
+  const temClube = obs.some((o) => o.club)
+  const modoClube = temClube ? modoDoSite : 'todos'
+  const produtosFiltrados = produtos.filter(
+    (p) =>
+      (catFiltro === 'todas' || p.categoryId === catFiltro) && (modoClube !== 'so-clube' || obsPorProduto.get(p.id)?.club),
+  )
   const visiveis = produtosFiltrados.slice(0, limite)
   const restam = Math.max(0, produtosFiltrados.length - limite)
 
@@ -113,7 +122,7 @@ export default function Mercado() {
               <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
                 <th className="px-4 py-2.5">categoria</th>
                 <th className="px-4 py-2.5">produtos</th>
-                <th className="px-4 py-2.5">preço médio</th>
+                <th className="px-4 py-2.5">preço médio (sem clube)</th>
                 <th className="px-4 py-2.5" />
               </tr>
             </thead>
@@ -154,6 +163,18 @@ export default function Mercado() {
           </div>
         </div>
 
+        {temClube && (
+          <div className="mb-3">
+            <FiltroClube
+              modo={modoClube}
+              onMudar={(modo) => {
+                setModoClube(modo)
+                setLimite(48)
+              }}
+            />
+          </div>
+        )}
+
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
@@ -171,6 +192,8 @@ export default function Mercado() {
                 const o = obsPorProduto.get(p.id)
                 if (!o) return null
                 const cat = categories.find((c) => c.id === p.categoryId)
+                const clube = clubeDoPreco(o, modoClube)
+                const tipo = clube ? 'CLUB' : o.priceType
                 return (
                   <tr key={p.id} className="border-b border-gray-50 last:border-0">
                     <td className="px-4 py-2.5">
@@ -180,10 +203,13 @@ export default function Mercado() {
                     </td>
                     <td className="px-4 py-2.5 text-gray-600">{cat?.name}</td>
                     <td className="px-4 py-2.5 text-gray-400">{o.marketOriginalCategory ?? '—'}</td>
-                    <td className="px-4 py-2.5 font-bold text-gray-900">{brl(o.price)}</td>
+                    <td className="px-4 py-2.5 font-bold text-gray-900">
+                      {brl(precoEfetivo(o, modoClube))} {clube && <SeloClube clube={clube} />}
+                      {clube && <DetalheClube clube={clube} normal={o.price} />}
+                    </td>
                     <td className="px-4 py-2.5">
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${corDoPreco(o.priceType)}`}>
-                        {nomeDoPreco(o.priceType)}
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${corDoPreco(tipo)}`}>
+                        {nomeDoPreco(tipo)}
                       </span>
                     </td>
                     <td className="px-4 py-2.5 text-xs text-gray-500">{dataHora(o.collectedAt)}</td>

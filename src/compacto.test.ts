@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { expandirProdutos } from './compacto'
+import { expandirPrecos, expandirProdutos } from './compacto'
+import type { PrecoCompacto } from './compacto'
 
 describe('expandirProdutos', () => {
   it('mapeia a foto do produto compacto', () => {
@@ -16,7 +17,9 @@ describe('expandirProdutos', () => {
         i: 'https://muffatosupermercados.vteximg.com.br/arquivos/ids/412950/7891962027388.png',
       },
     ])
-    expect(produto.imageUrl).toBe('https://muffatosupermercados.vteximg.com.br/arquivos/ids/412950/7891962027388.png')
+    expect(produto.imageUrl).toBe(
+      'https://muffatosupermercados.vteximg.com.br/arquivos/ids/412950/7891962027388.png',
+    )
   })
   it('sem foto, imageUrl é null', () => {
     const [produto] = expandirProdutos([
@@ -50,5 +53,38 @@ describe('expandirProdutos', () => {
     ])
     expect(produto.description).toBeNull()
     expect(produto.ean).toBeNull()
+  })
+})
+
+describe('expandirPrecos', () => {
+  const AGORA = new Date('2026-12-20T15:00:00Z')
+  // linha de antes do clube existir na base
+  const antiga: PrecoCompacto = { p: 'wafer', m: 'riviera', v: 4.79, a: 1, l: 'https://x', k: null }
+  const abrir = (extra: Partial<PrecoCompacto>, agora = AGORA) =>
+    expandirPrecos([{ ...antiga, ...extra }], {}, agora)[0]
+
+  it('base antiga, sem os campos de clube, continua igual', () => {
+    const preco = abrir({})
+    expect(preco.price).toBe(4.79)
+    expect(preco).not.toHaveProperty('club')
+  })
+  it('traz o preço de clube separado e mantém o normal', () => {
+    const preco = abrir({ vc: 3.49, cl: 'Clube Riviera', cc: 'limite de 6 por cliente', cf: '2026-12-21' })
+    expect(preco.price).toBe(4.79)
+    expect(preco.club).toEqual({
+      price: 3.49,
+      name: 'Clube Riviera',
+      condition: 'limite de 6 por cliente',
+      until: '2026-12-21',
+    })
+  })
+  it('oferta vencida some, contando o dia no horário de Brasília', () => {
+    const clube = { vc: 3.49, cl: 'Clube Riviera', cf: '2026-12-20' }
+    expect(abrir(clube, new Date('2026-12-21T02:00:00Z')).club?.price).toBe(3.49) // 23h do dia 20
+    expect(abrir(clube, new Date('2026-12-21T04:00:00Z')).club).toBeUndefined()
+  })
+  it('preço de clube sem nome, ou que não é menor, é ignorado', () => {
+    expect(abrir({ vc: 3.49 }).club).toBeUndefined()
+    expect(abrir({ vc: 4.79, cl: 'Clube Riviera' }).club).toBeUndefined()
   })
 })

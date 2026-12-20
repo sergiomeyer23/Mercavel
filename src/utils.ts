@@ -1,6 +1,7 @@
 import { markets, pricesByProduct, products } from './data'
-import { escolherComparavel, precosDisponiveis } from './calculos'
-import type { Market, Price, PriceType } from './types'
+import { escolherComparavel, precosComClube, precosDisponiveis } from './calculos'
+import type { ModoClube } from './calculos'
+import type { Market, PrecoDeClube, Price, PriceType } from './types'
 
 export { mediaValores } from './calculos'
 
@@ -53,6 +54,17 @@ export function acharMarket(id: string): Market | undefined {
 // (os que estão sem estoque ficam de fora)
 export function precosDoProduto(productId: string, tipo?: PriceType): Price[] {
   return precosDisponiveis(pricesByProduct.get(productId), tipo)
+}
+
+// o mesmo, na ordem do preço que entra na comparação (o de clube, quando existe)
+export function precosDoProdutoComClube(productId: string, modo: ModoClube = 'todos', tipo?: PriceType): Price[] {
+  return precosComClube(pricesByProduct.get(productId), modo, tipo)
+}
+
+// "limite de 6 por cliente · até 21/12"; null quando o mercado não informa nada
+export function condicaoDoClube(clube: PrecoDeClube) {
+  const ate = clube.until ? `até ${dia(clube.until).slice(0, 5)}` : null
+  return [clube.condition, ate].filter(Boolean).join(' · ') || null
 }
 
 // usado pelos dois campos de busca (o do cabeçalho e o da home)
