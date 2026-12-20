@@ -61,9 +61,15 @@ export function precosDoProdutoComClube(productId: string, modo: ModoClube = 'to
   return precosComClube(pricesByProduct.get(productId), modo, tipo)
 }
 
+// "24/12"; leva o ano quando a data está a mais de 300 dias, senão 30/11/2029 parece já vencido
+export function diaCurto(iso: string, agora = Date.now()) {
+  const longe = Date.parse(iso.slice(0, 10)) - agora > 300 * 24 * 60 * 60 * 1000
+  return longe ? dia(iso) : dia(iso).slice(0, 5)
+}
+
 // "limite de 6 por cliente · até 21/12"; null quando o mercado não informa nada
 export function condicaoDoClube(clube: PrecoDeClube) {
-  const ate = clube.until ? `até ${dia(clube.until).slice(0, 5)}` : null
+  const ate = clube.until ? `até ${diaCurto(clube.until)}` : null
   return [clube.condition, ate].filter(Boolean).join(' · ') || null
 }
 

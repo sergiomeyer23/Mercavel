@@ -134,3 +134,32 @@ test('precificação: a referência usa o preço de clube e avisa', async ({ pag
   await expect(page.getByRole('note').filter({ hasText: 'Referência com preço de clube' })).toBeVisible()
   await expect(page.getByText(`${brl(clube.v)} sem clube`)).toBeVisible()
 })
+
+test('página dos clubes: cada clube no seu bloco, com todas as ofertas dele', async ({ page }) => {
+  const porClube = new Map<string, Preco[]>()
+  for (const p of precos.filter(valido)) porClube.set(p.cl!, [...(porClube.get(p.cl!) ?? []), p])
+  await page.goto('/clubes')
+  const escolha = page.getByRole('group', { name: 'escolher o clube' })
+  await expect(escolha.getByRole('button')).toHaveCount(porClube.size + 1)
+  await expect(page.locator('main section')).toHaveCount(porClube.size)
+
+  // escolhendo um clube, sobra só ele, e a lista toda dele aparece
+  const [nome, ofertas] = [...porClube].sort((a, b) => a[1].length - b[1].length)[0]
+  await escolha.getByRole('button', { name: nome }).click()
+  await expect(page).toHaveURL(/clube=/)
+  await expect(page.locator('main section')).toHaveCount(1)
+  const cartoes = page.locator('main section li')
+  await expect(cartoes).toHaveCount(Math.min(48, ofertas.length))
+
+  // cada cartão traz o clube, o preço de clube e o preço de quem não é cadastrado
+  await page.getByRole('button', { name: 'menor preço' }).click()
+  const barata = [...ofertas].sort((a, b) => a.vc! - b.vc! || nomes.get(a.p)!.localeCompare(nomes.get(b.p)!, 'pt-BR'))[0]
+  await expect(cartoes.first()).toContainText(nome)
+  await expect(cartoes.first()).toContainText(brl(barata.vc!))
+  await expect(cartoes.first()).toContainText(`${brl(barata.v)} sem clube`)
+
+  await page.getByLabel('procurar nos preços de clube').fill(nomes.get(barata.p)!)
+  await expect(cartoes.first().getByRole('link').first()).toHaveAttribute('href', `/produto/${barata.p}`)
+  await page.getByLabel('procurar nos preços de clube').fill('produto que não existe')
+  await expect(page.getByText('nenhum preço de clube com esse filtro')).toBeVisible()
+})

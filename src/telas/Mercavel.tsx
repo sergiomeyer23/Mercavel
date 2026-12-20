@@ -90,6 +90,19 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
         </Link>
       </section>
 
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-5">
+        <div>
+          <h2 className="text-base font-bold text-gray-900">Tem cadastro no clube do mercado?</h2>
+          <p className="mt-0.5 text-sm text-gray-600">Veja todos os preços de clube em um lugar só, separados por clube.</p>
+        </div>
+        <Link
+          to="/clubes"
+          className="rounded-lg bg-violet-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-800"
+        >
+          Ver preços de clube
+        </Link>
+      </section>
+
       <section>
         <h2 className="mb-3 text-lg font-bold text-gray-900">Categorias</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

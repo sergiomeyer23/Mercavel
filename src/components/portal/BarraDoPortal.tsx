@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/bomba', texto: 'BombaVel' },
   { to: '/medivel', texto: 'Medivel' },
   { to: '/mercados', texto: 'Mercados' },
+  { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Dashboard' },
   { to: '/contribuir', texto: 'Contribuir' },
 ]

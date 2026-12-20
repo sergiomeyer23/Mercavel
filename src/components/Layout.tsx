@@ -41,6 +41,7 @@ const links = [
   { to: '/medivel', texto: 'Medivel' },
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Mercados' },
+  { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Dashboard' },
   { to: '/precificacao', texto: 'Precificação' },
   { to: '/contribuir', texto: 'Contribuir' },

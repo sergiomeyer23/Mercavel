@@ -146,6 +146,8 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
   30 dias e tabela com o preço do começo do período, o atual, o menor, o maior e a variação
 - página de categoria com média por mercado
 - página de cada mercado com os produtos e preços dele
+- `/clubes`: só os preços de clube de vantagens, separados por clube, com busca, categoria e ordenação
+  (`src/clubes.ts`, regras em `docs/clubes.md`)
 - cesta de compras que compara o total em cada mercado (diferença em R$ e %), mostra total parcial e os
   itens que faltam em cada mercado e gera um link pra compartilhar a cesta
 - cesta otimizada: sugere em qual mercado comprar cada item pra pagar o menor total, mostra a economia

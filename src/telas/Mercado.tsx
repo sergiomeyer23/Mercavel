@@ -13,6 +13,7 @@ import { FOTO_DO_MERCADO } from '../imagens'
 import { clubeDoPreco, precoEfetivo } from '../calculos'
 import { DetalheClube, FiltroClube, SeloClube } from '../components/PrecoClube'
 import { useModoClube } from '../modo-clube'
+import { slugDoClube } from '../clubes'
 
 export default function Mercado() {
   const { slug } = useParams()
@@ -49,7 +50,8 @@ export default function Mercado() {
 
   const obsPorProduto = new Map(obs.map((o) => [o.productId, o]))
   // mercado que não publica preço de clube não tem o que filtrar
-  const temClube = obs.some((o) => o.club)
+  const nomeDoClube = obs.find((o) => o.club)?.club?.name
+  const temClube = !!nomeDoClube
   const modoClube = temClube ? modoDoSite : 'todos'
   const produtosFiltrados = produtos.filter(
     (p) =>
@@ -163,8 +165,8 @@ export default function Mercado() {
           </div>
         </div>
 
-        {temClube && (
-          <div className="mb-3">
+        {nomeDoClube && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <FiltroClube
               modo={modoClube}
               onMudar={(modo) => {
@@ -172,6 +174,9 @@ export default function Mercado() {
                 setLimite(48)
               }}
             />
+            <Link to={`/clubes?clube=${slugDoClube(nomeDoClube)}`} className="text-sm font-semibold text-violet-700 hover:underline">
+              ver as ofertas do {nomeDoClube} →
+            </Link>
           </div>
         )}
 

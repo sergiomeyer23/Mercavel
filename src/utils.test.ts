@@ -3,6 +3,7 @@ import { acharProduto, carregarDados, mercadosComPrecos, prices, products } from
 import {
   acharProdutoComparavel,
   caminhoDaBusca,
+  diaCurto,
   diasDesde,
   idadeDoPreco,
   mediaValores,
@@ -119,5 +120,18 @@ describe('base', () => {
     const ids = new Set(mercadosComPrecos.map((m) => m.id))
     for (const pr of prices) expect(ids.has(pr.marketId)).toBe(true)
     for (const pr of prices) expect(Number.isNaN(new Date(pr.collectedAt).getTime())).toBe(false)
+  })
+})
+
+describe('diaCurto', () => {
+  const agora = Date.parse('2026-12-20T15:00:00Z')
+
+  it('mostra só dia e mês quando a data está perto, mesmo virando o ano', () => {
+    expect(diaCurto('2026-12-24', agora)).toBe('24/12')
+    expect(diaCurto('2027-01-17', agora)).toBe('17/01')
+  })
+
+  it('leva o ano quando a data está longe, pra não parecer vencida', () => {
+    expect(diaCurto('2029-11-30', agora)).toBe('30/11/2029')
   })
 })
