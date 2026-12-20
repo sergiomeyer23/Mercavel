@@ -23,6 +23,8 @@ const VAZIAS = new Set([
   'pet', 'sache', 'pote', 'unidade', 'tipo', 'pct', 'cx', 'fardo', 'embalagem', 'sem',
   // enfeite que um mercado escreve e o outro omite ("Detergente Liquido Limpol" x "Detergente Limpol")
   'liquido', 'liquida', 'liq', 'tradicional', 'original', 'classico', 'classica', 'frasco',
+  // sal de cozinha no Brasil e' iodado por lei; um mercado escreve e o outro omite
+  'iodado', 'iodada',
 ])
 // Se so um dos nomes tem uma dessas, nao e' o mesmo item.
 const CRITICAS = new Set([
@@ -98,9 +100,26 @@ export function marcaPeloNome(nome, marca, conhecidas) {
   return marca
 }
 
+// Sinonimos de escrita entre mercados: a mesma palavra com outra roupa nao pode derrubar o casamento.
+const SINONIMOS = { recheio: 'recheado' }
+
 export function tokensDoNome(nome, marca) {
   const daMarca = new Set(palavras(marca ?? ''))
-  return palavras(nome).filter((p) => !daMarca.has(p) && !SO_TAMANHO.test(p) && !UNIDADES_SOLTAS.has(p) && !VAZIAS.has(p))
+  // "Tipo 1" e "TP1" sao o mesmo atributo e ele MUDA o produto (arroz tipo 1 x tipo 2):
+  // vira um token so ("tipo1"), senao "tipo" cai nas vazias e o numero cai no SO_TAMANHO
+  // e os dois tipos casavam como se fossem o mesmo item.
+  const normalizado = semAcento(nome)
+    .replace(/\btipo\s*(\d)\b/g, 'tipo$1')
+    .replace(/\btp\s*(\d)\b/g, 'tipo$1')
+  return palavras(normalizado)
+    .map((p) => SINONIMOS[p] ?? p)
+    .filter((p) => !daMarca.has(p) && !SO_TAMANHO.test(p) && !UNIDADES_SOLTAS.has(p) && !VAZIAS.has(p))
+}
+
+/** Numero do "tipo N"/"TPN" escrito no nome, ou null. Tipo diferente = produto diferente. */
+export function tipoDoNome(nome) {
+  const m = semAcento(nome).match(/\b(?:tipo|tp)\s*(\d)\b/)
+  return m ? Number(m[1]) : null
 }
 
 export function similaridade(a, b) {
@@ -176,7 +195,24 @@ export function saborEmSubconjunto(a, b) {
 // nenhum e' compartilhado. Validado sobre os 621 casamentos ao vivo: rejeita exatamente
 // 4 (Margarina sem/com sal, Milho lata x sache, Garibaldi sem/com alcool, Bold sem/com
 // acucar) e nada mais.
+// Tamanho em letra (fralda, luva, roupa): P/M/G/GG. O "g" de grama some nas unidades
+// soltas e a fralda G casava com a M — aqui a letra vale quando nao vem depois de numero.
+const TAMANHOS_LETRA = new Set(['pp', 'p', 'm', 'g', 'gg', 'xg', 'xxg'])
+export function tamanhoLetra(nome) {
+  const toks = palavras(nome)
+  for (let i = 0; i < toks.length; i++) {
+    if (TAMANHOS_LETRA.has(toks[i]) && !/^\d+$/.test(toks[i - 1] ?? '')) return toks[i]
+  }
+  return null
+}
+
 export function semContradicao(a, b) {
+  const la = tamanhoLetra(a)
+  const lb = tamanhoLetra(b)
+  if (la !== null && lb !== null && la !== lb) return `tamanho ${la} x ${lb}`
+  const ta2 = tipoDoNome(a)
+  const tb2 = tipoDoNome(b)
+  if (ta2 !== null && tb2 !== null && ta2 !== tb2) return `tipo ${ta2} x tipo ${tb2}`
   for (const palavra of IMPLICITO_POSITIVO) {
     const pa = polaridade(a, palavra) ?? 'pos'
     const pb = polaridade(b, palavra) ?? 'pos'

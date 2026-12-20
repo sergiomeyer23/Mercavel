@@ -1,0 +1,482 @@
+[
+    {
+        "a": {
+            "marca": "Camil",
+            "nome": "Arroz Branco Tipo 1 Camil 5kg"
+        },
+        "b": {
+            "marca": "Camil",
+            "nome": "Arroz Branco TP1 Camil 5kg"
+        },
+        "mesmo": true,
+        "motivo": "TP1 e Tipo 1 sao o mesmo atributo"
+    },
+    {
+        "a": {
+            "marca": "Camil",
+            "nome": "Arroz Branco Tipo 1 Camil 5kg"
+        },
+        "b": {
+            "marca": "Camil",
+            "nome": "Arroz Branco Tipo 2 Camil 5kg"
+        },
+        "mesmo": false,
+        "motivo": "tipo diferente e produto diferente"
+    },
+    {
+        "a": {
+            "marca": "Passatempo",
+            "nome": "Biscoito Recheado Passatempo Chocolate 130g"
+        },
+        "b": {
+            "marca": "Passatempo",
+            "nome": "Biscoito Passatempo Recheio Chocolate 130g"
+        },
+        "mesmo": true,
+        "motivo": "recheado x recheio e sinonimo de escrita"
+    },
+    {
+        "a": {
+            "marca": "Delicia",
+            "nome": "Margarina Delicia Sem Sal 500g"
+        },
+        "b": {
+            "marca": "Delicia",
+            "nome": "Margarina Delicia Com Sal 500g"
+        },
+        "mesmo": false,
+        "motivo": "polaridade do sal (caso real ao vivo)"
+    },
+    {
+        "a": {
+            "marca": "Predilecta",
+            "nome": "Milho Verde Predilecta Lata 170g"
+        },
+        "b": {
+            "marca": "Predilecta",
+            "nome": "Milho Verde Predilecta Sache 170g"
+        },
+        "mesmo": false,
+        "motivo": "embalagem lata x sache (caso real ao vivo)"
+    },
+    {
+        "a": {
+            "marca": "Piracanjuba",
+            "nome": "Leite Integral Piracanjuba 1L"
+        },
+        "b": {
+            "marca": "Piracanjuba",
+            "nome": "Leite Desnatado Piracanjuba 1L"
+        },
+        "mesmo": false,
+        "motivo": "integral x desnatado"
+    },
+    {
+        "a": {
+            "marca": "Coca-Cola",
+            "nome": "Refrigerante Coca-Cola Zero 2L"
+        },
+        "b": {
+            "marca": "Coca-Cola",
+            "nome": "Refrigerante Coca-Cola 2L"
+        },
+        "mesmo": false,
+        "motivo": "zero so de um lado"
+    },
+    {
+        "a": {
+            "marca": "Melitta",
+            "nome": "Cafe Torrado e Moido Melitta 500g"
+        },
+        "b": {
+            "marca": "Melitta",
+            "nome": "Cafe Torrado Moido Melitta Tradicional 500g"
+        },
+        "mesmo": true,
+        "motivo": "enfeite tradicional omitido de um lado"
+    },
+    {
+        "a": {
+            "marca": "Limpol",
+            "nome": "Detergente Liquido Limpol Neutro 500ml"
+        },
+        "b": {
+            "marca": "Limpol",
+            "nome": "Detergente Limpol Neutro 500ml"
+        },
+        "mesmo": true,
+        "motivo": "liquido e enfeite"
+    },
+    {
+        "a": {
+            "marca": "Frimesa",
+            "nome": "Iogurte Frimesa Morango 165g"
+        },
+        "b": {
+            "marca": "Frimesa",
+            "nome": "Iogurte Frimesa Chocolate 165g"
+        },
+        "mesmo": false,
+        "motivo": "sabor disjunto"
+    },
+    {
+        "a": {
+            "marca": "Dove",
+            "nome": "Sabonete Dove Original 90g"
+        },
+        "b": {
+            "marca": "Dove",
+            "nome": "Sabonete Dove 90g"
+        },
+        "mesmo": true,
+        "motivo": "original e enfeite"
+    },
+    {
+        "a": {
+            "marca": "Uniao",
+            "nome": "Acucar Refinado Uniao 1kg"
+        },
+        "b": {
+            "marca": "Uniao",
+            "nome": "Acucar Cristal Uniao 1kg"
+        },
+        "mesmo": false,
+        "motivo": "refinado x cristal"
+    },
+    {
+        "a": {
+            "marca": "Camil",
+            "nome": "Feijao Carioca Camil 1kg"
+        },
+        "b": {
+            "marca": "Camil",
+            "nome": "Feijao Preto Camil 1kg"
+        },
+        "mesmo": false,
+        "motivo": "variedade diferente"
+    },
+    {
+        "a": {
+            "marca": "Paganini",
+            "nome": "Azeite de Oliva Paganini Extra Virgem 500ml"
+        },
+        "b": {
+            "marca": "Paganini",
+            "nome": "Azeite Paganini Extra Virgem 500ml"
+        },
+        "mesmo": true,
+        "motivo": "de oliva omitido"
+    },
+    {
+        "a": {
+            "marca": "Neve",
+            "nome": "Papel Higienico Neve Folha Dupla 12un"
+        },
+        "b": {
+            "marca": "Neve",
+            "nome": "Papel Higienico Neve Folha Simples 12un"
+        },
+        "mesmo": false,
+        "motivo": "folha dupla x simples"
+    },
+    {
+        "a": {
+            "marca": "Elseve",
+            "nome": "Shampoo Elseve Reparacao Total 400ml"
+        },
+        "b": {
+            "marca": "Elseve",
+            "nome": "Shampoo Elseve Reparacao Total Refil 400ml"
+        },
+        "mesmo": false,
+        "motivo": "refil so de um lado"
+    },
+    {
+        "a": {
+            "marca": "Gomes da Costa",
+            "nome": "Atum Solido Gomes da Costa Lata 170g"
+        },
+        "b": {
+            "marca": "Gomes da Costa",
+            "nome": "Atum Ralado Gomes da Costa Lata 170g"
+        },
+        "mesmo": false,
+        "motivo": "solido x ralado"
+    },
+    {
+        "a": {
+            "marca": "Garibaldi",
+            "nome": "Espumante Garibaldi Moscatel Branco Sem Alcool 750ml"
+        },
+        "b": {
+            "marca": "Garibaldi",
+            "nome": "Espumante Moscatel Garibaldi Branco 750ml"
+        },
+        "mesmo": false,
+        "motivo": "polaridade do alcool (caso real ao vivo)"
+    },
+    {
+        "a": {
+            "marca": "Moca",
+            "nome": "Leite Condensado Moca Lata 395g"
+        },
+        "b": {
+            "marca": "Moca",
+            "nome": "Leite Condensado Moca 395g"
+        },
+        "mesmo": true,
+        "motivo": "embalagem omitida de um lado nao contradiz"
+    },
+    {
+        "a": {
+            "marca": "Dona Benta",
+            "nome": "Farinha de Trigo Dona Benta 1kg"
+        },
+        "b": {
+            "marca": "Dona Benta",
+            "nome": "Farinha de Trigo Dona Benta Integral 1kg"
+        },
+        "mesmo": false,
+        "motivo": "integral so de um lado"
+    },
+    {
+        "a": {
+            "marca": "Barilla",
+            "nome": "Macarrao Espaguete Barilla 500g"
+        },
+        "b": {
+            "marca": "Barilla",
+            "nome": "Macarrao Barilla Espaguete 500g"
+        },
+        "mesmo": true,
+        "motivo": "ordem das palavras"
+    },
+    {
+        "a": {
+            "marca": "Barilla",
+            "nome": "Macarrao Espaguete Barilla 500g"
+        },
+        "b": {
+            "marca": "Barilla",
+            "nome": "Macarrao Penne Barilla 500g"
+        },
+        "mesmo": false,
+        "motivo": "formato diferente"
+    },
+    {
+        "a": {
+            "marca": "Nestle",
+            "nome": "Creme de Leite Nestle Caixa 200g"
+        },
+        "b": {
+            "marca": "Nestle",
+            "nome": "Creme de Leite Nestle Lata 200g"
+        },
+        "mesmo": false,
+        "motivo": "caixa x lata"
+    },
+    {
+        "a": {
+            "marca": "Pomarola",
+            "nome": "Molho de Tomate Pomarola Tradicional Sache 300g"
+        },
+        "b": {
+            "marca": "Pomarola",
+            "nome": "Molho de Tomate Pomarola Sache 300g"
+        },
+        "mesmo": true,
+        "motivo": "tradicional e enfeite"
+    },
+    {
+        "a": {
+            "marca": "Brahma",
+            "nome": "Cerveja Brahma Chopp Lata 350ml"
+        },
+        "b": {
+            "marca": "Brahma",
+            "nome": "Cerveja Brahma Chopp Lata 473ml"
+        },
+        "mesmo": false,
+        "motivo": "tamanho diferente"
+    },
+    {
+        "a": {
+            "marca": "Brahma",
+            "nome": "Cerveja Brahma Chopp 12x350ml"
+        },
+        "b": {
+            "marca": "Brahma",
+            "nome": "Cerveja Brahma Chopp Lata 350ml"
+        },
+        "mesmo": false,
+        "motivo": "pacote x unidade"
+    },
+    {
+        "a": {
+            "marca": "Crystal",
+            "nome": "Agua Mineral Crystal Sem Gas 1,5L"
+        },
+        "b": {
+            "marca": "Crystal",
+            "nome": "Agua Mineral Crystal Com Gas 1,5L"
+        },
+        "mesmo": false,
+        "motivo": "polaridade do gas"
+    },
+    {
+        "a": {
+            "marca": "Del Valle",
+            "nome": "Suco Del Valle Uva 1L"
+        },
+        "b": {
+            "marca": "Del Valle",
+            "nome": "Suco Del Valle Uva Integral 1L"
+        },
+        "mesmo": false,
+        "motivo": "integral so de um lado"
+    },
+    {
+        "a": {
+            "marca": "Aviacao",
+            "nome": "Manteiga Avia\u00e7\u00e3o Com Sal 200g"
+        },
+        "b": {
+            "marca": "Aviacao",
+            "nome": "Manteiga Aviacao C/Sal 200g"
+        },
+        "mesmo": true,
+        "motivo": "c/sal e com sal abreviado"
+    },
+    {
+        "a": {
+            "marca": "Sadia",
+            "nome": "Queijo Mussarela Fatiado Sadia 150g"
+        },
+        "b": {
+            "marca": "Sadia",
+            "nome": "Queijo Mussarela Sadia Fatiado 150g"
+        },
+        "mesmo": true,
+        "motivo": "ordem das palavras"
+    },
+    {
+        "a": {
+            "marca": "Sadia",
+            "nome": "Presunto Cozido Fatiado Sadia 200g"
+        },
+        "b": {
+            "marca": "Sadia",
+            "nome": "Presunto Cru Fatiado Sadia 200g"
+        },
+        "mesmo": false,
+        "motivo": "cozido x cru"
+    },
+    {
+        "a": {
+            "marca": "Sadia",
+            "nome": "Frango Inteiro Congelado Sadia 1kg"
+        },
+        "b": {
+            "marca": "Sadia",
+            "nome": "Frango Inteiro Resfriado Sadia 1kg"
+        },
+        "mesmo": false,
+        "motivo": "congelado x resfriado"
+    },
+    {
+        "a": {
+            "marca": "Soya",
+            "nome": "Oleo de Soja Soya 900ml"
+        },
+        "b": {
+            "marca": "Liza",
+            "nome": "Oleo de Soja Liza 900ml"
+        },
+        "mesmo": false,
+        "motivo": "marca diferente"
+    },
+    {
+        "a": {
+            "marca": "Castelo",
+            "nome": "Vinagre de Alcool Castelo 750ml"
+        },
+        "b": {
+            "marca": "Castelo",
+            "nome": "Vinagre Castelo Alcool 750ml"
+        },
+        "mesmo": true,
+        "motivo": "ordem e palavra vazia"
+    },
+    {
+        "a": {
+            "marca": "Cisne",
+            "nome": "Sal Refinado Cisne 1kg"
+        },
+        "b": {
+            "marca": "Cisne",
+            "nome": "Sal Cisne Refinado Iodado 1kg"
+        },
+        "mesmo": true,
+        "motivo": "iodado a mais nao muda o item"
+    },
+    {
+        "a": {
+            "marca": "Nescau",
+            "nome": "Achocolatado Nescau 370g"
+        },
+        "b": {
+            "marca": "Nescau",
+            "nome": "Achocolatado em Po Nescau 370g"
+        },
+        "mesmo": true,
+        "motivo": "em po a mais"
+    },
+    {
+        "a": {
+            "marca": "Ninho",
+            "nome": "Leite em Po Ninho Integral 400g"
+        },
+        "b": {
+            "marca": "Ninho",
+            "nome": "Leite em Po Ninho Instantaneo 400g"
+        },
+        "mesmo": false,
+        "motivo": "integral x instantaneo"
+    },
+    {
+        "a": {
+            "marca": "Pampers",
+            "nome": "Fralda Pampers Confort Sec M 32un"
+        },
+        "b": {
+            "marca": "Pampers",
+            "nome": "Fralda Pampers Confort Sec G 32un"
+        },
+        "mesmo": false,
+        "motivo": "tamanho de fralda M x G"
+    },
+    {
+        "a": {
+            "marca": "Always",
+            "nome": "Absorvente Always Noites Tranquilas 26un"
+        },
+        "b": {
+            "marca": "Always",
+            "nome": "Absorvente Always Noites Tranquilas Suave 26un"
+        },
+        "mesmo": true,
+        "motivo": "suave a mais"
+    },
+    {
+        "a": {
+            "marca": "Rexona",
+            "nome": "Desodorante Rexona Aerosol 150ml"
+        },
+        "b": {
+            "marca": "Rexona",
+            "nome": "Desodorante Rexona Roll-on 150ml"
+        },
+        "mesmo": false,
+        "motivo": "aerosol x roll-on"
+    }
+]

@@ -225,4 +225,42 @@ describe('casarOrfaos', () => {
       ]),
     ).toHaveLength(1)
   })
+  it('tipo 1 casa com TP1, mas nao com tipo 2', () => {
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Arroz Branco Tipo 1 Camil 5kg', 'Camil'),
+        item('atacadao', '2', 'Arroz Branco TP1 Camil 5kg', 'Camil'),
+      ]),
+    ).toHaveLength(1)
+    expect(semContradicao('Arroz Tipo 1 Camil 5kg', 'Arroz Tipo 2 Camil 5kg')).toMatch(/tipo 1 x tipo 2/)
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Arroz Branco Tipo 1 Camil 5kg', 'Camil'),
+        item('atacadao', '2', 'Arroz Branco Tipo 2 Camil 5kg', 'Camil'),
+      ]),
+    ).toHaveLength(0)
+  })
+  it('fralda M nao casa com fralda G (o g de grama nao pode engolir o tamanho)', () => {
+    expect(semContradicao('Fralda Pampers Confort Sec M 32un', 'Fralda Pampers Confort Sec G 32un')).toMatch(/tamanho m x g/)
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Fralda Pampers Confort Sec M 32un', 'Pampers'),
+        item('atacadao', '2', 'Fralda Pampers Confort Sec G 32un', 'Pampers'),
+      ]),
+    ).toHaveLength(0)
+  })
+  it('enfeite de um lado so nao derruba o casamento (iodado, recheio)', () => {
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Sal Refinado Cisne 1kg', 'Cisne'),
+        item('atacadao', '2', 'Sal Cisne Refinado Iodado 1kg', 'Cisne'),
+      ]),
+    ).toHaveLength(1)
+    expect(
+      casarOrfaos([
+        item('muffato', '1', 'Biscoito Recheado Passatempo Chocolate 130g', 'Passatempo'),
+        item('atacadao', '2', 'Biscoito Passatempo Recheio Chocolate 130g', 'Passatempo'),
+      ]),
+    ).toHaveLength(1)
+  })
 })
