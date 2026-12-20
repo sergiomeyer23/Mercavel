@@ -16,7 +16,7 @@ export default function RodapeDoPortal() {
       <div className="mt-4 space-y-3 rounded-xl border border-amber-300/50 bg-[#0f1518]/90 px-4 py-4 text-base leading-relaxed text-white">
         <p>
           <strong className="font-bold text-amber-200">Os preços de supermercado são coletados automaticamente nos sites dos mercados:</strong>{' '}
-          são preços de e-commerce, não da loja física.
+          são preços de e-commerce, não da loja física. Quando o preço de clube vem do encarte da loja física, o produto avisa.
         </p>
         <p>
           <strong className="font-bold text-amber-200">Fotos das lojas:</strong> imagens do Google Maps de estabelecimentos de Cascavel, com os

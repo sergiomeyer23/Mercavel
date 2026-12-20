@@ -125,7 +125,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <p className="mt-2">
             Comparador de preços de Cascavel/PR: supermercados, combustíveis e remédios. Os preços de
             supermercado são coletados automaticamente nos sites dos mercados: são preços de e-commerce,
-            não da loja física.
+            não da loja física. Quando o preço de clube vem do encarte da loja física, o produto avisa.
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a href={LINK_AVISAR_ERRO} className="font-semibold underline hover:text-gray-700">

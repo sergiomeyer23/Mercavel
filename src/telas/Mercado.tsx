@@ -220,7 +220,7 @@ export default function Mercado() {
           </table>
         </div>
         <BotaoMais restam={restam} onClick={() => setLimite((l) => l + 48)} />
-        <p className="mt-2 text-xs text-gray-400">preços coletados no site do mercado · e-commerce, não loja física</p>
+        <p className="mt-2 text-xs text-gray-400">preços coletados no site do mercado · e-commerce, não loja física, salvo preço de clube marcado como encarte</p>
       </div>
     </div>
   )
