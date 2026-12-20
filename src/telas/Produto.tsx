@@ -108,7 +108,7 @@ export default function Produto() {
             <div>
               <h1 className="text-xl font-bold text-gray-900">{produto.name}</h1>
               <p className="mt-1 text-sm text-gray-500">
-                categoria: {categoria?.name} · embalagem: {produto.unit}
+                {categoria?.name} · {produto.unit}
               </p>
             </div>
           </div>
@@ -134,13 +134,13 @@ export default function Produto() {
           </div>
           <div className="rounded-lg bg-gray-50 p-3">
             <p className="text-[11px] font-semibold uppercase text-gray-400">diferença</p>
-            <p className="text-lg font-bold text-gray-800">
+            <p className="text-base font-semibold text-gray-600">
               {menor !== null && maior !== null ? brl(maior - menor) : '—'}
             </p>
           </div>
           <div className="rounded-lg bg-gray-50 p-3">
             <p className="text-[11px] font-semibold uppercase text-gray-400">mercados</p>
-            <p className="text-lg font-bold text-gray-800">{precos.length}</p>
+            <p className="text-base font-semibold text-gray-600">{precos.length}</p>
           </div>
         </div>
       </div>
