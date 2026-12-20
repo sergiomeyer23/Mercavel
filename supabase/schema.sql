@@ -131,9 +131,11 @@ grant select on precos_confirmados to anon, authenticated;
 --    A foto vai para `etiquetas/<id-do-usuario>/<uuid>.jpg` e só o próprio
 --    usuário consegue enviar, ler e apagar o que está na sua pasta.
 -- ----------------------------------------------------------------------------
-insert into storage.buckets (id, name, public)
-values ('etiquetas', 'etiquetas', false)
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('etiquetas', 'etiquetas', false, 2097152, array['image/jpeg'])
+on conflict (id) do update
+  set file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "envia a propria foto" on storage.objects;
 create policy "envia a propria foto" on storage.objects for insert
@@ -186,6 +188,13 @@ begin
   end if;
   if NEW.foto_path is null or NEW.foto_path = '' then
     raise exception 'sem foto da etiqueta';
+  end if;
+  -- a foto tem que estar na pasta do próprio usuário e já ter subido pro bucket
+  -- (o app envia a foto antes do insert); sem isso o foto_path é só texto do cliente.
+  if NEW.foto_path not like NEW.usuario_id::text || '/%'
+     or not exists (select 1 from storage.objects o
+                    where o.bucket_id = 'etiquetas' and o.name = NEW.foto_path) then
+    raise exception 'foto da etiqueta não encontrada';
   end if;
   if NEW.produto_id !~* '^[a-z0-9][a-z0-9-]{0,99}$'
      or NEW.mercado_id !~* '^[a-z0-9][a-z0-9-]{0,99}$' then
@@ -258,7 +267,7 @@ declare
   tem_confirmado_recente boolean;
   tem_confirmado_mercado boolean;
   nota_ok boolean;
-  pontos integer;
+  pontos_novos integer;
 begin
   -- só envios em análise entram na confirmação (revisao_manual espera o revisor)
   if NEW.status is distinct from 'em_analise' then
@@ -311,12 +320,12 @@ begin
   foreach id_atual in array candidatos loop
     if exists (select 1 from envios where id = id_atual and status = 'em_analise') then
       select nota_valida into nota_ok from envios where id = id_atual;
-      pontos := 1
+      pontos_novos := 1
         + (case when not tem_confirmado_recente then 2 else 0 end)
         + (case when not tem_confirmado_mercado then 3 else 0 end)
         + (case when coalesce(nota_ok, false) then 1 else 0 end);
       update envios
-      set status = 'confirmado', motivos = '{}', pontos = pontos
+      set status = 'confirmado', motivos = '{}', pontos = pontos_novos
       where id = id_atual;
     end if;
   end loop;
