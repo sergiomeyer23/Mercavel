@@ -149,7 +149,7 @@ export default function Busca() {
         <h1 className="text-xl font-bold text-gray-900">{q ? `Resultados pra "${q}"` : 'Todos os produtos'}</h1>
         {q.trim() && abas()}
       </div>
-      <FaixaDasVerticais />
+      {!q.trim() && <FaixaDasVerticais />}
 
       {mostrarMercavel && (
         <section className="space-y-4" aria-labelledby="busca-mercavel">

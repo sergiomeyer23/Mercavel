@@ -36,7 +36,8 @@ export default function ProductCard({ produto, precos: dados }: { produto: Produ
             {produto.name}
           </Link>
           <p className="mt-0.5 text-xs text-gray-500">
-            {categoria?.name} · {produto.unit}
+            {categoria && categoria.name !== 'Outros' ? `${categoria.name} · ` : ''}
+            {produto.unit}
           </p>
         </div>
       </div>
@@ -56,8 +57,8 @@ export default function ProductCard({ produto, precos: dados }: { produto: Produ
           )}
         </div>
         <div className="flex flex-col items-end gap-2">
-          <Link to={`/produto/${produto.id}`} className="py-1.5 text-sm font-semibold text-marca-700 underline underline-offset-4">
-            comparar ({precos.length})
+          <Link to={`/produto/${produto.id}`} className="py-2.5 text-sm font-semibold text-marca-700 underline underline-offset-4">
+            comparar em {precos.length} {precos.length === 1 ? 'mercado' : 'mercados'}
           </Link>
           <AddToBasket productId={produto.id} />
         </div>
