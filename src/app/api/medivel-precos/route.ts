@@ -33,15 +33,20 @@ async function carregarBase(): Promise<PrecoFarmacia[]> {
   return base
 }
 
+// a base só muda com um novo deploy (e o deploy limpa o cache da CDN), então a resposta pode ser
+// guardada na borda; o limite do termo é o mesmo da tela de busca (80 caracteres)
+const CACHE = 'public, s-maxage=3600, stale-while-revalidate=86400'
+const TERMO_MAX = 80
+
 export async function GET(requisicao: NextRequest) {
   const params = requisicao.nextUrl.searchParams
   const precos = await carregarBase()
   const pagina = buscarPrecos(precos, {
-    termo: params.get('q') ?? '',
+    termo: (params.get('q') ?? '').slice(0, TERMO_MAX),
     farmacia: params.get('farmacia') ?? '',
     categoria: params.get('categoria') ?? '',
     pagina: Number(params.get('page') ?? '1'),
     porPagina: Number(params.get('perPage') ?? '20'),
   })
-  return NextResponse.json({ ...resumoPrecos(precos), ...pagina })
+  return NextResponse.json({ ...resumoPrecos(precos), ...pagina }, { headers: { 'Cache-Control': CACHE } })
 }
