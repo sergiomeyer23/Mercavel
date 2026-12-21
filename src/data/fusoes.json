@@ -37,7 +37,6 @@
   "macarrao-talharim-99g-frango-e3bdd4": "macarrao-instantaneo-nissin-talharim-frango-99g-1cd2f1",
   "chocolate-garoto-baton-16g-ao-leite-cae912": "chocolate-garoto-baton-ao-leite-16g-faa231",
   "chocottone-bauducco-maxi-450g-gotas-e-pedacos-ac240e": "chocottone-bauducco-gotas-e-pedacos-450g-7a764c",
-  "presunto-cru-ceratti-100g-espanhol-fatiado-4ce177": "presunto-cru-espanhol-ceratti-fatiado-100g-61ca64",
   "chocolate-lacta-ao-leite-80g-7f8ed4": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
   "molho-de-tomate-tradicional-heinz-sache-240g-f430f3": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
   "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c": "molho-de-tomate-fugini-tradicional-300g-4e58c5",
@@ -85,7 +84,9 @@
   "hamburguer-sadia-bovino-tradicional-672g-42ddc8": "hamburguer-bovino-sadia-tradicional-672g-c934e8",
   "sabonete-barra-vegetal-amazonian-phebo-envoltorio-90g-17816a": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
   "filtro-de-papel-original-melitta-103-caixa-30-unidades-cdf8ee": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995",
-  "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": "refrigerante-fanta-laranja-pet-200ml-da59dc"
+  "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": "refrigerante-fanta-laranja-pet-200ml-da59dc",
+  "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
+  "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": "pao-na-chapa-pullman-artesano-pacote-500g-105861"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
@@ -125,6 +126,8 @@
   "7894900031607": "refrigerante-fanta-laranja-600ml-0ea307",
   "7893000815667": "hamburguer-bovino-sadia-tradicional-672g-c934e8",
   "7896512909732": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
-  "7891021001946": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995"
+  "7891021001946": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995",
+  "7896002302197": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
+  "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861"
  }
 }
