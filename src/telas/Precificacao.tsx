@@ -115,6 +115,10 @@ function ComparacaoRegional({ resultado }: { resultado: ReturnType<typeof precoS
         <span className={rotuloClasse}>Comparar com os preços da região (base Mercavel)</span>
         <input
           type="search"
+          enterKeyHint="search"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           value={buscaProduto}
           onChange={(e) => {
             setBuscaProduto(e.target.value)

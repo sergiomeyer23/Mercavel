@@ -52,6 +52,11 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
         </p>
         <form onSubmit={procurar} role="search" className="mt-6 flex max-w-xl gap-2">
           <input
+            type="search"
+            enterKeyHint="search"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             aria-label="Buscar produto"

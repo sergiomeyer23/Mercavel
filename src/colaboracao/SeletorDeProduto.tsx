@@ -60,6 +60,11 @@ export default function SeletorDeProduto({ produto, onEscolher }: Props) {
   return (
     <>
       <input
+        type="search"
+        enterKeyHint="search"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
         placeholder="nome do produto, ex: arroz 5kg"

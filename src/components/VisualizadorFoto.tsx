@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
-// foto do produto em tela cheia, por cima de tudo. Fecha no botão, clicando fora ou com Esc.
+// foto do produto em tela cheia, por cima de tudo, num <dialog> nativo aberto como modal.
+// o navegador cuida de foco preso, página inerte, Esc, gesto de voltar e devolver o foco ao botão que abriu.
+// fecha no botão, clicando fora (closedby="any") ou com Esc. guia: modern-web-guidance, ui-components/dialog.
 export default function VisualizadorFoto({
   imagem,
   nome,
@@ -10,36 +12,54 @@ export default function VisualizadorFoto({
   nome: string
   onFechar: () => void
 }) {
+  const dialogo = useRef<HTMLDialogElement>(null)
+
   useEffect(() => {
-    const fechar = (evento: KeyboardEvent) => {
-      if (evento.key === 'Escape') onFechar()
+    const el = dialogo.current
+    if (!el) return
+    if (!el.open) el.showModal()
+
+    // fallback: Safari ainda não conhece closedby, então o clique fora é tratado aqui.
+    // usa a posição do ponteiro (não event.target) e exige apertar e soltar fora, pra um arrasto de seleção não fechar.
+    if ('closedBy' in HTMLDialogElement.prototype) return
+    const fora = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
     }
-    window.addEventListener('keydown', fechar)
-    return () => window.removeEventListener('keydown', fechar)
-  }, [onFechar])
+    let apertouFora = false
+    const aoApertar = (e: PointerEvent) => {
+      apertouFora = fora(e)
+    }
+    const aoSoltar = (e: PointerEvent) => {
+      if (apertouFora && fora(e)) el.close()
+    }
+    el.addEventListener('pointerdown', aoApertar)
+    el.addEventListener('pointerup', aoSoltar)
+    return () => {
+      el.removeEventListener('pointerdown', aoApertar)
+      el.removeEventListener('pointerup', aoSoltar)
+    }
+  }, [])
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogo}
       aria-label={`Foto de ${nome}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
-      onClick={onFechar}
+      closedby="any"
+      onClose={onFechar}
+      className="visualizador m-auto bg-transparent p-4 text-white"
     >
-      <button
-        type="button"
-        onClick={onFechar}
-        className="absolute right-4 top-4 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-gray-800"
-      >
-        ✕ Fechar
-      </button>
+      <form method="dialog" className="mb-2 flex justify-end">
+        <button type="submit" autoFocus className="rounded-full bg-white px-3 py-1.5 text-sm font-bold text-gray-800">
+          ✕ Fechar
+        </button>
+      </form>
       <img
         src={imagem}
         alt={nome}
-        className="max-h-[85vh] max-w-[92vw] rounded-2xl bg-white object-contain"
-        onClick={(evento) => evento.stopPropagation()}
+        className="mx-auto max-h-[70vh] max-w-[calc(100vw-5rem)] rounded-2xl bg-white object-contain"
       />
-      <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-white/80">{nome}</p>
-    </div>
+      <p className="mt-3 text-center text-sm text-white/80">{nome}</p>
+    </dialog>
   )
 }

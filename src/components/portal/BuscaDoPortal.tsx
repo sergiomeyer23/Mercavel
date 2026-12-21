@@ -33,6 +33,11 @@ export default function BuscaDoPortal({ gasolina }: { gasolina: number | null })
         <IconeLupa className="ml-2.5 h-5 w-5 shrink-0 text-slate-500" />
         <input
           ref={campo}
+          type="search"
+          enterKeyHint="search"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar produto, remédio ou combustível"

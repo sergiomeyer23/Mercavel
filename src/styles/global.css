@@ -36,3 +36,15 @@
     animation: entrar 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
+
+/* diálogo modal nativo: o fundo escurecido e a contenção de rolagem (a página de trás não rola
+   ao arrastar sobre o fundo nem ao passar do fim do conteúdo). guia: modern-web-guidance,
+   ui-behaviors/prevent-page-scroll-under-modal-dialog. No Safari a contenção é melhoria progressiva. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

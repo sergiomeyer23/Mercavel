@@ -232,6 +232,10 @@ export default function Medivel() {
             <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               <input
                 type="search"
+                enterKeyHint="search"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 aria-label="buscar remédio"
                 value={filtro}
                 onChange={(e) => {

@@ -177,6 +177,9 @@ export default function Contribuir() {
           value={notaTexto}
           onChange={(e) => setNotaTexto(e.target.value)}
           rows={2}
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           aria-label="link do QR code ou chave de acesso da nota"
           placeholder="cole o link do QR code ou a chave de acesso de 44 dígitos"
           className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-marca-500 focus:outline-none"

@@ -25,6 +25,10 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
     <form onSubmit={enviar}>
       <input
         type="search"
+        enterKeyHint="search"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
         aria-label="buscar produto, remédio ou combustível"
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
