@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { analisarBase } from './lib/relatorio-qualidade.mjs'
-import { problemasDoManifesto } from './lib/publicacao.mjs'
+import { problemasDaPublicacao } from './lib/publicacao.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = async (caminho) => JSON.parse(await readFile(join(RAIZ, caminho), 'utf8'))
@@ -17,14 +17,9 @@ const relatorio = analisarBase({
 })
 
 // integridade da publicacao: manifesto (gravado por ultimo pelo montar) x arquivos
-// atuais. Sem manifesto ainda (base anterior a esta mudanca), nao alerta.
-const manifesto = await ler('dados/manifesto-base.json').catch(() => null)
-if (manifesto) {
-  const conteudos = {}
-  for (const caminho of Object.keys(manifesto.arquivos ?? {})) {
-    conteudos[caminho] = await readFile(join(RAIZ, caminho), 'utf8').catch(() => undefined)
-  }
-  relatorio.alertas.push(...problemasDoManifesto(manifesto, conteudos))
+// atuais. Sem manifesto ainda (antes da primeira coleta que o grava), nao alerta.
+if (await ler('dados/manifesto-base.json').catch(() => null)) {
+  relatorio.alertas.push(...(await problemasDaPublicacao(RAIZ)))
 }
 
 if (process.argv.includes('--json')) {

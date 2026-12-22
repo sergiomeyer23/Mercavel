@@ -7,7 +7,8 @@
 //   completa; divergiu = publicacao interrompida ou arquivo mexido a mao.
 
 import { createHash } from 'node:crypto'
-import { rename, writeFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
 export const hashDoConteudo = (conteudo) => createHash('sha256').update(conteudo).digest('hex')
 
@@ -42,4 +43,18 @@ export function problemasDoManifesto(manifesto, conteudosAtuais) {
     else if (hashDoConteudo(atual) !== hash) problemas.push(`${caminho} diverge do manifesto (publicacao interrompida ou edicao manual)`)
   }
   return problemas
+}
+
+/** Confere dados/manifesto-base.json contra os arquivos em raiz. Sem manifesto tambem e problema. */
+export async function problemasDaPublicacao(raiz) {
+  const ler = (caminho) => readFile(join(raiz, caminho), 'utf8').catch(() => undefined)
+  let manifesto = null
+  try {
+    manifesto = JSON.parse(await ler('dados/manifesto-base.json'))
+  } catch {
+    // ausente ou ilegivel: problemasDoManifesto denuncia
+  }
+  const conteudos = {}
+  for (const caminho of Object.keys(manifesto?.arquivos ?? {})) conteudos[caminho] = await ler(caminho)
+  return problemasDoManifesto(manifesto, conteudos)
 }

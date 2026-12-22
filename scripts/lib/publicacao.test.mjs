@@ -28,6 +28,17 @@ describe('publicacao da base derivada', () => {
     expect(problemasDoManifesto(null, gravados)).toHaveLength(1)
   })
 
+  it('o workflow commita o manifesto e tudo que ele cobre', async () => {
+    const texto = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8')
+    const [montar, workflow] = await Promise.all([texto('../montar-base.mjs'), texto('../../.github/workflows/coletar-precos.yml')])
+    const bloco = montar.split('await publicarArquivos(')[1].split('(caminho, conteudo) =>')[0]
+    const publicados = [...bloco.matchAll(/'((?:src|dados)\/[^']+)':/g)].map((m) => m[1])
+    expect(publicados.length).toBeGreaterThan(0)
+    const commitados = workflow.match(/^\s*git add (.+)$/m)[1].trim().split(/\s+/)
+    const fora = [...publicados, 'dados/manifesto-base.json'].filter((a) => !commitados.some((c) => a === c || a.startsWith(`${c}/`)))
+    expect(fora).toEqual([])
+  })
+
   it('publicar de novo o mesmo conteudo gera o mesmo manifesto (idempotente)', async () => {
     const arquivos = { 'a.json': '1\n', 'b.json': '2\n' }
     const gravar = async () => {}

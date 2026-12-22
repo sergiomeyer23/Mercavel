@@ -49,5 +49,6 @@ arquivo com gravação atômica (temporário + rename) e grava
 `dados/manifesto-base.json` por último, com o hash de cada arquivo — o
 manifesto é o marcador de commit da publicação. O `npm run qualidade` confere
 o manifesto contra os arquivos atuais e alerta se algo divergir (publicação
-interrompida ou edição manual). Publicar o mesmo conteúdo de novo gera o
+interrompida ou edição manual). O workflow de coleta commita o manifesto junto
+com os arquivos e roda `node scripts/conferir-manifesto.mjs` antes do push. Publicar o mesmo conteúdo de novo gera o
 mesmo manifesto: a derivação é idempotente e pode rodar quantas vezes precisar.
