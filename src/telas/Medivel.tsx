@@ -190,6 +190,12 @@ export default function Medivel() {
         {atualizacao && (
           <p className="mt-4 text-xs text-farma-200">última atualização: {formatarData(atualizacao)}</p>
         )}
+        <Link
+          to="/medivel/meus-remedios"
+          className="mt-5 inline-block rounded-xl bg-white px-4 py-3 text-sm font-semibold text-farma-800 hover:bg-farma-50"
+        >
+          Meu remédio todo mês
+        </Link>
       </section>
 
       {erroCarregar ? (

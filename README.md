@@ -35,7 +35,7 @@ npm run build
 npm run start
 ```
 
-o site no ar fica em https://mercavel.vercel.app (o endereço antigo `sergiomeyer23.github.io/Mercavel/`
+o site no ar fica em https://www.mercavel.com.br (o endereço antigo `sergiomeyer23.github.io/Mercavel/`
 redireciona pra lá).
 
 ## Scripts
@@ -130,7 +130,7 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
   entram no ar sozinhos depois de cada coleta. push em outra branch vira um deploy de preview com
   endereço próprio. as páginas também se renovam a cada 24h (`revalidate`)
 - `.github/workflows/deploy.yml`: deixa no GitHub Pages só uma página que redireciona
-  `sergiomeyer23.github.io/Mercavel/<caminho>` pro mesmo caminho em `https://mercavel.vercel.app`. o
+  `sergiomeyer23.github.io/Mercavel/<caminho>` pro mesmo caminho em `https://www.mercavel.com.br`. o
   próprio site também redireciona `/Mercavel/<caminho>` pra `/<caminho>` (`next.config.ts`)
 - `/sitemap.xml` e `/robots.txt` saem de `src/app/sitemap.ts` e `src/app/robots.ts` (`src/seo.ts`), com as
   páginas principais, todas as categorias, todos os mercados e todos os produtos. o endereço é o domínio
@@ -141,6 +141,9 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 - home como portal das três verticais (Mercavel, Bombavel e Medivel), com uma busca única e um número real em cada cartão
 - `/supermercados`: a antiga home do Mercavel, com busca, categorias, mercados e destaques
 - `/busca`: busca única, com abas por vertical (`?v=mercavel|bombavel|medivel`)
+- `/quedas`: "Baixou de verdade", só o que está pelo menos 10% abaixo do menor preço que o próprio mercado cobrou antes desta semana (até 30 dias), com a lista da semana pronta pra WhatsApp. A regra está em `src/quedas.ts`
+- `/acompanhando`: preços que a pessoa acompanha, guardados só no aparelho; o aviso aparece no topo quando ela abre o site
+- `/medivel/meus-remedios`: a conta do mês dos remédios de uso contínuo. A lista fica no aparelho e os preços vêm em partes grandes, pra o servidor não saber qual remédio está nela
 - página de produto com tabela de preços por mercado (preço, tipo, origem do dado, data da coleta e diferença)
 - histórico de preços na página do produto: gráfico com a evolução do preço em cada mercado nos últimos
   30 dias e tabela com o preço do começo do período, o atual, o menor, o maior e a variação

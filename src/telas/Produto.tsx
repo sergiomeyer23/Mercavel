@@ -5,6 +5,7 @@ import { Link, Navigate, useParams } from '../navegacao'
 import { acharProduto, categories, products, temPrecoDeLoja } from '../data'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
+import AcompanharPreco from '../components/AcompanharPreco'
 import AddToBasket from '../components/AddToBasket'
 import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
@@ -56,6 +57,7 @@ export default function Produto() {
   const maior = precos.length > 0 ? precoEfetivo(precos[precos.length - 1], modo) : null
   const clubeDoMenor = precos.length > 0 ? clubeDoPreco(precos[0], modo) : null
   const menorSemClube = precosDoProduto(produto.id, tipoFiltro)[0]
+  const menorDaCidade = precosDoProduto(produto.id)[0]?.price
   const unidadeRotulo = precoPorUnidade(1, produto.quantity, produto.quantityUnit)?.rotulo
   const categoria = categories.find((c) => c.id === produto.categoryId)
   // um link por mercado pra ver o produto lá no site dele (a ficha completa, se tiver, está lá)
@@ -112,7 +114,10 @@ export default function Produto() {
               </p>
             </div>
           </div>
-          <AddToBasket productId={produto.id} />
+          <div className="flex flex-wrap gap-2">
+            {menorDaCidade !== undefined && <AcompanharPreco productId={produto.id} nome={produto.name} preco={menorDaCidade} />}
+            <AddToBasket productId={produto.id} />
+          </div>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

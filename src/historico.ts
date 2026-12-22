@@ -65,6 +65,12 @@ export async function carregarHistoricoDoProduto(id: string): Promise<HistoricoD
   return (modulo.default as Parte)[id] ?? {}
 }
 
+// todas as partes juntas: só pro servidor (build), nunca pro navegador
+export async function carregarHistoricoInteiro(): Promise<Record<string, HistoricoDoProduto>> {
+  const modulos = await Promise.all(Object.values(partes).map((carregar) => carregar()))
+  return Object.assign({}, ...modulos.map((m) => m.default as Parte))
+}
+
 const formatoDia = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo',
   year: 'numeric',

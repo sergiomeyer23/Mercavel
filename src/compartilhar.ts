@@ -3,9 +3,10 @@
 // a base: quem chama passa a cesta já dividida e como resolver os nomes.
 
 import type { CestaDividida } from './cestaOtimizada'
+import type { Queda } from './quedas'
 import { brl } from './utils'
 
-export const URL_MERCAVEL = 'https://mercavel.vercel.app'
+export const URL_MERCAVEL = 'https://www.mercavel.com.br'
 
 export function textoCompartilharCesta(
   dividida: CestaDividida,
@@ -93,3 +94,20 @@ export function linkAchadoFarmacia(a: { nome: string; farmacia: string; preco: n
     `Compare nas farmácias de Cascavel: ${URL_MERCAVEL}/medivel?q=${encodeURIComponent(a.nome)}`
   return enlace(texto)
 }
+
+/** Lista da semana: o texto pronto pro canal ou grupo de WhatsApp (o negrito do WhatsApp é com asterisco). */
+export function textoListaDaSemana(lista: Queda[], nomeDoMercado: (marketId: string) => string, hoje: string): string {
+  if (lista.length === 0) return ''
+  return [
+    `*Baixou de verdade em Cascavel* (${diaMes(hoje)})`,
+    '',
+    ...lista.map(
+      (q, i) => `${i + 1}. ${q.produto.name}: *${brl(q.agora)}* no ${nomeDoMercado(q.marketId)} (antes ${brl(q.antes)})`,
+    ),
+    '',
+    'Comparado com o menor preço do próprio mercado nas últimas semanas. Preço do site, pode mudar na loja.',
+    `Lista completa: ${URL_MERCAVEL}/quedas`,
+  ].join('\n')
+}
+
+export const linkWhatsAppTexto = enlace

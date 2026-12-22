@@ -1,15 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
+import { situacaoDoPreco, useAcompanhados } from '../acompanhados'
 import { useCesta } from '../context/BasketContext'
+import { acharProduto, carregarDados, dadosProntos } from '../data'
 import { LINK_AVISAR_ERRO } from '../contato'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
 import type { Brand } from './brand/brand-config'
-import { caminhoDaBusca } from '../utils'
+import { caminhoDaBusca, precosDoProduto } from '../utils'
 
 function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => void }) {
   const [texto, setTexto] = useState('')
@@ -31,7 +33,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         placeholder="buscar em tudo..."
-        className={(largo ? 'w-full' : 'w-44') + ' rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
+        className={(largo ? 'w-full' : 'w-32 2xl:w-44') + ' rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
       />
     </form>
   )
@@ -43,11 +45,53 @@ const links: { to: string; texto: string; marca?: Brand }[] = [
   { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Empresas' },
+  { to: '/quedas', texto: 'Baixou' },
   { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Dashboard' },
   { to: '/precificacao', texto: 'Precificação' },
   { to: '/contribuir', texto: 'Contribuir' },
 ]
+
+// Quem acompanha algum preço vê no topo quantos chegaram lá. A base só é baixada pra quem tem lista,
+// e depois que a página terminou de abrir.
+function AvisoDeQueda() {
+  const lista = useAcompanhados()
+  const [pronto, setPronto] = useState(dadosProntos)
+  const temLista = lista.length > 0
+
+  useEffect(() => {
+    if (pronto || !temLista) return
+    let ativo = true
+    const espera = setTimeout(() => {
+      // sem conexão o número só não aparece; a lista continua no link
+      carregarDados().then(() => ativo && setPronto(true), () => {})
+    }, 1500)
+    return () => {
+      ativo = false
+      clearTimeout(espera)
+    }
+  }, [pronto, temLista])
+
+  if (!temLista) return null
+  const baixaram = pronto
+    ? lista.filter((i) => {
+        const produto = acharProduto(i.productId)
+        return situacaoDoPreco(i, (produto && precosDoProduto(produto.id)[0]?.price) ?? null) === 'baixou'
+      }).length
+    : 0
+  return (
+    <Link
+      to="/acompanhando"
+      aria-label={`preços que você acompanha${baixaram > 0 ? `: ${baixaram} no preço` : ''}`}
+      className={
+        'whitespace-nowrap rounded-full border px-3 py-2.5 text-sm font-semibold ' +
+        (baixaram > 0 ? 'border-amber-400 bg-amber-100 text-amber-900' : 'border-gray-300 text-gray-700 hover:border-marca-500')
+      }
+    >
+      {baixaram > 0 ? `${baixaram} no preço` : 'De olho'}
+    </Link>
+  )
+}
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
@@ -60,18 +104,18 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-[#f5f8f7]">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 2xl:max-w-[90rem]">
           <Link to="/" aria-label="página inicial" className="shrink-0">
             <BrandLogo brand="mercavel" size={32} theme="light" />
           </Link>
 
-          <nav className="ml-2 hidden items-center gap-1 xl:flex">
+          <nav className="ml-1 hidden items-center xl:flex 2xl:gap-1">
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  'inline-flex items-center gap-1 rounded-lg px-2 py-2.5 text-sm ' +
+                  'inline-flex items-center gap-1 rounded-lg px-1.5 py-2.5 text-[13px] 2xl:px-2 2xl:text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
                 }
               >
@@ -86,6 +130,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div className="hidden xl:block">
               <CampoBusca />
             </div>
+            <AvisoDeQueda />
             <Link to="/cesta" className="whitespace-nowrap rounded-full bg-marca-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-marca-800">
               Cesta ({qtdItens})
             </Link>

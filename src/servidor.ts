@@ -10,6 +10,8 @@ import productsJson from './data/products.json'
 import { agruparPorProduto, precosDisponiveis } from './calculos'
 import { expandirPrecos, expandirProdutos } from './compacto'
 import type { PrecoCompacto, ProdutoCompacto } from './compacto'
+import { carregarHistoricoInteiro, diaDeBrasilia } from './historico'
+import { contarQuedasAparentes, listarQuedas } from './quedas'
 import { montarResumoHome } from './resumo-home'
 import type { Category, Market, Product } from './types'
 
@@ -58,4 +60,17 @@ export function resumoHomeNoServidor() {
 // coleta mais recente entre os mercados (ISO)
 export function ultimaColetaNoServidor() {
   return Object.values(coletasDoServidor).sort().at(-1)
+}
+
+// quedas de preço de verdade da semana, medidas no build contra o histórico de 30 dias
+export async function quedasNoServidor() {
+  const historico = await carregarHistoricoInteiro()
+  const hoje = diaDeBrasilia(ultimaColetaNoServidor() ?? new Date().toISOString())
+  const precosDe = (id: string) => precosDisponiveis(porProduto.get(id))
+  const historicoDe = (id: string) => historico[id]
+  return {
+    hoje,
+    quedas: listarQuedas(produtosDoServidor, precosDe, historicoDe, hoje),
+    aparentes: contarQuedasAparentes(produtosDoServidor, precosDe, historicoDe, hoje),
+  }
 }

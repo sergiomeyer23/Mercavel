@@ -9,6 +9,7 @@ import MarketLogo from '../components/MarketLogo'
 import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
+import EspacoPatrocinado from '../components/EspacoPatrocinado'
 import { brl, caminhoDaBusca } from '../utils'
 import BrandSymbol from '../components/brand/BrandSymbol'
 import { FundoCarrossel } from '../components/FotosDaPagina'
@@ -74,6 +75,23 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
       <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
         Preços dos sites dos mercados. Os valores e a disponibilidade podem mudar na loja física.
       </p>
+
+      <EspacoPatrocinado lugar="supermercados" />
+
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5">
+        <div>
+          <h2 className="text-base font-bold text-gray-900">Baixou de verdade</h2>
+          <p className="mt-0.5 text-sm text-gray-600">
+            O que ficou mais barato esta semana, sem a promoção que só desfaz um aumento.
+          </p>
+        </div>
+        <Link
+          to="/quedas"
+          className="rounded-lg bg-tinta-900 px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          Ver as quedas
+        </Link>
+      </section>
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-marca-200 bg-marca-50 p-5">
         <div>

@@ -50,7 +50,7 @@ describe('textoCompartilharCesta', () => {
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
         `Total: ${brl(53)}`,
         `Economizei ${brl(5)} em relação a comprar tudo no Atacadão`,
-        'https://mercavel.vercel.app',
+        'https://www.mercavel.com.br',
       ].join('\n'),
     )
   })
@@ -63,7 +63,7 @@ describe('textoCompartilharCesta', () => {
         'Minha cesta no Mercavel 🧺',
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
         `Total: ${brl(20)}`,
-        'https://mercavel.vercel.app',
+        'https://www.mercavel.com.br',
       ].join('\n'),
     )
     expect(texto).not.toContain('Economizei')
@@ -84,7 +84,7 @@ describe('textoCompartilharCesta', () => {
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
         `Total: ${brl(20)}`,
         'sem preço em nenhum mercado: Feijão Carioca 1kg',
-        'https://mercavel.vercel.app',
+        'https://www.mercavel.com.br',
       ].join('\n'),
     )
   })
@@ -122,7 +122,7 @@ describe('compartilhar um achado', () => {
     expect(t).toContain('no Muffato')
     expect(t).toContain('a menos que no Festval')
     expect(t).toContain('coleta de 06/12')
-    expect(t).toContain('https://mercavel.vercel.app/produto/arroz-1')
+    expect(t).toContain('https://www.mercavel.com.br/produto/arroz-1')
   })
 
   it('produto com um preço só não inventa comparação', () => {
@@ -136,7 +136,7 @@ describe('compartilhar um achado', () => {
     const sem = texto(linkAchadoCombustivel({ ...base, abaixoDaMedia: 0 }))
     expect(sem).not.toContain('abaixo da média')
     expect(sem).toContain('por litro')
-    expect(sem).toContain('https://mercavel.vercel.app/bomba')
+    expect(sem).toContain('https://www.mercavel.com.br/bomba')
   })
 
   it('farmácia: preço, rede e busca do remédio no link', () => {

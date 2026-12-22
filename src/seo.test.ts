@@ -20,13 +20,13 @@ describe('sitemap', () => {
   const urls = entradas.map((e) => e.url)
 
   it('tem as páginas principais, todas as categorias, todos os mercados e todos os produtos', () => {
-    for (const c of ['/', '/supermercados', '/bomba', '/medivel', '/categorias', '/mercados', '/clubes', '/cesta', '/dashboard', '/precificacao', '/contribuir', '/creditos']) {
+    for (const c of ['/', '/supermercados', '/bomba', '/medivel', '/categorias', '/mercados', '/clubes', '/quedas', '/cesta', '/dashboard', '/precificacao', '/contribuir', '/creditos']) {
       expect(urls).toContain(SITE + c)
     }
     for (const c of categories) expect(urls).toContain(`${SITE}/categoria/${c.slug}`)
     for (const m of markets) expect(urls).toContain(`${SITE}/mercado/${m.slug}`)
     for (const p of produtos) expect(urls).toContain(`${SITE}/produto/${p.id}`)
-    expect(entradas).toHaveLength(16 + categories.length + markets.length + produtos.length)
+    expect(entradas).toHaveLength(18 + categories.length + markets.length + produtos.length)
     expect(new Set(urls).size).toBe(urls.length)
   })
 

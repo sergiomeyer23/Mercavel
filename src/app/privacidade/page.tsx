@@ -42,8 +42,13 @@ export default function Pagina() {
         <h2 className="text-base font-bold text-gray-900">Quando você só navega</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Cesta e preferências</strong> ficam no seu próprio navegador (armazenamento local) e não são enviadas
-            a nós.
+            <strong>Cesta, preços que você acompanha e preferências</strong> ficam no seu próprio navegador
+            (armazenamento local) e não são enviados a nós.
+          </li>
+          <li>
+            <strong>Lista de remédios (Meu remédio todo mês):</strong> também fica só no seu navegador. Para mostrar os
+            preços, o site baixa blocos com centenas de produtos e procura os seus dentro do aparelho. O que você digita
+            na busca passa pelo servidor, como em qualquer busca do site. Você pode apagar a lista na própria página.
           </li>
           <li>
             <strong>Medição de visitas:</strong> usamos o Vercel Web Analytics, que conta páginas vistas, origem da visita,
