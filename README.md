@@ -114,7 +114,7 @@ de onde vem o preço em cada mercado:
   `dados/encartes-clube.json`.
   o preço de clube fica em campos à parte e o preço normal continua sendo o principal da base: médias, histórico, cesta e SEO
   usam só o normal. fontes, regras e mercados pendentes em `docs/clubes.md`.
-- Puppo: fora da base. só publica encarte em PDF.
+- Super Puppo: loja online superpuppogo.com.br (também Mercafacil), coletada como o Irani e o Riviera.
 - Nota Paraná (Menor Preço): não uso. não achei API oficial e o uso automatizado parece não ser permitido.
 
 hortifruti e carnes a granel quase não entram, porque não têm código de barras.

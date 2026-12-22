@@ -38,6 +38,7 @@ const sitesDosMercados: Record<string, string> = {
   festval: 'https://www.festval.com',
   irani: 'https://www.irani.delivery',
   riviera: 'https://www.rmaisdelivery.com.br',
+  puppo: 'https://www.superpuppogo.com.br',
 }
 const nomesDasFontes: Record<string, string> = {
   muffato: 'site do Muffato',
@@ -45,7 +46,7 @@ const nomesDasFontes: Record<string, string> = {
   atacadao: 'site do Atacadão',
   irani: 'loja online do Irani',
   riviera: 'loja online do Riviera',
-  puppo: 'encarte do Puppo',
+  puppo: 'loja online do Puppo',
 }
 
 const SEM_DATA = new Date(0).toISOString()

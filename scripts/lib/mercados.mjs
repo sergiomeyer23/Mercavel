@@ -42,6 +42,13 @@ export const MERCADOS = {
     site: 'https://www.rmaisdelivery.com.br',
     clube: 'Clube Riviera',
   },
+  // Super Puppo GO: loja online unica (R. Padre Anchieta, Cascavel).
+  puppo: {
+    tipo: 'mercafacil',
+    base: 'https://www.superpuppogo.com.br',
+    loja: 'loja-01',
+    site: 'https://www.superpuppogo.com.br',
+  },
 }
 
 export const ORDEM_DOS_MERCADOS = Object.keys(MERCADOS)

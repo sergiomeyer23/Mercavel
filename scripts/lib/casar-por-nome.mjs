@@ -66,7 +66,7 @@ export function tamanhoBase(quantidade, unidade) {
 // esses itens nunca casavam. Aqui a marca vira a marca que aparece no nome, quando ela e' uma das marcas
 // ja conhecidas dos mercados com codigo de barras. Sem achado, mantem a marca que veio.
 const compacta = (t) => palavras(t).join('')
-const MARCAS_GENERICAS = new Set(['geral', 'marcaexemplo', 'festval', 'muffato', 'atacadao', 'irani', 'riviera', 'diversos', 'importado', 'natural'])
+const MARCAS_GENERICAS = new Set(['geral', 'marcaexemplo', 'festval', 'muffato', 'atacadao', 'irani', 'riviera', 'puppo', 'diversos', 'importado', 'natural'])
 
 /** Mapa marca compacta ("vidamacia") -> marca como veio, so das marcas usaveis. */
 export function marcasConhecidas(marcas) {

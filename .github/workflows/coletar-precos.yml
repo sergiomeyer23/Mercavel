@@ -35,6 +35,7 @@ jobs:
           # lojas Mercafacil: um job cada (Irani com fallback nas ofertas do dia se o site bloquear o Actions)
           - { mercado: irani, parte: '1/1', nome: irani }
           - { mercado: riviera, parte: '1/1', nome: riviera }
+          - { mercado: puppo, parte: '1/1', nome: puppo }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

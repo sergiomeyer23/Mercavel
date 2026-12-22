@@ -2,8 +2,8 @@
  * Varre o catalogo publico de um mercado, categoria por categoria, e grava
  * dados/catalogo/<mercado>/<categoria>.json (fora do git; o site usa o que o montar-base gera).
  *
- * node scripts/varrer-catalogo.mjs --mercado muffato|festval|atacadao|irani|riviera
- *   --so <ids>      so essa categoria, pelo caminho de ids (ex: 2-18-19; no Irani e Riviera, o id do departamento)
+ * node scripts/varrer-catalogo.mjs --mercado muffato|festval|atacadao|irani|riviera|puppo
+ *   --so <ids>      so essa categoria, pelo caminho de ids (ex: 2-18-19; no Irani, Riviera e Puppo, o id do departamento)
  *   --limite <n>    para depois de n categorias (teste)
  *   --retomar       pula categorias que ja tem arquivo
  *   --parte i/n     so a fatia i de n das categorias, pra rodar em paralelo
@@ -28,7 +28,7 @@ const valorDe = (nome) => {
 const nomeDoMercado = valorDe('mercado')
 const mercado = MERCADOS[nomeDoMercado]
 if (!mercado) {
-  console.error('uso: node scripts/varrer-catalogo.mjs --mercado muffato|festval|atacadao|irani|riviera')
+  console.error('uso: node scripts/varrer-catalogo.mjs --mercado muffato|festval|atacadao|irani|riviera|puppo')
   process.exit(1)
 }
 const soCategoria = valorDe('so')
