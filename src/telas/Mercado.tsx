@@ -65,7 +65,7 @@ export default function Mercado() {
       <p className="text-xs text-gray-400">
         <Link to="/" className="hover:text-marca-700">início</Link>
         {' / '}
-        <Link to="/mercados" className="hover:text-marca-700">mercados</Link>
+        <Link to="/mercados" className="hover:text-marca-700">empresas</Link>
         {' / '}
         <span className="text-gray-600">{mercado.name}</span>
       </p>
