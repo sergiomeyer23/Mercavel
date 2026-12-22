@@ -10,6 +10,12 @@ import { createHash } from 'node:crypto'
 import { readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
+/**
+ * Coleta que encolheu demais e' sintoma de bloqueio ou de site mudado, nao de catalogo menor.
+ * shortcut: corte fixo de 20%; se uma loja encolher de verdade, gravar a base nova a mao.
+ */
+export const quedaSuspeita = (antes, depois) => depois < antes * 0.8
+
 export const hashDoConteudo = (conteudo) => createHash('sha256').update(conteudo).digest('hex')
 
 /** Grava conteudo em caminho de forma atomica (temporario + rename). */

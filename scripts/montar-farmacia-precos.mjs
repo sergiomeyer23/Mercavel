@@ -29,6 +29,7 @@
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { quedaSuspeita } from './lib/publicacao.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PASTA = join(RAIZ, 'dados/farmacia')
@@ -85,6 +86,12 @@ let total = 0
 let comEan = 0
 for (const [slug, registros] of Object.entries(porArquivo)) {
   const caminho = join(destino, `farmacia-precos-${slug}.json`)
+  const antes = await readFile(caminho, 'utf8').then((texto) => JSON.parse(texto).length, () => 0)
+  if (quedaSuspeita(antes, registros.length)) {
+    console.error(`  ${slug}: ${registros.length} precos contra ${antes} publicados; mantive a base anterior`)
+    process.exitCode = 1
+    continue
+  }
   await writeFile(caminho, JSON.stringify(registros) + '\n')
   const bytes = (await stat(caminho)).size
   console.log(`  farmacia-precos-${slug}.json: ${registros.length} precos, ${(bytes / 1024 / 1024).toFixed(2)} MB`)

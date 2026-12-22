@@ -2,7 +2,7 @@ import { mkdtemp, readFile, readdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { gravarAtomico, hashDoConteudo, problemasDoManifesto, publicarArquivos } from './publicacao.mjs'
+import { gravarAtomico, hashDoConteudo, problemasDoManifesto, publicarArquivos, quedaSuspeita } from './publicacao.mjs'
 
 describe('publicacao da base derivada', () => {
   it('gravarAtomico grava o conteudo e nao deixa temporario', async () => {
@@ -45,5 +45,14 @@ describe('publicacao da base derivada', () => {
     const primeiro = await publicarArquivos(arquivos, gravar)
     const segundo = await publicarArquivos(arquivos, gravar)
     expect(segundo.arquivos).toEqual(primeiro.arquivos)
+  })
+})
+
+describe('quedaSuspeita', () => {
+  it('barra coleta que perdeu mais de 20% e aceita o resto', () => {
+    expect(quedaSuspeita(1000, 0)).toBe(true)
+    expect(quedaSuspeita(1000, 799)).toBe(true)
+    expect(quedaSuspeita(1000, 800)).toBe(false)
+    expect(quedaSuspeita(0, 10)).toBe(false)
   })
 })

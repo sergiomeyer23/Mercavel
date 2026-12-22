@@ -72,6 +72,13 @@ A aba nasce com duas fontes de preço, e nenhuma inventa dado:
    divididos a cada coleta, e a rota lê os 4 (a lista espelha os slugs do
    script); farmácia nova = arquivo novo nos dois lugares.
 
+   **Atualização automática.** O workflow
+   `.github/workflows/coletar-farmacia-combustivel.yml` roda todo dia:
+   combustível (ANP), São João, Preço Popular e Pague Menos. Se uma farmácia
+   vier com menos de 80% dos preços publicados, a base anterior é mantida e o
+   job acusa erro. A Estrela fica de fora: o site recusa (403) quem se
+   identifica como robô.
+
    **Anomalias registradas, não corrigidas:** Pague Menos tem ~266 itens fora
    do teto VTEX de 2.450 por consulta; São João tem 59 itens acima de
    R$ 10.000 (medicamentos especiais legítimos) e 27 abaixo de R$ 1,00. O

@@ -100,18 +100,14 @@ import pagueMenosJson from './data/farmacia-precos-pague-menos.json'
 
 describe('base dividida por farmácia (4 arquivos, não um único)', () => {
   // A base é dividida porque o arquivo único de 15,5 MB não sobe pela API
-  // do GitHub (HTTP 413). Se a divisão perder ou duplicar item, a busca
-  // muda — por isso os totais exatos ficam travados aqui.
-  const base = validarPrecosFarmacia([...estrelaJson, ...saoJoaoJson, ...precoPopularJson, ...pagueMenosJson])
+  // do GitHub (HTTP 413). Os preços mudam todo dia (coleta automática), então
+  // o teste confere a divisão, não um total fixo.
+  const partes = [estrelaJson, saoJoaoJson, precoPopularJson, pagueMenosJson]
+  const base = validarPrecosFarmacia(partes.flat())
 
-  it('totaliza 74.070 preços, com as contagens por farmácia', () => {
-    expect(base).toHaveLength(74070)
-    expect(resumoPrecos(base).porFarmacia).toEqual([
-      { farmacia: 'Pague Menos', total: 26649 },
-      { farmacia: 'São João', total: 21730 },
-      { farmacia: 'Preço Popular', total: 16196 },
-      { farmacia: 'Estrela', total: 9495 },
-    ])
+  it('não perde preço ao juntar os 4 arquivos, e nenhum está esvaziado', () => {
+    expect(base).toHaveLength(partes.reduce((soma, parte) => soma + parte.length, 0))
+    for (const parte of partes) expect(parte.length).toBeGreaterThan(5000)
   })
 
   it('cada item está no arquivo da sua farmácia', () => {
@@ -121,9 +117,9 @@ describe('base dividida por farmácia (4 arquivos, não um único)', () => {
     expect(pagueMenosJson.every((p) => p.farmacia === 'Pague Menos')).toBe(true)
   })
 
-  it('a busca sobre a base junta dá os mesmos totais de antes da divisão', () => {
-    expect(buscarPrecos(base, { termo: 'dipirona' }).total).toBe(158)
-    expect(buscarPrecos(base, { farmacia: 'Estrela' }).total).toBe(9495)
+  it('a busca sobre a base junta acha o remédio e filtra por farmácia', () => {
+    expect(buscarPrecos(base, { termo: 'dipirona' }).total).toBeGreaterThan(50)
+    expect(buscarPrecos(base, { farmacia: 'Estrela' }).total).toBe(estrelaJson.length)
   })
 })
 
