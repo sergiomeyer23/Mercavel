@@ -1,0 +1,12 @@
+{
+ "geradoEm": "2026-12-22T16:30:02.145Z",
+ "arquivos": {
+  "src/data/products.json": "b9256f00c776e4735c09c0ca4faba9ecc26381c103c331fb5ca32dff8e60fd61",
+  "src/data/prices.json": "dc9b79a2b05d38e3458252cd60a37760d0384185111a209b03b9eae442864f59",
+  "src/data/coletas.json": "7152224166aacbe50c659310ad12f438dfcd388e58f0c55ac6533a997f67dcbc",
+  "src/data/ean-produtos.json": "8c68a02fcc45a9de3a2b49b221a633d82a8f6cc4266295adf598f0535a0f305e",
+  "dados/casamentos-por-nome.json": "5975bb98deb69654e7609d91d59b528b9b0be306c929d2a00bb9f38f93db3400",
+  "dados/fusoes.json": "2740896ed29773001c32ff7ab6f2e5cc2e87cda29e8f48e1534e5d9a985ba071",
+  "src/data/fusoes.json": "636ddd4c012805d804c30cc6397708649e103824605071e4375fa82e2d896f75"
+ }
+}

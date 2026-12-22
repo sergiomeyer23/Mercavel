@@ -84,13 +84,22 @@
   "hamburguer-sadia-bovino-tradicional-672g-42ddc8": "hamburguer-bovino-sadia-tradicional-672g-c934e8",
   "sabonete-barra-vegetal-amazonian-phebo-envoltorio-90g-17816a": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
   "filtro-de-papel-original-melitta-103-caixa-30-unidades-cdf8ee": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995",
-  "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": "refrigerante-fanta-laranja-pet-200ml-da59dc",
   "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
-  "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": "pao-na-chapa-pullman-artesano-pacote-500g-105861"
+  "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
+  "aveia-flocos-nestle-170g-finos-117548": "aveia-em-flocos-finos-nestle-170g-c268ce",
+  "manteiga-extra-tirol-200g-com-sal-2fbf32": "manteiga-tirol-extra-com-sal-200g-259cc5",
+  "margarina-original-com-sal-becel-pote-500g-c46c5b": "margarina-becel-original-com-sal-500g-4e9c13",
+  "steak-de-frango-sadia-100g-044b1f": "steak-frango-sadia-100g-ebc479",
+  "gelatina-dr-oetker-20g-uva-01c842": "gelatina-dr-oetker-uva-20g-41bb34",
+  "amido-de-milho-maizena-tradicional-200g-9d647f": "amido-de-milho-maizena-200g-5c5498",
+  "cafe-itamaraty-vacuo-500g-tradicional-20ed0f": "cafe-itamaraty-tradicional-vacuo-500g-54fd83",
+  "cafe-itamaraty-vacuo-500g-extra-forte-545076": "cafe-itamaraty-extra-forte-vacuo-500g-e5b144",
+  "sal-churrasco-aji-sal-1kg-8bc3e4": "sal-aji-sal-para-churrasco-1kg-6cb8b7",
+  "pao-pullman-forma-480g-465e68": "pao-de-forma-tradicional-pullman-pacote-480g-34607c",
+  "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": "nivea-creme-facial-nutritivo-100g-758da9"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
-  "78936478": "refrigerante-fanta-laranja-pet-200ml-da59dc",
   "7896022086381": "biscoito-isabela-tortinhas-chocolate-140g-91235b",
   "7898929966100": "leite-em-po-ccgl-integral-400g-28073f",
   "8410525116704": "bala-de-gelatina-fini-beijos-90g-055901",
@@ -128,6 +137,8 @@
   "7896512909732": "sabonete-barra-amazonian-phebo-envoltorio-90g-d6d53a",
   "7891021001946": "filtro-de-papel-original-melitta-100-caixa-30-unidades-3ef995",
   "7896002302197": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
-  "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861"
+  "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
+  "7891700205986": "margarina-becel-original-com-sal-500g-4e9c13",
+  "7894000010014": "amido-de-milho-maizena-200g-5c5498"
  }
 }
