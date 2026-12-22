@@ -6,7 +6,7 @@ import { markets } from '../data'
 import { brl, dataHora } from '../utils'
 import { precosConfirmadosDoProduto, type PrecoConfirmado } from './repositorio-servidor'
 
-// preços de gôndola enviados pela comunidade e confirmados por outra pessoa
+// preços de gôndola enviados pela comunidade e aprovados na revisão
 export default function EnviosDoProduto({ produtoId }: { produtoId: string }) {
   const [precos, setPrecos] = useState<PrecoConfirmado[]>([])
 

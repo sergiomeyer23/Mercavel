@@ -22,15 +22,15 @@ describe('schema.sql espelha REGRAS', () => {
   it('preço máximo', () => {
     expect(sql).toContain(`NEW.preco > ${REGRAS.limites.precoMaximo}`)
   })
-  it('confirmação: tolerância e validade em dias', () => {
-    expect(sql).toContain(`<= ${REGRAS.confirmacao.tolerancia}`)
-    expect(sql).toContain(`interval '${REGRAS.confirmacao.diasDeValidade} days'`)
+  it('todo envio espera revisão', () => {
+    expect(sql).toMatch(/\n  NEW\.status := 'revisao_manual';/)
+    expect(sql).not.toMatch(/^\s*set status = 'confirmado'/m)
   })
   it('pontos', () => {
     const { base, produtoDesatualizado, primeiroDoMercado, comNotaFiscal } = REGRAS.pontos
     expect(sql).toContain(`pontos_novos := ${base}`)
     expect(sql).toContain(`not tem_confirmado_recente then ${produtoDesatualizado}`)
     expect(sql).toContain(`not tem_confirmado_mercado then ${primeiroDoMercado}`)
-    expect(sql).toContain(`coalesce(nota_ok, false) then ${comNotaFiscal}`)
+    expect(sql).toContain(`coalesce(NEW.nota_valida, false) then ${comNotaFiscal}`)
   })
 })

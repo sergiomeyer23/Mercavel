@@ -1,12 +1,11 @@
 import { describe, expect, it, vi, type Mock } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { enviosConfirmados } from './confirmacao'
 import { acharChave, chaveValida, cnpjValido, digitoDaChave, lerNota } from './nfce'
 import { enviarPreco, pareceEnvio } from './repositorio'
 import { criarRepositorioServidor, precosConfirmadosDoProduto } from './repositorio-servidor'
 import { clienteSupabase } from './supabase'
-import { avaliarEnvio, pontosDoEnvio, REGRAS } from './regras'
-import type { Envio, NovoEnvio } from './tipos'
+import { avaliarEnvio, REGRAS } from './regras'
+import type { NovoEnvio } from './tipos'
 
 // o módulo do Supabase é mockado: os testes nunca tocam na rede nem no projeto de verdade
 vi.mock('./supabase', () => ({
@@ -29,8 +28,8 @@ const novo = (extra: Partial<NovoEnvio> = {}): NovoEnvio => ({
 const ctx = { precoDeReferencia: 10, enviosDoUsuarioHoje: 0 }
 
 describe('avaliarEnvio', () => {
-  it('passa um envio bom para análise', () => {
-    expect(avaliarEnvio(novo(), ctx)).toEqual({ status: 'em_analise', motivos: [] })
+  it('manda até o envio bom para revisão, sem motivo de atenção', () => {
+    expect(avaliarEnvio(novo(), ctx)).toEqual({ status: 'revisao_manual', motivos: [] })
   })
   it('rejeita preço inválido, sem foto e acima do limite diário', () => {
     expect(avaliarEnvio(novo({ preco: 0 }), ctx).status).toBe('rejeitado')
@@ -50,37 +49,7 @@ describe('avaliarEnvio', () => {
     expect(avaliarEnvio(novo({ preco: 3 }), ctx).status).toBe('revisao_manual')
   })
   it('aceita preço quando a base ainda não tem referência', () => {
-    expect(avaliarEnvio(novo({ preco: 99 }), { ...ctx, precoDeReferencia: null }).status).toBe('em_analise')
-  })
-})
-
-describe('enviosConfirmados', () => {
-  const envio = (id: string, usuarioId: string, preco: number, dias = 0, status: Envio['status'] = 'em_analise'): Envio => ({
-    ...novo({ usuarioId, preco, criadoEm: new Date(agora.getTime() - dias * 86_400_000).toISOString() }),
-    id,
-    status,
-    motivos: [],
-    pontos: 0,
-  })
-  it('confirma quando duas pessoas diferentes mandam preços parecidos', () => {
-    expect(enviosConfirmados([envio('a', 'u1', 10), envio('b', 'u2', 10.2)], agora).sort()).toEqual(['a', 'b'])
-  })
-  it('não confirma a mesma pessoa duas vezes, preços distantes ou envios velhos', () => {
-    expect(enviosConfirmados([envio('a', 'u1', 10), envio('b', 'u1', 10)], agora)).toEqual([])
-    expect(enviosConfirmados([envio('a', 'u1', 10), envio('b', 'u2', 11)], agora)).toEqual([])
-    expect(enviosConfirmados([envio('a', 'u1', 10), envio('b', 'u2', 10, 8)], agora)).toEqual([])
-  })
-  it('não confirma envio que está em revisão manual', () => {
-    expect(enviosConfirmados([envio('a', 'u1', 10), envio('b', 'u2', 10, 0, 'revisao_manual')], agora)).toEqual([])
-  })
-})
-
-describe('pontosDoEnvio', () => {
-  it('soma os critérios', () => {
-    expect(pontosDoEnvio({ nota: null }, { produtoDesatualizado: false, primeiroDoMercado: false })).toBe(1)
-    expect(pontosDoEnvio({ nota: null }, { produtoDesatualizado: true, primeiroDoMercado: false })).toBe(3)
-    const nota = { cnpj: '1', emissao: '2026-10', chaveValida: true }
-    expect(pontosDoEnvio({ nota }, { produtoDesatualizado: true, primeiroDoMercado: true })).toBe(1 + 2 + 3 + 1)
+    expect(avaliarEnvio(novo({ preco: 99 }), { ...ctx, precoDeReferencia: null }).status).toBe('revisao_manual')
   })
 })
 
@@ -123,10 +92,10 @@ describe('validação de entradas', () => {
     expect(avaliarEnvio(novo({ mercadoId: "a'; drop table" }), ctx).status).toBe('rejeitado')
   })
   it('aceita foto jpeg embutida', () => {
-    expect(avaliarEnvio(novo({ foto: 'data:image/jpeg;base64,/9j/4AAQ' }), ctx).status).toBe('em_analise')
+    expect(avaliarEnvio(novo({ foto: 'data:image/jpeg;base64,/9j/4AAQ' }), ctx).status).toBe('revisao_manual')
   })
   it('pareceEnvio descarta o que foi mexido à mão no localStorage', () => {
-    const bom = { id: 'a', usuarioId: 'u', produtoId: 'p', mercadoId: 'm', preco: 3, criadoEm: agora.toISOString(), captura: {}, status: 'em_analise', motivos: [], pontos: 0 }
+    const bom = { id: 'a', usuarioId: 'u', produtoId: 'p', mercadoId: 'm', preco: 3, criadoEm: agora.toISOString(), captura: {}, status: 'revisao_manual', motivos: [], pontos: 0 }
     expect(pareceEnvio(bom)).toBe(true)
     expect(pareceEnvio({ ...bom, status: 'hackeado' })).toBe(false)
     expect(pareceEnvio({ ...bom, preco: '3' })).toBe(false)
@@ -139,7 +108,7 @@ describe('repositorioServidor', () => {
     const mock = clienteMock()
     const repo = criarRepositorioServidor(mock.cliente)
     const resultado = await repo.salvar(novo(), ctx)
-    expect(resultado).toMatchObject({ id: 'envio-1', status: 'em_analise', foto: null, pontos: 0 })
+    expect(resultado).toMatchObject({ id: 'envio-1', status: 'revisao_manual', foto: null, pontos: 0 })
     expect(mock.storageFrom).toHaveBeenCalledWith('etiquetas')
     expect(mock.upload).toHaveBeenCalledTimes(1)
     const [caminho, blob] = mock.upload.mock.calls[0]
@@ -151,7 +120,7 @@ describe('repositorioServidor', () => {
       produto_id: 'p1',
       mercado_id: 'muffato',
       preco: 10,
-      status: 'em_analise',
+      status: 'revisao_manual',
       em_cascavel: true,
     })
     expect(linha.foto_path).toBe(caminho)
@@ -228,7 +197,7 @@ const linhaDoServidor = {
   nota_cnpj: null,
   nota_emissao: null,
   nota_valida: null,
-  status: 'em_analise',
+  status: 'revisao_manual',
   motivos: [],
   pontos: 0,
 }

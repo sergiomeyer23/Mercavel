@@ -8,8 +8,8 @@ export const ROTULO_DO_STATUS: Record<StatusEnvio, { texto: string; cor: string 
 }
 
 export const MENSAGEM_DO_STATUS: Record<StatusEnvio, string> = {
-  em_analise: 'Recebido. Falta outra pessoa confirmar um preço parecido para ele valer.',
+  em_analise: 'Recebido. Ele vale depois da nossa revisão.',
   confirmado: 'Confirmado!',
-  revisao_manual: 'Recebido, mas foi para revisão manual.',
+  revisao_manual: 'Recebido. Ele vale depois da nossa revisão.',
   rejeitado: 'Não foi aceito.',
 }

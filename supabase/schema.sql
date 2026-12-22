@@ -17,7 +17,7 @@
 --   - Roda as consultas da seção VERIFICAÇÃO, no final deste arquivo.
 --   - O teste de verdade é pelo app, quando o código estiver ligado: envia um
 --     preço pelo celular e confere se a linha aparece no Table Editor com
---     status em_analise/revisao_manual, e a foto no bucket `etiquetas`.
+--     status revisao_manual, e a foto no bucket `etiquetas`.
 --
 -- O QUE NUNCA FAZER
 --   - NUNCA cola a chave `service_role` (a "secret key") em nenhum lugar:
@@ -32,8 +32,8 @@
 --   - Nova coluna `preco_referencia`: a mediana que o app calculou na base.
 --   - Insert aceita status `em_analise` OU `revisao_manual` (antes só o primeiro).
 --   - Bucket privado `etiquetas` + políticas de Storage (antes não existia).
---   - Triggers no Postgres fazem a triagem, o limite diário, a confirmação
---     por 2ª pessoa e os pontos. Antes o comentário dizia que isso deveria
+--   - Triggers no Postgres fazem a triagem, o limite diário e os pontos (todo
+--     envio espera revisão manual). Antes o comentário dizia que isso deveria
 --     rodar "numa função do servidor com a chave de serviço" — não precisa:
 --     não há service key nem Edge Function em nenhum lugar deste desenho.
 --   - Grants explícitos para `anon`/`authenticated` (o SQL Editor não dá
@@ -124,6 +124,8 @@ create or replace view precos_confirmados as
   from envios
   where status = 'confirmado';
 
+-- a view é "atualizável" e roda como dona: sem o revoke, um grant padrão deixaria apagar preços por ela
+revoke all on precos_confirmados from anon, authenticated;
 grant select on precos_confirmados to anon, authenticated;
 
 -- ----------------------------------------------------------------------------
@@ -182,6 +184,8 @@ declare
   envios_hoje integer;
 begin
   NEW.motivos := coalesce(NEW.motivos, '{}');
+  -- a data é do servidor: o app não escolhe (senão fura o limite diário e a janela de 7 dias)
+  NEW.criado_em := now();
 
   if NEW.preco is null or NEW.preco <= 0 or NEW.preco > 10000 then
     raise exception 'preço inválido';
@@ -240,73 +244,33 @@ begin
     NEW.motivos := anexar_motivo(NEW.motivos, 'chave da nota fiscal inválida');
   end if;
 
-  -- qualquer motivo manda para revisão manual, mesmo que o app tenha mandado em_analise
-  if array_length(NEW.motivos, 1) > 0 then
-    NEW.status := 'revisao_manual';
-  end if;
+  -- nada vale sozinho: todo envio espera o revisor, diga o app o que disser
+  NEW.status := 'revisao_manual';
 
   return NEW;
 end;
 $$;
 
--- Confirmação por 2ª pessoa (espelha `confirmacao.ts` + `confirmar` de
--- `repositorio.ts`): vira confirmado quando 2 usuários diferentes mandam
--- valores a até 3% de distância para o mesmo produto+mercado em 7 dias.
--- Roda depois de cada insert e quando o revisor muda o status para em_analise.
--- Os pontos são calculados sobre o estado ANTERIOR à confirmação, como no app:
--- 1 de base, +2 se o produto estava sem confirmação há mais de 14 dias,
--- +3 se é a primeira confirmação daquele mercado, +1 com nota fiscal válida.
-create or replace function confirmar_envios()
+-- Pontos na aprovação (o revisor muda o status para confirmado no Table Editor).
+-- Calculados sobre o que já estava confirmado antes: 1 de base, +2 se o produto
+-- estava sem confirmação há mais de 14 dias, +3 se é a primeira confirmação
+-- daquele mercado, +1 com nota fiscal válida.
+create or replace function pontuar_envio()
 returns trigger
 language plpgsql
 security definer
 as $$
 declare
-  candidatos uuid[];
-  id_atual uuid;
   tem_confirmado_recente boolean;
   tem_confirmado_mercado boolean;
-  nota_ok boolean;
   pontos_novos integer;
 begin
-  -- só envios em análise entram na confirmação (revisao_manual espera o revisor)
-  if NEW.status is distinct from 'em_analise' then
-    return NEW;
-  end if;
-  if NEW.preco is null or NEW.preco <= 0 then
-    return NEW;
-  end if;
-
-  -- candidatos: mesmo produto+mercado, em análise ou já confirmados, dos
-  -- últimos 7 dias, com preço a até 3% do novo envio (nas duas direções,
-  -- como no `confirmacao.ts`, que testa cada envio como base).
-  select array_agg(e.id) into candidatos
-  from envios e
-  where e.produto_id = NEW.produto_id
-    and e.mercado_id = NEW.mercado_id
-    and e.status in ('em_analise', 'confirmado')
-    and e.criado_em >= now() - interval '7 days'
-    and (
-      abs(e.preco - NEW.preco) / e.preco <= 0.03
-      or abs(e.preco - NEW.preco) / NEW.preco <= 0.03
-    );
-
-  if candidatos is null then
-    return NEW;
-  end if;
-
-  -- precisa de 2 usuários diferentes (o mesmo usuário duas vezes não confirma)
-  if (select count(distinct usuario_id) from envios where id = any (candidatos)) < 2 then
-    return NEW;
-  end if;
-
-  -- o que já estava confirmado ANTES desta leva (a leva não conta para si mesma)
   select exists (
     select 1 from envios
     where produto_id = NEW.produto_id
       and mercado_id = NEW.mercado_id
       and status = 'confirmado'
-      and id <> all (candidatos)
+      and id <> NEW.id
       and criado_em >= now() - interval '14 days'
   ) into tem_confirmado_recente;
 
@@ -314,22 +278,15 @@ begin
     select 1 from envios
     where mercado_id = NEW.mercado_id
       and status = 'confirmado'
-      and id <> all (candidatos)
+      and id <> NEW.id
   ) into tem_confirmado_mercado;
 
-  foreach id_atual in array candidatos loop
-    if exists (select 1 from envios where id = id_atual and status = 'em_analise') then
-      select nota_valida into nota_ok from envios where id = id_atual;
-      pontos_novos := 1
-        + (case when not tem_confirmado_recente then 2 else 0 end)
-        + (case when not tem_confirmado_mercado then 3 else 0 end)
-        + (case when coalesce(nota_ok, false) then 1 else 0 end);
-      update envios
-      set status = 'confirmado', motivos = '{}', pontos = pontos_novos
-      where id = id_atual;
-    end if;
-  end loop;
-
+  pontos_novos := 1
+    + (case when not tem_confirmado_recente then 2 else 0 end)
+    + (case when not tem_confirmado_mercado then 3 else 0 end)
+    + (case when coalesce(NEW.nota_valida, false) then 1 else 0 end);
+  NEW.pontos := pontos_novos;
+  NEW.motivos := '{}';
   return NEW;
 end;
 $$;
@@ -341,18 +298,20 @@ drop trigger if exists validar_envio_trigger on envios;
 create trigger validar_envio_trigger before insert on envios
   for each row execute function validar_envio();
 
+-- a confirmação automática por 2ª pessoa saiu: duas contas anônimas bastavam para publicar preço falso
 drop trigger if exists confirmar_envios_insert on envios;
-create trigger confirmar_envios_insert after insert on envios
-  for each row execute function confirmar_envios();
-
 drop trigger if exists confirmar_envios_update on envios;
-create trigger confirmar_envios_update after update of status on envios
-  for each row execute function confirmar_envios();
+drop function if exists confirmar_envios();
+
+drop trigger if exists pontuar_envio_trigger on envios;
+create trigger pontuar_envio_trigger before update of status on envios
+  for each row when (NEW.status = 'confirmado' and OLD.status is distinct from 'confirmado')
+  execute function pontuar_envio();
 
 -- ----------------------------------------------------------------------------
 -- VERIFICAÇÃO (roda no SQL Editor DEPOIS do script, para conferir que deu certo)
 -- ----------------------------------------------------------------------------
--- -- triggers criados (tem que listar os 3):
+-- -- triggers criados (schema.sql cria 2; aviso-email.sql cria mais 1):
 -- select trigger_name from information_schema.triggers
 --  where event_object_table = 'envios';
 --
@@ -371,14 +330,11 @@ create trigger confirmar_envios_update after update of status on envios
 --  where table_name = 'envios' and column_name in ('em_cascavel', 'preco_referencia', 'captura_lat', 'captura_lng');
 --
 -- -- INSERT DE TESTE (opcional, depois que o app já fez login anônimo uma vez):
--- -- pega dois ids de usuário em Authentication > Users e substitui abaixo.
--- -- o 1º insert fica em_analise; o 2º (outro usuário, preço 2% maior) confirma
--- -- os dois, cada um com 6 pontos (1 base + 2 desatualizado + 3 primeiro do mercado).
--- -- depois apaga as linhas de teste para não sujar a view de confirmados.
--- insert into envios (usuario_id, produto_id, mercado_id, preco, preco_referencia, foto_path, captura_em, em_cascavel, captura_origem, status, motivos, pontos)
--- values ('<UUID-DO-USUARIO-1>', 'teste-produto', 'muffato', 10.00, 10.00, 'etiquetas/<UUID-DO-USUARIO-1>/teste.jpg', now(), true, 'camera_app', 'em_analise', '{}', 0);
--- insert into envios (usuario_id, produto_id, mercado_id, preco, preco_referencia, foto_path, captura_em, em_cascavel, captura_origem, status, motivos, pontos)
--- values ('<UUID-DO-USUARIO-2>', 'teste-produto', 'muffato', 10.20, 10.00, 'etiquetas/<UUID-DO-USUARIO-2>/teste.jpg', now(), true, 'camera_app', 'em_analise', '{}', 0);
--- select id, usuario_id, status, pontos from envios where produto_id = 'teste-produto';
--- -- esperado: as duas linhas com status = 'confirmado' e pontos = 6.
+-- -- pega um id de usuário em Authentication > Users e substitui abaixo.
+-- -- o insert fica revisao_manual com 0 ponto; o update aprova e dá os pontos.
+-- -- depois apaga a linha de teste para não sujar a view de confirmados.
+-- insert into envios (usuario_id, produto_id, mercado_id, preco, preco_referencia, foto_path, captura_em, em_cascavel, captura_origem)
+-- values ('<UUID-DO-USUARIO>', 'teste-produto', 'muffato', 10.00, 10.00, '<UUID-DO-USUARIO>/teste.jpg', now(), true, 'camera_app');
+-- update envios set status = 'confirmado' where produto_id = 'teste-produto';
+-- select id, status, pontos from envios where produto_id = 'teste-produto';
 -- delete from envios where produto_id = 'teste-produto';

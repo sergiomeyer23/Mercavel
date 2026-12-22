@@ -102,10 +102,10 @@ checagem de formato. Então o formulário manda texto livre convertido por
 - farmácia "São João" → mercado `farma-sao-joao`.
 
 O prefixo `farma-` separa os envios de farmácia dos de mercado na mesma tabela
-e faz a confirmação por 2ª pessoa funcionar dentro da Medivel (ela casa por
+e mantém os pontos de cada vertical separados (contam por
 produto+mercado). Como não há base de preços de farmácia, `precoDeReferencia`
 vai `null`: a triagem pula a comparação de faixa (no app e no trigger) e o
-preço vale por confirmação de outra pessoa, como no Mercavel. O formulário não
+preço vale depois da revisão manual, como no Mercavel. O formulário não
 tem o campo de nota fiscal (v1 enxuta: remédio, farmácia, preço, foto, aceite).
 A câmera (`CameraPreco`) é a mesma do `/contribuir` e mantém os botões verdes
 — é um componente compartilhado, não foi duplicado pra trocar a cor.

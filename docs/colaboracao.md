@@ -32,11 +32,12 @@ não estão configuradas (dev sem `.env.local`), a tela cai para o modo demonstr
    `validar_envio` em `supabase/schema.sql`):
    - rejeita preço inválido, envio sem foto e mais de 30 envios no mesmo dia (o que é rejeitado nem sai
      do navegador)
-   - manda pra revisão manual foto de arquivo, foto com mais de 15 minutos, envio sem localização ou fora
-     de Cascavel, preço fora de 0,4x a 2,5x do preço mediano que a base já tem e chave de nota fiscal inválida
-   - o que passa fica "em análise"
-4. o preço só vira "confirmado" quando 2 pessoas diferentes mandam valores até 3% distantes, para o mesmo
-   produto e mercado, em até 7 dias (trigger `confirmar_envios`, que espelha `confirmacao.ts`).
+   - anota como motivo de atenção foto de arquivo, foto com mais de 15 minutos, envio sem localização ou
+     fora de Cascavel, preço fora de 0,4x a 2,5x do preço mediano que a base já tem e chave de nota fiscal
+     inválida
+   - todo o resto entra como "revisão manual", com ou sem motivo
+4. o preço só vira "confirmado" quando o revisor aprova. a confirmação automática por 2 pessoas saiu
+   porque bastavam duas sessões anônimas para publicar um preço falso.
 5. os pontos só contam quando o envio é confirmado: 1 de base, 2 a mais se o produto estava sem confirmação
    há mais de 14 dias, 3 a mais se for o primeiro envio confirmado daquele mercado e 1 a mais com nota
    fiscal válida. não há troca por dinheiro nem Pix. antes disso é preciso resolver custo, fraude e as
@@ -48,7 +49,8 @@ não estão configuradas (dev sem `.env.local`), a tela cai para o modo demonstr
 ## revisão manual
 
 não existe papel de revisor no app: quem revisa é o Gabriel, direto no Table Editor do Supabase, mudando
-o status do envio. quando ele muda para `em_analise`, o trigger de confirmação roda de novo. o "modo
+o status do envio para `confirmado` (o trigger `pontuar_envio` calcula os pontos) ou `rejeitado`. cada
+envio novo manda um e-mail de aviso ao revisor (`supabase/aviso-email.sql` + `aviso-email.gs`, até 50 por dia). o "modo
 revisor" que existia na tela Meus envios foi apagado — estava aberto pra qualquer visitante.
 
 ## nota fiscal (opcional)

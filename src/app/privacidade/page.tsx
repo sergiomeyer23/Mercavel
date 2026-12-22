@@ -74,7 +74,7 @@ export default function Pagina() {
           </li>
           <li>
             <strong>Foto da etiqueta:</strong> fica em armazenamento privado. Só você a vê, em &quot;Meus envios&quot;, por
-            um link temporário de 1 hora, e o responsável pela revisão a vê quando a análise manual é necessária. Ela
+            um link temporário de 1 hora, e o responsável pela revisão a vê para conferir o preço. Ela
             nunca aparece nas páginas públicas. Tire a foto só da etiqueta, sem pessoas.
           </li>
           <li>

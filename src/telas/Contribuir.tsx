@@ -129,8 +129,8 @@ export default function Contribuir() {
       <div>
         <h1 className="text-xl font-bold text-gray-900">Enviar um preço de gôndola</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Está no mercado? Fotografe a etiqueta de preço e ajude a manter os valores certos. O preço só vale depois que
-          outra pessoa confirmar.
+          Está no mercado? Fotografe a etiqueta de preço e ajude a manter os valores certos. O preço só vale depois da
+          nossa revisão.
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-import type { Envio, NovoEnvio, StatusEnvio } from './tipos'
+import type { NovoEnvio, StatusEnvio } from './tipos'
 
 // tudo que dá pra ajustar fica aqui. os pontos são só reconhecimento por enquanto: não há tabela de troca
 export const REGRAS = {
@@ -8,7 +8,6 @@ export const REGRAS = {
   faixaDePreco: { min: 0.4, max: 2.5 },
   // caixa aproximada de Cascavel/PR
   cascavel: { latMin: -25.15, latMax: -24.8, lngMin: -53.65, lngMax: -53.25 },
-  confirmacao: { diasDeValidade: 7, tolerancia: 0.03, envios: 2 },
   // entradas fora disso nem chegam à triagem: não vêm do formulário do app
   limites: { precoMaximo: 10_000, fotoMaxChars: 2_000_000 },
   pontos: { base: 1, produtoDesatualizado: 2, primeiroDoMercado: 3, comNotaFiscal: 1 },
@@ -32,8 +31,8 @@ const ID_VALIDO = /^[a-z0-9][a-z0-9-]{0,99}$/i
 const minutosEntre = (a: string, b: string) => Math.abs(new Date(a).getTime() - new Date(b).getTime()) / 60000
 
 /**
- * Primeira triagem, antes de qualquer confirmação de outra pessoa.
- * rejeitado: não tem como valer. revisao_manual: algo estranho, uma pessoa olha. em_analise: passou.
+ * Primeira triagem. Nada vale sozinho: tudo que não é rejeitado vai para o revisor.
+ * rejeitado: não tem como valer. revisao_manual: uma pessoa olha; os motivos apontam o que é estranho.
  */
 export function avaliarEnvio(envio: NovoEnvio, ctx: ContextoDeAvaliacao): Avaliacao {
   if (!Number.isFinite(envio.preco) || envio.preco <= 0 || envio.preco > REGRAS.limites.precoMaximo) {
@@ -75,18 +74,5 @@ export function avaliarEnvio(envio: NovoEnvio, ctx: ContextoDeAvaliacao): Avalia
 
   if (envio.nota && !envio.nota.chaveValida) motivos.push('chave da nota fiscal inválida')
 
-  return motivos.length > 0 ? { status: 'revisao_manual', motivos } : { status: 'em_analise', motivos: [] }
-}
-
-/** Pontos que o envio rende quando for confirmado. */
-export function pontosDoEnvio(
-  envio: Pick<Envio, 'nota'>,
-  contexto: { produtoDesatualizado: boolean; primeiroDoMercado: boolean },
-): number {
-  const p = REGRAS.pontos
-  let total = p.base
-  if (contexto.produtoDesatualizado) total += p.produtoDesatualizado
-  if (contexto.primeiroDoMercado) total += p.primeiroDoMercado
-  if (envio.nota?.chaveValida) total += p.comNotaFiscal
-  return total
+  return { status: 'revisao_manual', motivos }
 }

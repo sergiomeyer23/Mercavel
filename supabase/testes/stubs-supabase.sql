@@ -6,3 +6,10 @@ create table storage.buckets (id text primary key, name text, public boolean, fi
 create table storage.objects (id uuid default gen_random_uuid(), bucket_id text, name text);
 alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql as $$ select string_to_array(name,'/') $$;
+-- aviso-email.sql: pg_net e Vault de mentira, só registram a chamada
+create schema if not exists vault;
+create table vault.decrypted_secrets(name text, decrypted_secret text);
+create schema if not exists net;
+create table net.chamadas(url text, body jsonb);
+create function net.http_post(url text, body jsonb, timeout_milliseconds int) returns bigint language sql
+  as $$ insert into net.chamadas values (url, body); select 1::bigint $$;

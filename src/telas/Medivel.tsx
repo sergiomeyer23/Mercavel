@@ -148,7 +148,7 @@ export default function Medivel() {
           repo,
           {
             // sem base de preços de farmácia, não há mediana de referência:
-            // a triagem pula a comparação de faixa e o preço vale por confirmação
+            // a triagem pula a comparação de faixa e o preço vale depois da revisão
             precoDeReferencia: null,
             enviosDoUsuarioHoje: meus.filter((m) => m.usuarioId === usuarioId && new Date(m.criadoEm).toDateString() === hoje)
               .length,
@@ -376,7 +376,7 @@ export default function Medivel() {
             <h2 className="text-xl font-bold text-gray-900">Enviar um preço de farmácia</h2>
             <p className="mt-1 text-sm text-gray-500">
               Está na farmácia? Fotografe a etiqueta do remédio e ajude a montar a base de preços. O preço só
-              vale depois que outra pessoa confirmar.
+              vale depois da nossa revisão.
             </p>
           </div>
 

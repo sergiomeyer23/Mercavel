@@ -1,5 +1,4 @@
-import { enviosConfirmados } from './confirmacao'
-import { avaliarEnvio, pontosDoEnvio } from './regras'
+import { avaliarEnvio } from './regras'
 import type { ContextoDeAvaliacao } from './regras'
 import type { Envio, NovoEnvio } from './tipos'
 import { precosDoProduto } from '../utils'
@@ -54,12 +53,10 @@ export const repositorioLocal: Repositorio = {
   usuarioId: async () => lerUsuarioLocal(),
   listar: async () => lerEnviosLocais(),
   salvar: async (novo, ctx) => {
-    const agora = new Date()
     const avaliacao = avaliarEnvio(novo, ctx)
     const envio: Envio = { ...novo, id: crypto.randomUUID(), status: avaliacao.status, motivos: avaliacao.motivos, pontos: 0 }
-    const todos = [...lerEnviosLocais(), envio]
-    gravarEnviosLocais(aplicarConfirmacoes(todos, agora))
-    return lerEnviosLocais().find((e) => e.id === envio.id) ?? envio
+    gravarEnviosLocais([...lerEnviosLocais(), envio])
+    return envio
   },
 }
 
@@ -90,21 +87,6 @@ export function pareceEnvio(valor: unknown): valor is Envio {
 /** Avalia e grava o envio no repositório escolhido (servidor ou navegador). */
 export async function enviarPreco(novo: NovoEnvio, repo: Repositorio, ctx: ContextoDeAvaliacao): Promise<Envio> {
   return repo.salvar(novo, ctx)
-}
-
-/** Marca como confirmados os envios que duas pessoas diferentes sustentaram e credita os pontos. */
-export function aplicarConfirmacoes(envios: Envio[], agora: Date = new Date()): Envio[] {
-  const ids = new Set(enviosConfirmados(envios, agora))
-  return envios.map((e) => (ids.has(e.id) && e.status !== 'confirmado' ? confirmar(e, envios, agora) : e))
-}
-
-export function confirmar(envio: Envio, todos: Envio[], agora: Date = new Date()): Envio {
-  const outros = todos.filter((e) => e.id !== envio.id && e.status === 'confirmado')
-  const doMercado = outros.filter((e) => e.produtoId === envio.produtoId && e.mercadoId === envio.mercadoId)
-  const ultimo = doMercado.map((e) => new Date(e.criadoEm).getTime()).sort((a, b) => b - a)[0]
-  const produtoDesatualizado = !ultimo || agora.getTime() - ultimo > 14 * 86_400_000
-  const primeiroDoMercado = !outros.some((e) => e.mercadoId === envio.mercadoId)
-  return { ...envio, status: 'confirmado', motivos: [], pontos: pontosDoEnvio(envio, { produtoDesatualizado, primeiroDoMercado }) }
 }
 
 export const totalDePontos = (envios: Envio[], usuarioId: string) =>
