@@ -14,7 +14,7 @@ import { clienteSupabase } from '../colaboracao/supabase'
 import type { Envio } from '../colaboracao/tipos'
 import { brl } from '../utils'
 import { MEDIVEL } from '../verticais'
-import { IconeMedivel } from '../components/LogosVerticais'
+import BrandSymbol from '../components/brand/BrandSymbol'
 import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
 import { linkAvisarErroDoItem } from '../contato'
@@ -177,7 +177,7 @@ export default function Medivel() {
       <section className="relative isolate overflow-hidden rounded-3xl bg-farma-700 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="medivel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-farma-200">
-          <IconeMedivel className="h-6 w-6" />
+          <BrandSymbol brand="medivel" size={28} mono />
           Medivel · farmácias de Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">

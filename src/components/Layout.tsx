@@ -6,7 +6,9 @@ import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
 import { LINK_AVISAR_ERRO } from '../contato'
-import Logo from './Logo'
+import BrandLogo from './brand/BrandLogo'
+import BrandSymbol from './brand/BrandSymbol'
+import type { Brand } from './brand/brand-config'
 import { caminhoDaBusca } from '../utils'
 
 function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => void }) {
@@ -35,10 +37,10 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
   )
 }
 
-const links = [
-  { to: '/supermercados', texto: 'Mercavel' },
-  { to: '/bomba', texto: 'Bombavel' },
-  { to: '/medivel', texto: 'Medivel' },
+const links: { to: string; texto: string; marca?: Brand }[] = [
+  { to: '/supermercados', texto: 'Mercavel', marca: 'mercavel' },
+  { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
+  { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Mercados' },
   { to: '/clubes', texto: 'Clubes' },
@@ -59,8 +61,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
-          <Link to="/" aria-label="página inicial">
-            <Logo compacta />
+          <Link to="/" aria-label="página inicial" className="shrink-0">
+            <BrandLogo brand="mercavel" size={32} theme="light" />
           </Link>
 
           <nav className="ml-2 hidden items-center gap-1 xl:flex">
@@ -69,10 +71,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  'rounded-lg px-2 py-2.5 text-sm ' +
+                  'inline-flex items-center gap-1 rounded-lg px-2 py-2.5 text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
                 }
               >
+                {/* uma cor só: verde e amarelo somem no cabeçalho branco */}
+                {l.marca && <BrandSymbol brand={l.marca} size={16} mono />}
                 {l.texto}
               </NavLink>
             ))}
@@ -107,8 +111,9 @@ export default function Layout({ children }: { children: ReactNode }) {
                 key={l.to}
                 to={l.to}
                 onClick={() => setMenuAberto(false)}
-                className="block rounded-lg px-3 py-2 text-sm text-gray-700"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700"
               >
+                {l.marca && <BrandSymbol brand={l.marca} size={18} mono />}
                 {l.texto}
               </Link>
             ))}
@@ -122,7 +127,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <footer className="border-t border-gray-200 bg-white py-6">
         <div className="mx-auto max-w-5xl px-4 text-xs text-gray-500">
-          <Logo compacta />
+          <BrandLogo brand="mercavel" size={30} theme="light" />
           <p className="mt-2">
             Comparador de preços de Cascavel/PR: supermercados, combustíveis e remédios. Os preços de
             supermercado são coletados automaticamente nos sites dos mercados: são preços de e-commerce,

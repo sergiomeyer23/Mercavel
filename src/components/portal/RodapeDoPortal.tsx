@@ -1,6 +1,7 @@
 import { Link } from '../../navegacao'
 import { LINK_AVISAR_ERRO } from '../../contato'
 import { IconeInfo } from './Icones'
+import BrandLogo from '../brand/BrandLogo'
 
 // Transparência: de onde vem cada preço, numa barra discreta, e os links que o rodapé das outras páginas tem.
 export default function RodapeDoPortal() {
@@ -27,6 +28,7 @@ export default function RodapeDoPortal() {
           .
         </p>
       </div>
+      <BrandLogo brand="mercavel" size={32} className="mt-6" />
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-base">
         <a href={LINK_AVISAR_ERRO} className="font-bold text-white underline">
           Avisar um erro

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITULO,
   description:
     'Mercavel: comparador de preços de supermercados de Cascavel (PR). Veja em qual mercado a sua cesta sai mais barata e de onde vem cada preço.',
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' }, apple: '/apple-touch-icon.png' },
   referrer: 'strict-origin-when-cross-origin',
   openGraph: {
     type: 'website',

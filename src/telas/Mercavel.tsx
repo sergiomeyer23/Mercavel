@@ -10,7 +10,7 @@ import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
-import { IconeMercavel } from '../components/LogosVerticais'
+import BrandSymbol from '../components/brand/BrandSymbol'
 import { FundoCarrossel } from '../components/FotosDaPagina'
 
 // a home não baixa a base de preços: os números, médias e destaques vêm do resumo calculado no build
@@ -41,7 +41,7 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
       <section className="relative isolate overflow-hidden rounded-3xl bg-tinta-900 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="mercavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-marca-300">
-          <IconeMercavel className="h-6 w-6 shrink-0 text-white" />
+          <BrandSymbol brand="mercavel" size={28} />
           Supermercados · Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">

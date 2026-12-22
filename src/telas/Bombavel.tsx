@@ -8,7 +8,7 @@ import type { Posto } from '../postos'
 import { brl } from '../utils'
 import { BOMBAVEL } from '../verticais'
 import { Carregando } from '../components/ComDados'
-import { IconeBombavel } from '../components/LogosVerticais'
+import BrandSymbol from '../components/brand/BrandSymbol'
 import AvisarErroDoItem from '../components/AvisarErroDoItem'
 import CompartilharAchado from '../components/CompartilharAchado'
 import { linkAvisarErroDoItem } from '../contato'
@@ -107,7 +107,7 @@ export default function Bombavel() {
       <section className="relative isolate overflow-hidden rounded-3xl bg-bomba-800 px-4 pb-24 pt-32 text-white sm:px-10 sm:pb-16 sm:pt-14">
         <FundoCarrossel vertical="bombavel" />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bomba-amarelo">
-          <IconeBombavel className="h-6 w-6 text-white" />
+          <BrandSymbol brand="bombavel" size={28} />
           Bombavel · preços da ANP · Cascavel/PR
         </p>
         <h1 className="mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">

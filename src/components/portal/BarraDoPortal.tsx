@@ -3,13 +3,16 @@
 import { useState } from 'react'
 import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
-import { IconeCesta, IconeFechar, IconeMenu, IconePerfil, MarcaMercavel } from './Icones'
+import { IconeCesta, IconeFechar, IconeMenu, IconePerfil } from './Icones'
+import BrandLogo from '../brand/BrandLogo'
+import BrandSymbol from '../brand/BrandSymbol'
+import type { Brand } from '../brand/brand-config'
 
 // O logo volta ao portal. Os três primeiros links abrem cada setor.
-const LINKS = [
-  { to: '/supermercados', texto: 'Mercavel' },
-  { to: '/bomba', texto: 'Bombavel' },
-  { to: '/medivel', texto: 'Medivel' },
+const LINKS: { to: string; texto: string; marca?: Brand }[] = [
+  { to: '/supermercados', texto: 'Mercavel', marca: 'mercavel' },
+  { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
+  { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/mercados', texto: 'Mercados' },
   { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Dashboard' },
@@ -31,9 +34,8 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
         Pular para o conteúdo
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-1.5 sm:gap-3 px-4 sm:px-6">
-        <Link to="/" aria-label="MERCAVEL, página inicial" className="flex items-center gap-2.5">
-          <MarcaMercavel className="h-8 w-8" />
-          <span className="text-base font-bold tracking-tight text-white">MERCAVEL</span>
+        <Link to="/" aria-label="MERCAVEL, página inicial" className="flex shrink-0 items-center">
+          <BrandLogo brand="mercavel" size={34} />
         </Link>
         <span className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-sm text-slate-200 min-[1700px]:inline-flex">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -45,8 +47,9 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
             <Link
               key={l.to}
               to={l.to}
-              className={linkBase + ' text-slate-200 hover:bg-white/5 hover:text-white'}
+              className={linkBase + ' inline-flex items-center gap-1.5 text-slate-200 hover:bg-white/5 hover:text-white'}
             >
+              {l.marca && <BrandSymbol brand={l.marca} size={18} className="hidden xl:block" />}
               {l.texto}
             </Link>
           ))}
@@ -87,8 +90,9 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
               key={l.to}
               to={l.to}
               onClick={() => setAberto(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/5"
+              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/5"
             >
+              {'marca' in l && l.marca && <BrandSymbol brand={l.marca} size={20} />}
               {l.texto}
             </Link>
           ))}

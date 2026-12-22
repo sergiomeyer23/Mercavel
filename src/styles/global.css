@@ -36,3 +36,24 @@
     animation: entrar 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
+
+/* microinterações das marcas nos cartões da home: sacola sobe, bomba acelera, brilho do Medivel gira */
+@media (prefers-reduced-motion: no-preference) {
+  .marca-viva,
+  .marca-viva .marca-brilho {
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .marca-viva .marca-brilho {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .group:is(:hover, :focus-visible) .marca-viva[data-marca='mercavel'] {
+    transform: translateY(-3px);
+  }
+  .group:is(:hover, :focus-visible) .marca-viva[data-marca='bombavel'] {
+    transform: translateX(3px);
+  }
+  .group:is(:hover, :focus-visible) .marca-viva .marca-brilho {
+    transform: rotate(35deg) scale(1.2);
+  }
+}

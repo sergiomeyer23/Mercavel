@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { Link } from '../navegacao'
+import BrandSymbol from './brand/BrandSymbol'
 import { BOMBAVEL, MEDIVEL, MERCAVEL } from '../verticais'
 import type { TokensDaVertical } from '../verticais'
 
@@ -50,7 +51,10 @@ export function SecaoVertical({
   return (
     <section aria-label={titulo} className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className={`rounded-full px-3 py-0.5 text-xs font-bold ${vertical.selo}`}>{vertical.nome}</span>
+        <span className={`inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-bold ${vertical.selo}`}>
+          <BrandSymbol brand={vertical.id} size={14} mono />
+          {vertical.nome}
+        </span>
         <h2 className="text-base font-bold text-gray-900">{titulo}</h2>
         <Link to={vertical.rota} className={`ml-auto text-sm font-semibold hover:underline ${vertical.titulo}`}>
           abrir o {vertical.nome} →
