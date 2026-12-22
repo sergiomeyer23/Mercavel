@@ -3,11 +3,11 @@
 Preço que só vale para quem é cadastrado no clube de vantagens do mercado. Só entra o que o mercado publica
 sem login. Sem fonte pública, sem preço de clube.
 
-## Fontes (conferidas em 20/12/2026)
+## Fontes (conferidas em 22/12/2026)
 
 | Mercado | Clube | Onde o preço aparece | Exige login | Situação |
 |---|---|---|---|---|
-| Irani | Clubi | irani.delivery, campo `clubSale` do produto | não | coletado |
+| Irani | Clubi | irani.delivery, campo `clubSale` do produto | não | coletado; a loja não publica nenhuma oferta desde 21/12 |
 | Riviera | Clube Riviera | rmaisdelivery.com.br, campo `showcaseSale` com `salesChannel: PHYGITAL` | não | coletado |
 | Muffato | ClubeFato | encarte oficial em supermuffato.com.br/lojas-fisicas ("Cliente ClubeFato paga apenas") | não | lido do encarte |
 | Festval | Sou Festval | aplicativo; a página pública lista os produtos, sem um segundo preço | sim | pendente |
@@ -29,6 +29,7 @@ os dois preços impressos e os códigos de barras. O `montar` aplica a cada cole
 - O item só vale para o código de barras conferido. "Vários sabores" inclui os sabores do mesmo tamanho e linha.
 - Se o preço normal coletado estiver mais de 25% longe do impresso, o item não é usado.
 - Dois encartes com o mesmo produto: vale o que vem antes no arquivo (o regional vem antes do estadual).
+- Clube sem oferta no dia continua em `/clubes`, com o motivo (`clubesSemOferta` em `src/clubes.ts`).
 - Encarte vencido some sozinho do site e o `montar` avisa no GitHub Actions que falta ler o novo.
 
 Para ler um encarte novo: abrir a página da loja sem login, conferir se Cascavel está na lista de cidades, anotar

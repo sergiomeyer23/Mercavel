@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agruparPorClube, ordenarOfertas, slugDoClube } from './clubes'
+import { agruparPorClube, clubesSemOferta, ordenarOfertas, slugDoClube } from './clubes'
 import type { Price, Product } from './types'
 
 const produto = (id: string, name = id) => ({ id, name, brand: '', categoryId: 'mercearia' }) as Product
@@ -57,6 +57,10 @@ describe('preços separados por clube', () => {
   })
   it('sem nenhum clube na base, devolve lista vazia', () => {
     expect(agruparPorClube([produto('leite')], (id) => base[id])).toEqual([])
+  })
+  it('clube sem oferta no dia aparece na lista dos que faltam, e sai dela quando volta a ter', () => {
+    expect(clubesSemOferta(grupos).map((c) => c.nome)).toEqual(['Clubi', 'Clube Riviera', 'Sou Festval'])
+    expect(clubesSemOferta([])).toHaveLength(5)
   })
   it('o nome do clube vira endereço', () => {
     expect(slugDoClube('Meu Atacadão')).toBe('meu-atacadao')

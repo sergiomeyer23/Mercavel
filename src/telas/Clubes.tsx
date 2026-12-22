@@ -9,7 +9,7 @@ import { BotaoMais, useLimite } from '../components/GradeProdutos'
 import MarketLogo from '../components/MarketLogo'
 import { DetalheClube, SeloClube } from '../components/PrecoClube'
 import { precoEfetivo } from '../calculos'
-import { agruparPorClube, ordenarOfertas } from '../clubes'
+import { agruparPorClube, clubesSemOferta, ordenarOfertas } from '../clubes'
 import type { GrupoDeClube, OfertaDeClube, OrdemDeClube } from '../clubes'
 import { categories, pricesByProduct, products } from '../data'
 import { acharMarket, brl, diaCurto, semAcento } from '../utils'
@@ -97,6 +97,32 @@ function SecaoDoClube({ grupo, inteiro, chave, onVerTodas }: {
   )
 }
 
+function ClubesSemOferta({ grupos }: { grupos: GrupoDeClube[] }) {
+  const faltam = clubesSemOferta(grupos)
+  if (faltam.length === 0) return null
+  return (
+    <aside aria-labelledby="clubes-sem-oferta" className="rounded-xl border border-gray-200 bg-white p-4">
+      <h2 id="clubes-sem-oferta" className="text-sm font-bold text-gray-900">Clubes sem preço publicado hoje</h2>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {faltam.map((c) => {
+          const mercado = acharMarket(c.marketId)
+          return (
+            <li key={c.nome} className="flex items-start gap-3">
+              {mercado && <MarketLogo mercado={mercado} tamanho="md" />}
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-gray-900">
+                  {c.nome} <span className="font-normal text-gray-500">· {mercado?.shortName}</span>
+                </p>
+                <p className="text-xs text-gray-600">{c.semOferta}</p>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </aside>
+  )
+}
+
 export default function Clubes() {
   const [params, setParams] = useSearchParams()
   const [busca, setBusca] = useState('')
@@ -146,9 +172,12 @@ export default function Clubes() {
       </div>
 
       {grupos.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
-          nenhum mercado tem preço de clube publicado agora
-        </p>
+        <>
+          <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
+            nenhum mercado tem preço de clube publicado agora
+          </p>
+          <ClubesSemOferta grupos={grupos} />
+        </>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-5" role="group" aria-label="escolher o clube">
@@ -178,6 +207,8 @@ export default function Clubes() {
               )
             })}
           </div>
+
+          <ClubesSemOferta grupos={grupos} />
 
           <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-4">
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -231,8 +262,7 @@ export default function Clubes() {
       )}
 
       <p className="text-xs text-gray-400">
-        Só entra preço que o mercado publica sem pedir login, de produto vendido em pelo menos dois mercados. O Sou Festval
-        fica de fora porque só mostra o preço no aplicativo, com cadastro.
+        Só entra preço que o mercado publica sem pedir login, de produto vendido em pelo menos dois mercados.
       </p>
     </div>
   )

@@ -57,6 +57,22 @@ export function agruparPorClube(produtos: Product[], precosDe: (id: string) => P
   return [...grupos.values()].sort((a, b) => b.ofertas.length - a.ofertas.length || a.nome.localeCompare(b.nome, 'pt-BR'))
 }
 
+// Os clubes que existem nos mercados de Cascavel e por que cada um pode estar sem oferta no dia.
+// Fontes e datas de conferência: docs/clubes.md.
+const CLUBES_DA_CIDADE: { nome: string; marketId: string; semOferta: string }[] = [
+  { nome: 'Clubi', marketId: 'irani', semOferta: 'A loja online não está mostrando preço de clube agora. Volta aqui quando ela publicar.' },
+  { nome: 'Clube Riviera', marketId: 'riviera', semOferta: 'A loja online não está mostrando preço de clube agora. Volta aqui quando ela publicar.' },
+  { nome: 'ClubeFato', marketId: 'muffato', semOferta: 'O último encarte venceu e o novo ainda não foi lido.' },
+  { nome: 'Meu Atacadão', marketId: 'atacadao', semOferta: 'O último encarte venceu e o novo ainda não foi lido.' },
+  { nome: 'Sou Festval', marketId: 'festval', semOferta: 'O preço só aparece no aplicativo do mercado, com cadastro.' },
+]
+
+// sem isto, o clube sem oferta some da página e parece esquecimento
+export function clubesSemOferta(grupos: GrupoDeClube[]) {
+  const comOferta = new Set(grupos.map((g) => g.slug))
+  return CLUBES_DA_CIDADE.filter((c) => !comOferta.has(slugDoClube(c.nome)))
+}
+
 export function ordenarOfertas(ofertas: OfertaDeClube[], ordem: OrdemDeClube): OfertaDeClube[] {
   const porNome = (a: OfertaDeClube, b: OfertaDeClube) => a.produto.name.localeCompare(b.produto.name, 'pt-BR')
   const comparar: Record<OrdemDeClube, (a: OfertaDeClube, b: OfertaDeClube) => number> = {

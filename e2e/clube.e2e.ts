@@ -142,6 +142,10 @@ test('página dos clubes: cada clube no seu bloco, com todas as ofertas dele', a
   const escolha = page.getByRole('group', { name: 'escolher o clube' })
   await expect(escolha.getByRole('button')).toHaveCount(porClube.size + 1)
   await expect(page.locator('main section')).toHaveCount(porClube.size)
+  // o clube sem oferta não some: aparece com o motivo
+  const semOferta = page.getByRole('complementary', { name: 'Clubes sem preço publicado hoje' })
+  await expect(semOferta.getByText('Sou Festval')).toBeVisible()
+  await expect(semOferta.getByRole('listitem')).toHaveCount(5 - porClube.size)
 
   // escolhendo um clube, sobra só ele, e a lista toda dele aparece
   const [nome, ofertas] = [...porClube].sort((a, b) => a[1].length - b[1].length)[0]
