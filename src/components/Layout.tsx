@@ -44,7 +44,7 @@ const links: { to: string; texto: string; marca?: Brand }[] = [
   { to: '/categorias', texto: 'Categorias' },
   { to: '/mercados', texto: 'Empresas' },
   { to: '/clubes', texto: 'Clubes' },
-  { to: '/dashboard', texto: 'Dashboard' },
+  { to: '/dashboard', texto: 'Economia' },
   { to: '/precificacao', texto: 'Precificação' },
   { to: '/contribuir', texto: 'Contribuir' },
 ]

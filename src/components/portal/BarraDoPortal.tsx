@@ -16,7 +16,7 @@ const LINKS: { to: string; texto: string; marca?: Brand }[] = [
   { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/mercados', texto: 'Empresas' },
   { to: '/clubes', texto: 'Clubes' },
-  { to: '/dashboard', texto: 'Dashboard' },
+  { to: '/dashboard', texto: 'Economia' },
   { to: '/contribuir', texto: 'Contribuir' },
 ]
 
