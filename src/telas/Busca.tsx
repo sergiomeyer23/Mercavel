@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from '../navegacao'
 import { carregarPostos, categories, postos, products } from '../data'
+import CarnesPorKg from '../components/CarnesPorKg'
 import Chip from '../components/Chip'
 import EscanearCodigo from '../components/EscanearCodigo'
 import GradeProdutos from '../components/GradeProdutos'
 import LinksDoPosto from '../components/LinksDoPosto'
 import LogoMarca from '../components/LogoMarca'
 import { marcaDaFarmacia, marcaDoPosto } from '../marcas'
+import { casaNoNome, cortesDaBusca, cortesNoModo } from '../carnes'
 import { buscarCombustiveis, maisBaratoDeCadaCombustivel, vistaDaBusca } from '../busca-unificada'
 import type { Vista } from '../busca-unificada'
 import { lojaDaFarmacia } from '../farmacia'
@@ -26,6 +28,7 @@ type Ordem = 'relevancia' | 'menor' | 'nome'
 const RESUMO = 8
 const RESUMO_COMBUSTIVEL = 6
 const RESUMO_REMEDIO = 4
+const RESUMO_CARNES = 6
 const COMPLETO_COMBUSTIVEL = 40
 const COMPLETO_REMEDIO = 24
 
@@ -60,10 +63,13 @@ export default function Busca() {
   // ---------- Mercavel: todas as palavras precisam aparecer (em qualquer ordem) ----------
   const palavras = semAcento(q.trim()).split(/\s+/).filter(Boolean)
   const [modoClube, setModoClube] = useModoClube()
+  // carne vendida por quilo fica fora da base de produtos (cada mercado tem a sua peça): vem agrupada por corte
+  const cortesDoNome = cortesDaBusca(q)
   const doNome = products.filter((p) => {
     const texto = semAcento(`${p.name} ${p.brand}`)
-    return palavras.every((w) => texto.includes(w))
+    return palavras.every((w) => casaNoNome(texto, w, cortesDoNome.length > 0))
   })
+  const carnes = categoria === 'todas' || categoria === 'cat-carnes' ? cortesNoModo(cortesDoNome, modoClube) : []
   // "só preços de clube" tira da lista o produto que não tem nenhum
   const achados = modoClube === 'so-clube' ? doNome.filter((p) => precosDoProdutoComClube(p.id, modoClube).length > 0) : doNome
   const filtrados = (categoria === 'todas' ? achados : achados.filter((p) => p.categoryId === categoria)).map((p) => {
@@ -128,7 +134,7 @@ export default function Busca() {
   function abas() {
     const itens: { id: Vista; texto: string }[] = [
       { id: 'todas', texto: 'tudo' },
-      { id: 'mercavel', texto: `supermercados (${achados.length.toLocaleString('pt-BR')})` },
+      { id: 'mercavel', texto: `supermercados (${(achados.length + carnes.length).toLocaleString('pt-BR')})` },
       { id: 'bombavel', texto: `combustíveis (${combustiveis.length.toLocaleString('pt-BR')})` },
       { id: 'medivel', texto: `remédios (${remedios ? remedios.total.toLocaleString('pt-BR') : '…'})` },
     ]
@@ -157,7 +163,10 @@ export default function Busca() {
             <h2 id="busca-mercavel" className="text-lg font-bold text-marca-700">
               Supermercados
             </h2>
-            <p className="text-sm text-gray-500">{achados.length} produtos encontrados</p>
+            <p className="text-sm text-gray-500">
+              {carnes.length > 0 && `${carnes.length} ${carnes.length === 1 ? 'corte' : 'cortes'} de carne${achados.length > 0 ? ' · ' : ''}`}
+              {(achados.length > 0 || carnes.length === 0) && `${achados.length} produtos encontrados`}
+            </p>
           </div>
 
           <FiltroClube modo={modoClube} onMudar={setModoClube} />
@@ -198,7 +207,23 @@ export default function Busca() {
             </>
           )}
 
-          {filtrados.length === 0 ? (
+          {carnes.length > 0 && (
+            <>
+              <CarnesPorKg cortes={resumido ? carnes.slice(0, RESUMO_CARNES) : carnes} modo={modoClube} />
+              {resumido && carnes.length > RESUMO_CARNES && (
+                <button
+                  type="button"
+                  onClick={() => mudar('v', 'mercavel', 'todas')}
+                  className="text-sm font-semibold text-marca-700 hover:underline"
+                >
+                  ver os {carnes.length} cortes de carne →
+                </button>
+              )}
+              {filtrados.length > 0 && <h3 className="pt-2 text-base font-bold text-gray-900">Produtos embalados</h3>}
+            </>
+          )}
+
+          {filtrados.length === 0 && carnes.length > 0 ? null : filtrados.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
               <p className="text-sm text-gray-500">
                 {doNome.length > 0

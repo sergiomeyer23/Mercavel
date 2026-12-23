@@ -96,6 +96,8 @@ jobs:
           mkdir -p dados/catalogo
           find dados/catalogo -name '*.json' | cut -d/ -f3 | sort | uniq -c
       - run: node scripts/montar-base.mjs
+      # carne vendida por kg nao entra na base por codigo de barras: arquivo proprio, por corte
+      - run: node scripts/montar-carnes.mjs
       - name: Gravar alterações
         run: |
           git config user.name "github-actions[bot]"

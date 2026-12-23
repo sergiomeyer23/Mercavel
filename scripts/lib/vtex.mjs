@@ -90,12 +90,15 @@ export function criarClienteVtex(mercado) {
     const itens = []
     for (const item of produto.items ?? []) {
       const ean = normalizarEan(item.ean)
-      if (!ean) continue
+      // carne de balcao nao tem codigo de barras, so o codigo da loja: entra marcada, fora do casamento por EAN
+      const semEan = !ean && item.measurementUnit === 'kg'
+      if (!ean && !semEan) continue
       const oferta = item.sellers?.[0]?.commertialOffer ?? {}
       // com simulacao o preco do catalogo e' descartado depois, entao nao filtra aqui
       if (!(oferta.Price > 0) && !mercado.simulacao) continue
       itens.push({
-        ean,
+        ean: ean ?? `kg-${item.itemId}`,
+        ...(semEan && { semEan }),
         sku: item.itemId,
         nome: produto.productName,
         marca: produto.brand ?? null,

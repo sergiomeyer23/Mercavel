@@ -93,7 +93,8 @@ async function lerCatalogos() {
       if (invalidos > 0) console.warn(`  aviso: ${mercado}/${arquivo}: ${invalidos} itens invalidos descartados`)
       if (itens.length > 0 && coletadoEm && !(coletas[mercado] >= coletadoEm)) coletas[mercado] = coletadoEm
       for (const item of itens) {
-        if (!(item.preco > 0)) continue
+        // semEan: vendido por kg, so o montar-carnes usa
+        if (!(item.preco > 0) || item.semEan) continue
         const ofertas = porEan.get(item.ean) ?? {}
         if (eMelhor(item, ofertas[mercado])) ofertas[mercado] = item
         porEan.set(item.ean, ofertas)

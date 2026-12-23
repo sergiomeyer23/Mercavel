@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 import { Link, useParams } from '../navegacao'
+import { cortes, cortesNoModo } from '../carnes'
 import { categories, markets, prices, products } from '../data'
+import CarnesPorKg from '../components/CarnesPorKg'
 import Chip from '../components/Chip'
 import GradeProdutos from '../components/GradeProdutos'
 import FotoCategoria from '../components/FotoCategoria'
@@ -107,6 +109,13 @@ export default function Categoria() {
           <p className="mt-1 text-sm text-gray-500">{categoria.description}</p>
         </div>
       </div>
+
+      {categoria.id === 'cat-carnes' && (
+        <section className="space-y-3" aria-labelledby="carnes-por-quilo">
+          <h2 id="carnes-por-quilo" className="text-lg font-bold text-gray-900">Carnes por quilo</h2>
+          <CarnesPorKg cortes={cortesNoModo(cortes, modoClube)} modo={modoClube} />
+        </section>
+      )}
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
         <table className="w-full min-w-[520px] text-left text-sm">

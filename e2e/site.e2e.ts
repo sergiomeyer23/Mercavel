@@ -423,3 +423,11 @@ test('com "reduzir movimento" ligado as fotos não trocam sozinhas', async ({ pa
   await page.waitForTimeout(1300)
   expect(await fotoAVista(page)).toEqual(['/fotos/posto-ipiranga.jpg'])
 })
+
+test('buscar "alcatra" mostra a carne por quilo, não o conhaque de alcatrão', async ({ page }) => {
+  await page.goto('/busca?q=alcatra')
+  const mercado = page.locator('section[aria-labelledby="busca-mercavel"]')
+  await expect(mercado.getByRole('heading', { name: /^Alcatra/ })).toBeVisible()
+  await expect(mercado.getByText('/kg').first()).toBeVisible()
+  await expect(mercado.getByText(/Alcatr[aã]o/)).toHaveCount(0)
+})
