@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-22T17:05:29.022Z",
+ "geradoEm": "2026-12-23T16:57:24.353Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -90,36 +90,6 @@
    "revisar": []
   },
   {
-   "vencedor": "detergente-ype-coco-500ml-ea1379",
-   "perdedores": [
-    {
-     "id": "detergente-liquido-ype-500ml-coco-e333ad",
-     "ean": "mf-irani-568222"
-    }
-   ],
-   "mercadosAntes": {
-    "detergente-ype-coco-500ml-ea1379": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "detergente-liquido-ype-500ml-coco-e333ad": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "detergente-ype-limao-500ml-2920da",
    "perdedores": [
     {
@@ -174,6 +144,45 @@
    "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": []
+  },
+  {
+   "vencedor": "limpador-para-limpeza-pesada-cloro-ativo-veja-1l-aa647a",
+   "perdedores": [
+    {
+     "id": "limpador-veja-para-limpeza-pesada-cloro-ativo-embalagem-econ-28ead8",
+     "ean": "7891035285219"
+    }
+   ],
+   "mercadosAntes": {
+    "limpador-veja-para-limpeza-pesada-cloro-ativo-embalagem-econ-28ead8": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "limpador-para-limpeza-pesada-cloro-ativo-veja-1l-aa647a": [
+     "atacadao",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [
+    {
+     "mercado": "atacadao",
+     "valores": [
+      18.32,
+      22.9
+     ]
+    }
+   ],
+   "revisar": [
+    "ean-ean"
+   ]
   },
   {
    "vencedor": "aveia-em-flocos-finos-nestle-170g-c268ce",
@@ -855,8 +864,8 @@
    "vencedor": "wafer-bauducco-triplo-chocolate-140g-1111be",
    "perdedores": [
     {
-     "id": "wafer-bauducco-140g-triplo-chocolate-7b3d96",
-     "ean": "mf-irani-568975"
+     "id": "wafer-bauducco-140g-triplo-chocolate-adc788",
+     "ean": "mf-riviera-9611"
     }
    ],
    "mercadosAntes": {
@@ -865,8 +874,7 @@
      "festval",
      "atacadao"
     ],
-    "wafer-bauducco-140g-triplo-chocolate-7b3d96": [
-     "irani",
+    "wafer-bauducco-140g-triplo-chocolate-adc788": [
      "riviera",
      "puppo"
     ]
@@ -875,7 +883,6 @@
     "muffato",
     "festval",
     "atacadao",
-    "irani",
     "riviera",
     "puppo"
    ],
@@ -1186,6 +1193,65 @@
    ]
   },
   {
+   "vencedor": "leite-em-po-aurora-integral-400g-587835",
+   "perdedores": [
+    {
+     "id": "leite-em-po-integral-instantaneo-aurora-400g-1939bd",
+     "ean": "7891164027681"
+    }
+   ],
+   "mercadosAntes": {
+    "leite-em-po-integral-instantaneo-aurora-400g-1939bd": [
+     "muffato",
+     "atacadao"
+    ],
+    "leite-em-po-aurora-integral-400g-587835": [
+     "atacadao",
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "vinagre-almaromi-fruta-maca-organico-400ml-dee8b4",
+   "perdedores": [
+    {
+     "id": "vinagre-de-maca-almaromi-400ml-organico-dd682c",
+     "ean": "mf-irani-587106"
+    }
+   ],
+   "mercadosAntes": {
+    "vinagre-almaromi-fruta-maca-organico-400ml-dee8b4": [
+     "muffato",
+     "atacadao"
+    ],
+    "vinagre-de-maca-almaromi-400ml-organico-dd682c": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "barra-de-proteina-trufa-de-chocolate-bold-pacote-40g-400125",
    "perdedores": [
     {
@@ -1218,36 +1284,6 @@
      ]
     }
    ],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
-   "perdedores": [
-    {
-     "id": "chocolate-lacta-ao-leite-80g-7f8ed4",
-     "ean": "7622210673831"
-    }
-   ],
-   "mercadosAntes": {
-    "chocolate-lacta-ao-leite-80g-7f8ed4": [
-     "muffato",
-     "atacadao"
-    ],
-    "chocolate-ao-leite-lacta-pacote-80g-97e3d6": [
-     "festval",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
    "revisar": [
     "ean-ean"
    ]
@@ -1305,6 +1341,34 @@
     "muffato",
     "festval",
     "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "chocolate-granulado-dori-120g-fd2a24",
+   "perdedores": [
+    {
+     "id": "chocolate-granulado-dori-120g-original-982aea",
+     "ean": "mf-irani-570665"
+    }
+   ],
+   "mercadosAntes": {
+    "chocolate-granulado-dori-120g-fd2a24": [
+     "muffato",
+     "festval"
+    ],
+    "chocolate-granulado-dori-120g-original-982aea": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
     "irani",
     "riviera"
    ],
@@ -1734,6 +1798,43 @@
    ]
   },
   {
+   "vencedor": "cerveja-heineken-ultimate-long-neck-330ml-466d99",
+   "perdedores": [
+    {
+     "id": "cerveja-long-neck-heineken-330ml-e7e501",
+     "ean": "7896045506613"
+    }
+   ],
+   "mercadosAntes": {
+    "cerveja-heineken-ultimate-long-neck-330ml-466d99": [
+     "muffato",
+     "festval"
+    ],
+    "cerveja-long-neck-heineken-330ml-e7e501": [
+     "festval",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [
+    {
+     "mercado": "festval",
+     "valores": [
+      5.99,
+      7.29
+     ]
+    }
+   ],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
    "vencedor": "refrigerante-coca-cola-sem-acucar-310ml-5131b7",
    "perdedores": [
     {
@@ -1854,43 +1955,6 @@
    ]
   },
   {
-   "vencedor": "cerveja-heineken-ultimate-long-neck-330ml-466d99",
-   "perdedores": [
-    {
-     "id": "cerveja-long-neck-heineken-330ml-e7e501",
-     "ean": "7896045506613"
-    }
-   ],
-   "mercadosAntes": {
-    "cerveja-heineken-ultimate-long-neck-330ml-466d99": [
-     "muffato",
-     "festval"
-    ],
-    "cerveja-long-neck-heineken-330ml-e7e501": [
-     "festval",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [
-    {
-     "mercado": "festval",
-     "valores": [
-      7.19,
-      7.29
-     ]
-    }
-   ],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "agua-mineral-sferrie-com-gas-510ml-7b7b49",
    "perdedores": [
     {
@@ -1973,6 +2037,44 @@
     "irani"
    ],
    "motivo": "matcher",
+   "valoresDiferentes": [
+    {
+     "mercado": "muffato",
+     "valores": [
+      3.51,
+      3.87
+     ]
+    }
+   ],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "cha-ice-tea-leao-limao-1-5l-e477ce",
+   "perdedores": [
+    {
+     "id": "cha-leao-ice-tea-limao-1-5l-92e7cc",
+     "ean": "7891098040855"
+    }
+   ],
+   "mercadosAntes": {
+    "cha-leao-ice-tea-limao-1-5l-92e7cc": [
+     "muffato",
+     "festval"
+    ],
+    "cha-ice-tea-leao-limao-1-5l-e477ce": [
+     "atacadao",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": [
     "ean-ean"
@@ -2009,34 +2111,32 @@
    ]
   },
   {
-   "vencedor": "cha-ice-tea-leao-limao-1-5l-e477ce",
+   "vencedor": "suco-concentrado-maguary-maracuja-500ml-989b30",
    "perdedores": [
     {
-     "id": "cha-leao-ice-tea-limao-1-5l-92e7cc",
-     "ean": "7891098040855"
+     "id": "suco-maguary-concentrado-500ml-maracuja-ddf1fc",
+     "ean": "mf-riviera-3959"
     }
    ],
    "mercadosAntes": {
-    "cha-leao-ice-tea-limao-1-5l-92e7cc": [
+    "suco-concentrado-maguary-maracuja-500ml-989b30": [
      "muffato",
      "festval"
     ],
-    "cha-ice-tea-leao-limao-1-5l-e477ce": [
-     "atacadao",
-     "irani"
+    "suco-maguary-concentrado-500ml-maracuja-ddf1fc": [
+     "riviera",
+     "puppo"
     ]
    },
    "mercadosDepois": [
     "muffato",
     "festval",
-    "atacadao",
-    "irani"
+    "riviera",
+    "puppo"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
+   "revisar": []
   },
   {
    "vencedor": "refrigerante-fanta-laranja-600ml-0ea307",
@@ -2067,6 +2167,36 @@
    "revisar": [
     "ean-ean"
    ]
+  },
+  {
+   "vencedor": "peito-de-frango-copacol-temperado-cozido-e-desfiado-400g-f7caf5",
+   "perdedores": [
+    {
+     "id": "frango-peito-desfiado-copacol-400g-cozido-9d3a6f",
+     "ean": "mf-riviera-23"
+    }
+   ],
+   "mercadosAntes": {
+    "peito-de-frango-copacol-temperado-cozido-e-desfiado-400g-f7caf5": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "frango-peito-desfiado-copacol-400g-cozido-9d3a6f": [
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
   },
   {
    "vencedor": "pao-de-alho-santa-massa-tradicional-400g-1f2902",
@@ -2203,7 +2333,8 @@
    "mercadosAntes": {
     "creme-dental-colgate-total-12-carvao-ativado-90g-95b23f": [
      "muffato",
-     "festval"
+     "festval",
+     "atacadao"
     ],
     "creme-dental-colgate-total-12-90g-carvao-ativado-ba4296": [
      "irani",
@@ -2213,6 +2344,7 @@
    "mercadosDepois": [
     "muffato",
     "festval",
+    "atacadao",
     "irani",
     "riviera"
    ],
@@ -2299,7 +2431,6 @@
    "mercadosAntes": {
     "nivea-creme-facial-nutritivo-100g-758da9": [
      "muffato",
-     "festval",
      "atacadao"
     ],
     "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": [
@@ -2309,7 +2440,6 @@
    },
    "mercadosDepois": [
     "muffato",
-    "festval",
     "atacadao",
     "irani",
     "puppo"

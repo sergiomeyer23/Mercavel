@@ -37,7 +37,6 @@
   "macarrao-talharim-99g-frango-e3bdd4": "macarrao-instantaneo-nissin-talharim-frango-99g-1cd2f1",
   "chocolate-garoto-baton-16g-ao-leite-cae912": "chocolate-garoto-baton-ao-leite-16g-faa231",
   "chocottone-bauducco-maxi-450g-gotas-e-pedacos-ac240e": "chocottone-bauducco-gotas-e-pedacos-450g-7a764c",
-  "chocolate-lacta-ao-leite-80g-7f8ed4": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
   "molho-de-tomate-tradicional-heinz-sache-240g-f430f3": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
   "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c": "molho-de-tomate-fugini-tradicional-300g-4e58c5",
   "vinagre-castelo-750ml-alcool-153781": "vinagre-de-alcool-castelo-750ml-c7f985",
@@ -96,7 +95,14 @@
   "cafe-itamaraty-vacuo-500g-extra-forte-545076": "cafe-itamaraty-extra-forte-vacuo-500g-e5b144",
   "sal-churrasco-aji-sal-1kg-8bc3e4": "sal-aji-sal-para-churrasco-1kg-6cb8b7",
   "pao-pullman-forma-480g-465e68": "pao-de-forma-tradicional-pullman-pacote-480g-34607c",
-  "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": "nivea-creme-facial-nutritivo-100g-758da9"
+  "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": "nivea-creme-facial-nutritivo-100g-758da9",
+  "limpador-veja-para-limpeza-pesada-cloro-ativo-embalagem-econ-28ead8": "limpador-para-limpeza-pesada-cloro-ativo-veja-1l-aa647a",
+  "wafer-bauducco-140g-triplo-chocolate-adc788": "wafer-bauducco-triplo-chocolate-140g-1111be",
+  "leite-em-po-integral-instantaneo-aurora-400g-1939bd": "leite-em-po-aurora-integral-400g-587835",
+  "vinagre-de-maca-almaromi-400ml-organico-dd682c": "vinagre-almaromi-fruta-maca-organico-400ml-dee8b4",
+  "chocolate-granulado-dori-120g-original-982aea": "chocolate-granulado-dori-120g-fd2a24",
+  "suco-maguary-concentrado-500ml-maracuja-ddf1fc": "suco-concentrado-maguary-maracuja-500ml-989b30",
+  "frango-peito-desfiado-copacol-400g-cozido-9d3a6f": "peito-de-frango-copacol-temperado-cozido-e-desfiado-400g-f7caf5"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
@@ -113,7 +119,6 @@
   "7896007542871": "absorvente-interno-intimus-super-caixa-8-unidades-1dd1d9",
   "7500435155540": "escova-dental-macia-35-oral-b-indicator-color-collection-4-u-6feea8",
   "4005900633293": "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b",
-  "7622210673831": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
   "7896102503814": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
   "7896045506613": "cerveja-heineken-ultimate-long-neck-330ml-466d99",
   "7891000474297": "biscoito-choco-biscuit-garoto-78g-7dbbe9",
@@ -139,6 +144,8 @@
   "7896002302197": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
   "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
   "7891700205986": "margarina-becel-original-com-sal-500g-4e9c13",
-  "7894000010014": "amido-de-milho-maizena-200g-5c5498"
+  "7894000010014": "amido-de-milho-maizena-200g-5c5498",
+  "7891035285219": "limpador-para-limpeza-pesada-cloro-ativo-veja-1l-aa647a",
+  "7891164027681": "leite-em-po-aurora-integral-400g-587835"
  }
 }
