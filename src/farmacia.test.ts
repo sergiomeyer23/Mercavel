@@ -183,6 +183,15 @@ describe('buscarRemedios', () => {
     expect(r.grupos[0].ofertas.map((o) => [o.farmacia, o.preco])).toEqual([['B', 4], ['A', 5]])
   })
 
+  it('não compara embalagens de quantidade diferente, mesmo com o mesmo código de barras', () => {
+    const r = buscarRemedios([
+      { ...linha('9', 'A', 70), nome: '20bi Com 5 Capsulas' },
+      { ...linha('9', 'B', 71), nome: '20Bi 5Cps' },
+      { ...linha('9', 'C', 260), nome: '20 BI 30 Cápsulas' },
+    ])
+    expect(r.grupos.map((g) => g.ofertas.map((o) => o.farmacia))).toEqual([['A', 'B'], ['C']])
+  })
+
   it('filtrar por farmácia mantém as outras ofertas pra comparar', () => {
     const r = buscarRemedios(base, { farmacia: 'B' })
     expect(r.grupos.find((g) => g.chave === '2')?.ofertas).toHaveLength(2)

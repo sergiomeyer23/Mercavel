@@ -147,6 +147,22 @@ export interface Remedio {
 
 const gruposEmCache = new WeakMap<PrecoFarmacia[], Remedio[]>()
 
+// loja às vezes publica o código de barras trocado: a quantidade no nome ("10Cps", "21+7 Comprimidos") desempata
+const QUANTIDADE = /(\d+)(?:\s*\+\s*(\d+))?\s*(?:c[aá]ps|cps|comp|cpr|dr[aá]g|sach|envelope)/i
+
+function separarPorQuantidade(ofertas: PrecoFarmacia[]): PrecoFarmacia[][] {
+  const porQtd = new Map<number, PrecoFarmacia[]>()
+  for (const o of ofertas) {
+    const m = QUANTIDADE.exec(o.nome)
+    const qtd = m ? Number(m[1]) + Number(m[2] ?? 0) : 0
+    porQtd.set(qtd, [...(porQtd.get(qtd) ?? []), o])
+  }
+  const semQtd = porQtd.get(0) ?? []
+  porQtd.delete(0)
+  const [maior = [], ...resto] = [...porQtd.values()].sort((a, b) => b.length - a.length)
+  return [[...maior, ...semQtd].sort((a, b) => a.preco - b.preco), ...resto]
+}
+
 // junta pelo código de barras; sem código não dá pra afirmar que é o mesmo remédio, então fica sozinho.
 // Ordem: quem dá pra comparar em mais farmácias primeiro, depois a-z
 export function agruparPorRemedio(precos: PrecoFarmacia[]): Remedio[] {
@@ -162,9 +178,14 @@ export function agruparPorRemedio(precos: PrecoFarmacia[]): Remedio[] {
       porFarmacia.set(p.farmacia, p)
     }
   }
-  const grupos = [...porChave].map(([chave, porFarmacia]) => {
-    const ofertas = [...porFarmacia.values()].sort((a, b) => a.preco - b.preco || a.farmacia.localeCompare(b.farmacia, 'pt-BR'))
-    return { chave, nome: ofertas[0].nome, marca: ofertas[0].marca, ofertas }
+  const grupos = [...porChave].flatMap(([chave, porFarmacia]) => {
+    const todas = [...porFarmacia.values()].sort((a, b) => a.preco - b.preco || a.farmacia.localeCompare(b.farmacia, 'pt-BR'))
+    return separarPorQuantidade(todas).map((ofertas, i) => ({
+      chave: i ? `${chave}-${i}` : chave,
+      nome: ofertas[0].nome,
+      marca: ofertas[0].marca,
+      ofertas,
+    }))
   })
   grupos.sort((a, b) => b.ofertas.length - a.ofertas.length || a.nome.localeCompare(b.nome, 'pt-BR'))
   gruposEmCache.set(precos, grupos)
