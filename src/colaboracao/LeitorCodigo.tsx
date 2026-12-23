@@ -12,6 +12,12 @@ export default function LeitorCodigo({ onCodigo }: { onCodigo: (codigo: string) 
   const video = useRef<HTMLVideoElement>(null)
   const [erro, setErro] = useState<string | null>(null)
 
+  // quem usa o leitor pode passar uma função nova a cada render: o ref evita reabrir a câmera por isso
+  const aoLer = useRef(onCodigo)
+  useEffect(() => {
+    aoLer.current = onCodigo
+  })
+
   useEffect(() => {
     let parar = false
     let fluxo: MediaStream | null = null
@@ -20,14 +26,15 @@ export default function LeitorCodigo({ onCodigo }: { onCodigo: (codigo: string) 
         const Detector = (window as unknown as { BarcodeDetector: ConstrutorDetector }).BarcodeDetector
         const detector = new Detector({ formats: ['ean_13', 'ean_8', 'upc_a'] })
         fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
-        if (!video.current) return
+        // fecharam o leitor enquanto a câmera abria: a limpeza já passou, então desliga aqui
+        if (parar || !video.current) return fluxo.getTracks().forEach((t) => t.stop())
         video.current.srcObject = fluxo
         await video.current.play()
         const olhar = async () => {
           if (parar || !video.current) return
           try {
             const achados = await detector.detect(video.current)
-            if (achados.length > 0) return onCodigo(achados[0].rawValue)
+            if (achados.length > 0) return aoLer.current(achados[0].rawValue)
           } catch {
             // quadro sem imagem ainda
           }
@@ -43,7 +50,7 @@ export default function LeitorCodigo({ onCodigo }: { onCodigo: (codigo: string) 
       parar = true
       fluxo?.getTracks().forEach((t) => t.stop())
     }
-  }, [onCodigo])
+  }, [])
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-black">
