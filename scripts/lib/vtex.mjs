@@ -125,7 +125,7 @@ export function criarClienteVtex(mercado) {
       const lote = await resposta.json()
       if (!Array.isArray(lote) || lote.length === 0) break
       for (const produto of lote) itens.push(...lerProduto(produto))
-      if (lote.length < PAGINA) break
+      // pagina incompleta nao e' o fim: a VTEX esconde produto no meio da lista; so a vazia encerra
       await dormir(PAUSA_MS)
     }
     return itens
