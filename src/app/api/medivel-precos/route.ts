@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { buscarPrecos, resumoPrecos, validarPrecosFarmacia } from '../../../farmacia'
+import { buscarPrecos, buscarRemedios, resumoPrecos, validarPrecosFarmacia } from '../../../farmacia'
 import type { PrecoFarmacia } from '../../../farmacia'
 
 // Busca paginada nos preços de farmácia (Medivel).
@@ -41,7 +41,9 @@ const TERMO_MAX = 80
 export async function GET(requisicao: NextRequest) {
   const params = requisicao.nextUrl.searchParams
   const precos = await carregarBase()
-  const pagina = buscarPrecos(precos, {
+  // agrupar=1 (tela Medivel): um item por remédio, com o preço de cada farmácia
+  const buscar = params.get('agrupar') === '1' ? buscarRemedios : buscarPrecos
+  const pagina = buscar(precos, {
     termo: (params.get('q') ?? '').slice(0, TERMO_MAX),
     farmacia: params.get('farmacia') ?? '',
     categoria: params.get('categoria') ?? '',

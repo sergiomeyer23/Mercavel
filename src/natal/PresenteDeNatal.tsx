@@ -106,7 +106,7 @@ export default function PresenteDeNatal({ dados }: { dados: DadosPortal }) {
                   tema: 'light',
                   oque: 'Combustíveis',
                   dado: bombavel.gasolina
-                    ? `Gasolina a partir de ${brl(bombavel.gasolina.preco)}`
+                    ? `Gasolina a partir de ${brl(bombavel.gasolina.preco)} em ${bombavel.gasolina.coleta}`
                     : `${bombavel.postos} postos`,
                   etiqueta: 'Imagem 2: carro',
                 }}
@@ -127,7 +127,7 @@ export default function PresenteDeNatal({ dados }: { dados: DadosPortal }) {
               />
             </div>
             <div className="area-busca rounded-2xl bg-[#FFF6E6] p-4 text-[#3b1218] sm:p-5">
-              <BuscaDoPortal gasolina={bombavel.gasolina?.preco ?? null} />
+              <BuscaDoPortal gasolina={bombavel.gasolina} />
               <Atualizacao dados={dados} className="mt-4" />
             </div>
           </div>

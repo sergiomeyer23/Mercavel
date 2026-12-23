@@ -8,13 +8,13 @@ import { IconeLupa } from './Icones'
 
 // busca principal da home: procura nas três verticais (a tela /busca separa o resultado de cada uma).
 // Os chips só preenchem o campo e deixam o foco nele: quem quiser ajusta o termo e aperta Enter.
-export default function BuscaDoPortal({ gasolina, atalhos, exemplo = 'arroz' }: { gasolina: number | null; atalhos?: { rotulo: string; termo: string }[]; exemplo?: string }) {
+export default function BuscaDoPortal({ gasolina, atalhos, exemplo = 'arroz' }: { gasolina: { preco: number; coleta: string } | null; atalhos?: { rotulo: string; termo: string }[]; exemplo?: string }) {
   const navigate = useNavigate()
   const campo = useRef<HTMLInputElement>(null)
   const [busca, setBusca] = useState('')
 
   const chips = atalhos ?? [
-    { rotulo: gasolina ? `Gasolina ${brl(gasolina)}` : 'Gasolina', termo: 'gasolina' },
+    { rotulo: gasolina ? `Gasolina ${brl(gasolina.preco)} em ${gasolina.coleta}` : 'Gasolina', termo: 'gasolina' },
     { rotulo: 'Arroz 5kg', termo: 'arroz 5kg' },
     { rotulo: 'Dipirona', termo: 'dipirona' },
     { rotulo: 'Leite integral', termo: 'leite integral' },

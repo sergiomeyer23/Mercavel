@@ -85,7 +85,7 @@ export default function MesaDaCeia({ dados }: { dados: DadosPortal }) {
       marca: 'bombavel',
       nome: 'Combustíveis',
       dado: resumo.bombavel.gasolina
-        ? `Gasolina a partir de ${brl(resumo.bombavel.gasolina.preco)}, ${resumo.bombavel.postos} postos`
+        ? `Gasolina a partir de ${brl(resumo.bombavel.gasolina.preco)} em ${resumo.bombavel.gasolina.coleta}, ${resumo.bombavel.postos} postos`
         : `${resumo.bombavel.postos} postos`,
     },
     {

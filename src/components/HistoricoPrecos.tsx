@@ -144,7 +144,7 @@ function HistoricoDoProdutoAtual({ produtoId }: { produtoId: string }) {
       {titulo}
       {veredicto !== null && (
         <p
-          className={`mb-3 rounded-xl border px-4 py-2.5 text-sm ${
+          className={`mb-3 rounded-xl border px-2 py-2.5 sm:px-4 text-sm ${
             veredicto.tipo === 'menor'
               ? 'border-marca-200 bg-marca-50 text-marca-800'
               : 'border-gray-200 bg-gray-50 text-gray-700'
@@ -264,15 +264,15 @@ function HistoricoDoProdutoAtual({ produtoId }: { produtoId: string }) {
       </div>
 
       <div className="mt-3 overflow-x-auto rounded-xl border border-gray-200 bg-white">
-        <table className="w-full min-w-[560px] text-left text-sm">
+        <table className="w-full text-left text-sm sm:min-w-[560px]">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
-              <th className="px-4 py-2.5">mercado</th>
-              <th className="px-4 py-2.5">no começo</th>
-              <th className="px-4 py-2.5">agora</th>
-              <th className="px-4 py-2.5">menor</th>
-              <th className="px-4 py-2.5">maior</th>
-              <th className="px-4 py-2.5 text-right">variação</th>
+              <th className="px-2 py-2.5 sm:px-4">mercado</th>
+              <th className="hidden px-2 py-2.5 sm:px-4 sm:table-cell">no começo</th>
+              <th className="px-2 py-2.5 sm:px-4">agora</th>
+              <th className="px-2 py-2.5 sm:px-4">menor</th>
+              <th className="hidden px-2 py-2.5 sm:px-4 sm:table-cell">maior</th>
+              <th className="px-2 py-2.5 sm:px-4 text-right">variação</th>
             </tr>
           </thead>
           <tbody>
@@ -283,7 +283,7 @@ function HistoricoDoProdutoAtual({ produtoId }: { produtoId: string }) {
               const ativo = destaque === s.marketId
               return (
                 <tr key={s.marketId} className={`${ativo ? 'bg-marca-50' : ''} border-b border-gray-50 last:border-0`}>
-                  <td className="px-4 py-2.5">
+                  <td className="px-2 py-2.5 sm:px-4">
                     <button
                       type="button"
                       onClick={() => setDestaque(ativo ? null : s.marketId)}
@@ -293,12 +293,12 @@ function HistoricoDoProdutoAtual({ produtoId }: { produtoId: string }) {
                       {mercado(s.marketId)?.name ?? s.marketId}
                     </button>
                   </td>
-                  <td className="px-4 py-2.5 text-gray-600">{brl(r.inicio)}</td>
-                  <td className="px-4 py-2.5 font-bold text-gray-900">{r.atual !== null ? brl(r.atual) : 'sem estoque'}</td>
-                  <td className="px-4 py-2.5 text-gray-600">{brl(r.menor)}</td>
-                  <td className="px-4 py-2.5 text-gray-600">{brl(r.maior)}</td>
+                  <td className="hidden px-2 py-2.5 sm:px-4 text-gray-600 sm:table-cell">{brl(r.inicio)}</td>
+                  <td className="px-2 py-2.5 sm:px-4 font-bold text-gray-900">{r.atual !== null ? brl(r.atual) : 'sem estoque'}</td>
+                  <td className="px-2 py-2.5 sm:px-4 text-gray-600">{brl(r.menor)}</td>
+                  <td className="hidden px-2 py-2.5 sm:px-4 text-gray-600 sm:table-cell">{brl(r.maior)}</td>
                   <td
-                    className={`px-4 py-2.5 text-right font-semibold ${
+                    className={`px-2 py-2.5 sm:px-4 text-right font-semibold ${
                       variacao === null || variacao === 0 ? 'text-gray-500' : variacao < 0 ? 'text-marca-700' : 'text-red-600'
                     }`}
                   >

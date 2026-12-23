@@ -50,7 +50,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
       seloClasse: 'border-[#FDB913]/40 bg-[#008542]/25 text-[#FDB913]',
       botao: 'border-[#FDB913]/70 text-[#FDB913] group-hover:bg-[#008542]/30',
       dado: bombavel.gasolina
-        ? `Gasolina a partir de ${brl(bombavel.gasolina.preco)} • ${bombavel.postos} postos`
+        ? `Gasolina a partir de ${brl(bombavel.gasolina.preco)} em ${bombavel.gasolina.coleta} • ${bombavel.postos} postos`
         : `${bombavel.postos} postos`,
       apoio: 'Gasolina, Etanol, Diesel, GLP • Dados ANP',
     },

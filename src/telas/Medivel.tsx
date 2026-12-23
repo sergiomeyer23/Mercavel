@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from '../navegacao'
 import { lojaDaFarmacia, slugParaIdFarmacia } from '../farmacia'
-import type { PrecoFarmacia } from '../farmacia'
+import type { Remedio } from '../farmacia'
 import CameraPreco from '../colaboracao/CameraPreco'
 import type { FotoCapturada } from '../colaboracao/CameraPreco'
 import { criarRepositorioServidor } from '../colaboracao/repositorio-servidor'
@@ -12,7 +12,7 @@ import { enviarPreco, repositorioLocal, type Repositorio } from '../colaboracao/
 import { MENSAGEM_DO_STATUS } from '../colaboracao/status'
 import { clienteSupabase } from '../colaboracao/supabase'
 import type { Envio } from '../colaboracao/tipos'
-import { brl } from '../utils'
+import { brl, precoVelho } from '../utils'
 import { MEDIVEL } from '../verticais'
 import BrandSymbol from '../components/brand/BrandSymbol'
 import AvisarErroDoItem from '../components/AvisarErroDoItem'
@@ -35,6 +35,62 @@ function formatarData(iso: string) {
 // a URL não muda sozinha enquanto a tela está aberta: nada a assinar
 const semAssinatura = () => () => {}
 
+function Coleta({ data }: { data: string }) {
+  return (
+    <span className={precoVelho(data) ? 'font-semibold text-amber-700' : 'text-gray-500'}>coletado em {formatarData(data)}</span>
+  )
+}
+
+function CartaoDoRemedio({ remedio }: { remedio: Remedio }) {
+  const [menor, ...outras] = remedio.ofertas
+  return (
+    <div className="rounded-2xl border border-gray-200 bg-white p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-gray-900">{remedio.nome}</p>
+          <p className="text-xs text-gray-500">{[remedio.marca, menor.farmacia].filter(Boolean).join(' · ')}</p>
+        </div>
+        <LogoMarca marca={marcaDaFarmacia(menor.farmacia)} />
+      </div>
+      <p className="mt-2 text-lg font-bold text-gray-900">
+        {brl(menor.preco)}
+        {outras.length > 0 && <span className="ml-2 text-xs font-semibold text-farma-700">menor em {remedio.ofertas.length} farmácias</span>}
+      </p>
+      <p className="text-xs">
+        <Coleta data={menor.dataColeta} />
+      </p>
+      {outras.length > 0 && (
+        <ul className="mt-2 divide-y divide-gray-100 border-t border-gray-100 text-xs">
+          {outras.map((o) => (
+            <li key={o.farmacia} className="flex items-baseline justify-between gap-2 py-1.5">
+              <span className="min-w-0">
+                <span className="font-semibold text-gray-700">{o.farmacia}</span> · <Coleta data={o.dataColeta} />
+              </span>
+              <span className="shrink-0 font-semibold text-gray-900">{brl(o.preco)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <LinksDoPosto posto={lojaDaFarmacia(menor.farmacia)} cor="farma" />
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <CompartilharAchado
+          cor="farma"
+          nome={remedio.nome}
+          href={linkAchadoFarmacia({ nome: menor.nome, farmacia: menor.farmacia, preco: menor.preco, dataColeta: menor.dataColeta })}
+        />
+        <AvisarErroDoItem
+          item={`${menor.nome} na ${menor.farmacia}`}
+          href={linkAvisarErroDoItem({
+            item: `${menor.nome} na ${menor.farmacia}`,
+            url: `${URL_MERCAVEL}/medivel?q=${encodeURIComponent(menor.nome)}`,
+            precoMostrado: `${brl(menor.preco)} (coleta ${formatarData(menor.dataColeta)})`,
+          })}
+        />
+      </div>
+    </div>
+  )
+}
+
 export default function Medivel() {
   // A lista vem da API paginada (/api/medivel-precos): o navegador só recebe
   // 20 preços por vez, nunca a base inteira (74 mil preços, 15,5 MB).
@@ -53,7 +109,7 @@ export default function Medivel() {
   const [pagina, setPagina] = useState(1)
   const [tentativa, setTentativa] = useState(0)
   const [resultadoBusca, setResultadoBusca] = useState<{
-    itens: PrecoFarmacia[]
+    grupos: Remedio[]
     total: number
     porFarmacia: { farmacia: string; total: number }[]
     ultimaAtualizacao: string | null
@@ -82,7 +138,7 @@ export default function Medivel() {
   useEffect(() => {
     let ativo = true
     const espera = setTimeout(() => {
-      const params = new URLSearchParams({ q: filtro, farmacia: farmaciaFiltro, categoria: categoriaFiltro, page: String(pagina), perPage: '20' })
+      const params = new URLSearchParams({ q: filtro, farmacia: farmaciaFiltro, categoria: categoriaFiltro, page: String(pagina), perPage: '20', agrupar: '1' })
       fetch(`/api/medivel-precos?${params}`)
         .then((r) => {
           if (!r.ok) throw new Error('falha na busca')
@@ -106,7 +162,7 @@ export default function Medivel() {
     }
   }, [filtro, farmaciaFiltro, categoriaFiltro, pagina, tentativa, chaveDaBusca])
 
-  const precos = resultadoBusca?.itens ?? []
+  const grupos = resultadoBusca?.grupos ?? []
   const total = resultadoBusca?.total ?? 0
   const porFarmacia = resultadoBusca?.porFarmacia ?? []
   const atualizacao = resultadoBusca?.ultimaAtualizacao ?? null
@@ -219,9 +275,9 @@ export default function Medivel() {
         <section>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-gray-900">Preços coletados ({total.toLocaleString('pt-BR')})</h2>
+              <h2 className="text-lg font-bold text-gray-900">{total.toLocaleString('pt-BR')} {total === 1 ? 'produto' : 'produtos'}</h2>
               <p className="text-xs text-gray-500">
-                {porFarmacia.map((f) => `${f.farmacia} (${f.total.toLocaleString('pt-BR')})`).join(' · ')}
+                preços coletados: {porFarmacia.map((f) => `${f.farmacia} (${f.total.toLocaleString('pt-BR')})`).join(' · ')}
                 {atualizacao ? ` · atualizado em ${formatarData(atualizacao)}` : ''}
               </p>
               <p className="mt-1 text-xs text-gray-500">
@@ -275,43 +331,15 @@ export default function Medivel() {
               </select>
             </div>
           </div>
-          {precos.length === 0 ? (
+          {grupos.length === 0 ? (
             <p className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
               nada com esse nome por aqui. tente outro termo ou envie o preço pelo formulário abaixo.
             </p>
           ) : (
             <>
               <div className="grid gap-3 sm:grid-cols-2">
-                {precos.map((p) => (
-                  <div key={`${p.ean || p.nome}-${p.farmacia}-${p.dataColeta}`} className="rounded-2xl border border-gray-200 bg-white p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-gray-900">{p.nome}</p>
-                        <p className="text-xs text-gray-500">
-                          {[p.marca, p.farmacia].filter(Boolean).join(' · ')}
-                        </p>
-                      </div>
-                      <LogoMarca marca={marcaDaFarmacia(p.farmacia)} />
-                    </div>
-                    <p className="mt-2 text-lg font-bold text-gray-900">{brl(p.preco)}</p>
-                    <p className="text-xs text-gray-400">coletado em {formatarData(p.dataColeta)}</p>
-                    <LinksDoPosto posto={lojaDaFarmacia(p.farmacia)} cor="farma" />
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <CompartilharAchado
-                        cor="farma"
-                        nome={p.nome}
-                        href={linkAchadoFarmacia({ nome: p.nome, farmacia: p.farmacia, preco: p.preco, dataColeta: p.dataColeta })}
-                      />
-                      <AvisarErroDoItem
-                        item={`${p.nome} na ${p.farmacia}`}
-                        href={linkAvisarErroDoItem({
-                          item: `${p.nome} na ${p.farmacia}`,
-                          url: `${URL_MERCAVEL}/medivel?q=${encodeURIComponent(p.nome)}`,
-                          precoMostrado: `${brl(p.preco)} (coleta ${formatarData(p.dataColeta)})`,
-                        })}
-                      />
-                    </div>
-                  </div>
+                {grupos.map((g) => (
+                  <CartaoDoRemedio key={g.chave} remedio={g} />
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between gap-2">

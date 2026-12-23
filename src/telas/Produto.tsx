@@ -258,16 +258,16 @@ export default function Produto() {
           </p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="w-full text-left text-sm sm:min-w-[760px]">
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
                   <th className="px-4 py-2.5">mercado</th>
                   <th className="px-4 py-2.5">preço</th>
-                  <th className="px-4 py-2.5">por {unidadeRotulo ?? 'unidade'}</th>
-                  <th className="px-4 py-2.5">tipo</th>
-                  <th className="px-4 py-2.5">fonte</th>
-                  <th className="px-4 py-2.5">coletado em</th>
-                  <th className="px-4 py-2.5 text-right">diferença</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">por {unidadeRotulo ?? 'unidade'}</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">tipo</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">fonte</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">coletado em</th>
+                  <th className="hidden px-4 py-2.5 text-right sm:table-cell">diferença</th>
                 </tr>
               </thead>
               <tbody>
@@ -298,19 +298,42 @@ export default function Produto() {
                       <td className="px-4 py-2.5 font-bold text-gray-900">
                         {brl(valor)} {clube && <SeloClube clube={clube} />}
                         {clube && <DetalheClube clube={clube} normal={p.price} />}
+                        {/* no celular as outras colunas viram linhas aqui, pra data não ficar escondida */}
+                        <div className="mt-1 space-y-0.5 text-[11px] font-normal text-gray-500 sm:hidden">
+                          <p className={precoVelho(p.collectedAt) ? 'font-semibold text-amber-700' : ''}>
+                            coletado {dataHora(p.collectedAt)} ({idadeDoPreco(p.collectedAt)})
+                          </p>
+                          <p>
+                            {nomeDoPreco(tipoMostrado)} ·{' '}
+                            {p.sourceUrl ? (
+                              <a href={p.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+                                {p.source}
+                              </a>
+                            ) : (
+                              p.source
+                            )}
+                          </p>
+                          <p>
+                            {(() => {
+                              const u = precoPorUnidade(valor, produto.quantity, produto.quantityUnit)
+                              return u ? `${brl(u.valor)}/${u.rotulo} · ` : ''
+                            })()}
+                            {dif === 0 ? 'menor preço' : `+${brl(dif)}`}
+                          </p>
+                        </div>
                       </td>
-                      <td className="px-4 py-2.5 text-gray-500">
+                      <td className="hidden px-4 py-2.5 text-gray-500 sm:table-cell">
                         {(() => {
                           const u = precoPorUnidade(valor, produto.quantity, produto.quantityUnit)
                           return u ? `${brl(u.valor)}/${u.rotulo}` : '—'
                         })()}
                       </td>
-                      <td className="px-4 py-2.5">
+                      <td className="hidden px-4 py-2.5 sm:table-cell">
                         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${corDoPreco(tipoMostrado)}`}>
                           {nomeDoPreco(tipoMostrado)}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-gray-500">
+                      <td className="hidden px-4 py-2.5 text-gray-500 sm:table-cell">
                         {p.sourceUrl ? (
                           <a
                             href={p.sourceUrl}
@@ -324,7 +347,7 @@ export default function Produto() {
                           p.source
                         )}
                       </td>
-                      <td className="px-4 py-2.5 text-gray-500">
+                      <td className="hidden px-4 py-2.5 text-gray-500 sm:table-cell">
                         {dataHora(p.collectedAt)}
                         <span
                           className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
@@ -334,7 +357,7 @@ export default function Produto() {
                           {idadeDoPreco(p.collectedAt)}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-right text-gray-500">
+                      <td className="hidden px-4 py-2.5 text-right text-gray-500 sm:table-cell">
                         {dif === 0 ? <span className="font-semibold text-marca-700">{clube ? 'menor preço, com clube' : 'menor preço'}</span> : `+${brl(dif)}`}
                       </td>
                     </tr>

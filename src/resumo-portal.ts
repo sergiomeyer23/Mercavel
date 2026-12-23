@@ -8,10 +8,11 @@ import type { Posto } from './postos'
 import type { PrecoFarmacia, ResumoPrecos } from './farmacia'
 import type { ResumoHome } from './resumo-home'
 import type { Price } from './types'
+import { dia, precoVelho } from './utils'
 
 export interface ResumoPortal {
   mercavel: { produtos: number; mercados: number; nomes: string[] }
-  bombavel: { postos: number; gasolina: { preco: number; posto: string } | null }
+  bombavel: { postos: number; gasolina: { preco: number; posto: string; coleta: string } | null }
   medivel: { precos: number; farmacias: number }
   /** mercados + postos + redes de farmácia com preço na base */
   estabelecimentos: number
@@ -33,7 +34,7 @@ export function montarResumoPortal(
     },
     bombavel: {
       postos: qtdPostos,
-      gasolina: gasolina ? { preco: gasolina.preco, posto: gasolina.posto } : null,
+      gasolina: gasolina ? { preco: gasolina.preco, posto: gasolina.posto, coleta: diaDaColeta(gasolina.dataColeta) } : null,
     },
     medivel: { precos: farmacia.total, farmacias: farmacia.porFarmacia.length },
     estabelecimentos: home.mercadosComPrecos.length + qtdPostos + farmacia.porFarmacia.length,
@@ -47,13 +48,16 @@ export function montarResumoPortal(
 export interface RadarPortal {
   /** diferença média entre o mercado mais caro e o mais barato, nos produtos que estão em 2+ mercados */
   economia: { percentual: number; produtos: number } | null
-  gasolina: { preco: number; media: number; posto: string; postos: number } | null
+  gasolina: { preco: number; media: number; posto: string; postos: number; coleta: string; velha: boolean } | null
   remedio: { nome: string; preco: number; media: number; farmacia: string; farmacias: number } | null
   /** média da gasolina comum em cada coleta da ANP (só coletas com postos suficientes), da mais antiga à mais nova */
   serieGasolina: number[]
 }
 
 const centavos = (v: number) => Math.round(v * 100) / 100
+
+// "01/12": preço de combustível nunca aparece sem o dia em que foi coletado
+const diaDaColeta = (iso: string) => dia(iso).slice(0, 5)
 
 /**
  * Quanto se economiza, em média, comprando no mercado mais barato em vez do mais caro: para cada
@@ -130,7 +134,14 @@ export function radarDoPortal(precosMercados: Price[], postos: Posto[], precosFa
   return {
     economia: economiaEntreMercados(precosMercados),
     gasolina: gasolina
-      ? { preco: gasolina.preco, media: gasolina.media, posto: gasolina.posto, postos: gasolina.postosNaMedia }
+      ? {
+          preco: gasolina.preco,
+          media: gasolina.media,
+          posto: gasolina.posto,
+          postos: gasolina.postosNaMedia,
+          coleta: diaDaColeta(gasolina.dataColeta),
+          velha: precoVelho(gasolina.dataColeta),
+        }
       : null,
     remedio: comparativoDeRemedio(precosFarmacia),
     serieGasolina: serieDaGasolina(postos),

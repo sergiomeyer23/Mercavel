@@ -137,18 +137,67 @@ function categoriaEmCache(p: PrecoFarmacia): string {
   return id
 }
 
-/** Uma página da busca: filtra por termo e farmácia, ordena e corta. */
-export function buscarPrecos(precos: PrecoFarmacia[], busca: BuscaPrecos = {}): PaginaPrecos {
+export interface Remedio {
+  chave: string
+  nome: string
+  marca: string
+  /** o preço mais recente de cada farmácia, do mais barato pro mais caro */
+  ofertas: PrecoFarmacia[]
+}
+
+const gruposEmCache = new WeakMap<PrecoFarmacia[], Remedio[]>()
+
+// junta pelo código de barras; sem código não dá pra afirmar que é o mesmo remédio, então fica sozinho.
+// Ordem: quem dá pra comparar em mais farmácias primeiro, depois a-z
+export function agruparPorRemedio(precos: PrecoFarmacia[]): Remedio[] {
+  const pronto = gruposEmCache.get(precos)
+  if (pronto) return pronto
+  const porChave = new Map<string, Map<string, PrecoFarmacia>>()
+  for (const p of precos) {
+    const chave = p.ean || `${p.nome}@@${p.marca}@@${p.farmacia}`
+    let porFarmacia = porChave.get(chave)
+    if (!porFarmacia) porChave.set(chave, (porFarmacia = new Map()))
+    const atual = porFarmacia.get(p.farmacia)
+    if (!atual || p.dataColeta > atual.dataColeta || (p.dataColeta === atual.dataColeta && p.preco < atual.preco)) {
+      porFarmacia.set(p.farmacia, p)
+    }
+  }
+  const grupos = [...porChave].map(([chave, porFarmacia]) => {
+    const ofertas = [...porFarmacia.values()].sort((a, b) => a.preco - b.preco || a.farmacia.localeCompare(b.farmacia, 'pt-BR'))
+    return { chave, nome: ofertas[0].nome, marca: ofertas[0].marca, ofertas }
+  })
+  grupos.sort((a, b) => b.ofertas.length - a.ofertas.length || a.nome.localeCompare(b.nome, 'pt-BR'))
+  gruposEmCache.set(precos, grupos)
+  return grupos
+}
+
+/** Como buscarPrecos, mas uma linha por remédio. O filtro escolhe os remédios; as ofertas vêm todas, pra comparar. */
+export function buscarRemedios(precos: PrecoFarmacia[], busca: BuscaPrecos = {}) {
+  const combina = filtroDaBusca(busca)
+  const filtrados = agruparPorRemedio(precos).filter((g) => g.ofertas.some(combina))
+  const porPagina = Math.min(50, Math.max(1, Math.floor(busca.porPagina ?? 20) || 20))
+  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / porPagina))
+  const pagina = Math.min(Math.max(1, Math.floor(busca.pagina ?? 1) || 1), totalPaginas)
+  const inicio = (pagina - 1) * porPagina
+  return { grupos: filtrados.slice(inicio, inicio + porPagina), total: filtrados.length, pagina, porPagina, totalPaginas }
+}
+
+function filtroDaBusca(busca: BuscaPrecos) {
   const termo = normalizar(busca.termo?.trim() ?? '')
   const farmacia = busca.farmacia?.trim() ?? ''
   const categoria = busca.categoria?.trim() ?? ''
-  const porPagina = Math.min(50, Math.max(1, Math.floor(busca.porPagina ?? 20) || 20))
-  const filtrados = precos.filter((p) => {
+  return (p: PrecoFarmacia) => {
     if (farmacia && p.farmacia !== farmacia) return false
     if (categoria && categoriaEmCache(p) !== categoria) return false
     if (termo && !normalizar(`${p.nome} ${p.marca} ${p.farmacia}`).includes(termo)) return false
     return true
-  })
+  }
+}
+
+/** Uma página da busca: filtra por termo e farmácia, ordena e corta. */
+export function buscarPrecos(precos: PrecoFarmacia[], busca: BuscaPrecos = {}): PaginaPrecos {
+  const porPagina = Math.min(50, Math.max(1, Math.floor(busca.porPagina ?? 20) || 20))
+  const filtrados = precos.filter(filtroDaBusca(busca))
   filtrados.sort(
     (a, b) =>
       a.nome.localeCompare(b.nome, 'pt-BR') ||

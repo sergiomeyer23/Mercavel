@@ -66,6 +66,9 @@ export default function RadarEconomia({ radar, atualizadoEm }: { radar: RadarPor
               <p className="mt-0.5 text-sm text-slate-300">
                 {brl(gasolina.media)} média · {gasolina.postos} postos
               </p>
+              <p className={'mt-0.5 text-sm ' + (gasolina.velha ? 'font-semibold text-amber-300' : 'text-slate-300')}>
+                coletado em {gasolina.coleta}
+              </p>
               <p className="mt-1.5 break-words text-sm text-slate-200" title={titulo(gasolina.posto)}>
                 {titulo(gasolina.posto)}
               </p>

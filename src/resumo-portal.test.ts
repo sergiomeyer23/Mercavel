@@ -33,7 +33,7 @@ describe('montarResumoPortal', () => {
     )
     expect(r.mercavel).toEqual({ produtos: 4089, mercados: 3, nomes: ['a', 'b', 'c'] })
     expect(r.estabelecimentos).toBe(3 + 2 + 2) // mercados + postos + redes de farmácia
-    expect(r.bombavel).toEqual({ postos: 2, gasolina: { preco: 6.1, posto: 'P2' } })
+    expect(r.bombavel).toEqual({ postos: 2, gasolina: { preco: 6.1, posto: 'P2', coleta: expect.stringMatching(/^\d\d\/\d\d$/) } })
     expect(r.medivel).toEqual({ precos: 74070, farmacias: 2 })
   })
 
@@ -180,7 +180,7 @@ describe('radarDoPortal', () => {
     const r = radarDoPortal([], [posto({ nome: 'P1', preco: 6.1 }), posto({ nome: 'P2', preco: 6.3 })], [])
     expect(r.economia).toBeNull()
     expect(r.remedio).toBeNull()
-    expect(r.gasolina).toEqual({ preco: 6.1, media: 6.2, posto: 'P1', postos: 2 })
+    expect(r.gasolina).toEqual({ preco: 6.1, media: 6.2, posto: 'P1', postos: 2, coleta: '01/12', velha: true })
     expect(r.serieGasolina).toEqual([])
   })
 })

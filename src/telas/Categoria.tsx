@@ -46,9 +46,12 @@ export default function Categoria() {
       return { mercado: m, media: mediaValores(valores), qtd: valores.length }
     })
     .filter((r) => r.media !== null)
-    .sort((a, b) => (a.media ?? 0) - (b.media ?? 0))
+    .sort((a, b) => b.qtd - a.qtd)
 
-  const mediaGeral = mediaValores(resumo.map((r) => r.media ?? 0))
+  // mesma conta da tela Categorias: média de todos os preços, não média das médias
+  const mediaGeral = mediaValores(
+    prices.filter((pr) => ids.has(pr.productId) && pr.availability === 'IN_STOCK').map((pr) => pr.price),
+  )
 
   // produto mais barato e mais caro da categoria (olhando mercado por mercado)
   let maisBarato: { produto: Product; preco: Price } | null = null
@@ -118,42 +121,31 @@ export default function Categoria() {
       )}
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-        <table className="w-full min-w-[520px] text-left text-sm">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
               <th className="px-4 py-2.5">mercado</th>
               <th className="px-4 py-2.5">média da categoria</th>
-              <th className="px-4 py-2.5">produtos analisados</th>
-              <th className="px-4 py-2.5 text-right">vs média geral</th>
+              <th className="px-4 py-2.5">produtos</th>
             </tr>
           </thead>
           <tbody>
-            {resumo.map((r) => {
-              const difPct =
-                mediaGeral !== null && r.media !== null && mediaGeral > 0
-                  ? ((r.media - mediaGeral) / mediaGeral) * 100
-                  : 0
-              return (
-                <tr key={r.mercado.id} className="border-b border-gray-50 last:border-0">
-                  <td className="px-4 py-2.5 font-semibold text-gray-800">
-                    <Link to={`/mercado/${r.mercado.slug}`} className="hover:text-marca-700">
-                      {r.mercado.name}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-2.5 font-bold text-gray-900">{brl(r.media ?? 0)}</td>
-                  <td className="px-4 py-2.5 text-gray-600">{r.qtd}</td>
-                  <td className={`px-4 py-2.5 text-right font-semibold ${difPct > 0 ? 'text-amber-600' : 'text-marca-700'}`}>
-                    {difPct > 0 ? '+' : ''}
-                    {difPct.toFixed(1).replace('.', ',')}%
-                  </td>
-                </tr>
-              )
-            })}
+            {resumo.map((r) => (
+              <tr key={r.mercado.id} className="border-b border-gray-50 last:border-0">
+                <td className="px-4 py-2.5 font-semibold text-gray-800">
+                  <Link to={`/mercado/${r.mercado.slug}`} className="hover:text-marca-700">
+                    {r.mercado.name}
+                  </Link>
+                </td>
+                <td className="px-4 py-2.5 font-bold text-gray-900">{brl(r.media ?? 0)}</td>
+                <td className="px-4 py-2.5 text-gray-600">{r.qtd}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
         <p className="border-t border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
-          média geral: {mediaGeral !== null ? brl(mediaGeral) : '—'} · não é ranking, cada mercado trabalha com
-          uma quantidade diferente de produtos · médias com o preço normal, sem clube · preços coletados nos sites dos mercados
+          média de todos os preços: {mediaGeral !== null ? brl(mediaGeral) : '—'} · em ordem de quantidade de
+          produtos, não de preço: cada mercado vende itens diferentes · médias com o preço normal, sem clube · preços coletados nos sites dos mercados
         </p>
       </div>
 

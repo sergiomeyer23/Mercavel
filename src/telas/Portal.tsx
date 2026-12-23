@@ -46,7 +46,7 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
               Veja onde pagar menos em supermercados, postos e farmácias.
             </p>
             <div className="mt-5">
-              <BuscaDoPortal gasolina={resumo.bombavel.gasolina?.preco ?? null} />
+              <BuscaDoPortal gasolina={resumo.bombavel.gasolina} />
             </div>
             <p className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-200 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
               <IconeCheck className="h-4 w-4 text-emerald-400" />

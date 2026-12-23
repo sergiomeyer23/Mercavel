@@ -169,7 +169,8 @@ export default function Cesta() {
         <div className="rounded-xl border border-gray-200 bg-white p-5 lg:col-span-2">
           <h2 className="text-sm font-bold text-gray-900">Total em cada supermercado</h2>
           <p className="mt-0.5 text-xs text-gray-400">
-            {itens.length} produtos · {qtdItens} itens
+            {itens.length} produtos · {qtdItens} itens · só quem tem a cesta completa ganha posição; total parcial não
+            se compara
           </p>
           <ul className="mt-4 space-y-2">
             {resultados.map((r, i) => {
@@ -181,7 +182,7 @@ export default function Cesta() {
                     ehMenor ? 'border-marca-300 bg-marca-50' : 'border-gray-200'
                   }`}
                 >
-                  <span className="w-5 text-center text-sm font-bold text-gray-400">{i + 1}</span>
+                  <span className="w-5 text-center text-sm font-bold text-gray-400">{r.faltando === 0 ? i + 1 : '–'}</span>
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/mercado/${r.mercado.slug}`}
@@ -276,14 +277,14 @@ export default function Cesta() {
       <PainelCestaDividida dividida={dividida} />
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-        <table className="w-full min-w-[600px] text-left text-sm">
+        <table className="w-full text-left text-sm sm:min-w-[600px]">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
-              <th className="px-4 py-2.5">produto</th>
-              <th className="px-4 py-2.5">qtd</th>
-              <th className="px-4 py-2.5">menor preço</th>
-              <th className="px-4 py-2.5 text-right">subtotal</th>
-              <th className="px-4 py-2.5" />
+              <th className="px-2 py-2.5 sm:px-4">produto</th>
+              <th className="px-2 py-2.5 sm:px-4">qtd</th>
+              <th className="hidden px-4 py-2.5 sm:table-cell">menor preço</th>
+              <th className="px-2 py-2.5 text-right sm:px-4">subtotal</th>
+              <th className="hidden px-4 py-2.5 sm:table-cell" />
             </tr>
           </thead>
           <tbody>
@@ -295,8 +296,8 @@ export default function Cesta() {
               const mercado = maisBarato ? acharMarket(maisBarato.marketId) : null
               return (
                 <tr key={item.productId} className="border-b border-gray-50 last:border-0">
-                  <td className="px-4 py-2.5">
-                    <div className="flex items-center gap-3">
+                  <td className="px-2 py-2.5 sm:px-4">
+                    <div className="flex items-center gap-2 sm:gap-3">
                       <IconeComida emoji={emojiDoProduto(produto.name, produto.subcategory, produto.categoryId)} tamanho="sm" />
                       <div>
                         <Link to={`/produto/${produto.id}`} className="font-semibold text-gray-800 hover:text-marca-700">
@@ -304,11 +305,15 @@ export default function Cesta() {
                         </Link>
                         <p className="text-[11px] text-gray-400">
                           {mercado ? `menor no ${mercado.shortName}` : 'sem preço'}
+                          {maisBarato && <span className="sm:hidden">: {brl(maisBarato.price)}</span>}
                         </p>
+                        <button onClick={() => remover(item.productId)} className="text-xs font-semibold text-gray-500 underline sm:hidden">
+                          remover
+                        </button>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-2 py-2.5 sm:px-4">
                     <div className="inline-flex items-center rounded-lg border border-gray-300">
                       <button
                         onClick={() => mudarQtd(item.productId, item.qtd - 1)}
@@ -325,11 +330,11 @@ export default function Cesta() {
                       </button>
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 text-gray-700">{maisBarato ? brl(maisBarato.price) : '—'}</td>
-                  <td className="px-4 py-2.5 text-right font-semibold text-gray-700">
+                  <td className="hidden px-4 py-2.5 text-gray-700 sm:table-cell">{maisBarato ? brl(maisBarato.price) : '—'}</td>
+                  <td className="whitespace-nowrap px-2 py-2.5 text-right font-semibold text-gray-700 sm:px-4">
                     {maisBarato ? brl(maisBarato.price * item.qtd) : '—'}
                   </td>
-                  <td className="px-4 py-2.5 text-right">
+                  <td className="hidden px-4 py-2.5 text-right sm:table-cell">
                     <button
                       onClick={() => remover(item.productId)}
                       className="text-xs font-semibold text-gray-400 hover:text-red-600"
@@ -405,32 +410,33 @@ function PainelCestaDividida({ dividida }: { dividida: CestaDividida }) {
       </div>
 
       <p className="mt-3 rounded-lg bg-marca-50 px-3 py-2 text-sm text-marca-800">
-        {r.economia !== null && r.economia > 0 ? (
+        {!refCompleta ? (
+          <>
+            Nos {r.referencia.itens} itens que o <b>{ref?.name ?? r.referencia.marketId}</b> tem: dividindo sai{' '}
+            <b>{brl(r.totalComparavel ?? 0)}</b>, só nele sai {brl(r.referencia.total)}
+            {r.economia !== null && r.economia > 0 ? <> (economia de <b>{brl(r.economia)}</b>)</> : null}. O total de{' '}
+            {brl(r.total)} é maior porque inclui o que ele não tem.
+          </>
+        ) : r.economia !== null && r.economia > 0 ? (
           <>
             economia de <b>{brl(r.economia)}</b>
-            {r.economiaPct !== null && <> ({porcentagem(r.economiaPct)})</>} em relação a comprar{' '}
-            {refCompleta ? 'tudo' : `os ${r.referencia.itens} itens que ele tem`} no <b>{ref?.name ?? r.referencia.marketId}</b> (
-            {brl(r.referencia.total)})
+            {r.economiaPct !== null && <> ({porcentagem(r.economiaPct)})</>} em relação a comprar tudo no{' '}
+            <b>{ref?.name ?? r.referencia.marketId}</b> ({brl(r.referencia.total)})
           </>
         ) : (
           <>
-            comprar {refCompleta ? 'tudo' : 'o que ele tem'} no <b>{ref?.name ?? r.referencia.marketId}</b> já sai pelo menor
+            comprar tudo no <b>{ref?.name ?? r.referencia.marketId}</b> já sai pelo menor
             total: dividir não economiza nada
           </>
         )}
       </p>
-      {!refCompleta && (
-        <p className="mt-2 text-xs text-amber-700">
-          nenhum mercado tem todos os itens: a comparação usa só os {r.referencia.itens} itens que o{' '}
-          {ref?.shortName ?? r.referencia.marketId} tem ({brl(r.totalComparavel ?? 0)} na cesta dividida).
-        </p>
-      )}
+      {!refCompleta && <p className="mt-2 text-xs text-amber-700">nenhum mercado tem todos os itens da cesta.</p>}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {r.compras.map((compra) => {
           const mercado = acharMarket(compra.marketId)
           return (
-            <div key={compra.marketId} className="rounded-lg border border-gray-200 p-3">
+            <div key={compra.marketId} className="min-w-0 rounded-lg border border-gray-200 p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-sm font-semibold text-gray-800">
                   {mercado && <MarketLogo mercado={mercado} tamanho="sm" />}

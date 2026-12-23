@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buscarPrecos, farmaciasComPrecos, lojaDaFarmacia, resumoPrecos, slugParaIdFarmacia, ultimaAtualizacao, validarPrecosFarmacia } from './farmacia'
+import { buscarPrecos, buscarRemedios, farmaciasComPrecos, lojaDaFarmacia, resumoPrecos, slugParaIdFarmacia, ultimaAtualizacao, validarPrecosFarmacia } from './farmacia'
 import type { PrecoFarmacia } from './farmacia'
 import { linkGoogleMaps, linkWaze } from './postos'
 
@@ -162,5 +162,30 @@ describe('buscarPrecos por categoria', () => {
     expect(buscarPrecos(base, { categoria: 'pele' }).itens.map((i) => i.ean)).toEqual(['2'])
     expect(buscarPrecos(base, { categoria: 'medicamentos' }).itens.map((i) => i.ean)).toEqual(['1'])
     expect(buscarPrecos(base, { categoria: '' }).total).toBe(2)
+  })
+})
+
+describe('buscarRemedios', () => {
+  const linha = (ean: string, farmacia: string, preco: number, dataColeta = '2026-12-20') => ({
+    ean,
+    nome: `Dipirona ${ean || 'sem codigo'}`,
+    marca: 'X',
+    farmacia,
+    preco,
+    dataColeta,
+  })
+  const base = [linha('1', 'A', 9), linha('2', 'A', 5), linha('2', 'B', 4), linha('2', 'B', 1, '2026-12-01'), linha('', 'A', 3), linha('', 'B', 3)]
+
+  it('junta o mesmo código de barras, com o preço mais recente de cada farmácia, do mais barato', () => {
+    const r = buscarRemedios(base)
+    expect(r.total).toBe(4)
+    expect(r.grupos[0].chave).toBe('2')
+    expect(r.grupos[0].ofertas.map((o) => [o.farmacia, o.preco])).toEqual([['B', 4], ['A', 5]])
+  })
+
+  it('filtrar por farmácia mantém as outras ofertas pra comparar', () => {
+    const r = buscarRemedios(base, { farmacia: 'B' })
+    expect(r.grupos.find((g) => g.chave === '2')?.ofertas).toHaveLength(2)
+    expect(r.grupos.some((g) => g.chave === '1')).toBe(false)
   })
 })

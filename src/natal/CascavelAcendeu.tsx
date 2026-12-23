@@ -47,7 +47,7 @@ export default function CascavelAcendeu({ dados }: { dados: DadosPortal }) {
               Neste Natal, veja onde pagar menos em supermercados, postos e farmácias.
             </p>
             <div className="mt-6">
-              <BuscaDoPortal gasolina={resumo.bombavel.gasolina?.preco ?? null} />
+              <BuscaDoPortal gasolina={resumo.bombavel.gasolina} />
             </div>
             <Atualizacao
               dados={dados}
