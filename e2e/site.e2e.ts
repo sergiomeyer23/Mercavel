@@ -156,7 +156,10 @@ test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões
   await page.waitForLoadState('networkidle')
   expect((await Promise.all(scripts)).some((js) => js.includes(marcador))).toBe(false)
 
-  await expect(page.getByRole('heading', { name: 'Compare preços em Cascavel antes de comprar' })).toBeVisible()
+  // o segundo título é o do tema de Natal (src/natal), que sai sozinho em 02/01/2027
+  await expect(
+    page.getByRole('heading', { level: 1, name: /^(Compare preços em Cascavel antes de comprar|Cascavel acendeu\. Compare antes de comprar\.)$/ }),
+  ).toBeVisible()
   await expect(page.getByRole('link', { name: 'Comparar preços de supermercado' })).toHaveAttribute('href', '/supermercados')
   const cartoes = page.locator('section[aria-labelledby="verticais-titulo"] a')
   await expect(cartoes).toHaveCount(3)

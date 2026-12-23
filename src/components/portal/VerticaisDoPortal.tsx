@@ -84,7 +84,7 @@ export default function VerticaisDoPortal({ resumo }: { resumo: ResumoPortal }) 
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {cartoes.map((c, n) => (
-          <Link key={c.to} to={c.to} className={base}>
+          <Link key={c.to} to={c.to} data-vertical={c.vertical} className={base}>
             <span aria-hidden="true" className={'absolute inset-x-0 top-0 z-10 h-0.5 ' + c.faixa} />
             <div aria-hidden="true" className="relative -mx-6 -mt-6 mb-5 h-32 overflow-hidden">
               <FotoDoCartao vertical={c.vertical} passo={n} indice={indice} className="absolute inset-0" />

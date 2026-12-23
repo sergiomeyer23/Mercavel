@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
 import { IconeCesta, IconeFechar, IconeMenu, IconePerfil } from './Icones'
@@ -21,7 +22,7 @@ const LINKS: { to: string; texto: string; marca?: Brand }[] = [
 
 const linkBase = 'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors'
 
-export default function BarraDoPortal({ atualizado }: { atualizado: string | null }) {
+export default function BarraDoPortal({ atualizado, logo }: { atualizado: string | null; logo?: ReactNode }) {
   const [aberto, setAberto] = useState(false)
   const { qtdItens } = useCesta()
 
@@ -35,7 +36,7 @@ export default function BarraDoPortal({ atualizado }: { atualizado: string | nul
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-1.5 sm:gap-3 px-4 sm:px-6">
         <Link to="/" aria-label="MERCAVEL, página inicial" className="flex shrink-0 items-center">
-          <BrandLogo brand="mercavel" size={34} />
+          {logo ?? <BrandLogo brand="mercavel" size={34} />}
         </Link>
         <span className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-sm text-slate-200 min-[1700px]:inline-flex">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />

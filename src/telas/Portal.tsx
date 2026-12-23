@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import BarraDoPortal from '../components/portal/BarraDoPortal'
 import BuscaDoPortal from '../components/portal/BuscaDoPortal'
 import FundoAmbiente from '../components/portal/FundoAmbiente'
@@ -7,15 +8,22 @@ import { IconeCheck } from '../components/portal/Icones'
 import RadarEconomia from '../components/portal/RadarEconomia'
 import RodapeDoPortal from '../components/portal/RodapeDoPortal'
 import VerticaisDoPortal from '../components/portal/VerticaisDoPortal'
+import { useModeloDeNatal } from '../natal/useModelo'
 import { formatarAtualizacao } from '../resumo-portal'
 import type { DadosPortal } from '../servidor-portal'
+
+// tema de Natal: temporário, só baixa quando está ligado (ver src/natal/tema.ts)
+const PortalDeNatal = dynamic(() => import('../natal/PortalDeNatal'))
 
 // A home é a porta de entrada das três verticais, em tema escuro e com o próprio topo e rodapé (o Layout
 // das outras páginas fica de fora na rota "/", ver components/Layout.tsx). Os números vêm calculados no
 // build (src/servidor-portal.ts), então a página abre sem baixar a base de preços de nenhuma vertical.
 export default function Portal({ dados }: { dados: DadosPortal }) {
+  const natal = useModeloDeNatal()
   const { resumo, radar, atualizadoEm, video } = dados
   const atualizado = atualizadoEm ? formatarAtualizacao(atualizadoEm) : null
+
+  if (natal) return <PortalDeNatal modelo={natal} dados={dados} />
 
   return (
     <div className="relative isolate min-h-screen bg-[#0b1114] text-slate-100">

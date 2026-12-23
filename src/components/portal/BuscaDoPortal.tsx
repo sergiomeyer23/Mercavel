@@ -8,12 +8,12 @@ import { IconeLupa } from './Icones'
 
 // busca principal da home: procura nas três verticais (a tela /busca separa o resultado de cada uma).
 // Os chips só preenchem o campo e deixam o foco nele: quem quiser ajusta o termo e aperta Enter.
-export default function BuscaDoPortal({ gasolina }: { gasolina: number | null }) {
+export default function BuscaDoPortal({ gasolina, atalhos, exemplo = 'arroz' }: { gasolina: number | null; atalhos?: { rotulo: string; termo: string }[]; exemplo?: string }) {
   const navigate = useNavigate()
   const campo = useRef<HTMLInputElement>(null)
   const [busca, setBusca] = useState('')
 
-  const chips = [
+  const chips = atalhos ?? [
     { rotulo: gasolina ? `Gasolina ${brl(gasolina)}` : 'Gasolina', termo: 'gasolina' },
     { rotulo: 'Arroz 5kg', termo: 'arroz 5kg' },
     { rotulo: 'Dipirona', termo: 'dipirona' },
@@ -36,7 +36,7 @@ export default function BuscaDoPortal({ gasolina }: { gasolina: number | null })
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar produto, remédio ou combustível"
-          placeholder="Ex. arroz"
+          placeholder={`Ex. ${exemplo}`}
           className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
         />
         <button type="submit" className="rounded-lg bg-emerald-500 px-3 py-3 sm:px-5 text-sm font-semibold text-[#04231a] hover:bg-emerald-400">

@@ -11,7 +11,13 @@ import { resumoPrecos, ultimaAtualizacao as ultimaDaFarmacia, validarPrecosFarma
 import { validarPostos } from './postos'
 import { atualizadoEm, montarResumoPortal, radarDoPortal } from './resumo-portal'
 import type { RadarPortal, ResumoPortal } from './resumo-portal'
-import { coletasDoServidor, mercadosDoServidor, precosDoServidor, resumoHomeNoServidor } from './servidor'
+import { coletasDoServidor, mercadosDoServidor, precosDoServidor, produtoNoServidor, resumoHomeNoServidor } from './servidor'
+import { agruparPorProduto } from './calculos'
+import { montarCeia } from './natal/ceia'
+import type { Ceia } from './natal/ceia'
+import { acharImagens } from './natal/imagens'
+import type { ImagensProntas } from './natal/imagens'
+import { MODELO_NO_AR, PREVIA_LIGADA } from './natal/tema'
 
 // vídeo de fundo da home: public/video/cascavel-ambiente.* (ver docs/video-ambiente.md). Sem arquivo, a home usa só a imagem de fundo.
 const GRUPOS_DE_VIDEO = [{ nome: 'cascavel-ambiente', legenda: 'Vídeo ambiente (Cascavel, PR)' }]
@@ -43,16 +49,25 @@ export interface DadosPortal {
   atualizadoEm: string | null
   /** vídeo de fundo (null = sem vídeo) */
   video: VideoDoPortal | null
+  /** itens da ceia (só quando o tema de Natal usa; ver src/natal/tema.ts) */
+  ceia: Ceia | null
+  /** imagens do tema de Natal que já estão em public/natal (só quando o tema está ligado) */
+  imagensDeNatal: ImagensProntas
 }
 
 export function dadosDoPortalNoServidor(): DadosPortal {
   const postos = validarPostos(postosJson)
   const precosFarmacia = validarPrecosFarmacia([...estrela, ...saoJoao, ...precoPopular, ...pagueMenos])
   const nomes = Object.fromEntries(mercadosDoServidor.map((m) => [m.id, m.shortName]))
+  const usaCeia = PREVIA_LIGADA || MODELO_NO_AR === 'ceia'
+  const porProduto = usaCeia ? agruparPorProduto(precosDoServidor) : null
   return {
     resumo: montarResumoPortal(resumoHomeNoServidor(), postos, resumoPrecos(precosFarmacia), nomes),
     radar: radarDoPortal(precosDoServidor, postos, precosFarmacia),
     atualizadoEm: atualizadoEm(coletasDoServidor, postos, ultimaDaFarmacia(precosFarmacia)),
     video: videoDoPortal(),
+    ceia: porProduto ? montarCeia(produtoNoServidor, (id) => porProduto.get(id), nomes) : null,
+    imagensDeNatal:
+      PREVIA_LIGADA || MODELO_NO_AR ? acharImagens((c) => existsSync(join(process.cwd(), 'public', c))) : {},
   }
 }
