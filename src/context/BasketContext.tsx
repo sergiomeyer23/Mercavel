@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, useEffect, useSyncExternalStore } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { acharProduto, aoCarregarDados } from '../data'
 
@@ -116,6 +117,16 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // depois de abrir, o React troca pela cesta guardada. Se a página já trocou a cesta (link
   // compartilhado), ela já está em memória e é a da página que vale
   const itens = useSyncExternalStore(assinarCesta, cestaAtual, () => CESTA_VAZIA)
+  // aviso rápido (popup) quando um produto entra na cesta
+  const [aviso, setAviso] = useState<{ texto: string; chave: number } | null>(null)
+  const avisoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  function mostrarAviso(productId: string) {
+    const nome = acharProduto(productId)?.name
+    setAviso({ texto: nome ? `${nome} adicionado à cesta` : 'Produto adicionado à cesta', chave: Date.now() })
+    if (avisoTimer.current) clearTimeout(avisoTimer.current)
+    avisoTimer.current = setTimeout(() => setAviso(null), 2600)
+  }
 
   // a base é baixada sob demanda: a cesta guardada só é conferida quando ela chegar
   // (sem pedir o download, pra home continuar leve)
@@ -141,6 +152,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
       }
       return atual.map((i) => (i.productId === productId ? { ...i, qtd: i.qtd + 1 } : i))
     })
+    mostrarAviso(productId)
   }
 
   function remover(productId: string) {
@@ -168,6 +180,22 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   return (
     <CestaContext.Provider value={{ itens, qtdItens, adicionar, remover, mudarQtd, limpar, substituir }}>
       {children}
+      {aviso && (
+        <div
+          key={aviso.chave}
+          role="status"
+          aria-live="polite"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#111214] px-4 py-3 text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
+        >
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00C78A] text-sm font-bold text-[#111214]">
+            ✓
+          </span>
+          <p className="min-w-0 flex-1 truncate text-sm font-medium">{aviso.texto}</p>
+          <Link href="/cesta" className="shrink-0 text-sm font-semibold text-[#00C78A]" onClick={() => setAviso(null)}>
+            Ver cesta
+          </Link>
+        </div>
+      )}
     </CestaContext.Provider>
   )
 }
