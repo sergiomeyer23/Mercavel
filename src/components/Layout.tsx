@@ -42,6 +42,7 @@ const links: { to: string; texto: string; marca?: Brand }[] = [
   { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
   { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/categorias', texto: 'Categorias' },
+  { to: '/lista', texto: 'Lista de compras' },
   { to: '/mercados', texto: 'Empresas' },
   { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Economia' },
