@@ -125,7 +125,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
     const nome = acharProduto(productId)?.name
     setAviso({ nome, chave: Date.now() })
     if (avisoTimer.current) clearTimeout(avisoTimer.current)
-    avisoTimer.current = setTimeout(() => setAviso(null), 2600)
+    avisoTimer.current = setTimeout(() => setAviso(null), 5000)
   }
 
   // a base é baixada sob demanda: a cesta guardada só é conferida quando ela chegar

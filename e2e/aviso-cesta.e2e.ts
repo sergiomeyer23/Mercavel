@@ -18,4 +18,7 @@ test('no celular o aviso da cesta não corta o texto e o "Ver cesta" dá pra toc
   )
   expect(cortados).toEqual([])
   expect((await aviso.getByRole('link', { name: 'Ver cesta' }).boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  // dá tempo de ler o nome e tocar no link
+  await page.waitForTimeout(4000)
+  await expect(aviso).toBeVisible()
 })
