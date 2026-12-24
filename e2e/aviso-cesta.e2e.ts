@@ -1,0 +1,21 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from 'playwright/test'
+
+const produtos = JSON.parse(readFileSync(new URL('../src/data/products.json', import.meta.url), 'utf8')) as { id: string; n: string }[]
+// um nome comprido de verdade (mais longo que 3 em cada 4 da base)
+const exemplo = [...produtos].sort((a, b) => a.n.length - b.n.length)[Math.floor(produtos.length * 0.75)]
+
+test.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true })
+
+test('no celular o aviso da cesta não corta o texto e o "Ver cesta" dá pra tocar', async ({ page }) => {
+  await page.goto(`/produto/${exemplo.id}`)
+  await page.getByRole('button', { name: '+ cesta' }).first().click()
+  const aviso = page.getByRole('status').filter({ hasText: 'Ver cesta' })
+  await expect(aviso.getByText('Adicionado à cesta')).toBeVisible()
+  await expect(aviso.getByText(exemplo.n)).toBeVisible()
+  const cortados = await aviso.locator('p').evaluateAll((textos) =>
+    textos.filter((t) => t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1).map((t) => t.textContent),
+  )
+  expect(cortados).toEqual([])
+  expect((await aviso.getByRole('link', { name: 'Ver cesta' }).boundingBox())?.height).toBeGreaterThanOrEqual(44)
+})

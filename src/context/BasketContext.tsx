@@ -118,12 +118,12 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // compartilhado), ela já está em memória e é a da página que vale
   const itens = useSyncExternalStore(assinarCesta, cestaAtual, () => CESTA_VAZIA)
   // aviso rápido (popup) quando um produto entra na cesta
-  const [aviso, setAviso] = useState<{ texto: string; chave: number } | null>(null)
+  const [aviso, setAviso] = useState<{ nome: string | undefined; chave: number } | null>(null)
   const avisoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function mostrarAviso(productId: string) {
     const nome = acharProduto(productId)?.name
-    setAviso({ texto: nome ? `${nome} adicionado à cesta` : 'Produto adicionado à cesta', chave: Date.now() })
+    setAviso({ nome, chave: Date.now() })
     if (avisoTimer.current) clearTimeout(avisoTimer.current)
     avisoTimer.current = setTimeout(() => setAviso(null), 2600)
   }
@@ -185,15 +185,21 @@ export function CestaProvider({ children }: { children: ReactNode }) {
           key={aviso.chave}
           role="status"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#111214] px-4 py-3 text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto grid max-w-md grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl bg-[#111214] px-4 py-2 text-sm text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00C78A] text-sm font-bold text-[#111214]">
             ✓
           </span>
-          <p className="min-w-0 flex-1 truncate text-sm font-medium">{aviso.texto}</p>
-          <Link href="/cesta" className="shrink-0 text-sm font-semibold text-[#00C78A]" onClick={() => setAviso(null)}>
+          <p className="font-semibold">Adicionado à cesta</p>
+          <Link
+            href="/cesta"
+            className="-mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-sm font-semibold text-[#00C78A]"
+            onClick={() => setAviso(null)}
+          >
             Ver cesta
           </Link>
+          {/* o nome usa a largura toda e não é cortado: é no fim dele que vem o tamanho do produto */}
+          {aviso.nome && <p className="col-span-3 pb-1 text-gray-300">{aviso.nome}</p>}
         </div>
       )}
     </CestaContext.Provider>
