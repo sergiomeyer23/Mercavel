@@ -26,7 +26,8 @@ jobs:
       matrix:
         # o Atacadão tem 90 categorias e ~56 mil produtos: dividido em 4 fatias que rodam juntas
         include:
-          - { mercado: muffato, parte: '1/1', nome: muffato }
+          # nome novo = chave de cache nova: o cache 'catalogo-muffato-*' guarda precos de Londrina
+          - { mercado: muffato, parte: '1/1', nome: cascavel-muffato }
           - { mercado: festval, parte: '1/1', nome: festval }
           - { mercado: atacadao, parte: '1/4', nome: atacadao-1 }
           - { mercado: atacadao, parte: '2/4', nome: atacadao-2 }
@@ -103,7 +104,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # tudo que o manifesto cobre tem de entrar no commit (publicacao.test.mjs confere)
-          git add src/data dados/casamentos-por-nome.json dados/fusoes.json dados/manifesto-base.json
+          git add src/data dados/casamentos-por-nome.json dados/fusoes.json dados/origem-do-historico.json dados/manifesto-base.json
           if git diff --cached --quiet; then
             echo "nada mudou"
           else

@@ -39,6 +39,7 @@ import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
 import { eMelhor, escolherSobrevivente, fundirOfertas, gruposDoMatcher, gruposEstritos } from './lib/fundir.mjs'
 import {
   diaDeBrasilia,
+  esquecerMercados,
   gravarHistorico,
   lerHistorico,
   manterProdutos,
@@ -95,6 +96,8 @@ async function lerCatalogos() {
       for (const item of itens) {
         // semEan: vendido por kg, so o montar-carnes usa
         if (!(item.preco > 0) || item.semEan) continue
+        // loja escolhida por canal ou simulacao: so o que ela vende (arquivo herdado pode ter preco de outra)
+        if ((MERCADOS[mercado].canais || MERCADOS[mercado].simulacao) && !item.disponivel) continue
         const ofertas = porEan.get(item.ean) ?? {}
         if (eMelhor(item, ofertas[mercado])) ofertas[mercado] = item
         porEan.set(item.ean, ofertas)
@@ -371,7 +374,11 @@ const produtosAntes = await readFile(join(RAIZ, 'src/data/products.json'), 'utf8
   (texto) => JSON.parse(texto).length,
   () => 0,
 )
-const problemas = problemasDaColeta({ lidos, produtosAntes, produtosAgora: produtos.length })
+const coletasAntes = await readFile(join(RAIZ, 'src/data/coletas.json'), 'utf8').then(
+  (texto) => JSON.parse(texto),
+  () => ({}),
+)
+const problemas = problemasDaColeta({ lidos, produtosAntes, produtosAgora: produtos.length, coletasAntes, agora: new Date() })
 if (problemas.length > 0) {
   console.error(`coleta incompleta: ${problemas.join('; ')}`)
   if (!process.argv.includes('--forcar')) {
@@ -431,7 +438,20 @@ for (const fusao of fusoes) {
 
 // historico dos ultimos 30 dias (lib/historico.mjs): junta esta coleta ao que ja estava gravado
 const PASTA_HISTORICO = join(RAIZ, 'src/data/historico')
-const historicoAntes = await lerHistorico(PASTA_HISTORICO)
+// canais de onde sai o preco de cada mercado; se mudaram, o historico dele recomeca
+const origemAntes = await readFile(join(RAIZ, 'dados/origem-do-historico.json'), 'utf8').then(
+  (texto) => JSON.parse(texto),
+  () => ({}),
+)
+const origem = { ...origemAntes }
+const trocados = ORDEM_DOS_MERCADOS.filter((mercado) => {
+  const canais = MERCADOS[mercado].canais?.join(',')
+  if (!canais || !coletas[mercado] || origemAntes[mercado] === canais) return false
+  origem[mercado] = canais
+  return true
+})
+if (trocados.length > 0) console.log(`historico recomecado (mudou a loja lida): ${trocados.join(', ')}`)
+const historicoAntes = esquecerMercados(await lerHistorico(PASTA_HISTORICO), trocados)
 const hoje = ultimoDia(coletas)
 const historico = manterProdutos(
   hoje ? podarHistorico(registrarColeta(migrarFusoes(historicoAntes, fusoes), precos, coletas), hoje) : historicoAntes,
@@ -449,6 +469,7 @@ const manifesto = await publicarArquivos(
     'dados/casamentos-por-nome.json': JSON.stringify(casamentosPorNome, null, 1) + '\n',
     'dados/fusoes.json': JSON.stringify({ geradoEm: new Date().toISOString(), fusoes }, null, 1) + '\n',
     'src/data/fusoes.json': JSON.stringify({ porId, porEan: porEanAlias }, null, 1) + '\n',
+    'dados/origem-do-historico.json': JSON.stringify(origem) + '\n',
   },
   (caminho, conteudo) => gravarAtomico(join(RAIZ, caminho), conteudo),
 )

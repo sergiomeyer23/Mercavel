@@ -53,7 +53,10 @@ describe('problemasDaColeta', () => {
     expect(problemasDaColeta({ lidos: { muffato: 10 }, produtosAntes: 0, produtosAgora: 5 })).toEqual([])
   })
   it('barra mercado vazio e queda grande', () => {
-    expect(problemasDaColeta({ lidos: { muffato: 10, festval: 0 }, produtosAntes: 100, produtosAgora: 95 })).toHaveLength(1)
+    const vazio = { lidos: { muffato: 10, festval: 0 }, produtosAntes: 100, produtosAgora: 95, agora: new Date('2026-12-24T12:00:00Z') }
+    expect(problemasDaColeta({ ...vazio, coletasAntes: { festval: '2026-12-23T12:00:00Z' } })).toHaveLength(1)
+    // ultima leitura dele venceu: o mercado sai e o resto publica
+    expect(problemasDaColeta({ ...vazio, coletasAntes: { festval: '2026-12-20T12:00:00Z' } })).toEqual([])
     expect(problemasDaColeta({ lidos: { muffato: 10 }, produtosAntes: 100, produtosAgora: 60 })).toHaveLength(1)
   })
 })

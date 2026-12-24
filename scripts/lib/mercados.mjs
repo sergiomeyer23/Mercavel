@@ -9,6 +9,8 @@ export const MERCADOS = {
     base: 'https://www.supermuffato.com.br',
     site: 'https://www.supermuffato.com.br',
     clubeNoEncarte: 'ClubeFato',
+    // lojas de Cascavel (17 Comercial, 22 Parana), em ordem de preferencia. Sem canal o site responde Londrina.
+    canais: [17, 22],
   },
   // O catalogo mostra o vendedor padrao (sem estoque em quase tudo). Preco e estoque de Cascavel
   // saem da simulacao de carrinho, com as lojas da regiao.
@@ -23,7 +25,7 @@ export const MERCADOS = {
     base: 'https://www.atacadao.com.br/io',
     site: '',
     clubeNoEncarte: 'Meu Atacadão',
-    simulacao: { cep: CEP_CASCAVEL, vendedores: ['1'], descartarSemPreco: true },
+    simulacao: { cep: CEP_CASCAVEL, vendedores: ['1'] },
   },
   // Lojas da plataforma Mercafacil (sem EAN na API: casam pelo segundo passe, por marca + tamanho + nome).
   // Irani: loja online da Av. Brasil, em Cascavel. Se o site bloquear a coleta, cai nas ofertas do dia.

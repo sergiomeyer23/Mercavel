@@ -161,6 +161,16 @@ export function migrarFusoes(historico, fusoes) {
   return novo
 }
 
+// mercado que mudou de fonte (ex: de loja de outra cidade): os precos antigos nao sao comparaveis
+export function esquecerMercados(historico, mercados) {
+  const saida = {}
+  for (const [produto, series] of Object.entries(historico)) {
+    const ficam = Object.entries(series).filter(([mercado]) => !mercados.includes(mercado))
+    if (ficam.length > 0) saida[produto] = Object.fromEntries(ficam)
+  }
+  return saida
+}
+
 // so os produtos que estao na base do site (o resto nao tem pagina pra mostrar o historico)
 export function manterProdutos(historico, ids) {
   const manter = new Set(ids)

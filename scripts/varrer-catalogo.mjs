@@ -12,6 +12,7 @@
 import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { manterUltimaBoa, retratoDaPasta } from './lib/guarda.mjs'
 import { VALIDADE_DIAS, arquivoVencido } from './lib/leitura.mjs'
 import { MERCADOS } from './lib/mercados.mjs'
 import { criarClienteMercafacil } from './lib/mercafacil.mjs'
@@ -121,6 +122,7 @@ if (totalDePartes > 1) {
   }
 }
 
+const anterior = await retratoDaPasta(pasta)
 const coletadoEm = new Date().toISOString()
 let gravadas = 0
 let itensGravados = 0
@@ -150,6 +152,11 @@ for (const categoria of categorias) {
 }
 
 console.log(`${nomeDoMercado}: ${gravadas} categorias gravadas, ${itensGravados} itens`)
+
+const trava = await manterUltimaBoa(pasta, anterior)
+if (trava.caiu) {
+  console.warn(`::warning title=Trava ${nomeDoMercado}::a venda caiu de ${trava.antes} para ${trava.depois} itens; mantida a leitura anterior (vale ate ${VALIDADE_DIAS} dias)`)
+}
 
 // contagem do clube: zero num mercado que publica preco de clube quer dizer que a fonte parou ou mudou.
 // so avisa: a coleta do preco normal continua valendo

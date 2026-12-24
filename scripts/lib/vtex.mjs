@@ -44,8 +44,11 @@ export function criarClienteVtex(mercado) {
     }
   }
 
-  const urlDeBusca = (ids, de, ate) =>
-    `${mercado.base}/api/catalog_system/pub/products/search?fq=${filtroDeCategoria(ids)}&_from=${de}&_to=${ate}`
+  // mercado sem canais: uma consulta so, sem sc
+  const canais = mercado.canais ?? [null]
+
+  const urlDeBusca = (ids, de, ate, canal) =>
+    `${mercado.base}/api/catalog_system/pub/products/search?fq=${filtroDeCategoria(ids)}&_from=${de}&_to=${ate}${canal ? `&sc=${canal}` : ''}`
 
   async function arvoreDeCategorias() {
     const resposta = await pedir(`${mercado.base}/api/catalog_system/pub/category/tree/4`)
@@ -53,10 +56,15 @@ export function criarClienteVtex(mercado) {
     return resposta.json()
   }
 
+  // com mais de um canal vale o maior total: cada canal e' paginado a parte
   async function totalDaCategoria(ids) {
-    const resposta = await pedir(urlDeBusca(ids, 0, 0))
-    const total = (resposta.headers.get('resources') ?? '').match(/\/(\d+)$/)
-    return total ? Number(total[1]) : 0
+    let maior = 0
+    for (const canal of canais) {
+      const resposta = await pedir(urlDeBusca(ids, 0, 0, canal))
+      const total = (resposta.headers.get('resources') ?? '').match(/\/(\d+)$/)
+      if (total) maior = Math.max(maior, Number(total[1]))
+    }
+    return maior
   }
 
   // Lista o que varrer: a propria categoria se couber numa consulta, senao as filhas.
@@ -117,10 +125,10 @@ export function criarClienteVtex(mercado) {
     return itens
   }
 
-  async function varrerCategoria(ids) {
+  async function varrerCanal(ids, canal) {
     const itens = []
     for (let de = 0; de < LIMITE_POR_CONSULTA; de += PAGINA) {
-      const resposta = await pedir(urlDeBusca(ids, de, de + PAGINA - 1))
+      const resposta = await pedir(urlDeBusca(ids, de, de + PAGINA - 1, canal))
       if (!resposta.ok && resposta.status !== 206) throw new Error(`HTTP ${resposta.status}`)
       const lote = await resposta.json()
       if (!Array.isArray(lote) || lote.length === 0) break
@@ -131,9 +139,22 @@ export function criarClienteVtex(mercado) {
     return itens
   }
 
+  async function varrerCategoria(ids) {
+    if (!mercado.canais) return varrerCanal(ids, null)
+    // o preco e' o da primeira loja da lista que tem o item a venda; o que nenhuma vende sai
+    const porSku = new Map()
+    for (const canal of canais) {
+      for (const item of await varrerCanal(ids, canal)) {
+        if (item.disponivel && item.preco > 0 && !porSku.has(item.sku)) porSku.set(item.sku, item)
+      }
+    }
+    return [...porSku.values()]
+  }
+
   // Troca preco e estoque do catalogo pelos da simulacao de carrinho no CEP de Cascavel.
   async function aplicarSimulacao(itens) {
-    const { cep, vendedores, descartarSemPreco } = mercado.simulacao
+    const { cep, vendedores } = mercado.simulacao
+    const semLeitura = new Set()
     const semResposta = new Map(itens.map((item) => [String(item.sku), item]))
     for (const item of itens) item.disponivel = false
 
@@ -152,6 +173,7 @@ export function criarClienteVtex(mercado) {
         })
         if (!resposta.ok) {
           // sem resposta o lote inteiro ficaria como "sem estoque" sem ninguem saber
+          for (const id of lote) semLeitura.add(id)
           console.warn(`  aviso: simulacao HTTP ${resposta.status} (vendedor ${vendedor}, ${lote.length} itens)`)
           continue
         }
@@ -167,8 +189,11 @@ export function criarClienteVtex(mercado) {
         await dormir(PAUSA_MS)
       }
     }
-    // sem estoque e sem preco no catalogo (preco 0) nao serve nem de referencia
-    return itens.filter((item) => (descartarSemPreco ? item.disponivel : item.preco > 0))
+    // lote que falhou e nenhum outro vendedor respondeu: a categoria falha e vale a ultima leitura boa dela
+    const perdidos = [...semLeitura].filter((id) => semResposta.has(id)).length
+    if (perdidos > 0) throw new Error(`simulacao sem resposta para ${perdidos} itens`)
+    // so o que uma loja de Cascavel vende: o preco do catalogo e' de outro vendedor
+    return itens.filter((item) => item.disponivel)
   }
 
   return { arvoreDeCategorias, totalDaCategoria, planejar, varrerCategoria, aplicarSimulacao, lerProduto }

@@ -1,12 +1,13 @@
 // Travas de qualidade da base: oferta que nao e' a mesma embalagem e coleta que veio incompleta.
 
+import { arquivoVencido } from './leitura.mjs'
 import { semAcento } from './texto.mjs'
 
 // a partir daqui a diferenca de preco entre dois mercados deixa de ser plausivel pro mesmo item
 const RAZAO_COM_PACOTE_DIFERENTE = 1.6
 const RAZAO_MAXIMA = 4
 // a base nova nao pode ter menos que isso da anterior (mercado fora do ar, API mudou...)
-const QUEDA_MAXIMA = 0.7
+export const QUEDA_MAXIMA = 0.7
 
 const TEM_PESO_OU_VOLUME = /\d\s?(kg|g|mg|ml|lt|l|litros?)\b/
 
@@ -41,10 +42,11 @@ export function mercadosCompativeis(ofertas, ordem) {
 }
 
 /** Motivos pra nao gravar a base nova. Lista vazia = pode gravar. */
-export function problemasDaColeta({ lidos, produtosAntes, produtosAgora }) {
+export function problemasDaColeta({ lidos, produtosAntes, produtosAgora, coletasAntes, agora }) {
   const problemas = []
   for (const [mercado, total] of Object.entries(lidos)) {
-    if (total === 0) problemas.push(`nenhum item lido do ${mercado}`)
+    // vazio com leitura publicada ainda na validade: algo quebrou. Vencida, o mercado sai em vez de ficar velho
+    if (total === 0 && !arquivoVencido(coletasAntes[mercado], agora)) problemas.push(`nenhum item lido do ${mercado}`)
   }
   if (produtosAntes > 0 && produtosAgora < produtosAntes * QUEDA_MAXIMA) {
     problemas.push(`a base cairia de ${produtosAntes} para ${produtosAgora} produtos`)
