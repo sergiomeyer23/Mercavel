@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-23T16:57:24.353Z",
+ "geradoEm": "2026-12-24T16:49:43.682Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -241,6 +241,34 @@
    "revisar": []
   },
   {
+   "vencedor": "steak-frango-sadia-100g-ebc479",
+   "perdedores": [
+    {
+     "id": "steak-de-frango-sadia-100g-044b1f",
+     "ean": "mf-irani-591773"
+    }
+   ],
+   "mercadosAntes": {
+    "steak-frango-sadia-100g-ebc479": [
+     "muffato",
+     "atacadao"
+    ],
+    "steak-de-frango-sadia-100g-044b1f": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "margarina-becel-original-com-sal-500g-4e9c13",
    "perdedores": [
     {
@@ -269,34 +297,6 @@
    "revisar": [
     "ean-ean"
    ]
-  },
-  {
-   "vencedor": "steak-frango-sadia-100g-ebc479",
-   "perdedores": [
-    {
-     "id": "steak-de-frango-sadia-100g-044b1f",
-     "ean": "mf-irani-591773"
-    }
-   ],
-   "mercadosAntes": {
-    "steak-frango-sadia-100g-ebc479": [
-     "muffato",
-     "atacadao"
-    ],
-    "steak-de-frango-sadia-100g-044b1f": [
-     "irani",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
   },
   {
    "vencedor": "creme-de-leite-nestle-300g-fca62e",
@@ -745,8 +745,7 @@
    "mercadosAntes": {
     "torrada-bauducco-tradicional-142g-dec208": [
      "muffato",
-     "festval",
-     "atacadao"
+     "festval"
     ],
     "torrada-bauducco-142g-tradicional-c1b836": [
      "irani",
@@ -757,7 +756,6 @@
    "mercadosDepois": [
     "muffato",
     "festval",
-    "atacadao",
     "irani",
     "riviera",
     "puppo"
@@ -839,8 +837,7 @@
    "mercadosAntes": {
     "wafer-bauducco-morango-140g-16bbf9": [
      "muffato",
-     "festval",
-     "atacadao"
+     "festval"
     ],
     "wafer-bauducco-140g-morango-987b21": [
      "irani",
@@ -851,7 +848,6 @@
    "mercadosDepois": [
     "muffato",
     "festval",
-    "atacadao",
     "irani",
     "riviera",
     "puppo"
@@ -1188,6 +1184,35 @@
      ]
     }
    ],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "leite-em-po-ccgl-instantaneo-integral-400g-ca1156",
+   "perdedores": [
+    {
+     "id": "leite-em-po-ccgl-integral-400g-28073f",
+     "ean": "7898929966094"
+    }
+   ],
+   "mercadosAntes": {
+    "leite-em-po-ccgl-integral-400g-28073f": [
+     "muffato",
+     "atacadao"
+    ],
+    "leite-em-po-ccgl-instantaneo-integral-400g-ca1156": [
+     "atacadao",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
    "revisar": [
     "ean-ean"
    ]
@@ -1766,30 +1791,28 @@
    ]
   },
   {
-   "vencedor": "agua-mineral-crystal-com-gas-500ml-5fb949",
+   "vencedor": "refrigerante-fanta-laranja-pet-200ml-da59dc",
    "perdedores": [
     {
-     "id": "agua-mineral-natural-crystal-com-gas-garrafa-500ml-24b02c",
-     "ean": "7894900531008"
+     "id": "refrigerante-laranja-fanta-garrafa-200ml-f0bad6",
+     "ean": "78936478"
     }
    ],
    "mercadosAntes": {
-    "agua-mineral-natural-crystal-com-gas-garrafa-500ml-24b02c": [
+    "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": [
      "muffato",
-     "festval"
+     "atacadao"
     ],
-    "agua-mineral-crystal-com-gas-500ml-5fb949": [
-     "atacadao",
-     "irani",
-     "riviera"
+    "refrigerante-fanta-laranja-pet-200ml-da59dc": [
+     "festval",
+     "irani"
     ]
    },
    "mercadosDepois": [
     "muffato",
     "festval",
     "atacadao",
-    "irani",
-    "riviera"
+    "irani"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
@@ -1865,28 +1888,59 @@
    ]
   },
   {
-   "vencedor": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
+   "vencedor": "energetico-red-bull-pomelo-zero-acucar-473ml-3e1f0e",
    "perdedores": [
     {
-     "id": "agua-mineral-natural-crystal-sem-gas-garrafa-1-5l-5f3c9b",
-     "ean": "7894900530032"
+     "id": "energetico-zero-acucar-red-bull-lata-473ml-5e7314",
+     "ean": "9002490291143"
     }
    ],
    "mercadosAntes": {
-    "agua-mineral-natural-crystal-sem-gas-garrafa-1-5l-5f3c9b": [
+    "energetico-red-bull-pomelo-zero-acucar-473ml-3e1f0e": [
+     "muffato",
+     "atacadao"
+    ],
+    "energetico-zero-acucar-red-bull-lata-473ml-5e7314": [
+     "festval",
+     "atacadao"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "agua-mineral-crystal-com-gas-500ml-5fb949",
+   "perdedores": [
+    {
+     "id": "agua-mineral-natural-crystal-com-gas-garrafa-500ml-24b02c",
+     "ean": "7894900531008"
+    }
+   ],
+   "mercadosAntes": {
+    "agua-mineral-natural-crystal-com-gas-garrafa-500ml-24b02c": [
      "muffato",
      "festval"
     ],
-    "agua-mineral-crystal-sem-gas-1-5l-bb7735": [
+    "agua-mineral-crystal-com-gas-500ml-5fb949": [
      "atacadao",
-     "irani"
+     "irani",
+     "riviera"
     ]
    },
    "mercadosDepois": [
     "muffato",
     "festval",
     "atacadao",
-    "irani"
+    "irani",
+    "riviera"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
@@ -2041,13 +2095,14 @@
     {
      "mercado": "muffato",
      "valores": [
-      3.51,
-      3.87
+      2.34,
+      3.51
      ]
     }
    ],
    "revisar": [
-    "ean-ean"
+    "ean-ean",
+    "spread"
    ]
   },
   {
@@ -2109,34 +2164,6 @@
    "revisar": [
     "ean-ean"
    ]
-  },
-  {
-   "vencedor": "suco-concentrado-maguary-maracuja-500ml-989b30",
-   "perdedores": [
-    {
-     "id": "suco-maguary-concentrado-500ml-maracuja-ddf1fc",
-     "ean": "mf-riviera-3959"
-    }
-   ],
-   "mercadosAntes": {
-    "suco-concentrado-maguary-maracuja-500ml-989b30": [
-     "muffato",
-     "festval"
-    ],
-    "suco-maguary-concentrado-500ml-maracuja-ddf1fc": [
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
   },
   {
    "vencedor": "refrigerante-fanta-laranja-600ml-0ea307",

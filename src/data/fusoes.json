@@ -15,7 +15,7 @@
   "torrada-isabela-142g-tradicional-bb642d": "torrada-isabela-tradicional-142g-eaf4a7",
   "macarrao-nissin-lamen-85g-galinha-caipira-9420c1": "macarrao-instantaneo-nissin-lamen-galinha-caipira-85g-040ed6",
   "macarrao-instantaneo-nissin-lamen-85g-carne-8f6699": "macarrao-instantaneo-nissin-lamen-carne-85g-1dc7e6",
-  "leite-em-po-integral-ccgl-instantaneo-400g-ca1156": "leite-em-po-ccgl-integral-400g-28073f",
+  "leite-em-po-integral-ccgl-instantaneo-400g-ca1156": "leite-em-po-ccgl-instantaneo-integral-400g-ca1156",
   "cereal-nestle-nescau-210g-duo-8b1509": "cereal-matinal-nescau-duo-210g-24e857",
   "bala-gelatina-beijos-de-morango-fini-90g-553ba7": "bala-de-gelatina-fini-beijos-90g-055901",
   "bala-gelatina-dentaduras-fini-90g-06e4ea": "bala-de-gelatina-fini-dentaduras-90g-36d7b0",
@@ -74,7 +74,6 @@
   "extrato-de-tomate-elefante-so-tomate-pote-300g-ac899b": "extrato-de-tomate-elefante-so-tomate-300g-7b7f92",
   "extrato-de-tomate-elefante-tradicional-300g-73e300": "extrato-de-tomate-elefante-pote-300g-2b3315",
   "refrigerante-coca-cola-original-garrafa-2l-c30b51": "refrigerante-coca-cola-2l-7a209d",
-  "agua-mineral-natural-crystal-sem-gas-garrafa-1-5l-5f3c9b": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
   "refrigerante-schweppes-citrus-original-350ml-e9f641": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
   "cha-leao-ice-tea-limao-1-5l-92e7cc": "cha-ice-tea-leao-limao-1-5l-e477ce",
   "refrigerante-fanta-laranja-zero-350ml-e342b7": "refrigerante-fanta-laranja-zero-350ml-86930d",
@@ -101,13 +100,16 @@
   "leite-em-po-integral-instantaneo-aurora-400g-1939bd": "leite-em-po-aurora-integral-400g-587835",
   "vinagre-de-maca-almaromi-400ml-organico-dd682c": "vinagre-almaromi-fruta-maca-organico-400ml-dee8b4",
   "chocolate-granulado-dori-120g-original-982aea": "chocolate-granulado-dori-120g-fd2a24",
-  "suco-maguary-concentrado-500ml-maracuja-ddf1fc": "suco-concentrado-maguary-maracuja-500ml-989b30",
-  "frango-peito-desfiado-copacol-400g-cozido-9d3a6f": "peito-de-frango-copacol-temperado-cozido-e-desfiado-400g-f7caf5"
+  "frango-peito-desfiado-copacol-400g-cozido-9d3a6f": "peito-de-frango-copacol-temperado-cozido-e-desfiado-400g-f7caf5",
+  "leite-em-po-ccgl-integral-400g-28073f": "leite-em-po-ccgl-instantaneo-integral-400g-ca1156",
+  "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": "refrigerante-fanta-laranja-pet-200ml-da59dc",
+  "energetico-zero-acucar-red-bull-lata-473ml-5e7314": "energetico-red-bull-pomelo-zero-acucar-473ml-3e1f0e"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
+  "78936478": "refrigerante-fanta-laranja-pet-200ml-da59dc",
   "7896022086381": "biscoito-isabela-tortinhas-chocolate-140g-91235b",
-  "7898929966100": "leite-em-po-ccgl-integral-400g-28073f",
+  "7898929966100": "leite-em-po-ccgl-instantaneo-integral-400g-ca1156",
   "8410525116704": "bala-de-gelatina-fini-beijos-90g-055901",
   "8410525122903": "bala-de-gelatina-fini-dentaduras-90g-36d7b0",
   "7896102592603": "molho-de-tomate-bolonhesa-heinz-sache-240g-cae58b",
@@ -133,7 +135,6 @@
   "7896036099247": "extrato-de-tomate-elefante-so-tomate-300g-7b7f92",
   "7896036000717": "extrato-de-tomate-elefante-pote-300g-2b3315",
   "7894900027013": "refrigerante-coca-cola-2l-7a209d",
-  "7894900530032": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
   "7894900180503": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
   "7891098040855": "cha-ice-tea-leao-limao-1-5l-e477ce",
   "7894900150018": "refrigerante-fanta-laranja-zero-350ml-86930d",
@@ -146,6 +147,8 @@
   "7891700205986": "margarina-becel-original-com-sal-500g-4e9c13",
   "7894000010014": "amido-de-milho-maizena-200g-5c5498",
   "7891035285219": "limpador-para-limpeza-pesada-cloro-ativo-veja-1l-aa647a",
-  "7891164027681": "leite-em-po-aurora-integral-400g-587835"
+  "7891164027681": "leite-em-po-aurora-integral-400g-587835",
+  "7898929966094": "leite-em-po-ccgl-instantaneo-integral-400g-ca1156",
+  "9002490291143": "energetico-red-bull-pomelo-zero-acucar-473ml-3e1f0e"
  }
 }
