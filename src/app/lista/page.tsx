@@ -1,18 +1,18 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
-import ComDados from '../../components/ComDados'
-import Lista from '../../telas/Lista'
+import ListaHub from '../../telas/ListaHub'
 
 export const metadata: Metadata = {
-  title: 'Lista de compras que compara a cesta',
+  title: 'Lista de compras e conferência Gôndola × Caixa',
   description:
-    'Monte sua lista de compras e veja em qual mercado de Cascavel ela sai mais barata, com o total em cada mercado.',
+    'Monte sua lista livre, anote o preço da gôndola e confira no caixa se o valor bateu. Salva no seu celular, sem login.',
   alternates: { canonical: '/lista' },
 }
 
 export default function Pagina() {
   return (
-    <ComDados>
-      <Lista />
-    </ComDados>
+    <Suspense fallback={<div className="py-10 text-center text-sm text-slate-500">Carregando lista...</div>}>
+      <ListaHub />
+    </Suspense>
   )
 }

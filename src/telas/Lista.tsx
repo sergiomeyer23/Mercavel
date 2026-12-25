@@ -15,7 +15,7 @@ import { acharMarket, brl, precosDoProduto } from '../utils'
 // lista de compras que compara a cesta: a mesma cesta do site (localStorage,
 // sem login), agrupada por categoria, com checkbox "já peguei" pra usar dentro
 // do mercado e o total da lista em cada mercado
-export default function Lista() {
+export default function Lista({ ocultarCabecalho = false }: { ocultarCabecalho?: boolean }) {
   const { itens, qtdItens, adicionar, remover, mudarQtd } = useCesta()
   // o "já peguei" mora no navegador, junto da cesta. A tela só aparece depois
   // que a base carrega no cliente (ComDados), então dá pra ler direto aqui
@@ -61,12 +61,14 @@ export default function Lista() {
 
   return (
     <div className="space-y-5 pb-24">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Lista de compras</h1>
-        <p className="mt-0.5 text-sm text-gray-500">
-          monta a lista e vê em qual mercado de Cascavel ela sai mais barata. Fica salva neste aparelho, sem login.
-        </p>
-      </div>
+      {!ocultarCabecalho && (
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Lista de compras</h1>
+          <p className="mt-0.5 text-sm text-gray-500">
+            monta a lista e vê em qual mercado de Cascavel ela sai mais barata. Fica salva neste aparelho, sem login.
+          </p>
+        </div>
+      )}
 
       <NavegarItens itens={itens} adicionar={adicionar} />
 

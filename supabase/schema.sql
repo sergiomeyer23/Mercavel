@@ -338,3 +338,199 @@ create trigger pontuar_envio_trigger before update of status on envios
 -- update envios set status = 'confirmado' where produto_id = 'teste-produto';
 -- select id, status, pontos from envios where produto_id = 'teste-produto';
 -- delete from envios where produto_id = 'teste-produto';
+
+-- ============================================================================
+-- 8. Lista de Compras Genérica + Comparador Gôndola × Caixa (envio anônimo)
+--    Privacidade estrita: `anon` e `authenticated` podem APENAS inserir
+--    (direto ou pela RPC atômica idempotente `registrar_compra_fechada`).
+--    NÃO existe política nem permissão de SELECT, UPDATE ou DELETE para o app:
+--    ninguém lê compras de terceiros; apenas o Sérgio consulta pelo Dashboard /
+--    SQL Editor do Supabase (papel postgres / service_role).
+-- ============================================================================
+
+create table if not exists compras_fechadas (
+  id                uuid primary key default gen_random_uuid(),
+  client_uuid       uuid not null unique,
+  id_anonimo        text not null check (char_length(id_anonimo) between 1 and 80),
+  mercado_slug      text check (mercado_slug is null or mercado_slug ~ '^[a-z0-9][a-z0-9-]{0,59}$'),
+  mercado_nome      text not null check (char_length(btrim(mercado_nome)) between 1 and 100),
+  total_gondola     numeric(12, 2) not null check (total_gondola >= 0 and total_gondola <= 1000000),
+  total_caixa       numeric(12, 2) check (total_caixa is null or (total_caixa >= 0 and total_caixa <= 1000000)),
+  divergencia_total numeric(12, 2) not null default 0 check (divergencia_total between -1000000 and 1000000),
+  qtd_itens         integer not null check (qtd_itens between 1 and 300),
+  qtd_divergentes   integer not null default 0 check (qtd_divergentes >= 0 and qtd_divergentes <= qtd_itens),
+  fechada_em        timestamptz not null,
+  criada_em         timestamptz not null default now()
+);
+
+create table if not exists compras_fechadas_itens (
+  id                uuid primary key default gen_random_uuid(),
+  compra_id         uuid not null references compras_fechadas (id) on delete cascade,
+  nome_item         text not null check (char_length(btrim(nome_item)) between 1 and 120),
+  quantidade        numeric(10, 2) not null default 1 check (quantidade > 0 and quantidade <= 999),
+  preco_gondola     numeric(10, 2) check (preco_gondola is null or (preco_gondola >= 0 and preco_gondola <= 100000)),
+  preco_caixa       numeric(10, 2) check (preco_caixa is null or (preco_caixa >= 0 and preco_caixa <= 100000)),
+  divergente        boolean not null default false,
+  divergencia_valor numeric(12, 2) not null default 0 check (divergencia_valor between -1000000 and 1000000)
+);
+
+create index if not exists compras_fechadas_mercado_data
+  on compras_fechadas (mercado_slug, fechada_em desc);
+create index if not exists compras_fechadas_criada_em
+  on compras_fechadas (criada_em desc);
+create index if not exists compras_fechadas_itens_compra
+  on compras_fechadas_itens (compra_id);
+create index if not exists compras_fechadas_itens_divergente
+  on compras_fechadas_itens (divergente) where divergente = true;
+
+-- RLS obrigatório: INSERT apenas; SELECT, UPDATE e DELETE bloqueados para anon/authenticated
+alter table compras_fechadas enable row level security;
+alter table compras_fechadas_itens enable row level security;
+
+revoke all on compras_fechadas from anon, authenticated;
+revoke all on compras_fechadas_itens from anon, authenticated;
+grant insert on compras_fechadas to anon, authenticated;
+grant insert on compras_fechadas_itens to anon, authenticated;
+
+drop policy if exists "anon insere compra fechada" on compras_fechadas;
+create policy "anon insere compra fechada" on compras_fechadas
+  for insert to anon, authenticated
+  with check (
+    char_length(btrim(mercado_nome)) between 1 and 100
+    and char_length(btrim(id_anonimo)) between 1 and 80
+    and total_gondola >= 0 and total_gondola <= 1000000
+    and (total_caixa is null or (total_caixa >= 0 and total_caixa <= 1000000))
+    and qtd_itens between 1 and 300
+    and qtd_divergentes >= 0 and qtd_divergentes <= qtd_itens
+  );
+
+drop policy if exists "anon insere item compra fechada" on compras_fechadas_itens;
+create policy "anon insere item compra fechada" on compras_fechadas_itens
+  for insert to anon, authenticated
+  with check (
+    char_length(btrim(nome_item)) between 1 and 120
+    and quantidade > 0 and quantidade <= 999
+    and (preco_gondola is null or (preco_gondola >= 0 and preco_gondola <= 100000))
+    and (preco_caixa is null or (preco_caixa >= 0 and preco_caixa <= 100000))
+  );
+
+-- RPC atômica e idempotente (por client_uuid): grava cabeçalho + itens na mesma transação
+-- sem precisar expor SELECT nas tabelas para o papel anon.
+create or replace function registrar_compra_fechada(
+  p_client_uuid       uuid,
+  p_id_anonimo        text,
+  p_mercado_slug      text,
+  p_mercado_nome      text,
+  p_total_gondola     numeric,
+  p_total_caixa       numeric,
+  p_divergencia_total numeric,
+  p_qtd_itens         integer,
+  p_qtd_divergentes   integer,
+  p_fechada_em        timestamptz,
+  p_itens             jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_compra_id uuid;
+  v_qtd_itens integer;
+  v_qtd_divergentes integer;
+begin
+  if p_itens is null or jsonb_typeof(p_itens) <> 'array' then
+    raise exception 'itens inválidos';
+  end if;
+  v_qtd_itens := jsonb_array_length(p_itens);
+  if v_qtd_itens < 1 or v_qtd_itens > 300 then
+    raise exception 'quantidade de itens fora do limite (1..300)';
+  end if;
+
+  select count(*) into v_qtd_divergentes
+  from jsonb_array_elements(p_itens) as item
+  where coalesce((item->>'divergente')::boolean, false) = true;
+
+  insert into compras_fechadas (
+    client_uuid,
+    id_anonimo,
+    mercado_slug,
+    mercado_nome,
+    total_gondola,
+    total_caixa,
+    divergencia_total,
+    qtd_itens,
+    qtd_divergentes,
+    fechada_em
+  ) values (
+    p_client_uuid,
+    btrim(p_id_anonimo),
+    nullif(btrim(coalesce(p_mercado_slug, '')), ''),
+    btrim(p_mercado_nome),
+    p_total_gondola,
+    p_total_caixa,
+    coalesce(p_divergencia_total, 0),
+    v_qtd_itens,
+    v_qtd_divergentes,
+    p_fechada_em
+  )
+  on conflict (client_uuid) do nothing
+  returning id into v_compra_id;
+
+  if v_compra_id is null then
+    return jsonb_build_object('ok', true, 'duplicado', true);
+  end if;
+
+  insert into compras_fechadas_itens (
+    compra_id,
+    nome_item,
+    quantidade,
+    preco_gondola,
+    preco_caixa,
+    divergente,
+    divergencia_valor
+  )
+  select
+    v_compra_id,
+    btrim(item->>'nome_item'),
+    coalesce((item->>'quantidade')::numeric, 1),
+    nullif(item->>'preco_gondola', '')::numeric,
+    nullif(item->>'preco_caixa', '')::numeric,
+    coalesce((item->>'divergente')::boolean, false),
+    coalesce((item->>'divergencia_valor')::numeric, 0)
+  from jsonb_array_elements(p_itens) as item;
+
+  return jsonb_build_object('ok', true, 'duplicado', false);
+end;
+$$;
+
+revoke all on function registrar_compra_fechada(
+  uuid, text, text, text, numeric, numeric, numeric, integer, integer, timestamptz, jsonb
+) from public;
+grant execute on function registrar_compra_fechada(
+  uuid, text, text, text, numeric, numeric, numeric, integer, integer, timestamptz, jsonb
+) to anon, authenticated;
+
+-- View pronta para leitura exclusiva do Sérgio no SQL Editor / Dashboard (bloqueada para anon/authenticated)
+create or replace view v_divergencias_mercados as
+  select
+    c.id as compra_id,
+    c.fechada_em,
+    c.mercado_slug,
+    c.mercado_nome,
+    c.total_gondola,
+    c.total_caixa,
+    c.divergencia_total,
+    c.qtd_itens,
+    c.qtd_divergentes,
+    i.nome_item,
+    i.quantidade,
+    i.preco_gondola,
+    i.preco_caixa,
+    i.divergencia_valor
+  from compras_fechadas c
+  join compras_fechadas_itens i on i.compra_id = c.id
+  where i.divergente = true
+  order by c.fechada_em desc, abs(i.divergencia_valor) desc;
+
+revoke all on v_divergencias_mercados from anon, authenticated;

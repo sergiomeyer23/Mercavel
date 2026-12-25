@@ -104,6 +104,13 @@ export default function Cesta() {
       <div className="space-y-4">
         <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
         <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
+        <Link
+          to="/lista"
+          className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-marca-200 bg-marca-50 px-4 py-3 text-sm font-semibold text-marca-900 hover:border-marca-400"
+        >
+          <span>Já está no mercado? Use a lista livre com conferência Gôndola × Caixa</span>
+          <span aria-hidden="true" className="shrink-0 font-bold">→</span>
+        </Link>
         <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
           <p className="text-3xl">🧺</p>
           <p className="mt-2 font-semibold text-gray-700">sua cesta tá vazia</p>
@@ -155,15 +162,23 @@ export default function Cesta() {
       <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
-        {temPrecoDeLoja && (
-          <div className="flex gap-1.5">
-            {(['todos', 'ONLINE', 'PHYSICAL'] as const).map((t) => (
-              <Chip key={t} onClick={() => setTipo(t)} ativo={tipo === t}>
-                {t === 'todos' ? 'qualquer tipo' : t === 'ONLINE' ? 'só online' : 'só loja física'}
-              </Chip>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/lista"
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-marca-300 bg-marca-50 px-3 text-xs font-bold text-marca-900 hover:bg-marca-100"
+          >
+            Lista no mercado (Gôndola × Caixa) →
+          </Link>
+          {temPrecoDeLoja && (
+            <div className="flex gap-1.5">
+              {(['todos', 'ONLINE', 'PHYSICAL'] as const).map((t) => (
+                <Chip key={t} onClick={() => setTipo(t)} ativo={tipo === t}>
+                  {t === 'todos' ? 'qualquer tipo' : t === 'ONLINE' ? 'só online' : 'só loja física'}
+                </Chip>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-3">
