@@ -68,7 +68,7 @@
     "state": "PR",
     "website": "https://www.rmaisdelivery.com.br",
     "onlineShoppingAvailable": true,
-    "logo": null,
+    "logo": "/logos/riviera.png",
     "cor": "#be123c"
   },
   {
@@ -80,7 +80,7 @@
     "state": "PR",
     "website": "https://muffataosupermercado.instabuy.com.br",
     "onlineShoppingAvailable": true,
-    "logo": null,
+    "logo": "/logos/muffatao.png",
     "cor": "#4d7c0f"
   }
 ]
