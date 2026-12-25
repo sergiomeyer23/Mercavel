@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { dividirCesta } from './cestaOtimizada'
 import type { Oferta } from './cestaOtimizada'
-import { linkAchadoCombustivel, linkAchadoFarmacia, linkAchadoProduto, linkWhatsAppCesta, textoCompartilharCesta } from './compartilhar'
+import { linkAchadoCombustivel, linkAchadoFarmacia, linkAchadoProduto, linkWhatsAppCesta, linkWhatsAppDiferenca, textoCompartilharCesta } from './compartilhar'
 import { brl } from './utils'
 
 // exemplo inventado só pro teste (não são preços da base)
@@ -155,5 +155,14 @@ describe('achado com preço de clube', () => {
     })
     const texto = decodeURIComponent(link).replaceAll('\u00a0', ' ')
     expect(texto).toContain('R$ 3,49 no Riviera com o Clube Riviera (exige cadastro, R$ 4,79 sem clube)')
+  })
+})
+
+describe('linkWhatsAppDiferenca', () => {
+  it('gera texto pronto da home sem número inventado', () => {
+    const link = linkWhatsAppDiferenca('azeite-1')
+    expect(decodeURIComponent(link.replace('https://wa.me/?text=', ''))).toBe(
+      'Olha a diferença de preço disso aqui em Cascavel: https://mercavel.vercel.app/produto/azeite-1',
+    )
   })
 })

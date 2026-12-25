@@ -145,7 +145,7 @@ test('rota inexistente mostra a página 404 e as URLs antigas do /Mercavel/ redi
   await expect(page.getByRole('heading', { name: 'Estabelecimentos monitorados' })).toBeVisible()
 })
 
-test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões com número real e cada um leva à sua página', async ({ page }) => {
+test('a home é estática e focada em mercados: abre sem baixar a base, mostra diferenças e verticais secundárias', async ({ page }) => {
   const scripts: Promise<string>[] = []
   page.on('response', (r) => {
     if (r.request().resourceType() === 'script') scripts.push(r.text().catch(() => ''))
@@ -156,58 +156,38 @@ test('a home é o portal: abre sem baixar nenhuma base, mostra os três cartões
   await page.waitForLoadState('networkidle')
   expect((await Promise.all(scripts)).some((js) => js.includes(marcador))).toBe(false)
 
-  // o segundo título é o do tema de Natal (src/natal), que sai sozinho em 02/01/2027
-  await expect(
-    page.getByRole('heading', { level: 1, name: /^(Compare preços em Cascavel antes de comprar|Cascavel acendeu\. Compare antes de comprar\.)$/ }),
-  ).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Comparar preços de supermercado' })).toHaveAttribute('href', '/supermercados')
+  await expect(page.getByRole('heading', { level: 1, name: 'Onde está mais barato em Cascavel hoje?' })).toBeVisible()
+  await expect(page.getByText(`${produtos.length.toLocaleString('pt-BR')} produtos em`)).toBeVisible()
   const cartoes = page.locator('section[aria-labelledby="verticais-titulo"] a')
-  await expect(cartoes).toHaveCount(3)
-  await expect(cartoes.nth(0)).toContainText(`${produtos.length.toLocaleString('pt-BR')} produtos`)
-  await expect(cartoes.nth(1)).toContainText(/gasolina a partir de R\$/i)
-  await expect(cartoes.nth(2)).toContainText('farmácias')
+  await expect(cartoes).toHaveCount(2)
+  await expect(cartoes.nth(0)).toContainText('Combustível (Bombavel)')
+  await expect(cartoes.nth(1)).toContainText('Farmácia (Medivel)')
 
-  await cartoes.nth(1).click()
+  await cartoes.nth(0).click()
   await expect(page).toHaveURL(/\/bomba$/)
   await expect(page.getByRole('heading', { name: 'Onde o combustível custa menos em Cascavel' })).toBeVisible()
   await page.goto('/')
-  await cartoes.nth(0).click()
-  await expect(page).toHaveURL(/\/supermercados$/)
-  await expect(page.getByRole('heading', { name: 'Produtos em destaque' })).toBeVisible()
+  await cartoes.nth(1).click()
+  await expect(page).toHaveURL(/\/medivel$/)
 })
 
-test('a home escura: radar com números da base, chip preenche a busca e nada estoura na tela do celular', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
+test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + cesta atualiza o contador', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
-  const radar = page.getByRole('complementary', { name: /Radar de Economia/ })
-  await expect(radar).toBeVisible()
-  await expect(radar).toContainText(/Economia média\s*\d+\s*%/)
-  await expect(radar).toContainText('Gasolina comum')
-  await expect(radar.getByRole('link', { name: /menor preço/ }).first()).toBeVisible()
-
-  await page.getByRole('button', { name: 'Arroz 5kg' }).click()
-  await expect(page.getByRole('textbox', { name: 'Buscar produto, remédio ou combustível' })).toHaveValue('arroz 5kg')
-  await expect(page.getByRole('textbox', { name: 'Buscar produto, remédio ou combustível' })).toBeFocused()
-
-  // o vídeo de fundo toca e o botão pausa e retoma de verdade
-  await expect(page.getByText('Vídeo ambiente', { exact: false })).toBeVisible()
-  const pausa = page.getByRole('button', { name: 'Pausar vídeo' })
-  await pausa.click()
-  await expect.poll(() => page.evaluate(() => document.querySelector('video')?.paused)).toBe(true)
-  await page.getByRole('button', { name: 'Retomar vídeo' }).click()
-  await expect.poll(() => page.evaluate(() => document.querySelector('video')?.paused)).toBe(false)
+  await expect(page.getByRole('heading', { name: 'Onde a diferença está grande' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
-  // o menu do celular abre e leva às verticais
-  await page.getByRole('button', { name: 'Abrir menu' }).click()
-  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Bombavel' }).click()
-  await expect(page).toHaveURL(/\/bomba$/)
+  await page.getByRole('button', { name: '+ cesta' }).first().click()
+  await expect(page.getByRole('link', { name: /Cesta \(1\)/ })).toBeVisible()
+
+  await page.getByRole('button', { name: 'arroz 5kg' }).click()
+  await expect(page).toHaveURL(/\/busca\?q=arroz%205kg/)
 })
 
 test('a busca única do portal acha combustível e remédio, cada um na sua vertical', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('textbox', { name: 'Buscar produto, remédio ou combustível' }).fill('gasolina')
-  await page.getByRole('button', { name: 'Buscar' }).click()
+  await page.getByRole('searchbox', { name: 'Buscar produto nos mercados de Cascavel' }).fill('gasolina')
+  await page.getByRole('button', { name: 'Comparar' }).click()
   await expect(page).toHaveURL(/\/busca\?q=gasolina/)
   const combustiveis = page.locator('section[aria-labelledby="busca-bombavel"]')
   await expect(combustiveis.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
@@ -357,7 +337,7 @@ test('cada página mostra as fotos do seu assunto e a página de créditos lista
   // rota -> quantas fotos de public/fotos ela carrega (o carrossel de cada vertical tem 3; a home e as páginas
   // gerais têm um carrossel por vertical)
   const rotas: [string, number][] = [
-    ['/', 9],
+    ['/', 0],
     ['/supermercados', 3],
     ['/bomba', 3],
     ['/medivel', 3],

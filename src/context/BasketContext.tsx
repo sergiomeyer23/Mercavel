@@ -13,7 +13,7 @@ export interface ItemCesta {
 interface CestaContexto {
   itens: ItemCesta[]
   qtdItens: number
-  adicionar: (productId: string) => void
+  adicionar: (productId: string, nomeOpcional?: string) => void
   remover: (productId: string) => void
   mudarQtd: (productId: string, qtd: number) => void
   limpar: () => void
@@ -121,8 +121,8 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   const [aviso, setAviso] = useState<{ nome: string | undefined; chave: number } | null>(null)
   const avisoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  function mostrarAviso(productId: string) {
-    const nome = acharProduto(productId)?.name
+  function mostrarAviso(productId: string, nomeOpcional?: string) {
+    const nome = nomeOpcional ?? acharProduto(productId)?.name
     setAviso({ nome, chave: Date.now() })
     if (avisoTimer.current) clearTimeout(avisoTimer.current)
     avisoTimer.current = setTimeout(() => setAviso(null), 5000)
@@ -144,7 +144,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // mesmo clique pode chamar essas funções várias vezes seguidas - o botão da
   // cesta de exemplo adiciona 8 produtos de uma vez. lendo "itens" direto, todas
   // as chamadas enxergariam a mesma lista velha e só a última valeria.
-  function adicionar(productId: string) {
+  function adicionar(productId: string, nomeOpcional?: string) {
     atualizarCesta((atual) => {
       const jaTem = atual.find((i) => i.productId === productId)
       if (!jaTem) {
@@ -152,7 +152,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
       }
       return atual.map((i) => (i.productId === productId ? { ...i, qtd: i.qtd + 1 } : i))
     })
-    mostrarAviso(productId)
+    mostrarAviso(productId, nomeOpcional)
   }
 
   function remover(productId: string) {

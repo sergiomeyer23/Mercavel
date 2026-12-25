@@ -1,64 +1,98 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { registrarEvento } from '../../eventos'
 import { useNavigate } from '../../navegacao'
-import { brl, caminhoDaBusca } from '../../utils'
+import { caminhoDaBusca } from '../../utils'
 import { IconeLupa } from './Icones'
 
-// busca principal da home: procura nas três verticais (a tela /busca separa o resultado de cada uma).
-// Os chips só preenchem o campo e deixam o foco nele: quem quiser ajusta o termo e aperta Enter.
-export default function BuscaDoPortal({ gasolina, atalhos, exemplo = 'arroz' }: { gasolina: { preco: number; coleta: string } | null; atalhos?: { rotulo: string; termo: string }[]; exemplo?: string }) {
+const ATALHOS_PADRAO = [
+  { rotulo: 'arroz 5kg', termo: 'arroz 5kg' },
+  { rotulo: 'leite', termo: 'leite' },
+  { rotulo: 'café', termo: 'café' },
+  { rotulo: 'fralda', termo: 'fralda' },
+  { rotulo: 'carne moída', termo: 'carne moída' },
+]
+
+// Busca principal da home: envia direto para /busca?q=... sem baixar a base de preços na abertura.
+// Foco automático apenas em desktop (ponteiro fino) para não abrir teclado no celular ao carregar.
+export default function BuscaDoPortal({
+  atalhos,
+}: {
+  gasolina?: { preco: number; coleta: string } | null
+  atalhos?: { rotulo: string; termo: string }[]
+  exemplo?: string
+}) {
   const navigate = useNavigate()
   const campo = useRef<HTMLInputElement>(null)
   const [busca, setBusca] = useState('')
+  const chips = atalhos ?? ATALHOS_PADRAO
 
-  const chips = atalhos ?? [
-    { rotulo: gasolina ? `Gasolina ${brl(gasolina.preco)} em ${gasolina.coleta}` : 'Gasolina', termo: 'gasolina' },
-    { rotulo: 'Arroz 5kg', termo: 'arroz 5kg' },
-    { rotulo: 'Dipirona', termo: 'dipirona' },
-    { rotulo: 'Leite integral', termo: 'leite integral' },
-    { rotulo: 'Alcatra', termo: 'alcatra' },
-  ]
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.scrollY === 0 &&
+      window.matchMedia?.('(pointer: fine) and (min-width: 1024px)').matches
+    ) {
+      campo.current?.focus({ preventScroll: true })
+    }
+  }, [])
 
   function procurar(e: FormEvent) {
     e.preventDefault()
-    if (!busca.trim()) return campo.current?.focus()
-    navigate(caminhoDaBusca(busca))
+    const termo = busca.trim()
+    if (!termo) return campo.current?.focus()
+    registrarEvento('busca_feita', { termo })
+    navigate(caminhoDaBusca(termo))
+  }
+
+  function escolherAtalho(termo: string) {
+    registrarEvento('atalho_tocado', { termo })
+    navigate(caminhoDaBusca(termo))
   }
 
   return (
     <div>
-      <form onSubmit={procurar} role="search" className="flex max-w-xl items-center gap-1.5 rounded-xl bg-white p-1.5 shadow-xl focus-within:ring-4 focus-within:ring-emerald-300">
+      <form
+        onSubmit={procurar}
+        role="search"
+        className="flex w-full max-w-2xl items-center gap-1.5 rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-sm transition-colors focus-within:border-marca-500 focus-within:ring-4 focus-within:ring-marca-200"
+      >
         <IconeLupa className="ml-2.5 h-5 w-5 shrink-0 text-slate-500" />
         <input
           ref={campo}
+          type="search"
+          enterKeyHint="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          aria-label="Buscar produto, remédio ou combustível"
-          placeholder={`Ex. ${exemplo}`}
-          className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
+          aria-label="Buscar produto nos mercados de Cascavel"
+          placeholder="Busque um produto: arroz 5kg, leite, fralda..."
+          className="min-h-[48px] min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-tinta-900 placeholder:text-slate-500 focus:outline-none"
         />
-        <button type="submit" className="rounded-lg bg-emerald-500 px-3 py-3 sm:px-5 text-sm font-semibold text-[#04231a] hover:bg-emerald-400">
-          Buscar <span aria-hidden="true">→</span>
+        <button
+          type="submit"
+          className="min-h-[48px] shrink-0 rounded-xl bg-marca-500 px-4 py-2.5 text-sm font-bold text-tinta-900 hover:bg-marca-400 sm:px-6 sm:text-base"
+        >
+          Comparar
         </button>
       </form>
-      <ul className="mt-3 flex max-w-xl flex-wrap gap-2" aria-label="Buscas rápidas">
-        {chips.map((c) => (
-          <li key={c.termo}>
-            <button
-              type="button"
-              onClick={() => {
-                setBusca(c.termo)
-                campo.current?.focus()
-              }}
-              className="rounded-full border border-white/15 bg-[#0b1114]/60 px-3 py-2 text-sm text-slate-100 backdrop-blur-sm hover:bg-[#0b1114]/80"
-            >
-              {c.rotulo}
-            </button>
-          </li>
-        ))}
-      </ul>
+
+      {chips.length > 0 && (
+        <ul className="mt-3 flex max-w-2xl flex-wrap gap-2" aria-label="Atalhos de busca">
+          {chips.map((c) => (
+            <li key={c.termo}>
+              <button
+                type="button"
+                onClick={() => escolherAtalho(c.termo)}
+                className="min-h-[44px] rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+              >
+                {c.rotulo}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

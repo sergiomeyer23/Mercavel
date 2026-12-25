@@ -1,104 +1,54 @@
 'use client'
 
-import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
-import { IconeCesta, IconeFechar, IconeMenu, IconePerfil } from './Icones'
+import { IconeCesta } from './Icones'
 import BrandLogo from '../brand/BrandLogo'
-import BrandSymbol from '../brand/BrandSymbol'
-import type { Brand } from '../brand/brand-config'
 
-// O logo volta ao portal. Os três primeiros links abrem cada setor.
-const LINKS: { to: string; texto: string; marca?: Brand }[] = [
-  { to: '/supermercados', texto: 'Mercavel', marca: 'mercavel' },
-  { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
-  { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
-  { to: '/mercados', texto: 'Empresas' },
-  { to: '/clubes', texto: 'Clubes' },
-  { to: '/dashboard', texto: 'Economia' },
-  { to: '/contribuir', texto: 'Contribuir' },
-]
-
-const linkBase = 'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors'
-
+// Topo fixo e enxuto da home: logo à esquerda, apenas Cesta e Economia à direita,
+// e linha de confiança com data e hora reais da última coleta sempre visível.
 export default function BarraDoPortal({ atualizado, logo }: { atualizado: string | null; logo?: ReactNode }) {
-  const [aberto, setAberto] = useState(false)
   const { qtdItens } = useCesta()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b1114]/70 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-slate-900"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-tinta-900 focus:shadow"
       >
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-1.5 sm:gap-3 px-4 sm:px-6">
-        <Link to="/" aria-label="MERCAVEL, página inicial" className="flex shrink-0 items-center">
-          {logo ?? <BrandLogo brand="mercavel" size={34} />}
-        </Link>
-        <span className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-sm text-slate-200 min-[1700px]:inline-flex">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          Cascavel, PR{atualizado ? ` • atualizado ${atualizado}` : ''}
-        </span>
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="flex min-h-14 items-center justify-between gap-2 py-2">
+          <Link to="/" aria-label="Mercavel, página inicial" className="flex shrink-0 items-center">
+            {logo ?? <BrandLogo brand="mercavel" size={30} theme="light" />}
+          </Link>
 
-        <nav aria-label="Principal" className="mx-auto hidden items-center gap-1 lg:flex">
-          {LINKS.map((l) => (
+          <nav aria-label="Principal" className="flex items-center gap-1.5 sm:gap-2">
             <Link
-              key={l.to}
-              to={l.to}
-              className={linkBase + ' inline-flex items-center gap-1.5 text-slate-200 hover:bg-white/5 hover:text-white'}
+              to="/dashboard"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold text-tinta-900 hover:bg-slate-100"
             >
-              {l.marca && <BrandSymbol brand={l.marca} size={18} className="hidden xl:block" />}
-              {l.texto}
+              Economia
             </Link>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <Link
-            to="/cesta"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-500 px-2.5 py-2.5 text-sm sm:px-4 font-semibold text-[#04231a] hover:bg-emerald-400"
-          >
-            <IconeCesta className="hidden h-4 w-4 min-[360px]:block" />
-            Cesta ({qtdItens})
-          </Link>
-          <Link
-            to="/contribuicoes"
-            aria-label="Meus envios"
-            title="Meus envios"
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 hover:text-white sm:inline-flex"
-          >
-            <IconePerfil className="h-5 w-5" />
-          </Link>
-          <button
-            type="button"
-            aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={aberto}
-            onClick={() => setAberto(!aberto)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-200 hover:bg-white/10 lg:hidden"
-          >
-            {aberto ? <IconeFechar className="h-5 w-5" /> : <IconeMenu className="h-5 w-5" />}
-          </button>
+            <Link
+              to="/cesta"
+              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-marca-500 px-3.5 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
+            >
+              <IconeCesta className="h-4 w-4 shrink-0" />
+              <span>Cesta{qtdItens > 0 ? ` (${qtdItens})` : ''}</span>
+            </Link>
+          </nav>
         </div>
-      </div>
 
-      {aberto && (
-        <nav aria-label="Menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#0b1114]/95 px-4 py-2 lg:hidden">
-          {[...LINKS, { to: '/contribuicoes', texto: 'Meus envios' }].map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={() => setAberto(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/5"
-            >
-              {'marca' in l && l.marca && <BrandSymbol brand={l.marca} size={20} />}
-              {l.texto}
-            </Link>
-          ))}
-        </nav>
-      )}
+        {atualizado && (
+          <p className="flex items-center gap-1.5 border-t border-slate-100 py-1.5 text-xs text-slate-600">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-marca-500" />
+            <span>Preços de Cascavel, atualizados em {atualizado}</span>
+          </p>
+        )}
+      </div>
     </header>
   )
 }

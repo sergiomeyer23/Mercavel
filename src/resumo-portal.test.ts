@@ -4,6 +4,7 @@ import {
   comparativoDeRemedio,
   economiaEntreMercados,
   formatarAtualizacao,
+  maioresDiferencasDoPortal,
   montarResumoPortal,
   radarDoPortal,
   serieDaGasolina,
@@ -11,7 +12,7 @@ import {
 import type { PrecoFarmacia } from './farmacia'
 import type { Posto } from './postos'
 import type { ResumoHome } from './resumo-home'
-import type { Price } from './types'
+import type { Price, Product } from './types'
 
 const home = { mercadosComPrecos: ['a', 'b', 'c'], totalProdutos: 4089 } as ResumoHome
 const posto = (p: Partial<Posto>): Posto => ({
@@ -182,5 +183,67 @@ describe('radarDoPortal', () => {
     expect(r.remedio).toBeNull()
     expect(r.gasolina).toEqual({ preco: 6.1, media: 6.2, posto: 'P1', postos: 2, coleta: '01/12', velha: true })
     expect(r.serieGasolina).toEqual([])
+  })
+})
+
+describe('maioresDiferencasDoPortal', () => {
+  const prod = (id: string, name: string): Product => ({
+    id,
+    name,
+    brand: '',
+    categoryId: 'cat-1',
+    subcategory: null,
+    quantity: 1,
+    unit: 'un',
+    quantityUnit: 'un',
+    imageUrl: null,
+    ean: null,
+  })
+
+  it('ordena produtos em 2+ mercados pela maior diferença em R$ e inclui data de cada preço', () => {
+    const res = maioresDiferencasDoPortal(
+      [prod('p1', 'Café 500g'), prod('p2', 'Azeite 500ml'), prod('p3', 'Só um mercado')],
+      [
+        preco({ productId: 'p1', marketId: 'a', price: 15, collectedAt: '2026-12-25T10:00:00Z' }),
+        preco({ productId: 'p1', marketId: 'b', price: 22, collectedAt: '2026-12-24T10:00:00Z' }),
+        preco({ productId: 'p2', marketId: 'a', price: 35.99, collectedAt: '2026-12-25T16:00:00Z' }),
+        preco({ productId: 'p2', marketId: 'b', price: 99.9, collectedAt: '2026-12-25T16:00:00Z' }),
+        preco({ productId: 'p3', marketId: 'a', price: 10 }),
+      ],
+      { a: 'Atacadão', b: 'Festval' },
+      5,
+    )
+    expect(res).toEqual([
+      {
+        id: 'p2',
+        nome: 'Azeite 500ml',
+        menor: { preco: 35.99, mercado: 'Atacadão', coleta: '25/12' },
+        maior: { preco: 99.9, mercado: 'Festval', coleta: '25/12' },
+        diferenca: 63.91,
+      },
+      {
+        id: 'p1',
+        nome: 'Café 500g',
+        menor: { preco: 15, mercado: 'Atacadão', coleta: '25/12' },
+        maior: { preco: 22, mercado: 'Festval', coleta: '24/12' },
+        diferenca: 7,
+      },
+    ])
+  })
+
+  it('ignora itens sem estoque e respeita o limite', () => {
+    const res = maioresDiferencasDoPortal(
+      [prod('p1', 'Item 1'), prod('p2', 'Item 2')],
+      [
+        preco({ productId: 'p1', marketId: 'a', price: 10 }),
+        preco({ productId: 'p1', marketId: 'b', price: 50, availability: 'OUT_OF_STOCK' }),
+        preco({ productId: 'p2', marketId: 'a', price: 10 }),
+        preco({ productId: 'p2', marketId: 'b', price: 20 }),
+      ],
+      {},
+      1,
+    )
+    expect(res).toHaveLength(1)
+    expect(res[0].id).toBe('p2')
   })
 })

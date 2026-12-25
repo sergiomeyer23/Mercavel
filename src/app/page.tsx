@@ -3,13 +3,13 @@ import Portal from '../telas/Portal'
 import { dadosDoPortalNoServidor } from '../servidor-portal'
 
 export const metadata: Metadata = {
-  title: 'Mercavel, Bombavel e Medivel - Compare preços em Cascavel (PR)',
+  title: 'Mercavel - Onde está mais barato em Cascavel hoje?',
   description:
-    'Compare preços em Cascavel (PR): supermercados (Mercavel), combustíveis (Bombavel) e remédios (Medivel), cada preço com a data da coleta.',
+    'Compare o preço do mesmo produto nos mercados de Cascavel antes de sair de casa. De graça, sem cadastro, cada preço com a data da coleta.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Mercavel, Bombavel e Medivel - Compare preços em Cascavel (PR)',
-    description: 'Supermercados, combustíveis e remédios: veja onde cada compra custa menos, com a data de cada preço.',
+    title: 'Mercavel - Onde está mais barato em Cascavel hoje?',
+    description: 'Compare o preço do mesmo produto nos mercados de Cascavel antes de sair de casa. De graça, sem cadastro.',
   },
 }
 

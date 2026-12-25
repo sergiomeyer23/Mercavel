@@ -93,3 +93,8 @@ export function linkAchadoFarmacia(a: { nome: string; farmacia: string; preco: n
     `Compare nas farmácias de Cascavel: ${URL_MERCAVEL}/medivel?q=${encodeURIComponent(a.nome)}`
   return enlace(texto)
 }
+
+export function linkWhatsAppDiferenca(productId: string): string {
+  const link = `${URL_MERCAVEL}/produto/${productId}`
+  return enlace(`Olha a diferença de preço disso aqui em Cascavel: ${link}`)
+}
