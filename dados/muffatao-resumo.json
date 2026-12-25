@@ -1,5 +1,21 @@
 {
- "execucoes": [],
+ "execucoes": [
+  {
+   "inicio": "2026-12-25T06:12:20Z",
+   "fim": "2026-12-25T07:33:15Z",
+   "planejados": 2339,
+   "comparados": 1394,
+   "lidos": 2331,
+   "emEstoque": 2065,
+   "sumiram": 8,
+   "erros": 0,
+   "suspeitos": 0,
+   "precosMudaram": 0,
+   "bloqueio": null,
+   "parada": null,
+   "gravado": true
+  }
+ ],
  "comparados": [
   "https://muffataosupermercado.instabuy.com.br/p/Absorvente-com-Abas-Extra-Suave-Intimus-Tripla-Protecao-Pacote-32-Unidades",
   "https://muffataosupermercado.instabuy.com.br/p/Absorvente-com-Abas-Extra-Suave-Intimus-Tripla-Protecao-Pacote-Leve-16-Pague-14-Unidades",
