@@ -21,8 +21,7 @@ function Fotos({ ids, indice, pequena, sizes, prioridade }: { ids: readonly IdFo
           alt=""
           fill
           sizes={sizes}
-          unoptimized
-          priority={prioridade && i === 0}
+          priority={prioridade && i === indice}
           className={'object-cover transition-opacity duration-1000 motion-reduce:transition-none ' + (i === indice ? 'opacity-100' : 'opacity-0')}
           style={{ objectPosition: FOTOS[id].posicao }}
         />
@@ -169,7 +168,7 @@ export function FotoDoCartao({ vertical, passo, indice, className = '' }: { vert
   const ids = FOTOS_POR_VERTICAL[vertical]
   return (
     <div aria-hidden="true" className={className}>
-      <Fotos ids={ids} indice={(indice + passo) % ids.length} pequena sizes="(min-width: 768px) 360px, 100vw" />
+      <Fotos ids={ids} indice={(indice + passo) % ids.length} pequena sizes="(min-width: 768px) 360px, 100vw" prioridade />
     </div>
   )
 }

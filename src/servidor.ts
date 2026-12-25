@@ -11,7 +11,7 @@ import { agruparPorProduto, precosDisponiveis } from './calculos'
 import { expandirPrecos, expandirProdutos } from './compacto'
 import type { PrecoCompacto, ProdutoCompacto } from './compacto'
 import { montarResumoHome } from './resumo-home'
-import type { Category, Market, Product } from './types'
+import type { Category, Market, Price, Product } from './types'
 
 export const categoriasDoServidor = categoriesJson as Category[]
 export const mercadosDoServidor = marketsJson as Market[]
@@ -49,6 +49,25 @@ export function produtoNoServidor(id: string): Product | undefined {
 export function menorPrecoNoServidor(id: string) {
   const lista = precosDisponiveis(porProduto.get(id))
   return lista.length > 0 ? { valor: lista[0].price, mercados: lista.length } : null
+}
+
+// preços de um produto para renderizar /produto/[id] em SSR sem depender de fetch no cliente
+export function precosDoProdutoNoServidor(id: string): Price[] {
+  return porProduto.get(id) ?? []
+}
+
+// até 8 produtos parecidos para renderizar a seção "parecidos com este" em SSR
+export function relacionadosNoServidor(produto: Product): Product[] {
+  return produtosDoServidor
+    .filter(
+      (p) =>
+        p.id !== produto.id &&
+        (produto.subcategory ? p.subcategory === produto.subcategory : p.categoryId === produto.categoryId),
+    )
+    .map((p) => ({ p, n: precosDisponiveis(porProduto.get(p.id)).length }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 8)
+    .map((x) => x.p)
 }
 
 export function resumoHomeNoServidor() {

@@ -1,18 +1,15 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import './natal.css'
 import type { DadosPortal } from '../servidor-portal'
-import CascavelAcendeu from './CascavelAcendeu'
-import CascavelIluminada from './CascavelIluminada'
-import MesaDaCeia from './MesaDaCeia'
-import PapelDePresente from './PresenteDeNatal'
 import type { Modelo } from './tema'
 
 const TELAS = {
-  iluminada: CascavelIluminada,
-  ceia: MesaDaCeia,
-  presente: PapelDePresente,
-  arvore: CascavelAcendeu,
+  iluminada: dynamic(() => import('./CascavelIluminada')),
+  ceia: dynamic(() => import('./MesaDaCeia')),
+  presente: dynamic(() => import('./PresenteDeNatal')),
+  arvore: dynamic(() => import('./CascavelAcendeu')),
 }
 
 export default function PortalDeNatal({ modelo, dados }: { modelo: Modelo; dados: DadosPortal }) {

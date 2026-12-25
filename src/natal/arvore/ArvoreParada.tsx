@@ -49,14 +49,15 @@ export default function ArvoreParada({
 }) {
   const tipos = distribuirLuzes(luzes)
   const grandes = pontosIguais(tipos.length)
-  const miudas = pontosIguais(430, 0.2)
+  // 110 luzinhas e 180 passos mantêm o desenho igual com ~70% menos nós e bytes no HTML SSR
+  const miudas = pontosIguais(110, 0.2)
   const rnd = sorteio(77)
   const { simbolo } = BRANDS.mercavel
 
   // o fio vira trechos de frente (claros) e de trás (apagados): é o que dá o volume
   const trechos: { d: string; frente: boolean }[] = []
-  for (let i = 0; i <= 700; i++) {
-    const p = naEspiral(i / 700)
+  for (let i = 0; i <= 180; i++) {
+    const p = naEspiral(i / 180)
     const frente = p.frente > -0.12
     const ponto = `${n1(p.x)} ${n1(p.y)}`
     const ultimo = trechos.at(-1)

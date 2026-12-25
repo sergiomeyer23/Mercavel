@@ -58,6 +58,9 @@ export default function Arvore3D({ luzes, acesa, parada, aoMudar, className = ''
 
   useEffect(() => {
     if (economizaDados()) return
+    // em telas pequenas (celular) ou com movimento reduzido, fica a árvore estática leve (sem baixar Three.js)
+    if (!window.matchMedia('(min-width: 1024px)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const area = pega.current!
     const alvo = caixa.current!
     let vivo = true

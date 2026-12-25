@@ -31,7 +31,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         placeholder="buscar em tudo..."
-        className={(largo ? 'w-full' : 'w-44') + ' rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
+        className={(largo ? 'w-full px-3 text-base' : 'w-36 px-2.5 text-sm 2xl:w-48') + ' rounded-lg border border-gray-300 py-2 focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
       />
     </form>
   )
@@ -66,13 +66,13 @@ export default function Layout({ children }: { children: ReactNode }) {
             <BrandLogo brand="mercavel" size={32} theme="light" />
           </Link>
 
-          <nav className="ml-2 hidden items-center gap-1 xl:flex">
+          <nav className="ml-1 hidden items-center gap-0.5 xl:flex 2xl:ml-2 2xl:gap-1">
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  'inline-flex items-center gap-1 rounded-lg px-2 py-2.5 text-sm ' +
+                  'inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[13px] 2xl:px-2 2xl:text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
                 }
               >

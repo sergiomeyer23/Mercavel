@@ -15,8 +15,8 @@ import type { ComponentProps, ReactNode } from 'react'
 
 type PropsDoLink = Omit<ComponentProps<typeof NextLink>, 'href'> & { to: string }
 
-export function Link({ to, ...resto }: PropsDoLink) {
-  return <NextLink href={to} {...resto} />
+export function Link({ to, prefetch = false, ...resto }: PropsDoLink) {
+  return <NextLink href={to} prefetch={prefetch} {...resto} />
 }
 
 type PropsDoNavLink = Omit<PropsDoLink, 'className' | 'children'> & {
@@ -26,12 +26,13 @@ type PropsDoNavLink = Omit<PropsDoLink, 'className' | 'children'> & {
 }
 
 // link do menu: sabe se é a página atual (end = só a URL exata)
-export function NavLink({ to, end, className, ...resto }: PropsDoNavLink) {
+export function NavLink({ to, end, className, prefetch = false, ...resto }: PropsDoNavLink) {
   const caminho = usePathname() ?? '/'
   const isActive = end ? caminho === to : caminho === to || caminho.startsWith(to.endsWith('/') ? to : to + '/')
   return (
     <NextLink
       href={to}
+      prefetch={prefetch}
       aria-current={isActive ? 'page' : undefined}
       className={typeof className === 'function' ? className({ isActive }) : className}
       {...resto}

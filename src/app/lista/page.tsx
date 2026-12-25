@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Lista de compras que compara a cesta',
   description:
     'Monte sua lista de compras e veja em qual mercado de Cascavel ela sai mais barata, com o total em cada mercado.',
+  alternates: { canonical: '/lista' },
 }
 
 export default function Pagina() {

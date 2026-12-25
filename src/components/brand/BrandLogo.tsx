@@ -1,5 +1,5 @@
 import BrandSymbol from './BrandSymbol'
-import { BRANDS, CREME, PESO_DO_NOME, TINTA, type Brand } from './brand-config'
+import { BRANDS, type Brand } from './brand-config'
 
 /** Fundo em que a marca vai aparecer: muda só a cor do nome. */
 export type Theme = 'light' | 'dark'
@@ -13,7 +13,7 @@ interface NameProps {
   className?: string
 }
 
-/** Só o nome, em curvas (não depende de fonte carregada). */
+/** Só o nome, servido como SVG estático cacheável em public/brands/ (sem duplicar paths no HTML). */
 export function BrandName({ brand, size = 40, theme = 'dark', label, className = '' }: NameProps) {
   const { palavra } = BRANDS[brand]
   // o nome tem 0,48 da altura do símbolo, como na referência; 156 é a altura do viewBox
@@ -21,25 +21,20 @@ export function BrandName({ brand, size = 40, theme = 'dark', label, className =
   const largura = (altura * palavra.largura) / 156
 
   return (
-    <svg
-      viewBox={palavra.viewBox}
-      width={size * largura}
-      height={size * altura}
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/brands/${brand}/name-${theme}.svg`}
+      alt={label ?? ''}
+      aria-hidden={label ? undefined : true}
+      width={Math.round(size * largura)}
+      height={Math.round(size * altura)}
+      decoding="async"
       style={{
         width: `calc(var(--marca-lado, ${size}px) * ${largura})`,
         height: `calc(var(--marca-lado, ${size}px) * ${altura})`,
-        color: theme === 'dark' ? CREME : TINTA,
       }}
-      fill="currentColor"
-      stroke="currentColor"
-      strokeWidth={PESO_DO_NOME}
-      strokeLinejoin="round"
       className={`shrink-0 ${className}`}
-      focusable="false"
-      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
-    >
-      <path d={palavra.d} />
-    </svg>
+    />
   )
 }
 

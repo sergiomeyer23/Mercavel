@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from '../navegacao'
-import { acharProduto, categories, products, temPrecoDeLoja } from '../data'
+import { acharProduto, carregarDados, categories, dadosProntos, products, temPrecoDeLoja } from '../data'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import AddToBasket from '../components/AddToBasket'
@@ -16,7 +16,7 @@ import VisualizadorFoto from '../components/VisualizadorFoto'
 import NaoEncontrada from './NaoEncontrada'
 import EnviosDoProduto from '../colaboracao/EnviosDoProduto'
 import HistoricoPrecos from '../components/HistoricoPrecos'
-import type { PriceType } from '../types'
+import type { Price, PriceType, Product } from '../types'
 import {
   acharMarket,
   brl,
@@ -29,46 +29,60 @@ import {
   precosDoProduto,
   precosDoProdutoComClube,
 } from '../utils'
-import { clubeDoPreco, precoEfetivo } from '../calculos'
+import { clubeDoPreco, precoEfetivo, precosComClube, precosDisponiveis } from '../calculos'
 import { DetalheClube, FiltroClube, SeloClube } from '../components/PrecoClube'
 import { useModoClube } from '../modo-clube'
 
-export default function Produto() {
+interface ProdutoProps {
+  produtoInicial?: Product
+  precosIniciais?: Price[]
+  relacionadosIniciais?: Product[]
+}
+
+export default function Produto({ produtoInicial, precosIniciais, relacionadosIniciais }: ProdutoProps = {}) {
   const { id } = useParams()
-  const produto = acharProduto(id)
+  const produto = produtoInicial ?? acharProduto(id)
   // filtro por tipo de preço, porque preço online não é o mesmo preço da loja física
   const [tipo, setTipo] = useState<'todos' | PriceType>('todos')
   const [modoClube, setModoClube] = useModoClube()
   // foto aberta em tela cheia
   const [fotoAberta, setFotoAberta] = useState(false)
 
+  // hidrata a base completa em segundo plano para cesta/busca sem bloquear o SSR da página do produto
+  useEffect(() => {
+    if (!dadosProntos()) void carregarDados()
+  }, [])
+
   if (!produto) return <NaoEncontrada />
   // link antigo, de antes do nome mudar no mercado: leva pro endereço atual
-  if (produto.id !== id) return <Navigate to={`/produto/${produto.id}`} replace />
+  if (!produtoInicial && produto.id !== id) return <Navigate to={`/produto/${produto.id}`} replace />
 
   const tipoFiltro = tipo === 'todos' ? undefined : tipo
+  const disponiveis = precosIniciais ? precosDisponiveis(precosIniciais, tipoFiltro) : precosDoProduto(produto.id, tipoFiltro)
   // o filtro de clube só vale aqui se algum mercado tem preço de clube desse produto
-  const temClube = precosDoProduto(produto.id, tipoFiltro).some((p) => p.club)
+  const temClube = disponiveis.some((p) => p.club)
   const modo = temClube ? modoClube : 'todos'
   // ordem: do menor pro maior preço que a pessoa pode pagar (com o clube, se tiver)
-  const precos = precosDoProdutoComClube(produto.id, modo, tipoFiltro)
+  const precos = precosIniciais ? precosComClube(precosIniciais, modo, tipoFiltro) : precosDoProdutoComClube(produto.id, modo, tipoFiltro)
   const menor = precos.length > 0 ? precoEfetivo(precos[0], modo) : null
   const maior = precos.length > 0 ? precoEfetivo(precos[precos.length - 1], modo) : null
   const clubeDoMenor = precos.length > 0 ? clubeDoPreco(precos[0], modo) : null
-  const menorSemClube = precosDoProduto(produto.id, tipoFiltro)[0]
+  const menorSemClube = disponiveis[0]
   const unidadeRotulo = precoPorUnidade(1, produto.quantity, produto.quantityUnit)?.rotulo
   const categoria = categories.find((c) => c.id === produto.categoryId)
   // um link por mercado pra ver o produto lá no site dele (a ficha completa, se tiver, está lá)
   const linksPorMercado = [...new Map(precos.filter((p) => p.sourceUrl).map((p) => [p.marketId, p])).values()]
   // parecidos: mesma subcategoria (ou categoria, se não tiver), dando preferência a quem tem 2+ mercados
-  const relacionados = products
-    .filter((p) =>
-      p.id !== produto.id && (produto.subcategory ? p.subcategory === produto.subcategory : p.categoryId === produto.categoryId),
-    )
-    .map((p) => ({ p, n: precosDoProduto(p.id).length }))
-    .sort((a, b) => b.n - a.n)
-    .slice(0, 8)
-    .map((x) => x.p)
+  const relacionados =
+    relacionadosIniciais ??
+    products
+      .filter((p) =>
+        p.id !== produto.id && (produto.subcategory ? p.subcategory === produto.subcategory : p.categoryId === produto.categoryId),
+      )
+      .map((p) => ({ p, n: precosDoProduto(p.id).length }))
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 8)
+      .map((x) => x.p)
 
   return (
     <div className="space-y-6">
@@ -300,7 +314,7 @@ export default function Produto() {
                         {clube && <DetalheClube clube={clube} normal={p.price} />}
                         {/* no celular as outras colunas viram linhas aqui, pra data não ficar escondida */}
                         <div className="mt-1 space-y-0.5 text-[11px] font-normal text-gray-500 sm:hidden">
-                          <p className={precoVelho(p.collectedAt) ? 'font-semibold text-amber-700' : ''}>
+                          <p suppressHydrationWarning className={precoVelho(p.collectedAt) ? 'font-semibold text-amber-700' : ''}>
                             coletado {dataHora(p.collectedAt)} ({idadeDoPreco(p.collectedAt)})
                           </p>
                           <p>
@@ -350,6 +364,7 @@ export default function Produto() {
                       <td className="hidden px-4 py-2.5 text-gray-500 sm:table-cell">
                         {dataHora(p.collectedAt)}
                         <span
+                          suppressHydrationWarning
                           className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
                             precoVelho(p.collectedAt) ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-500'
                           }`}

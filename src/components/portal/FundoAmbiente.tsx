@@ -8,6 +8,7 @@ import type { VideoDoPortal } from '../../servidor-portal'
 // o contraste do texto. O botão de pausa só aparece quando há vídeo de verdade tocando: nada de controle
 // pra um vídeo que não existe. Com "reduzir movimento" ligado no sistema, o vídeo já abre pausado.
 const REDUZIR_MOVIMENTO = '(prefers-reduced-motion: reduce)'
+const TELA_DESKTOP = '(min-width: 1024px)'
 
 function assinarMovimentoReduzido(avisar: () => void) {
   const consulta = window.matchMedia(REDUZIR_MOVIMENTO)
@@ -15,9 +16,15 @@ function assinarMovimentoReduzido(avisar: () => void) {
   return () => consulta.removeEventListener('change', avisar)
 }
 
+function economiaDeDadosAtiva() {
+  return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+}
+
 export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal | null }) {
   const video = useRef<HTMLVideoElement>(null)
   const [pronto, setPronto] = useState(false)
+  // vídeo só carrega em desktop após a primeira pintura, respeitando saveData e prefers-reduced-motion
+  const [montarVideo, setMontarVideo] = useState(false)
   // "reduzir movimento" no sistema: no servidor (e na hidratação) vale falso; no navegador vale o que a pessoa ligou
   const reduzirMovimento = useSyncExternalStore(
     assinarMovimentoReduzido,
@@ -29,11 +36,35 @@ export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal
   const pausado = escolha ?? reduzirMovimento
 
   useEffect(() => {
+    if (!arquivo || reduzirMovimento || economiaDeDadosAtiva()) return
+    if (!window.matchMedia(TELA_DESKTOP).matches) return
+    const agendar = () => {
+      if ('requestIdleCallback' in window) {
+        const id = requestIdleCallback(() => setMontarVideo(true), { timeout: 2500 })
+        return () => cancelIdleCallback(id)
+      }
+      const id = setTimeout(() => setMontarVideo(true), 600)
+      return () => clearTimeout(id)
+    }
+    if (document.readyState === 'complete') return agendar()
+    let cancelarIdle = () => {}
+    const aoCarregar = () => {
+      cancelarIdle = agendar()
+    }
+    window.addEventListener('load', aoCarregar, { once: true })
+    return () => {
+      window.removeEventListener('load', aoCarregar)
+      cancelarIdle()
+    }
+  }, [arquivo, reduzirMovimento])
+
+  useEffect(() => {
     const el = video.current
-    if (!el) return
+    if (!el || !montarVideo) return
     // o atributo "muted" do React não vale pro autoplay em todo navegador: define na propriedade
     el.muted = true
-  }, [])
+    if (!pausado) void el.play().catch(() => {})
+  }, [montarVideo, pausado])
 
   // o vídeo pode já ter carregado antes da hidratação (o evento não vem de novo): confere pelo ref
   const marcarSeCarregado = useCallback((el: HTMLVideoElement | null) => {
@@ -61,7 +92,7 @@ export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal
         className="fixed inset-0 -z-30 bg-[#0b1114] bg-cover bg-bottom"
         style={{ backgroundImage: "url('/fundo/cascavel-noite.svg')" }}
       />
-      {arquivo && (
+      {arquivo && montarVideo && (
         <video
           ref={marcarSeCarregado}
           aria-hidden="true"
@@ -71,7 +102,8 @@ export default function FundoAmbiente({ video: arquivo }: { video: VideoDoPortal
           muted
           playsInline
           disablePictureInPicture
-          preload="auto"
+          preload="none"
+          poster="/fundo/cascavel-noite.svg"
           onLoadedData={() => setPronto(true)}
           className="fixed inset-0 -z-20 h-full w-full object-cover"
         >

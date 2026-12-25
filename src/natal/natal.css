@@ -135,7 +135,7 @@
 
 /* ---------- modelo 2: cardápio ---------- */
 [data-natal='ceia'] .titulo {
-  font-family: 'Young Serif', Georgia, serif;
+  font-family: var(--font-young-serif), 'Young Serif', Georgia, serif;
   letter-spacing: -0.015em;
 }
 /* toalha xadrez: faixas largas escuras, fios vermelhos e fios creme nos dois sentidos */
@@ -228,7 +228,7 @@
 
 /* ---------- modelo 3: mosaico de presentes ---------- */
 [data-natal='presente'] .titulo {
-  font-family: 'Nunito', 'Inter', sans-serif;
+  font-family: var(--font-nunito), 'Nunito', var(--font-inter), sans-serif;
   font-weight: 900;
   letter-spacing: -0.03em;
 }

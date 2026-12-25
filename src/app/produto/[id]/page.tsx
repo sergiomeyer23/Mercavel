@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
-import ComDados from '../../../components/ComDados'
 import { metadadosDoProduto } from '../../../seo'
-import { menorPrecoNoServidor, produtoNoServidor, produtosDoServidor } from '../../../servidor'
+import {
+  menorPrecoNoServidor,
+  precosDoProdutoNoServidor,
+  produtoNoServidor,
+  produtosDoServidor,
+  relacionadosNoServidor,
+} from '../../../servidor'
 import Produto from '../../../telas/Produto'
 
 // uma página estática por produto da base, gerada no build. Os dados vêm dos JSONs do repositório:
@@ -39,8 +44,10 @@ export default async function PaginaDoProduto({ params }: Props) {
   // link antigo, de antes do nome mudar no mercado: leva pro endereço atual
   if (produto.id !== pedido) permanentRedirect(`/produto/${produto.id}`)
   return (
-    <ComDados>
-      <Produto />
-    </ComDados>
+    <Produto
+      produtoInicial={produto}
+      precosIniciais={precosDoProdutoNoServidor(produto.id)}
+      relacionadosIniciais={relacionadosNoServidor(produto)}
+    />
   )
 }

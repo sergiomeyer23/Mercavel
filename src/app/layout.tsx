@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
 import Layout from '../components/Layout'
 import { CestaProvider } from '../context/BasketContext'
 import { urlDoSite } from '../seo'
 import '../styles/global.css'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-inter',
+})
 
 const TITULO = 'Mercavel - Compare preços de supermercados em Cascavel (PR)'
 
@@ -32,13 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <head>
-        {/* mesma fonte (Inter) e do mesmo jeito que o site em Vite carregava */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-      </head>
+    <html lang="pt-BR" className={inter.variable}>
       <body>
         <CestaProvider>
           <Layout>{children}</Layout>

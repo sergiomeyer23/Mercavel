@@ -1,5 +1,6 @@
 'use client'
 
+import { Nunito } from 'next/font/google'
 import { BrandName } from '../components/brand/BrandLogo'
 import BrandSymbol from '../components/brand/BrandSymbol'
 import type { Brand } from '../components/brand/brand-config'
@@ -57,6 +58,8 @@ function CaixaDePresente({ caixa, imagem }: { caixa: Caixa; imagem?: string }) {
 
 // Modelo 3, "presentes": as três áreas são a primeira coisa da home, em caixas de tamanhos diferentes. O título
 // e a busca ficam no meio delas.
+const nunito = Nunito({ subsets: ['latin'], weight: '900', display: 'swap', variable: '--font-nunito' })
+
 export default function PresenteDeNatal({ dados }: { dados: DadosPortal }) {
   const { resumo, radar, imagensDeNatal } = dados
   const { mercavel, bombavel, medivel } = resumo
@@ -65,13 +68,8 @@ export default function PresenteDeNatal({ dados }: { dados: DadosPortal }) {
   return (
     <div
       data-natal="presente"
-      className="relative isolate min-h-screen overflow-x-clip bg-[#A81227] text-white"
+      className={`${nunito.variable} relative isolate min-h-screen overflow-x-clip bg-[#A81227] text-white`}
     >
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap"
-        precedence="default"
-      />
       <BarraDoPortal atualizado={dia} logo={<LogoDeNatal modelo="presente" theme="light" />} />
 
       <main id="conteudo" className="relative isolate">

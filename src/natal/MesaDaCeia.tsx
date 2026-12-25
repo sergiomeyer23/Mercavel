@@ -1,5 +1,6 @@
 'use client'
 
+import { Young_Serif } from 'next/font/google'
 import { useState } from 'react'
 import BrandSymbol from '../components/brand/BrandSymbol'
 import type { Brand } from '../components/brand/brand-config'
@@ -67,6 +68,8 @@ function LinhaDoCardapio({ item }: { item: ItemDaCeia }) {
 
 // Modelo 2, "cardápio": a busca é a primeira coisa da página. Embaixo, tela dividida: a mesa fica parada de
 // um lado e, do outro, a ceia rola como um cardápio com preço de verdade.
+const youngSerif = Young_Serif({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-young-serif' })
+
 export default function MesaDaCeia({ dados }: { dados: DadosPortal }) {
   const { resumo, radar, ceia, imagensDeNatal } = dados
   const dia = diaDaAtualizacao(dados)
@@ -99,13 +102,8 @@ export default function MesaDaCeia({ dados }: { dados: DadosPortal }) {
   return (
     <div
       data-natal="ceia"
-      className="relative isolate min-h-screen overflow-x-clip bg-[#FFF8EA] text-[#3b1218]"
+      className={`${youngSerif.variable} relative isolate min-h-screen overflow-x-clip bg-[#FFF8EA] text-[#3b1218]`}
     >
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap"
-        precedence="default"
-      />
       <BarraDoPortal atualizado={dia} logo={<LogoDeNatal modelo="ceia" />} />
 
       <main id="conteudo">
