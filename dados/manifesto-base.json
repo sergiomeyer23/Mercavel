@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-24T21:38:03.712Z",
+ "geradoEm": "2026-12-25T06:03:50.464Z",
  "arquivos": {
-  "src/data/products.json": "71b00cd865bba2076bde46dfb15b7e897f771365083d46f52b44a11a68fa2b12",
-  "src/data/prices.json": "2d88da53092b10442a9bb57af964dff7d23b187f88af292233ceb359ca1ca468",
-  "src/data/coletas.json": "ff41881d795d37def7ff7dbd62c89fd9d0f85e68e15cbdb2d2dac0ab20cc2490",
-  "src/data/ean-produtos.json": "41397ca57a4470c168e146436105284831da365f3a4621fcde4be55e915c36d8",
-  "dados/casamentos-por-nome.json": "0464063439a83927f0bb50042011e0fd80e4d1e7adc9adaf7783c2e56f894653",
-  "dados/fusoes.json": "5b02f2ece351aaff0eddc2da015499a8f128b6843c89ad09fdae7055ae16032c",
+  "src/data/products.json": "9f4ad83a2ac585809a2f21c998340445de64d194bc880ffd671671ba14e422e9",
+  "src/data/prices.json": "a2436b5025605ed77f5e661490ddd91a033936b4647535e590ead14fe84385a2",
+  "src/data/coletas.json": "0ef69567c2a4befa0941a4b80c114c325d286f7aa0032d63b8f98da9968b6cee",
+  "src/data/ean-produtos.json": "3575ba7b74f5704228ef7217547eddba93347a0f17b86ef6326e3d6e65c3e207",
+  "dados/casamentos-por-nome.json": "8b98a0eddb1b0c5fc5bb8bbb9421fac820a02993243de1b5d05fbcb336eea4a7",
+  "dados/fusoes.json": "8e64bb5fa0386ce96ddbebd7055daeec1d55b80ca26fd1499f84208264190115",
   "src/data/fusoes.json": "b91e7a0abfeb76feafc2efc9610e20d5c4cdeee042095e0028b08ef9009f58a6",
   "dados/origem-do-historico.json": "939be055402c9bb0f6e23ffd695d75b5c6fc806cec4c3ed9e25a23abee243202"
  }
