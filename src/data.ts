@@ -2,6 +2,7 @@ import marketsJson from './data/markets.json'
 import categoriesJson from './data/categories.json'
 import coletasJson from './data/coletas.json'
 import { agruparPorProduto } from './calculos'
+import { precosGenericos, produtoGenerico } from './generico'
 import { expandirPrecos, expandirProdutos } from './compacto'
 import type { PrecoCompacto, ProdutoCompacto } from './compacto'
 import type { Category, Market, Price, Product } from './types'
@@ -137,12 +138,21 @@ export function aoCarregarDados(): Promise<void> {
 
 export function acharProduto(id: string | undefined): Product | undefined {
   if (!id) return undefined
+  if (id.startsWith('tipo~')) return produtoGenerico(id) ?? undefined
   const direto = productsById.get(id)
   if (direto) return direto
   // id de produto fundido no 3o passe: a URL antiga continua abrindo o sobrevivente
   const apelido = apelidosPorId.get(id)
   if (apelido) return productsById.get(apelido)
   return porSufixo.get(sufixo(id)) ?? undefined
+}
+
+// preços de um produto ou de um item genérico da lista (calculado na primeira vez e guardado)
+export function linhasDePreco(id: string): Price[] | undefined {
+  if (id.startsWith('tipo~') && !pricesByProduct.has(id) && products.length > 0) {
+    pricesByProduct.set(id, precosGenericos(id, products, (p) => pricesByProduct.get(p)))
+  }
+  return pricesByProduct.get(id)
 }
 
 // por código de barras: o EAN do vencedor primeiro, depois o do perdedor (apelido)

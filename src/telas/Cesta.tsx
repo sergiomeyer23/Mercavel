@@ -12,6 +12,7 @@ import { dividirCesta } from '../cestaOtimizada'
 import type { CestaDividida } from '../cestaOtimizada'
 import { linkWhatsAppCesta } from '../compartilhar'
 import type { Market, PriceType } from '../types'
+import { lerGenerico } from '../generico'
 import { acharMarket, acharProdutoComparavel, brl, precosDoProduto } from '../utils'
 import {
   multiplicarPorEscalar,
@@ -300,12 +301,17 @@ export default function Cesta() {
                     <div className="flex items-center gap-2 sm:gap-3">
                       <IconeComida emoji={emojiDoProduto(produto.name, produto.subcategory, produto.categoryId)} tamanho="sm" />
                       <div>
-                        <Link to={`/produto/${produto.id}`} className="font-semibold text-gray-800 hover:text-marca-700">
-                          {produto.name}
-                        </Link>
+                        {lerGenerico(produto.id) ? (
+                          <span className="font-semibold text-gray-800">{produto.name}</span>
+                        ) : (
+                          <Link to={`/produto/${produto.id}`} className="font-semibold text-gray-800 hover:text-marca-700">
+                            {produto.name}
+                          </Link>
+                        )}
                         <p className="text-[11px] text-gray-400">
                           {mercado ? `menor no ${mercado.shortName}` : 'sem preço'}
                           {maisBarato && <span className="sm:hidden">: {brl(maisBarato.price)}</span>}
+                          {maisBarato?.origemId && ` (${acharProduto(maisBarato.origemId)?.name})`}
                         </p>
                         <button onClick={() => remover(item.productId)} className="text-xs font-semibold text-gray-500 underline sm:hidden">
                           remover

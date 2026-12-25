@@ -1,21 +1,22 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from '../navegacao'
 import IconeComida from '../components/IconeComida'
 import MarketLogo from '../components/MarketLogo'
+import NavegarItens from '../components/NavegarItens'
 import { emojiDoProduto } from '../emoji'
-import { acharProduto, categories, mercadosComPrecos, products } from '../data'
+import { acharProduto, categories, mercadosComPrecos } from '../data'
 import { useCesta } from '../context/BasketContext'
 import { agruparPorCategoria, limparPeguei, somaDoCarrinho, totaisPorMercado } from '../lista'
-import { acharMarket, brl, precosDoProduto, semAcento } from '../utils'
+import { lerGenerico } from '../generico'
+import { acharMarket, brl, precosDoProduto } from '../utils'
 
 // lista de compras que compara a cesta: a mesma cesta do site (localStorage,
 // sem login), agrupada por categoria, com checkbox "já peguei" pra usar dentro
 // do mercado e o total da lista em cada mercado
 export default function Lista() {
   const { itens, qtdItens, adicionar, remover, mudarQtd } = useCesta()
-  const [busca, setBusca] = useState('')
   // o "já peguei" mora no navegador, junto da cesta. A tela só aparece depois
   // que a base carrega no cliente (ComDados), então dá pra ler direto aqui
   const [peguei, setPeguei] = useState<ReadonlySet<string>>(() => {
@@ -40,18 +41,6 @@ export default function Lista() {
       return novo
     })
   }
-
-  const termo = semAcento(busca.trim())
-  const achados = useMemo(() => {
-    if (termo.length < 2) return []
-    const palavras = termo.split(/\s+/)
-    return products
-      .filter((p) => {
-        const nome = semAcento(p.name)
-        return palavras.every((palavra) => nome.includes(palavra))
-      })
-      .slice(0, 12)
-  }, [termo])
 
   const menorPreco = (productId: string) => precosDoProduto(productId)[0]?.price
   const carrinho = somaDoCarrinho(itens, peguei, menorPreco)
@@ -79,56 +68,13 @@ export default function Lista() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-4">
-        <label htmlFor="buscar-na-lista" className="text-sm font-bold text-gray-900">
-          Adicionar item
-        </label>
-        <input
-          id="buscar-na-lista"
-          type="search"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-          placeholder="ex: arroz 5kg, leite, detergente..."
-          className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300"
-        />
-        {termo.length >= 2 && achados.length === 0 && (
-          <p className="mt-2 text-sm text-gray-500">nenhum produto coletado com esse nome.</p>
-        )}
-        {achados.length > 0 && (
-          <ul className="mt-2 divide-y divide-gray-100">
-            {achados.map((produto) => {
-              const preco = menorPreco(produto.id)
-              const naLista = itens.some((i) => i.productId === produto.id)
-              return (
-                <li key={produto.id} className="flex items-center gap-3 py-2.5">
-                  <IconeComida
-                    emoji={emojiDoProduto(produto.name, produto.subcategory, produto.categoryId)}
-                    tamanho="sm"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-800">{produto.name}</p>
-                    <p className="text-xs text-gray-400">
-                      {preco !== undefined ? `a partir de ${brl(preco)}` : 'preço não apurado'}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => adicionar(produto.id)}
-                    className="min-h-[44px] shrink-0 rounded-lg bg-marca-600 px-3 text-sm font-semibold text-white hover:bg-marca-700"
-                  >
-                    {naLista ? '+1' : 'adicionar'}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </div>
+      <NavegarItens itens={itens} adicionar={adicionar} />
 
       {itens.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
           <p className="text-3xl">📝</p>
           <p className="mt-2 font-semibold text-gray-700">sua lista tá vazia</p>
-          <p className="mt-1 text-sm text-gray-500">busca um produto aqui em cima pra começar</p>
+          <p className="mt-1 text-sm text-gray-500">busque ou escolha uma categoria aqui em cima</p>
         </div>
       ) : (
         <>
@@ -200,6 +146,7 @@ export default function Lista() {
                   const preco = menorPreco(item.productId)
                   const mercado = precosDoProduto(item.productId)[0]
                   const marcado = peguei.has(item.productId)
+                  const generico = lerGenerico(item.productId) !== null
                   return (
                     <li key={item.productId} className="flex items-center gap-3 px-4 py-3">
                       <input
@@ -214,19 +161,43 @@ export default function Lista() {
                         tamanho="sm"
                       />
                       <div className="min-w-0 flex-1">
-                        <Link
-                          to={`/produto/${produto.id}`}
-                          className={`text-sm font-semibold hover:text-marca-700 ${
-                            marcado ? 'text-gray-400 line-through' : 'text-gray-800'
-                          }`}
-                        >
-                          {produto.name}
-                        </Link>
+                        {generico ? (
+                          <p className={`text-sm font-semibold ${marcado ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
+                            {produto.name}
+                          </p>
+                        ) : (
+                          <Link
+                            to={`/produto/${produto.id}`}
+                            className={`text-sm font-semibold hover:text-marca-700 ${
+                              marcado ? 'text-gray-400 line-through' : 'text-gray-800'
+                            }`}
+                          >
+                            {produto.name}
+                          </Link>
+                        )}
                         <p className="text-xs text-gray-400">
                           {preco !== undefined
                             ? `${brl(preco)}${mercado ? ` no ${acharMarket(mercado.marketId)?.shortName ?? ''}` : ''} · ${brl(preco * item.qtd)}`
                             : 'preço não apurado'}
                         </p>
+                        {generico && (
+                          <details open className="mt-1 text-xs text-gray-600">
+                            <summary className="cursor-pointer font-semibold">o que entra em cada mercado</summary>
+                            <ul className="mt-1 space-y-1">
+                              {mercadosComPrecos.map((m) => {
+                                const escolhido = precosDoProduto(item.productId).find((p) => p.marketId === m.id)
+                                return (
+                                  <li key={m.id}>
+                                    <b>{m.shortName}:</b>{' '}
+                                    {escolhido
+                                      ? `${brl(escolhido.price)}, ${acharProduto(escolhido.origemId)?.name}`
+                                      : 'não tem em estoque'}
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </details>
+                        )}
                         <button
                           onClick={() => remover(item.productId)}
                           className="text-xs font-semibold text-gray-500 underline"

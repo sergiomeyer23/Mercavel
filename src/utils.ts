@@ -1,4 +1,4 @@
-import { markets, pricesByProduct, products } from './data'
+import { linhasDePreco, markets, products } from './data'
 import { escolherComparavel, precosComClube, precosDisponiveis } from './calculos'
 import type { ModoClube } from './calculos'
 import type { Market, PrecoDeClube, Price, PriceType } from './types'
@@ -53,12 +53,12 @@ export function acharMarket(id: string): Market | undefined {
 // preços que davam pra comprar na data da coleta, do mais barato pro mais caro
 // (os que estão sem estoque ficam de fora)
 export function precosDoProduto(productId: string, tipo?: PriceType): Price[] {
-  return precosDisponiveis(pricesByProduct.get(productId), tipo)
+  return precosDisponiveis(linhasDePreco(productId), tipo)
 }
 
 // o mesmo, na ordem do preço que entra na comparação (o de clube, quando existe)
 export function precosDoProdutoComClube(productId: string, modo: ModoClube = 'todos', tipo?: PriceType): Price[] {
-  return precosComClube(pricesByProduct.get(productId), modo, tipo)
+  return precosComClube(linhasDePreco(productId), modo, tipo)
 }
 
 // "24/12"; leva o ano quando a data está a mais de 300 dias, senão 30/11/2029 parece já vencido

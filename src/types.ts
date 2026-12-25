@@ -77,5 +77,6 @@ export interface Price {
   // código de barras é o produto de cada mercado
   marketEan: string | null
   marketProductName: string | null
+  origemId?: string // só nos preços de item genérico: o produto que este preço é
   marketBrand: string | null
 }
