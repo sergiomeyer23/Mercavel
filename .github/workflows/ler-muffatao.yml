@@ -1,0 +1,51 @@
+name: Ler Muffatão
+
+# separado do "Coletar preços": se a loja falhar ou recusar, os outros mercados não sentem.
+# roda antes dele (09:17 UTC) pra a base do dia já pegar os preços novos
+on:
+  schedule:
+    - cron: '7 5 * * *'
+  workflow_dispatch:
+    inputs:
+      retomar:
+        description: 'Ler de novo depois de uma recusa da loja (só com alguém ter decidido)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ler-muffatao
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler a loja
+        env:
+          MUFFATAO_RETOMAR: ${{ inputs.retomar && '1' || '' }}
+        run: node scripts/ler-muffatao.mjs
+      # grava também o resumo da falha, pra dar pra ver o que aconteceu
+      - name: Gravar a leitura
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/muffatao.json dados/muffatao-resumo.json
+          if git diff --cached --quiet; then
+            echo "nada mudou"
+          else
+            git commit -m "chore: atualiza leitura do Muffatão"
+            for tentativa in 1 2 3; do
+              git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+              echo "push falhou (tentativa $tentativa/3)"; sleep $((tentativa * 5))
+            done
+            exit 1
+          fi

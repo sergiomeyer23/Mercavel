@@ -51,6 +51,9 @@ export const MERCADOS = {
     loja: 'loja-01',
     site: 'https://www.superpuppogo.com.br',
   },
+  // Instabuy, sem código de barras. Por último na ordem, pra não mudar nome nem id de produto que já existe.
+  // Não passa pelo varrer-catalogo: tem leitura própria (ler-muffatao.mjs -> dados/muffatao.json)
+  muffatao: { leituraPropria: true, site: 'https://muffataosupermercado.instabuy.com.br' },
 }
 
 export const ORDEM_DOS_MERCADOS = Object.keys(MERCADOS)

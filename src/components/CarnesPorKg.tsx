@@ -41,7 +41,7 @@ export default function CarnesPorKg({ cortes, modo }: { cortes: Corte[]; modo: M
                           o.nome
                         )}
                       </p>
-                      <p className="text-xs text-gray-400">coletado em {dia(coletasDasCarnes[o.mercado] ?? null)}</p>
+                      <p className="text-xs text-gray-400">coletado em {dia(o.coletadoEm ?? coletasDasCarnes[o.mercado] ?? null)}</p>
                     </div>
                     <p className="shrink-0 text-right text-sm font-bold text-gray-900">
                       {brl(preco)}

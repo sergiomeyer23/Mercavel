@@ -66,7 +66,7 @@ export function tamanhoBase(quantidade, unidade) {
 // esses itens nunca casavam. Aqui a marca vira a marca que aparece no nome, quando ela e' uma das marcas
 // ja conhecidas dos mercados com codigo de barras. Sem achado, mantem a marca que veio.
 const compacta = (t) => palavras(t).join('')
-const MARCAS_GENERICAS = new Set(['geral', 'marcaexemplo', 'festval', 'muffato', 'atacadao', 'irani', 'riviera', 'puppo', 'diversos', 'importado', 'natural'])
+const MARCAS_GENERICAS = new Set(['geral', 'marcaexemplo', 'festval', 'muffato', 'atacadao', 'irani', 'riviera', 'puppo', 'muffatao', 'diversos', 'importado', 'natural'])
 
 /** Mapa marca compacta ("vidamacia") -> marca como veio, so das marcas usaveis. */
 export function marcasConhecidas(marcas) {
@@ -252,6 +252,28 @@ function mesmoProduto(a, b) {
   return jaccard
 }
 
+// so se compara quem tem a mesma marca e o mesmo tamanho
+function marcaETamanho(item) {
+  const marca = semAcento(item.marca ?? '').replace(/[^a-z0-9]/g, '')
+  const tam = item.tamanho ?? tamanhoExplicito(item.nome)
+  return marca && tam ? `${marca}|${tam.tipo}|${tam.valor}` : null
+}
+
+/** EANs dos itens que passam no matcher com algum item da `base`, mesmo sem ser o melhor par. */
+export function comCandidato(itens, base) {
+  const comTokens = (i) => ({ ...i, tokens: tokensDoNome(i.nome, i.marca) })
+  const porChave = new Map()
+  for (const item of base) {
+    const chave = marcaETamanho(item)
+    if (chave) porChave.set(chave, [...(porChave.get(chave) ?? []), comTokens(item)])
+  }
+  return new Set(
+    itens
+      .filter((item) => (porChave.get(marcaETamanho(item)) ?? []).some((b) => mesmoProduto(comTokens(item), b) > 0))
+      .map((item) => item.ean),
+  )
+}
+
 // itens: [{ mercado, ean, nome, marca }] sem par no primeiro passe — ou, no 3o passe,
 // [{ mercado, id, nome, marca, tamanho }] um por produto x mercado com estoque.
 // `tamanho` e' o (q, u) do registro em unidade-base; quando vem, agrupa por ele.
@@ -259,10 +281,8 @@ function mesmoProduto(a, b) {
 export function casarOrfaos(itens) {
   const grupos = new Map()
   for (const item of itens) {
-    const marca = semAcento(item.marca ?? '').replace(/[^a-z0-9]/g, '')
-    const tam = item.tamanho ?? tamanhoExplicito(item.nome)
-    if (!marca || !tam) continue
-    const chave = `${marca}|${tam.tipo}|${tam.valor}`
+    const chave = marcaETamanho(item)
+    if (!chave) continue
     if (!grupos.has(chave)) grupos.set(chave, [])
     grupos.get(chave).push({ ...item, tokens: tokensDoNome(item.nome, item.marca) })
   }

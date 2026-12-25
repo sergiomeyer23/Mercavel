@@ -51,6 +51,7 @@ import {
 import { arquivoVencido, lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ehIdProprio } from './lib/mercafacil.mjs'
 import { MERCADOS, ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
+import { ARQUIVO as ARQUIVO_DO_MUFFATAO, casarMuffatao, itensDoCatalogo, lerArquivo } from './lib/muffatao.mjs'
 import { camposDoClube } from './lib/clube.mjs'
 import { aplicarEncartes } from './lib/encartes.mjs'
 import { mercadosCompativeis, problemasDaColeta } from './lib/qualidade.mjs'
@@ -66,7 +67,8 @@ async function lerCatalogos() {
   const lidos = {}
   const coletas = {} // mercado -> coleta mais recente
   const agora = new Date()
-  for (const mercado of ORDEM_DOS_MERCADOS) {
+  // o Muffatão tem leitura própria e entra depois, com a base dos outros pronta
+  for (const mercado of ORDEM_DOS_MERCADOS.filter((m) => !MERCADOS[m].leituraPropria)) {
     const arquivos = await readdir(join(CATALOGO, mercado)).catch(() => [])
     lidos[mercado] = 0
     let ruins = 0
@@ -177,22 +179,25 @@ function adicionarProduto(ean, ofertas, idForcado) {
   ofertasPorProduto.set(id, ofertas)
   eanPorId.set(id, ean)
 
-  for (const mercado of mercados) {
-    const oferta = ofertas[mercado]
-    const nomeNaLoja = limparNome(oferta.nome)
-    precos.push({
-      p: id,
-      m: mercado,
-      v: oferta.preco,
-      a: oferta.disponivel ? 1 : 0,
-      l: linkSemDominio(oferta.link, mercado),
-      k: oferta.caminho,
-      n: nomeNaLoja !== nome ? nomeNaLoja : undefined,
-      ...camposDoClube(oferta, MERCADOS[mercado].clube, hojeEmBrasilia),
-    })
-    precosPorMercado[mercado] = (precosPorMercado[mercado] ?? 0) + 1
-  }
+  for (const mercado of mercados) adicionarPreco(id, nome, mercado, ofertas[mercado])
   return id
+}
+
+function adicionarPreco(id, nomeDoProduto, mercado, oferta) {
+  const nomeNaLoja = limparNome(oferta.nome)
+  precos.push({
+    p: id,
+    m: mercado,
+    v: oferta.preco,
+    a: oferta.disponivel ? 1 : 0,
+    l: linkSemDominio(oferta.link, mercado),
+    k: oferta.caminho,
+    n: nomeNaLoja !== nomeDoProduto ? nomeNaLoja : undefined,
+    // loja lida aos poucos (Muffatão): cada preço tem a sua data
+    ...(oferta.lidoEm ? { d: oferta.lidoEm } : {}),
+    ...camposDoClube(oferta, MERCADOS[mercado].clube, hojeEmBrasilia),
+  })
+  precosPorMercado[mercado] = (precosPorMercado[mercado] ?? 0) + 1
 }
 
 // Tira o produto da base (o 3o passe usa pra remover os originais antes de gravar o fundido).
@@ -246,6 +251,8 @@ for (const grupo of casarOrfaos(semPar)) {
   if (!produto) continue
   casamentosPorNome.push({ produto, itens: grupo.map(({ mercado, ean, nome }) => ({ mercado, ean, nome })) })
 }
+
+const casadosPorNome = casamentosPorNome.length
 
 // 3o passe: produtos duplicados DENTRO da base — mesmo produto com ids diferentes.
 // Modo (a) roda o matcher sobre todos os produtos; modo (c) agrupa o que sobrou por
@@ -351,6 +358,58 @@ for (const { ids, motivo } of gruposEstritos(restantes)) {
   aplicarFusao(ids, 'estrito')
 }
 
+// Muffatão: so acrescenta. Preço, nome e id dos outros ficam como estavam.
+// Arquivo ausente, estragado ou vencido: ele sai do site e o resto segue.
+const produtosSemMuffatao = produtos.length
+try {
+  const itens = itensDoCatalogo(lerArquivo(await readFile(join(RAIZ, ARQUIVO_DO_MUFFATAO), 'utf8')), new Date()).filter(
+    (i) => !i.semEan,
+  )
+  const porId = new Map(itens.map((i) => [i.ean, i]))
+  const jaCasados = new Set(casamentosPorNome.flatMap((c) => c.itens.map((i) => i.ean)))
+  const { noProduto, novos } = casarMuffatao({
+    produtos: produtos.map((p) => ({
+      id: p.id,
+      nome: p.n,
+      marca: ehIdProprio(eanPorId.get(p.id)) ? marcaPeloNome(p.n, p.b, marcaConhecida) : p.b,
+      tamanho: tamanhoBase(p.q, p.u),
+    })),
+    sobras: semPar.filter((i) => !jaCasados.has(i.ean)),
+    muffatao: itens.map((i) => ({
+      ean: i.ean,
+      nome: i.nome,
+      marca: marcaPeloNome(i.nome, i.marca, marcaConhecida),
+      medida: i.medida,
+      tamanho: tamanhoDoRegistro(i.nome, i.medida),
+    })),
+  })
+
+  for (const { id, ean } of noProduto) {
+    const oferta = porId.get(ean)
+    const ofertas = { ...ofertasPorProduto.get(id), muffatao: oferta }
+    if (oferta.vencido || !mercadosCompativeis(ofertas, ORDEM_DOS_MERCADOS).includes('muffatao')) continue
+    const { n: nome } = produtos.find((p) => p.id === id)
+    ofertasPorProduto.set(id, ofertas)
+    adicionarPreco(id, nome, 'muffatao', oferta)
+    casamentosPorNome.push({ produto: id, itens: [{ mercado: 'muffatao', ean, nome: oferta.nome }] })
+  }
+  for (const grupo of novos) {
+    const ofertas = Object.fromEntries(
+      grupo.map((g) => [g.mercado, g.mercado === 'muffatao' ? porId.get(g.ean) : porEan.get(g.ean)[g.mercado]]),
+    )
+    if (ofertas.muffatao.vencido || !mercadosCompativeis(ofertas, ORDEM_DOS_MERCADOS).includes('muffatao')) continue
+    // o nome e o id vêm do outro mercado: o Muffatão é o último da ordem
+    const primeiro = ORDEM_DOS_MERCADOS.find((m) => ofertas[m])
+    const produto = adicionarProduto(grupo.find((g) => g.mercado === primeiro).ean, ofertas)
+    if (produto) casamentosPorNome.push({ produto, itens: grupo.map(({ mercado, ean, nome }) => ({ mercado, ean, nome })) })
+  }
+  const datas = precos.filter((p) => p.m === 'muffatao').map((p) => p.d).sort()
+  if (datas.length > 0) coletas.muffatao = datas.at(-1)
+  console.log(`muffatao: ${itens.length} itens à venda por unidade, ${datas.length} na base, ${produtos.length - produtosSemMuffatao} produtos novos`)
+} catch (erro) {
+  console.warn(`::warning title=Muffatão::ficou de fora: ${erro.message}`)
+}
+
 produtos.sort((a, b) => a.n.localeCompare(b.n, 'pt-BR'))
 precos.sort((a, b) => a.p.localeCompare(b.p) || a.m.localeCompare(b.m))
 
@@ -370,15 +429,20 @@ const clubePorMercado = Object.fromEntries(
 )
 console.log('precos de clube na base por mercado:', clubePorMercado)
 
-const produtosAntes = await readFile(join(RAIZ, 'src/data/products.json'), 'utf8').then(
-  (texto) => JSON.parse(texto).length,
+// a trava de encolhimento olha so os outros mercados: o Muffatão saindo nao pode segurar a base
+const produtosAntes = await readFile(join(RAIZ, 'src/data/prices.json'), 'utf8').then(
+  (texto) => {
+    const mercadosPorProduto = new Map()
+    for (const { p, m } of JSON.parse(texto)) if (m !== 'muffatao') mercadosPorProduto.set(p, (mercadosPorProduto.get(p) ?? 0) + 1)
+    return [...mercadosPorProduto.values()].filter((n) => n >= 2).length
+  },
   () => 0,
 )
 const coletasAntes = await readFile(join(RAIZ, 'src/data/coletas.json'), 'utf8').then(
   (texto) => JSON.parse(texto),
   () => ({}),
 )
-const problemas = problemasDaColeta({ lidos, produtosAntes, produtosAgora: produtos.length, coletasAntes, agora: new Date() })
+const problemas = problemasDaColeta({ lidos, produtosAntes, produtosAgora: produtosSemMuffatao, coletasAntes, agora: new Date() })
 if (problemas.length > 0) {
   console.error(`coleta incompleta: ${problemas.join('; ')}`)
   if (!process.argv.includes('--forcar')) {
@@ -477,7 +541,7 @@ await gravarHistorico(PASTA_HISTORICO, historico)
 await gravarAtomico(join(RAIZ, 'dados/manifesto-base.json'), JSON.stringify(manifesto, null, 1) + '\n')
 
 console.log(`produtos distintos (EAN): ${porEan.size}`)
-console.log(`casados por EAN: ${casadosPorEan}, por nome: ${casamentosPorNome.length}`)
+console.log(`casados por EAN: ${casadosPorEan}, por nome: ${casadosPorNome}`)
 console.log(`fusoes (3o passe): ${fusoes.length} (matcher: ${fusoes.filter((f) => f.motivo === 'matcher').length}, estrito: ${fusoes.filter((f) => f.motivo === 'estrito').length})`)
 console.log(`descartados (sem estoque em 2+ mercados ou embalagem diferente): ${descartados}`)
 console.log(`na base do site (2+ mercados): ${produtos.length}`)

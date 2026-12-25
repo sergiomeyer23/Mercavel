@@ -54,7 +54,7 @@ function gravarPonto(historico, produto, mercado, dia, valor) {
 
 /**
  * Junta uma coleta ao historico (sem alterar o original).
- * precos: o prices.json compacto ({ p, m, v, a }); coletas: { mercado: ISO da coleta }.
+ * precos: o prices.json compacto ({ p, m, v, a, d? data da leitura do item }); coletas: { mercado: ISO da coleta }.
  * Mercado sem coleta nessa rodada fica como estava (falha na coleta nao vira "sem estoque").
  */
 export function registrarColeta(historico, precos, coletas) {
@@ -63,7 +63,7 @@ export function registrarColeta(historico, precos, coletas) {
   for (const preco of precos) {
     if (!coletas[preco.m]) continue
     vistos.add(`${preco.p}\u0000${preco.m}`)
-    gravarPonto(novo, preco.p, preco.m, diaDeBrasilia(coletas[preco.m]), preco.a ? preco.v : null)
+    gravarPonto(novo, preco.p, preco.m, diaDeBrasilia(preco.d ?? coletas[preco.m]), preco.a ? preco.v : null)
   }
   // o que sumiu da base nos mercados coletados deixa de ter preco
   for (const [produto, mercados] of Object.entries(novo)) {

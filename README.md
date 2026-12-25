@@ -115,6 +115,12 @@ de onde vem o preço em cada mercado:
   o preço de clube fica em campos à parte e o preço normal continua sendo o principal da base: médias, histórico, cesta e SEO
   usam só o normal. fontes, regras e mercados pendentes em `docs/clubes.md`.
 - Super Puppo: loja online superpuppogo.com.br (também Mercafacil), coletada como o Irani e o Riviera.
+- Muffatão (loja Cancelli; é outra empresa, não confundir com o Muffato): páginas de produto da loja na
+  Instabuy, sem código de barras (`lib/muffatao.mjs`). a leitura roda à parte, 1 pedido a cada 2 s: por dia os
+  produtos que o site compara e 1/7 do resto, pra lista inteira passar em uma semana. fica em
+  `dados/muffatao.json`, com a data de cada item (preço lido há mais de 3 dias não entra). na montagem ele só
+  acrescenta: não muda preço, nome nem endereço do que já existe. se a loja recusar a leitura, ela para e não
+  volta até alguém liberar.
 - Nota Paraná (Menor Preço): não uso. não achei API oficial e o uso automatizado parece não ser permitido.
 
 hortifruti e carnes a granel quase não entram, porque não têm código de barras.
@@ -122,6 +128,9 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 ## Automação
 
 - `.github/workflows/ci.yml`: lint, testes e build em cada push e pull request
+- `.github/workflows/ler-muffatao.yml`: todo dia, antes da coleta, lê o Muffatão e grava o arquivo dele.
+  separado de propósito: se falhar, os outros mercados seguem. o resumo de cada leitura fica em
+  `dados/muffatao-resumo.json`
 - `.github/workflows/coletar-precos.yml`: todo dia varre cada mercado num job (o Atacadão em 4 fatias),
   monta a base e faz commit se mudou. se algum mercado vier vazio ou a base cair mais de 30%, o montar
   para com erro e nada é gravado (`npm run montar -- --forcar` grava assim mesmo). também dá pra disparar na mão pela aba Actions

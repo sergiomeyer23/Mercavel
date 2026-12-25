@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { montarCortes } from './lib/carnes.mjs'
 import { arquivoVencido, lerArquivoDoCatalogo } from './lib/leitura.mjs'
 import { ORDEM_DOS_MERCADOS } from './lib/mercados.mjs'
+import { ARQUIVO, itensDoCatalogo, lerArquivo } from './lib/muffatao.mjs'
 import { gravarAtomico } from './lib/publicacao.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -30,6 +31,15 @@ for (const mercado of ORDEM_DOS_MERCADOS) {
     itens[mercado].push(...lido.itens)
     if (!(coletas[mercado] >= lido.coletadoEm)) coletas[mercado] = lido.coletadoEm
   }
+}
+
+// o Muffatão tem leitura própria; sem ela, ou vencida, só ele fica de fora
+try {
+  const lidos = itensDoCatalogo(lerArquivo(await readFile(join(RAIZ, ARQUIVO), 'utf8')), agora).filter((i) => !i.vencido)
+  itens.muffatao = lidos
+  if (lidos.length > 0) coletas.muffatao = lidos.map((i) => i.lidoEm).sort().at(-1)
+} catch (erro) {
+  console.warn(`::warning title=Muffatão::ficou fora das carnes: ${erro.message}`)
 }
 
 const cortes = montarCortes(itens)

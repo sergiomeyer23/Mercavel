@@ -121,6 +121,8 @@ export function montarCortes(itensPorMercado) {
         precoKg,
         ...(clubeKg && clubeKg < precoKg && { clubeKg }),
         ...(/^https:\/\//.test(item.link ?? '') && { link: item.link }),
+        // loja lida aos poucos (Muffatão): cada preço tem a sua data
+        ...(item.lidoEm && { coletadoEm: item.lidoEm }),
       })
     }
   }

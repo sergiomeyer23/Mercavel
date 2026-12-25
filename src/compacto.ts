@@ -31,6 +31,8 @@ export interface PrecoCompacto {
   cl?: string
   cc?: string
   cf?: string
+  // data da leitura deste preço, na loja lida aos poucos (Muffatão); nos outros vale a coleta do mercado
+  d?: string
 }
 
 const sitesDosMercados: Record<string, string> = {
@@ -39,6 +41,7 @@ const sitesDosMercados: Record<string, string> = {
   irani: 'https://www.irani.delivery',
   riviera: 'https://www.rmaisdelivery.com.br',
   puppo: 'https://www.superpuppogo.com.br',
+  muffatao: 'https://muffataosupermercado.instabuy.com.br',
 }
 const nomesDasFontes: Record<string, string> = {
   muffato: 'site do Muffato',
@@ -47,6 +50,7 @@ const nomesDasFontes: Record<string, string> = {
   irani: 'loja online do Irani',
   riviera: 'loja online do Riviera',
   puppo: 'loja online do Puppo',
+  muffatao: 'loja online do Muffatão',
 }
 
 const SEM_DATA = new Date(0).toISOString()
@@ -92,7 +96,7 @@ export function expandirPrecos(
       price: p.v,
       ...(club ? { club } : {}),
       priceType: 'ONLINE' as const,
-      collectedAt: coletas[p.m] ?? SEM_DATA,
+      collectedAt: p.d ?? coletas[p.m] ?? SEM_DATA,
       source: nomesDasFontes[p.m] ?? `site do ${p.m}`,
       sourceUrl: p.l ? (p.l.startsWith('http') ? p.l : (sitesDosMercados[p.m] ?? '') + p.l) : null,
       availability: p.a ? ('IN_STOCK' as const) : ('OUT_OF_STOCK' as const),

@@ -9,6 +9,8 @@ export interface OfertaDeCarne {
   precoKg: number
   clubeKg?: number
   link?: string
+  // só na loja lida aos poucos (Muffatão): a data deste preço
+  coletadoEm?: string
 }
 
 export interface Corte {
