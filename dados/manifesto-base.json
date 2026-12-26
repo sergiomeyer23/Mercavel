@@ -8,6 +8,7 @@
   "dados/casamentos-por-nome.json": "a62d950d44fd9dc12a68795f324a4f16e39e284aff21a3a96773b523d550485f",
   "dados/fusoes.json": "74a1ac52c625c8a57d39249c263648173b0b6863a71d75d681982264b7f336ed",
   "src/data/fusoes.json": "63a413c55033cc9908f31567c59b39d8f3d18f27f84c6676d2cf5b22a3743073",
-  "dados/origem-do-historico.json": "939be055402c9bb0f6e23ffd695d75b5c6fc806cec4c3ed9e25a23abee243202"
+  "dados/origem-do-historico.json": "939be055402c9bb0f6e23ffd695d75b5c6fc806cec4c3ed9e25a23abee243202",
+  "public/dados/busca-indice.json": "c7279c55e85ef4f24ab7e7f7349f36f0629939bb075188cc4c20240e2437d982"
  }
 }

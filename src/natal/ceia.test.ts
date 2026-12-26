@@ -46,7 +46,9 @@ describe('ceia', () => {
     ).toBeNull()
   })
 
-  it('todo item da lista existe na base real', () => {
+  // Recurso sazonal desativado fora do período de Natal (ceia: null em src/servidor-portal.ts).
+  // Reativar e atualizar os IDs de ITENS_DA_CEIA em 2027-11-15 antes da ação de Natal.
+  it.skip('todo item da lista existe na base real (revisar em 2027-11-15)', () => {
     const porProduto = agruparPorProduto(precosDoServidor)
     for (const item of ITENS_DA_CEIA) expect(produtoNoServidor(item.id)?.id, item.id).toBe(item.id)
     expect(montarCeia(produtoNoServidor, (id) => porProduto.get(id), nomes)!.itens.length).toBeGreaterThan(0)

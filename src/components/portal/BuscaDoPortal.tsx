@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { registrarEvento } from '../../eventos'
 import { useNavigate } from '../../navegacao'
+import { precarregarIndiceBusca } from '../../prefetch-busca'
 import { caminhoDaBusca } from '../../utils'
 import { IconeLupa } from './Icones'
 
@@ -15,7 +16,8 @@ const ATALHOS_PADRAO = [
   { rotulo: 'carne moída', termo: 'carne moída' },
 ]
 
-// Busca principal da home: envia direto para /busca?q=... sem baixar a base de preços na abertura.
+// Busca principal da home: envia direto para /busca?q=... sem baixar o índice na abertura.
+// O índice compacto só é pré-carregado quando a pessoa foca manualmente, toca ou digita no campo.
 // Foco automático apenas em desktop (ponteiro fino) para não abrir teclado no celular ao carregar.
 export default function BuscaDoPortal({
   atalhos,
@@ -26,6 +28,7 @@ export default function BuscaDoPortal({
 }) {
   const navigate = useNavigate()
   const campo = useRef<HTMLInputElement>(null)
+  const focoAutomatico = useRef(false)
   const [busca, setBusca] = useState('')
   const chips = atalhos ?? ATALHOS_PADRAO
 
@@ -35,19 +38,27 @@ export default function BuscaDoPortal({
       window.scrollY === 0 &&
       window.matchMedia?.('(pointer: fine) and (min-width: 1024px)').matches
     ) {
+      focoAutomatico.current = true
       campo.current?.focus({ preventScroll: true })
+      focoAutomatico.current = false
     }
   }, [])
+
+  function aoFocarManual() {
+    if (!focoAutomatico.current) precarregarIndiceBusca()
+  }
 
   function procurar(e: FormEvent) {
     e.preventDefault()
     const termo = busca.trim()
     if (!termo) return campo.current?.focus()
+    precarregarIndiceBusca()
     registrarEvento('busca_feita', { termo })
     navigate(caminhoDaBusca(termo))
   }
 
   function escolherAtalho(termo: string) {
+    precarregarIndiceBusca()
     registrarEvento('atalho_tocado', { termo })
     navigate(caminhoDaBusca(termo))
   }
@@ -65,7 +76,12 @@ export default function BuscaDoPortal({
           type="search"
           enterKeyHint="search"
           value={busca}
-          onChange={(e) => setBusca(e.target.value)}
+          onFocus={aoFocarManual}
+          onPointerDown={precarregarIndiceBusca}
+          onChange={(e) => {
+            precarregarIndiceBusca()
+            setBusca(e.target.value)
+          }}
           aria-label="Buscar produto nos mercados de Cascavel"
           placeholder="Busque um produto: arroz 5kg, leite, fralda..."
           className="min-h-[48px] min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-tinta-900 placeholder:text-slate-500 focus:outline-none"

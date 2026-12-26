@@ -41,6 +41,10 @@ test('a página do Mercavel carrega sem baixar a base de preços e a busca acha 
   // o Next dá nomes com hash aos arquivos: em vez do nome, o teste procura no conteúdo do JS baixado
   // um produto que não aparece na home. Se ele estiver em algum JS, a base inteira foi baixada.
   const scripts: Promise<string>[] = []
+  const indiceReqs: string[] = []
+  page.on('request', (req) => {
+    if (req.url().includes('/dados/busca-indice.json')) indiceReqs.push(req.url())
+  })
   page.on('response', (r) => {
     if (r.request().resourceType() === 'script') scripts.push(r.text().catch(() => ''))
   })
@@ -64,16 +68,17 @@ test('a página do Mercavel carrega sem baixar a base de preços e a busca acha 
   const esperados = produtos.filter((p) =>
     `${p.n} ${p.b ?? ''}`
       .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .includes('arroz'),
   ).length
   expect(esperados).toBeGreaterThan(0)
   await expect(page.getByText(`${esperados} produtos encontrados`)).toBeVisible()
   await expect(page.locator('a[href^="/produto/"]').first()).toBeVisible()
-  // agora sim a base foi baixada
+  // agora a busca usa apenas o índice compacto, sem baixar a base completa
   await page.waitForLoadState('networkidle')
-  expect(await baixouABase()).toBe(true)
+  expect(indiceReqs.length).toBeGreaterThan(0)
+  expect(await baixouABase()).toBe(false)
 })
 
 test('a página de produto mostra a tabela de preços e o histórico', async ({ page }) => {

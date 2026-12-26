@@ -60,7 +60,7 @@ export default function ProductCard({ produto, precos: dados }: { produto: Produ
           <Link to={`/produto/${produto.id}`} className="py-2.5 text-sm font-semibold text-marca-700 underline underline-offset-4">
             comparar em {precos.length} {precos.length === 1 ? 'mercado' : 'mercados'}
           </Link>
-          <AddToBasket productId={produto.id} />
+          <AddToBasket productId={produto.id} nome={produto.name} />
         </div>
       </div>
 

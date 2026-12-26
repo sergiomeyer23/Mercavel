@@ -126,7 +126,7 @@ export default function Produto({ produtoInicial, precosIniciais, relacionadosIn
               </p>
             </div>
           </div>
-          <AddToBasket productId={produto.id} />
+          <AddToBasket productId={produto.id} nome={produto.name} />
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -262,7 +262,7 @@ export default function Produto({ produtoInicial, precosIniciais, relacionadosIn
 
         {temClube && (
           <div className="mb-3">
-            <FiltroClube modo={modo} onMudar={setModoClube} />
+            <FiltroClube modo={modo} onMudar={setModoClube} disponivel={temClube} />
           </div>
         )}
 

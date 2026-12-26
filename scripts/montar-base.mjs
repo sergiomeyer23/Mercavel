@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url'
 import { casarOrfaos, marcaPeloNome, marcasConhecidas, saborEmSubconjunto, tamanhoBase, tamanhoExplicito } from './lib/casar-por-nome.mjs'
 import { categoriaDe, subcategoriaDe } from './lib/categorias.mjs'
 import { eMelhor, escolherSobrevivente, fundirOfertas, gruposDoMatcher, gruposEstritos } from './lib/fundir.mjs'
+import { montarIndiceBusca, validarIndiceBusca } from './lib/indice-busca.mjs'
 import {
   diaDeBrasilia,
   esquecerMercados,
@@ -522,6 +523,16 @@ const historico = manterProdutos(
   produtos.map((p) => p.id),
 )
 
+const indiceBusca = montarIndiceBusca(produtos, precos, coletas)
+const validacaoIndice = validarIndiceBusca(indiceBusca, produtos, precos, coletas)
+if (validacaoIndice.problemas.length > 0) {
+  console.error(`indice de busca invalido: ${validacaoIndice.problemas.slice(0, 5).join('; ')}`)
+  if (!process.argv.includes('--forcar')) {
+    console.error('a base nao foi gravada (use --forcar pra gravar assim mesmo)')
+    process.exit(1)
+  }
+}
+
 // publicacao atomica com manifesto por ultimo (lib/publicacao.mjs): queda no meio
 // nao deixa base pela metade, e o manifesto prova que a publicacao completou
 const manifesto = await publicarArquivos(
@@ -530,6 +541,7 @@ const manifesto = await publicarArquivos(
     'src/data/prices.json': JSON.stringify(precos) + '\n',
     'src/data/coletas.json': JSON.stringify(coletas, null, 1) + '\n',
     'src/data/ean-produtos.json': JSON.stringify(eanPorProduto) + '\n',
+    'public/dados/busca-indice.json': JSON.stringify(indiceBusca) + '\n',
     'dados/casamentos-por-nome.json': JSON.stringify(casamentosPorNome, null, 1) + '\n',
     'dados/fusoes.json': JSON.stringify({ geradoEm: new Date().toISOString(), fusoes }, null, 1) + '\n',
     'src/data/fusoes.json': JSON.stringify({ porId, porEan: porEanAlias }, null, 1) + '\n',

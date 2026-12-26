@@ -35,8 +35,16 @@ const OPCOES: { modo: ModoClube; texto: string }[] = [
   { modo: 'sem-clube', texto: 'ignorar preços de clube' },
 ]
 
-export function FiltroClube({ modo, onMudar }: { modo: ModoClube; onMudar: (modo: ModoClube) => void }) {
-  if (!temPrecoDeClube) return null
+export function FiltroClube({
+  modo,
+  onMudar,
+  disponivel = temPrecoDeClube,
+}: {
+  modo: ModoClube
+  onMudar: (modo: ModoClube) => void
+  disponivel?: boolean
+}) {
+  if (!disponivel) return null
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label="preços de clube">
       {OPCOES.map((o) => (

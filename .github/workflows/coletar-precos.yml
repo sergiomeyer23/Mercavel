@@ -104,7 +104,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # tudo que o manifesto cobre tem de entrar no commit (publicacao.test.mjs confere)
-          git add src/data dados/casamentos-por-nome.json dados/fusoes.json dados/origem-do-historico.json dados/manifesto-base.json
+          git add src/data public/dados/busca-indice.json dados/casamentos-por-nome.json dados/fusoes.json dados/origem-do-historico.json dados/manifesto-base.json
           if git diff --cached --quiet; then
             echo "nada mudou"
           else

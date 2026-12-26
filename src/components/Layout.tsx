@@ -10,6 +10,7 @@ import { LINK_AVISAR_ERRO } from '../contato'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
 import type { Brand } from './brand/brand-config'
+import { precarregarIndiceBusca } from '../prefetch-busca'
 import { caminhoDaBusca } from '../utils'
 
 function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => void }) {
@@ -19,6 +20,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
   function enviar(e: FormEvent) {
     e.preventDefault()
     if (!texto.trim()) return
+    precarregarIndiceBusca()
     navigate(caminhoDaBusca(texto))
     setTexto('')
     aoBuscar?.()
@@ -30,7 +32,12 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
         type="search"
         aria-label="buscar produto, remédio ou combustível"
         value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+        onFocus={precarregarIndiceBusca}
+        onPointerDown={precarregarIndiceBusca}
+        onChange={(e) => {
+          precarregarIndiceBusca()
+          setTexto(e.target.value)
+        }}
         placeholder="buscar em tudo..."
         className={(largo ? 'w-full px-3 text-base' : 'w-36 px-2.5 text-sm 2xl:w-48') + ' rounded-lg border border-gray-300 py-2 focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
       />

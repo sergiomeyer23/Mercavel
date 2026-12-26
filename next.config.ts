@@ -37,6 +37,12 @@ const config: NextConfig = {
     if (process.env.NODE_ENV !== 'production') return []
     return [
       {
+        source: '/dados/busca-indice.json',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+        ],
+      },
+      {
         source: '/:caminho*',
         headers: [
           { key: 'Content-Security-Policy', value: CSP },

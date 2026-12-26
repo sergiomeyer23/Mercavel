@@ -10,6 +10,7 @@ import ProductCard from '../components/ProductCard'
 import FotoCategoria from '../components/FotoCategoria'
 import EscanearCodigo from '../components/EscanearCodigo'
 import { brl, caminhoDaBusca } from '../utils'
+import { precarregarIndiceBusca } from '../prefetch-busca'
 import BrandSymbol from '../components/brand/BrandSymbol'
 import { FundoCarrossel } from '../components/FotosDaPagina'
 
@@ -53,7 +54,12 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
         <form onSubmit={procurar} role="search" className="mt-6 flex max-w-xl gap-2">
           <input
             value={busca}
-            onChange={(e) => setBusca(e.target.value)}
+            onFocus={precarregarIndiceBusca}
+            onPointerDown={precarregarIndiceBusca}
+            onChange={(e) => {
+              precarregarIndiceBusca()
+              setBusca(e.target.value)
+            }}
             aria-label="Buscar produto"
             placeholder="Ex. arroz"
             className="min-w-0 flex-1 rounded-xl border-0 px-4 py-3 text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-marca-300"

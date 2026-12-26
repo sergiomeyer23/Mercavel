@@ -7,8 +7,8 @@
 //   completa; divergiu = publicacao interrompida ou arquivo mexido a mao.
 
 import { createHash } from 'node:crypto'
-import { readFile, rename, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 
 /**
  * Coleta que encolheu demais e' sintoma de bloqueio ou de site mudado, nao de catalogo menor.
@@ -20,6 +20,7 @@ export const hashDoConteudo = (conteudo) => createHash('sha256').update(conteudo
 
 /** Grava conteudo em caminho de forma atomica (temporario + rename). */
 export async function gravarAtomico(caminho, conteudo) {
+  await mkdir(dirname(caminho), { recursive: true })
   const temporario = `${caminho}.tmp-${process.pid}`
   await writeFile(temporario, conteudo)
   await rename(temporario, caminho)
