@@ -23,6 +23,7 @@ const CSP = [
 ].join('; ')
 
 const config: NextConfig = {
+  adapterPath: fileURLToPath(new URL('./scripts/adapter-lista-offline.mjs', import.meta.url)),
   // a raiz do projeto é esta pasta (há outro package-lock.json numa pasta acima, fora do repositório)
   turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
   // as URLs antigas do GitHub Pages ficavam em /Mercavel/...: mandam pro mesmo caminho na raiz
