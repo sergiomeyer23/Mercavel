@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-25T16:51:49.537Z",
+ "geradoEm": "2026-12-26T16:02:34.045Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -911,36 +911,6 @@
    "revisar": []
   },
   {
-   "vencedor": "wafer-bauducco-chocolate-com-avela-140g-e4ee90",
-   "perdedores": [
-    {
-     "id": "wafer-bauducco-maxi-140g-chocolate-c-avela-f30dd2",
-     "ean": "mf-irani-568973"
-    }
-   ],
-   "mercadosAntes": {
-    "wafer-bauducco-chocolate-com-avela-140g-e4ee90": [
-     "muffato",
-     "atacadao"
-    ],
-    "wafer-bauducco-maxi-140g-chocolate-c-avela-f30dd2": [
-     "irani",
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "wafer-bauducco-chocolate-140g-df2ea2",
    "perdedores": [
     {
@@ -994,6 +964,36 @@
    "mercadosDepois": [
     "muffato",
     "festval",
+    "irani",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "wafer-bauducco-chocolate-com-avela-140g-e4ee90",
+   "perdedores": [
+    {
+     "id": "wafer-bauducco-maxi-140g-chocolate-c-avela-f30dd2",
+     "ean": "mf-irani-568973"
+    }
+   ],
+   "mercadosAntes": {
+    "wafer-bauducco-chocolate-com-avela-140g-e4ee90": [
+     "muffato",
+     "atacadao"
+    ],
+    "wafer-bauducco-maxi-140g-chocolate-c-avela-f30dd2": [
+     "irani",
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
     "irani",
     "riviera",
     "puppo"
