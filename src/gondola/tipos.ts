@@ -3,6 +3,8 @@
 
 export const LIMITES_COMPRA = {
   maxNomeItem: 120,
+  maxNomeLista: 40,
+  maxListas: 20,
   maxMercadoNome: 100,
   maxMercadoSlug: 60,
   maxIdAnonimo: 80,
@@ -14,10 +16,29 @@ export const LIMITES_COMPRA = {
 
 export type ModoPrecoItem = 'unitario' | 'total'
 
+export type UnidadeItem = 'un' | 'kg' | 'L' | 'fardo' | 'pct' | 'cx' | 'g' | 'ml' | 'gf' | 'dz'
+
+export type SetorMercadoId =
+  | 'hortifruti'
+  | 'acougue'
+  | 'padaria'
+  | 'frios'
+  | 'mercearia'
+  | 'bebidas'
+  | 'limpeza'
+  | 'higiene'
+  | 'farmacia'
+  | 'pet'
+  | 'geral'
+
 export interface ItemListaGenerica {
   id: string
   nome: string
   quantidade: number
+  /** Unidade de compra (padrão 'un'). */
+  unidade?: UnidadeItem
+  /** Setor/corredor do mercado para evitar vai-e-vem (padrão 'geral'). */
+  setor?: SetorMercadoId
   pego: boolean
   /** Preço digitado na gôndola (unitário ou total do item, conforme `modoPreco`); null se ainda não preenchido. */
   precoGondola: number | null
@@ -26,10 +47,24 @@ export interface ItemListaGenerica {
   precoAnterior?: number | null
 }
 
+export interface ListaSalva {
+  id: string
+  nome: string
+  criadaEm: string
+  itens: ItemListaGenerica[]
+}
+
+export interface ColecaoListas {
+  listaAtivaId: string
+  listas: ListaSalva[]
+}
+
 export interface ItemConferenciaEntrada {
   id: string
   nome: string
   quantidade: number
+  unidade?: UnidadeItem
+  setor?: SetorMercadoId
   modoPreco: ModoPrecoItem
   precoGondola: number | null
   divergenteNoCaixa: boolean
@@ -39,6 +74,8 @@ export interface ItemConferenciaEntrada {
 export interface ItemCompraFechada {
   nomeItem: string
   quantidade: number
+  unidade?: UnidadeItem
+  setor?: SetorMercadoId
   modoPreco: ModoPrecoItem
   /** Preço efetivo unitário na gôndola (ou null se não informado). */
   precoGondola: number | null

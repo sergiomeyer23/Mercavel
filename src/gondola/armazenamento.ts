@@ -3,15 +3,29 @@
 // ou armazenamento indisponível sem quebrar a tela dentro do supermercado.
 
 import { arredondarCentavos, limparQuantidade } from './calculos'
+import { SETORES_VALIDOS, sugerirSetor, UNIDADES_VALIDAS } from './setores'
 import { LIMITES_COMPRA } from './tipos'
-import type { CompraFechada, ItemCompraFechada, ItemListaGenerica, ModoPrecoItem, StatusSyncCompra } from './tipos'
+import type {
+  ColecaoListas,
+  CompraFechada,
+  ItemCompraFechada,
+  ItemListaGenerica,
+  ListaSalva,
+  ModoPrecoItem,
+  SetorMercadoId,
+  StatusSyncCompra,
+  UnidadeItem,
+} from './tipos'
 
 export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION_LISTAS = 2
 
 export const CHAVE_LISTA_ATIVA = 'mercavel:lista-generica:v1'
+export const CHAVE_LISTAS_V2 = 'mercavel:listas-genericas:v2'
 export const CHAVE_HISTORICO = 'mercavel:compras-historico:v1'
 export const CHAVE_FILA_SYNC = 'mercavel:compras-pendentes-sync:v1'
 export const CHAVE_ID_ANONIMO = 'mercavel:id-anonimo:v1'
+export const ID_LISTA_PADRAO = 'supermercado'
 
 export interface StorageLike {
   getItem(key: string): string | null
@@ -78,6 +92,20 @@ function sanitizarModo(valor: unknown): ModoPrecoItem {
   return valor === 'total' ? 'total' : 'unitario'
 }
 
+function sanitizarUnidade(valor: unknown): UnidadeItem | undefined {
+  if (typeof valor === 'string' && UNIDADES_VALIDAS.has(valor)) {
+    return valor as UnidadeItem
+  }
+  return undefined
+}
+
+function sanitizarSetor(valor: unknown): SetorMercadoId | undefined {
+  if (typeof valor === 'string' && SETORES_VALIDOS.has(valor)) {
+    return valor as SetorMercadoId
+  }
+  return undefined
+}
+
 function sanitizarPrecoNullable(valor: unknown): number | null {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0 || valor > LIMITES_COMPRA.maxPreco) {
     return null
@@ -92,10 +120,14 @@ export function sanitizarItemLista(raw: unknown): ItemListaGenerica | null {
   if (typeof r.nome !== 'string' || !r.nome.trim()) return null
   const quantidade = typeof r.quantidade === 'number' ? limparQuantidade(r.quantidade) : 1
   const precoAnterior = sanitizarPrecoNullable(r.precoAnterior)
+  const unidade = sanitizarUnidade(r.unidade)
+  const setor = sanitizarSetor(r.setor)
   return {
     id: r.id.trim(),
     nome: r.nome.trim().slice(0, LIMITES_COMPRA.maxNomeItem),
     quantidade,
+    ...(unidade ? { unidade } : {}),
+    ...(setor ? { setor } : {}),
     pego: Boolean(r.pego),
     precoGondola: sanitizarPrecoNullable(r.precoGondola),
     modoPreco: sanitizarModo(r.modoPreco),
@@ -108,6 +140,8 @@ function sanitizarItemFechado(raw: unknown): ItemCompraFechada | null {
   const r = raw as Record<string, unknown>
   if (typeof r.nomeItem !== 'string' || !r.nomeItem.trim()) return null
   const quantidade = typeof r.quantidade === 'number' ? limparQuantidade(r.quantidade) : 1
+  const unidade = sanitizarUnidade(r.unidade)
+  const setor = sanitizarSetor(r.setor)
   const subtotalGondola =
     typeof r.subtotalGondola === 'number' && Number.isFinite(r.subtotalGondola) && r.subtotalGondola >= 0
       ? arredondarCentavos(r.subtotalGondola)
@@ -123,6 +157,8 @@ function sanitizarItemFechado(raw: unknown): ItemCompraFechada | null {
   return {
     nomeItem: r.nomeItem.trim().slice(0, LIMITES_COMPRA.maxNomeItem),
     quantidade,
+    ...(unidade ? { unidade } : {}),
+    ...(setor ? { setor } : {}),
     modoPreco: sanitizarModo(r.modoPreco),
     precoGondola: sanitizarPrecoNullable(r.precoGondola),
     precoCaixa: sanitizarPrecoNullable(r.precoCaixa),
@@ -217,6 +253,109 @@ export function lerListaAtiva(storage: StorageLike | null = storagePadrao()): It
 
 export function salvarListaAtiva(itens: readonly ItemListaGenerica[], storage: StorageLike | null = storagePadrao()): boolean {
   return gravarEnvelope(CHAVE_LISTA_ATIVA, itens.slice(0, LIMITES_COMPRA.maxItens), storage)
+}
+
+export function criarListaPadrao(itens: ItemListaGenerica[] = []): ListaSalva {
+  return {
+    id: ID_LISTA_PADRAO,
+    nome: 'Supermercado',
+    criadaEm: new Date().toISOString(),
+    itens,
+  }
+}
+
+function sanitizarListaSalva(raw: unknown): ListaSalva | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Record<string, unknown>
+  if (typeof r.id !== 'string' || !r.id.trim()) return null
+  if (typeof r.nome !== 'string' || !r.nome.trim()) return null
+  const itensBrutos = Array.isArray(r.itens) ? r.itens : []
+  const vistos = new Set<string>()
+  const itens: ItemListaGenerica[] = []
+  const nome = r.nome.trim().slice(0, LIMITES_COMPRA.maxNomeLista)
+  for (const bruto of itensBrutos) {
+    const item = sanitizarItemLista(bruto)
+    if (item && !vistos.has(item.id)) {
+      vistos.add(item.id)
+      itens.push({
+        ...item,
+        unidade: item.unidade ?? 'un',
+        setor: item.setor ?? sugerirSetor(item.nome, nome),
+      })
+    }
+  }
+  return {
+    id: r.id.trim(),
+    nome,
+    criadaEm:
+      typeof r.criadaEm === 'string' && !Number.isNaN(Date.parse(r.criadaEm))
+        ? r.criadaEm
+        : new Date().toISOString(),
+    itens: itens.slice(0, LIMITES_COMPRA.maxItens),
+  }
+}
+
+/**
+ * Lê a coleção de múltiplas listas (v2). Se ainda não existir v2, migra automaticamente
+ * qualquer item salvo na chave legada v1 para a lista padrão "Supermercado" sem perda de dados.
+ */
+export function lerColecaoListas(storage: StorageLike | null = storagePadrao()): ColecaoListas {
+  const dados = lerJsonSeguro(CHAVE_LISTAS_V2, storage)
+  if (dados && typeof dados === 'object' && Array.isArray((dados as Record<string, unknown>).listas)) {
+    const d = dados as Record<string, unknown>
+    const vistos = new Set<string>()
+    const listas: ListaSalva[] = []
+    for (const bruto of d.listas as unknown[]) {
+      const lista = sanitizarListaSalva(bruto)
+      if (lista && !vistos.has(lista.id)) {
+        vistos.add(lista.id)
+        listas.push(lista)
+      }
+    }
+    if (listas.length > 0) {
+      const listasLimitadas = listas.slice(0, LIMITES_COMPRA.maxListas)
+      const ativa =
+        typeof d.listaAtivaId === 'string' && listasLimitadas.some((l) => l.id === d.listaAtivaId)
+          ? d.listaAtivaId
+          : listasLimitadas[0].id
+      return { listaAtivaId: ativa, listas: listasLimitadas }
+    }
+  }
+
+  // Migração automática transparente da v1 (lista única) -> v2 (múltiplas listas)
+  const itensV1 = lerListaAtiva(storage).map((item) => ({
+    ...item,
+    unidade: item.unidade ?? 'un',
+    setor: item.setor ?? sugerirSetor(item.nome, 'Supermercado'),
+  }))
+  const padrao = criarListaPadrao(itensV1)
+  return { listaAtivaId: padrao.id, listas: [padrao] }
+}
+
+export function salvarColecaoListas(
+  colecao: ColecaoListas,
+  storage: StorageLike | null = storagePadrao(),
+): boolean {
+  if (!storage) return false
+  const listasSeguras =
+    colecao.listas.length > 0 ? colecao.listas.slice(0, LIMITES_COMPRA.maxListas) : [criarListaPadrao()]
+  const listaAtivaId = listasSeguras.some((l) => l.id === colecao.listaAtivaId)
+    ? colecao.listaAtivaId
+    : listasSeguras[0].id
+  const ativa = listasSeguras.find((l) => l.id === listaAtivaId) ?? listasSeguras[0]
+
+  // Mantém a chave v1 espelhada com a lista ativa para compatibilidade regressiva
+  salvarListaAtiva(ativa.itens, storage)
+  try {
+    const env: Envelope<ColecaoListas> = {
+      schemaVersion: SCHEMA_VERSION_LISTAS,
+      dados: { listaAtivaId, listas: listasSeguras },
+    }
+    storage.setItem(CHAVE_LISTAS_V2, JSON.stringify(env))
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function lerHistoricoCompras(storage: StorageLike | null = storagePadrao()): CompraFechada[] {

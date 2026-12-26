@@ -78,7 +78,7 @@ export default function ListaHub() {
       </div>
 
       {modo === 'mercado' ? (
-        <ListaGenerica />
+        <ListaGenerica onAbrirComparador={() => trocarModo('comparar')} />
       ) : (
         <ComDados>
           <Cesta embutida />

@@ -153,3 +153,97 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
 
   expect(erros).toEqual([])
 })
+
+test('categorias automáticas, unidades (fardo/kg/L), persistência, atalho Comparar preço e Gôndola × Caixa (360px e 1280px)', async ({
+  page,
+}) => {
+  const erros: string[] = []
+  page.on('pageerror', (e) => erros.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') erros.push(m.text())
+  })
+
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/lista')
+  await page.waitForLoadState('networkidle')
+
+  const campoProduto = page.getByLabel('Produto', { exact: true })
+  const campoQtd = page.getByLabel('Qtd', { exact: true })
+  const selectUnidade = page.getByLabel('Unidade', { exact: true })
+  const selectCategoria = page.getByLabel('Categoria', { exact: true })
+  const campoPreco = page.getByLabel('Preço (opc.)', { exact: true })
+
+  // Auto-sugestão suave: digitar "Fardo de água" sugere fardo e categoria Auto: Bebidas
+  await campoProduto.fill('Fardo de água')
+  await expect(selectUnidade).toHaveValue('fardo')
+  await expect(selectCategoria.locator('option[value="auto"]')).toHaveText('Auto: Bebidas')
+
+  // Escolha manual respeitada ao mudar o texto
+  await campoProduto.fill('Água mineral')
+  await selectUnidade.selectOption('fardo')
+  await campoQtd.fill('2')
+  await campoPreco.fill('15,00')
+  await campoProduto.press('Enter')
+
+  // 1,5 kg de Picanha -> Açougue e Peixaria
+  await campoProduto.fill('Picanha')
+  await expect(selectCategoria.locator('option[value="auto"]')).toHaveText('Auto: Açougue e Peixaria')
+  await campoQtd.fill('1,5')
+  await selectUnidade.selectOption('kg')
+  await campoPreco.fill('60,00')
+  await campoProduto.press('Enter')
+
+  // 2 L de Leite -> Frios e Laticínios
+  await campoProduto.fill('Leite')
+  await expect(selectCategoria.locator('option[value="auto"]')).toHaveText('Auto: Frios e Laticínios')
+  await campoQtd.fill('2')
+  await selectUnidade.selectOption('L')
+  await campoPreco.fill('5,00')
+  await campoProduto.press('Enter')
+
+  // Agrupamento por categoria na ordem natural dos corredores + contagem
+  const titulosCategoria = await page.locator('h2[id^="setor-"] > span:first-child').allTextContents()
+  expect(titulosCategoria).toEqual(['Açougue e Peixaria', 'Frios e Laticínios', 'Bebidas'])
+  await expect(page.locator('#setor-bebidas')).toContainText('Bebidas')
+  await expect(page.locator('#setor-bebidas')).toContainText('1 item')
+  await expect(page.getByText('2 fardos').first()).toBeVisible()
+  await expect(page.getByText('1,5 kg').first()).toBeVisible()
+  await expect(page.getByText('2 L').first()).toBeVisible()
+
+  // Atalho Comparar preço visível dentro do card
+  await expect(page.getByRole('link', { name: 'Comparar preço de Água mineral nos mercados' })).toHaveAttribute(
+    'href',
+    '/busca?q=%C3%81gua%20mineral',
+  )
+
+  // Alterna visualização Por categoria / Ordem de adição e volta para Por categoria
+  await page.getByRole('button', { name: 'Por categoria' }).click()
+  await expect(page.getByRole('button', { name: 'Ordem de adição' })).toBeVisible()
+  await page.getByRole('button', { name: 'Ordem de adição' }).click()
+  await expect(page.getByRole('button', { name: 'Por categoria' })).toBeVisible()
+
+  // Recarrega e confirma persistência de categorias, quantidades decimais e unidades
+  await page.reload()
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByText('2 fardos').first()).toBeVisible()
+  await expect(page.getByText('1,5 kg').first()).toBeVisible()
+  await expect(page.getByText('2 L').first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // Conferência Gôndola × Caixa exibindo unidades (2 fardos × R$ 15,00 = R$ 30,00)
+  await page.getByRole('button', { name: 'Fechar compra / Conferir no caixa' }).click()
+  await expect(page.getByText('2 fardos · Água mineral')).toBeVisible()
+  await expect(page.getByText(/2 fardos × R\$\s*15,00 = R\$\s*30,00/)).toBeVisible()
+  await expect(page.getByText('1,5 kg · Picanha')).toBeVisible()
+  await expect(page.getByText(/1,5 kg × R\$\s*60,00 = R\$\s*90,00/)).toBeVisible()
+  await expect(page.getByText('2 L · Leite')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // Desktop 1280px sem overflow
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.getByRole('button', { name: '← Voltar para a lista' }).click()
+  await expect(page.getByText('2 fardos').first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  expect(erros).toEqual([])
+})

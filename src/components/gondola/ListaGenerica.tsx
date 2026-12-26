@@ -9,9 +9,12 @@ import {
   assinarEstadoGondola,
   atualizarHistoricoNoStore,
   atualizarListaNoStore,
+  criarListaNoStore,
+  excluirListaNoStore,
   obterEstadoCliente,
   obterEstadoServidor,
   recarregarEstadoDoStorage,
+  selecionarListaNoStore,
 } from '../../gondola/store'
 import {
   calcularConferenciaCaixa,
@@ -22,19 +25,40 @@ import {
   resumoListaAtiva,
   subtotalGondolaItem,
 } from '../../gondola/calculos'
+import {
+  agruparItensPorSetor,
+  ATALHOS_NOVAS_LISTAS,
+  formatarListaParaCompartilhar,
+  formatarQuantidadeUnidade,
+  montarUrlWhatsappLista,
+  nomeDoSetor,
+  rotuloPorUnidade,
+  SETORES_MERCADO,
+  sugerirSetor,
+  sugerirUnidade,
+  UNIDADES_ITEM,
+} from '../../gondola/setores'
 import { salvarEEnfileirarCompra, sincronizarFilaPendente } from '../../gondola/sincronizacao'
 import { LIMITES_COMPRA } from '../../gondola/tipos'
-import type { CompraFechada, ItemConferenciaEntrada, ItemListaGenerica } from '../../gondola/tipos'
-import { urlCompararItem } from '../../lista-unificada'
-import { Link } from '../../navegacao'
-import { IconeLupa } from '../portal/Icones'
+import type {
+  CompraFechada,
+  ItemConferenciaEntrada,
+  ItemListaGenerica,
+  SetorMercadoId,
+  UnidadeItem,
+} from '../../gondola/tipos'
 import { brl } from '../../utils'
+import ItemListaCard from './ItemListaCard'
 
 interface MercadoOpcao {
   id: string
   name: string
   shortName: string
   slug: string
+}
+
+interface Props {
+  onAbrirComparador?: () => void
 }
 
 const MERCADOS_CASCAVEL = marketsJson as MercadoOpcao[]
@@ -75,22 +99,39 @@ function rotuloSync(status: CompraFechada['statusSync']): { texto: string; class
   return { texto: 'Salva no aparelho', classe: 'bg-slate-100 text-slate-700 border-slate-200' }
 }
 
-export default function ListaGenerica() {
-  const { itens, historico, qtdPendentes } = useSyncExternalStore(
+export default function ListaGenerica({ onAbrirComparador }: Props) {
+  const { listas, listaAtivaId, itens, historico, qtdPendentes } = useSyncExternalStore(
     assinarEstadoGondola,
     obterEstadoCliente,
     obterEstadoServidor,
   )
 
-  // Navegação interna da Lista Genérica: lista ativa, conferência no caixa ou histórico local
+  const listaAtiva = useMemo(
+    () => listas.find((l) => l.id === listaAtivaId) ?? listas[0],
+    [listas, listaAtivaId],
+  )
+  const nomeListaAtiva = listaAtiva?.nome ?? 'Supermercado'
+
+  // Navegação interna: lista ativa, conferência no caixa ou histórico local
   const [visao, setVisao] = useState<'lista' | 'caixa' | 'historico'>('lista')
   const [avisoSalvo, setAvisoSalvo] = useState<string | null>(null)
   const [sincronizando, setSincronizando] = useState(false)
+
+  // Múltiplas listas (criação rápida)
+  const [criandoLista, setCriandoLista] = useState(false)
+  const [nomeNovaLista, setNomeNovaLista] = useState('')
+
+  // Filtros e organização no corredor (adaptados do app Suas Compras)
+  const [apenasPendentes, setApenasPendentes] = useState(false)
+  const [agruparPorSetor, setAgruparPorSetor] = useState(true)
 
   // Formulário rápido de adicionar item
   const campoNomeRef = useRef<HTMLInputElement>(null)
   const [novoNome, setNovoNome] = useState('')
   const [novaQtd, setNovaQtd] = useState('1')
+  const [novaUnidade, setNovaUnidade] = useState<UnidadeItem>('un')
+  const [unidadeAlteradaManual, setUnidadeAlteradaManual] = useState(false)
+  const [novoSetor, setNovoSetor] = useState<'auto' | SetorMercadoId>('auto')
   const [novoPreco, setNovoPreco] = useState('')
   const [rascunhoPrecos, setRascunhoPrecos] = useState<Record<string, string>>({})
 
@@ -116,6 +157,24 @@ export default function ListaGenerica() {
 
   const resumo = useMemo(() => resumoListaAtiva(itens), [itens])
 
+  const setorAutoPrevisto = useMemo(
+    () => sugerirSetor(novoNome, nomeListaAtiva),
+    [novoNome, nomeListaAtiva],
+  )
+
+  const itensVisiveis = useMemo(
+    () => (apenasPendentes ? itens.filter((i) => !i.pego) : itens),
+    [itens, apenasPendentes],
+  )
+
+  const gruposPorSetor = useMemo(() => agruparItensPorSetor(itensVisiveis), [itensVisiveis])
+
+  const textoCompartilhar = useMemo(
+    () => formatarListaParaCompartilhar(nomeListaAtiva, itens, apenasPendentes),
+    [nomeListaAtiva, itens, apenasPendentes],
+  )
+  const urlWhatsapp = useMemo(() => montarUrlWhatsappLista(textoCompartilhar), [textoCompartilhar])
+
   // Itens que entram na conferência do caixa: os pegos, ou todos se a pessoa não marcou nenhum check
   const itensParaCaixa = useMemo(() => {
     const pegos = itens.filter((i) => i.pego)
@@ -132,6 +191,8 @@ export default function ListaGenerica() {
           id: item.id,
           nome: item.nome,
           quantidade: item.quantidade,
+          unidade: item.unidade,
+          setor: item.setor,
           modoPreco: item.modoPreco,
           precoGondola: item.precoGondola,
           divergenteNoCaixa: Boolean(div?.divergente),
@@ -147,6 +208,13 @@ export default function ListaGenerica() {
     [entradasConferencia, totalCaixaInformado],
   )
 
+  function alterarNovoNome(valor: string) {
+    setNovoNome(valor)
+    if (!unidadeAlteradaManual) {
+      setNovaUnidade(sugerirUnidade(valor) ?? 'un')
+    }
+  }
+
   function adicionarItem(e: FormEvent) {
     e.preventDefault()
     const nomeLimpo = novoNome.trim().slice(0, LIMITES_COMPRA.maxNomeItem)
@@ -156,11 +224,15 @@ export default function ListaGenerica() {
     }
     const qtd = limparQuantidade(Number(novaQtd.replace(',', '.')))
     const preco = parsearPrecoBr(novoPreco)
+    const setorFinal: SetorMercadoId =
+      novoSetor === 'auto' ? sugerirSetor(nomeLimpo, nomeListaAtiva) : novoSetor
     const id = gerarUuid()
     const novo: ItemListaGenerica = {
       id,
       nome: nomeLimpo,
       quantidade: qtd,
+      unidade: novaUnidade,
+      setor: setorFinal,
       pego: false,
       precoGondola: preco,
       modoPreco: 'unitario',
@@ -169,9 +241,27 @@ export default function ListaGenerica() {
     setRascunhoPrecos((atual) => ({ ...atual, [id]: formatarCampoPreco(preco) }))
     setNovoNome('')
     setNovaQtd('1')
+    setNovaUnidade('un')
+    setUnidadeAlteradaManual(false)
+    setNovoSetor('auto')
     setNovoPreco('')
     setAvisoSalvo(null)
     campoNomeRef.current?.focus()
+  }
+
+  function criarNovaLista(nome: string) {
+    const criada = criarListaNoStore(nome)
+    if (!criada) return
+    setNomeNovaLista('')
+    setCriandoLista(false)
+    setApenasPendentes(false)
+    setAvisoSalvo(`Lista "${criada.nome}" criada e selecionada.`)
+    campoNomeRef.current?.focus()
+  }
+
+  function handleCriarListaSubmit(e: FormEvent) {
+    e.preventDefault()
+    criarNovaLista(nomeNovaLista)
   }
 
   function alternarPego(id: string) {
@@ -182,7 +272,9 @@ export default function ListaGenerica() {
     atualizarListaNoStore((atual) =>
       atual.map((i) => {
         if (i.id !== id) return i
-        const proxima = Math.max(1, Math.min(LIMITES_COMPRA.maxQuantidade, Math.round(i.quantidade + delta)))
+        const passo = !Number.isInteger(i.quantidade) ? 0.5 * Math.sign(delta) : delta
+        const minimo = !Number.isInteger(i.quantidade) ? 0.5 : 1
+        const proxima = limparQuantidade(Math.max(minimo, i.quantidade + passo))
         return { ...i, quantidade: proxima }
       }),
     )
@@ -202,6 +294,25 @@ export default function ListaGenerica() {
     )
   }
 
+  function salvarEdicaoItem(
+    id: string,
+    dados: { nome: string; quantidade: number; unidade: UnidadeItem; setor: SetorMercadoId },
+  ) {
+    atualizarListaNoStore((atual) =>
+      atual.map((i) =>
+        i.id === id
+          ? {
+              ...i,
+              nome: dados.nome,
+              quantidade: limparQuantidade(dados.quantidade),
+              unidade: dados.unidade,
+              setor: dados.setor,
+            }
+          : i,
+      ),
+    )
+  }
+
   function removerItem(id: string) {
     atualizarListaNoStore((atual) => atual.filter((i) => i.id !== id))
     setRascunhoPrecos((atual) => {
@@ -209,6 +320,19 @@ export default function ListaGenerica() {
       delete copia[id]
       return copia
     })
+  }
+
+  async function copiarListaOrganizada() {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(textoCompartilhar)
+        setAvisoSalvo(`Lista "${nomeListaAtiva}" copiada (organizada por categoria).`)
+        return
+      }
+    } catch {
+      // Fallback abaixo caso o navegador bloqueie clipboard sem foco
+    }
+    setAvisoSalvo('Use o botão WhatsApp ao lado para enviar sua lista organizada por categoria.')
   }
 
   function abrirConferenciaCaixa() {
@@ -319,12 +443,19 @@ export default function ListaGenerica() {
   }
 
   function reusarListaDoHistorico(compra: CompraFechada) {
-    const novosItens = prepararReusoLista(compra, gerarUuid)
+    const novosItens = prepararReusoLista(compra, gerarUuid).map((item) => ({
+      ...item,
+      unidade: item.unidade ?? 'un',
+      setor: item.setor ?? sugerirSetor(item.nome, nomeListaAtiva),
+    }))
     atualizarListaNoStore(() => novosItens)
     setRascunhoPrecos(Object.fromEntries(novosItens.map((i) => [i.id, ''])))
     setDivergencias({})
     setTextoTotalCaixa('')
-    setAvisoSalvo(`Lista de ${compra.mercadoNome} pronta para reusar (checks zerados e preços anteriores como referência).`)
+    setApenasPendentes(false)
+    setAvisoSalvo(
+      `Lista de ${compra.mercadoNome} pronta para reusar em "${nomeListaAtiva}" (checks zerados e preços anteriores como referência).`,
+    )
     setVisao('lista')
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -347,7 +478,7 @@ export default function ListaGenerica() {
   const rotuloTotalBarra = resumo.qtdPegos > 0 ? 'Total na gôndola' : 'Total estimado na lista'
 
   return (
-    <div className="space-y-5 pb-32">
+    <div className="space-y-4 pb-32">
       {/* Navegação interna: Lista atual vs Histórico local */}
       {visao !== 'caixa' && (
         <div className="flex flex-wrap items-center gap-2">
@@ -404,13 +535,115 @@ export default function ListaGenerica() {
       {/* =================================================================== */}
       {visao === 'lista' && (
         <>
+          {/* Seletor de múltiplas listas (Supermercado, Farmácia, Pet Shop...) */}
+          <section aria-label="Suas listas" className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {listas.map((lista) => {
+                const ativa = lista.id === listaAtivaId
+                const pendentesLista = lista.itens.filter((i) => !i.pego).length
+                return (
+                  <button
+                    key={lista.id}
+                    type="button"
+                    aria-pressed={ativa}
+                    onClick={() => {
+                      selecionarListaNoStore(lista.id)
+                      setAvisoSalvo(null)
+                    }}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-semibold transition ${
+                      ativa
+                        ? 'border-marca-600 bg-marca-100 text-marca-900 shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-marca-400'
+                    }`}
+                  >
+                    <span>{lista.nome}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${
+                        ativa ? 'bg-white/80 text-marca-900' : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {pendentesLista}
+                    </span>
+                  </button>
+                )
+              })}
+
+              {listas.length < LIMITES_COMPRA.maxListas && (
+                <button
+                  type="button"
+                  onClick={() => setCriandoLista((v) => !v)}
+                  aria-expanded={criandoLista}
+                  className="min-h-[44px] rounded-xl border border-dashed border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 hover:border-marca-500 hover:text-marca-800"
+                >
+                  {criandoLista ? 'Fechar' : '+ Nova lista'}
+                </button>
+              )}
+
+              {listas.length > 1 && listaAtiva && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nomeRemovida = listaAtiva.nome
+                    excluirListaNoStore(listaAtiva.id)
+                    setAvisoSalvo(`Lista "${nomeRemovida}" removida.`)
+                  }}
+                  aria-label={`Excluir lista ${listaAtiva.nome}`}
+                  className="ml-auto min-h-[44px] rounded-xl px-2.5 text-xs font-semibold text-slate-500 hover:bg-red-50 hover:text-red-700"
+                >
+                  Excluir lista
+                </button>
+              )}
+            </div>
+
+            {criandoLista && (
+              <div className="rounded-2xl border border-marca-200 bg-white p-3.5 shadow-sm">
+                <p className="text-xs font-semibold text-slate-600">Atalhos rápidos:</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {ATALHOS_NOVAS_LISTAS.filter(
+                    (sug) => !listas.some((l) => l.nome.toLowerCase() === sug.toLowerCase()),
+                  ).map((sug) => (
+                    <button
+                      key={sug}
+                      type="button"
+                      onClick={() => criarNovaLista(sug)}
+                      className="min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+                    >
+                      + {sug}
+                    </button>
+                  ))}
+                </div>
+                <form onSubmit={handleCriarListaSubmit} className="mt-3 flex flex-wrap gap-2">
+                  <label htmlFor="gondola-nova-lista" className="sr-only">
+                    Nome da nova lista
+                  </label>
+                  <input
+                    id="gondola-nova-lista"
+                    type="text"
+                    value={nomeNovaLista}
+                    onChange={(e) => setNomeNovaLista(e.target.value)}
+                    maxLength={LIMITES_COMPRA.maxNomeLista}
+                    placeholder="Ou digite um nome (ex.: Atacarejo, Festa...)"
+                    className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-tinta-900 placeholder:text-slate-400 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
+                  />
+                  <button
+                    type="submit"
+                    className="min-h-[44px] rounded-xl bg-marca-500 px-4 text-sm font-bold text-tinta-900 hover:bg-marca-400"
+                  >
+                    Criar lista
+                  </button>
+                </form>
+              </div>
+            )}
+          </section>
+
+          {/* Formulário de adição rápida com unidade e categoria automática */}
           <form
             onSubmit={adicionarItem}
             aria-label="Adicionar produto na lista"
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
-            <div className="grid gap-2.5 sm:grid-cols-[1fr_88px_132px_auto]">
-              <div>
+            <div className="grid gap-2.5 sm:grid-cols-12">
+              <div className="sm:col-span-4">
                 <label htmlFor="gondola-novo-nome" className="block text-xs font-semibold text-slate-600">
                   Produto
                 </label>
@@ -419,15 +652,15 @@ export default function ListaGenerica() {
                   ref={campoNomeRef}
                   type="text"
                   value={novoNome}
-                  onChange={(e) => setNovoNome(e.target.value)}
+                  onChange={(e) => alterarNovoNome(e.target.value)}
                   maxLength={LIMITES_COMPRA.maxNomeItem}
-                  placeholder="Ex.: Arroz 5kg, leite, pão francês..."
+                  placeholder="Ex.: Água mineral, picanha, leite..."
                   className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-tinta-900 placeholder:text-slate-400 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:contents">
-                <div>
+              <div className="grid grid-cols-12 gap-2 sm:col-span-3">
+                <div className="col-span-4">
                   <label htmlFor="gondola-nova-qtd" className="block text-xs font-semibold text-slate-600">
                     Qtd
                   </label>
@@ -437,13 +670,57 @@ export default function ListaGenerica() {
                     inputMode="decimal"
                     value={novaQtd}
                     onChange={(e) => setNovaQtd(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-tinta-900 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 text-base tabular-nums text-tinta-900 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
                   />
                 </div>
 
-                <div>
+                <div className="col-span-8">
+                  <label htmlFor="gondola-nova-unidade" className="block text-xs font-semibold text-slate-600">
+                    Unidade
+                  </label>
+                  <select
+                    id="gondola-nova-unidade"
+                    value={novaUnidade}
+                    onChange={(e) => {
+                      setNovaUnidade(e.target.value as UnidadeItem)
+                      setUnidadeAlteradaManual(true)
+                    }}
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2 text-sm font-medium text-tinta-900 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
+                  >
+                    {UNIDADES_ITEM.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.rotuloSelect}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-12 gap-2 sm:col-span-5">
+                <div className="col-span-7">
+                  <label htmlFor="gondola-novo-setor" className="block text-xs font-semibold text-slate-600">
+                    Categoria
+                  </label>
+                  <select
+                    id="gondola-novo-setor"
+                    value={novoSetor}
+                    onChange={(e) => setNovoSetor(e.target.value as 'auto' | SetorMercadoId)}
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2 text-sm text-tinta-900 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
+                  >
+                    <option value="auto">
+                      {novoNome.trim() ? `Auto: ${nomeDoSetor(setorAutoPrevisto)}` : 'Auto: Geral'}
+                    </option>
+                    {SETORES_MERCADO.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.nome}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="col-span-5">
                   <label htmlFor="gondola-novo-preco" className="block text-xs font-semibold text-slate-600">
-                    Preço (opcional)
+                    Preço (opc.)
                   </label>
                   <input
                     id="gondola-novo-preco"
@@ -452,12 +729,15 @@ export default function ListaGenerica() {
                     value={novoPreco}
                     onChange={(e) => setNovoPreco(e.target.value)}
                     placeholder="0,00"
-                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base tabular-nums text-tinta-900 placeholder:text-slate-400 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 text-base tabular-nums text-tinta-900 placeholder:text-slate-400 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200"
                   />
                 </div>
               </div>
 
-              <div className="flex items-end">
+              <div className="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <p className="text-xs text-slate-500">
+                  Enter adiciona em sequência e separa por categoria automaticamente.
+                </p>
                 <button
                   type="submit"
                   className="min-h-[44px] w-full rounded-xl bg-marca-500 px-5 text-sm font-bold text-tinta-900 transition hover:bg-marca-400 sm:w-auto"
@@ -466,16 +746,82 @@ export default function ListaGenerica() {
                 </button>
               </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500">
-              Aperte Enter para adicionar vários itens em sequência. O preço da gôndola pode ser preenchido depois, no corredor.
-            </p>
           </form>
+
+          {/* Barra de controles no corredor: Apenas pendentes, Por categoria, Compartilhar, Onde comprar? */}
+          {itens.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={apenasPendentes}
+                onClick={() => setApenasPendentes((v) => !v)}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${
+                  apenasPendentes
+                    ? 'border-marca-600 bg-marca-100 text-marca-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-marca-400'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`inline-block h-2.5 w-2.5 rounded-full ${
+                    apenasPendentes ? 'bg-marca-600' : 'bg-slate-400'
+                  }`}
+                />
+                <span>Apenas pendentes</span>
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={agruparPorSetor}
+                onClick={() => setAgruparPorSetor((v) => !v)}
+                className={`min-h-[44px] rounded-xl border px-3 text-xs font-semibold transition ${
+                  agruparPorSetor
+                    ? 'border-tinta-900 bg-tinta-900 text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-marca-400'
+                }`}
+              >
+                {agruparPorSetor ? 'Por categoria' : 'Ordem de adição'}
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+                <button
+                  type="button"
+                  onClick={() => void copiarListaOrganizada()}
+                  className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+                >
+                  Copiar lista
+                </button>
+
+                <a
+                  href={urlWhatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center rounded-xl border border-marca-300 bg-marca-50 px-3 text-xs font-bold text-marca-900 hover:bg-marca-100"
+                >
+                  WhatsApp
+                </a>
+
+                {onAbrirComparador && (
+                  <button
+                    type="button"
+                    onClick={onAbrirComparador}
+                    className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+                  >
+                    Onde comprar?
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
           {itens.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
-              <p className="text-base font-bold text-tinta-900">Sua lista está vazia</p>
+              <p className="text-base font-bold text-tinta-900">
+                A lista &quot;{nomeListaAtiva}&quot; está vazia
+              </p>
               <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
-                Digite qualquer produto acima, marque quando colocar no carrinho e anote o preço da gôndola para conferir no caixa. Funciona mesmo sem internet.
+                Digite qualquer produto acima: o Mercavel separa por categoria do mercado, soma o total na gôndola e ajuda a conferir no caixa. Funciona mesmo sem internet.
               </p>
               {historico.length > 0 && (
                 <button
@@ -487,124 +833,87 @@ export default function ListaGenerica() {
                 </button>
               )}
             </div>
+          ) : itensVisiveis.length === 0 ? (
+            <div className="rounded-2xl border border-marca-200 bg-marca-50/60 px-5 py-8 text-center">
+              <p className="text-base font-bold text-marca-900">
+                Todos os {resumo.totalItens} itens já foram pegos!
+              </p>
+              <p className="mt-1 text-sm text-slate-700">
+                Desative &quot;Apenas pendentes&quot; para revisar os itens marcados ou siga direto para conferir no caixa.
+              </p>
+              <button
+                type="button"
+                onClick={() => setApenasPendentes(false)}
+                className="mt-3 min-h-[44px] rounded-xl border border-marca-400 bg-white px-4 text-xs font-bold text-marca-900 hover:bg-marca-50"
+              >
+                Mostrar todos os itens ({resumo.totalItens})
+              </button>
+            </div>
+          ) : agruparPorSetor ? (
+            <div className="space-y-4" aria-label="Itens agrupados por categoria">
+              {apenasPendentes && resumo.qtdPegos > 0 && (
+                <p className="text-xs font-medium text-slate-600">
+                  Mostrando {itensVisiveis.length} pendente{itensVisiveis.length === 1 ? '' : 's'} ({resumo.qtdPegos}{' '}
+                  {resumo.qtdPegos === 1 ? 'pego oculto' : 'pegos ocultos'}).
+                </p>
+              )}
+
+              {gruposPorSetor.map((grupo) => (
+                <section key={grupo.setor} aria-labelledby={`setor-${grupo.setor}`} className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-l-4 border-marca-500 bg-slate-100/90 px-3 py-2">
+                    <h2
+                      id={`setor-${grupo.setor}`}
+                      className="flex flex-wrap items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-tinta-900"
+                    >
+                      <span>{grupo.nome}</span>
+                      <span className="font-semibold normal-case tracking-normal text-slate-600">
+                        · {grupo.itens.length} {grupo.itens.length === 1 ? 'item' : 'itens'}
+                      </span>
+                    </h2>
+                    {grupo.qtdPegos > 0 && (
+                      <span className="text-xs font-semibold tabular-nums text-slate-600">
+                        {grupo.qtdPendentes === 0
+                          ? 'Tudo pego'
+                          : `${grupo.qtdPendentes} pendente${grupo.qtdPendentes === 1 ? '' : 's'}`}
+                      </span>
+                    )}
+                  </div>
+
+                  <ul className="space-y-2.5" aria-label={`Itens da categoria ${grupo.nome}`}>
+                    {grupo.itens.map((item) => (
+                      <ItemListaCard
+                        key={item.id}
+                        item={item}
+                        textoPreco={rascunhoPrecos[item.id] ?? formatarCampoPreco(item.precoGondola)}
+                        mostrarTagSetor={false}
+                        onAlternarPego={alternarPego}
+                        onAlterarQuantidade={alterarQuantidade}
+                        onAlterarPreco={alterarPrecoGondola}
+                        onAlternarModoPreco={alternarModoPreco}
+                        onSalvarEdicao={salvarEdicaoItem}
+                        onRemover={removerItem}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
           ) : (
             <ul className="space-y-2.5" aria-label="Itens da lista de compras">
-              {itens.map((item) => {
-                const subtotal = subtotalGondolaItem(item)
-                const textoPreco = rascunhoPrecos[item.id] ?? formatarCampoPreco(item.precoGondola)
-                return (
-                  <li
-                    key={item.id}
-                    className={`rounded-2xl border p-3.5 shadow-sm transition ${
-                      item.pego ? 'border-marca-300 bg-marca-50/50' : 'border-slate-200 bg-white'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <label className="flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl hover:bg-slate-100">
-                        <input
-                          type="checkbox"
-                          checked={item.pego}
-                          onChange={() => alternarPego(item.id)}
-                          aria-label={`Marcar ${item.nome} como pego`}
-                          className="h-6 w-6 accent-[#2fbf71]"
-                        />
-                      </label>
-
-                      <div className="min-w-0 flex-1 pt-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <p
-                            className={`break-words text-base font-bold leading-snug ${
-                              item.pego ? 'text-slate-500 line-through' : 'text-tinta-900'
-                            }`}
-                          >
-                            {item.nome}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => removerItem(item.id)}
-                            aria-label={`Remover ${item.nome}`}
-                            className="inline-flex min-h-[44px] min-w-[44px] -mr-2 -mt-2 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-100 hover:text-red-700"
-                          >
-                            ✕
-                          </button>
-                        </div>
-
-                        {item.precoAnterior !== undefined && item.precoAnterior !== null && (
-                          <p className="text-xs text-slate-500">
-                            Última compra: {brl(item.precoAnterior)}
-                          </p>
-                        )}
-
-                        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                          {/* Stepper de quantidade */}
-                          <div className="inline-flex items-center rounded-xl border border-slate-300 bg-white">
-                            <button
-                              type="button"
-                              onClick={() => alterarQuantidade(item.id, -1)}
-                              aria-label={`Diminuir quantidade de ${item.nome}`}
-                              className="min-h-[44px] min-w-[40px] px-2 text-base font-bold text-slate-600 hover:text-marca-700"
-                            >
-                              −
-                            </button>
-                            <span className="min-w-[2rem] text-center text-sm font-bold tabular-nums text-tinta-900">
-                              {item.quantidade}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => alterarQuantidade(item.id, 1)}
-                              aria-label={`Aumentar quantidade de ${item.nome}`}
-                              className="min-h-[44px] min-w-[40px] px-2 text-base font-bold text-slate-600 hover:text-marca-700"
-                            >
-                              +
-                            </button>
-                          </div>
-
-                          {/* Preço visto na gôndola */}
-                          <div className="flex min-w-[124px] flex-1 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 focus-within:border-marca-500 focus-within:ring-2 focus-within:ring-marca-200 sm:max-w-[180px]">
-                            <span className="text-xs font-semibold text-slate-500">R$</span>
-                            <input
-                              type="text"
-                              inputMode="decimal"
-                              value={textoPreco}
-                              onChange={(e) => alterarPrecoGondola(item.id, e.target.value)}
-                              aria-label={`Preço na gôndola de ${item.nome}`}
-                              placeholder="Preço gôndola"
-                              className="min-h-[44px] w-full min-w-0 bg-transparent text-sm font-semibold tabular-nums text-tinta-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
-                            />
-                          </div>
-
-                          {item.quantidade > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => alternarModoPreco(item.id)}
-                              className="min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 hover:border-marca-500"
-                            >
-                              {item.modoPreco === 'unitario' ? 'preço unitário' : 'total do item'}
-                            </button>
-                          )}
-
-                          {item.precoGondola !== null && item.quantidade > 1 && (
-                            <span className="ml-auto text-sm font-bold tabular-nums text-marca-800">
-                              = {brl(subtotal)}
-                            </span>
-                          )}
-
-                          {urlCompararItem(item.nome) && (
-                            <Link
-                              to={urlCompararItem(item.nome)}
-                              aria-label={`Comparar preço de ${item.nome} nos mercados`}
-                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:border-marca-500 hover:bg-marca-50 hover:text-marca-800"
-                            >
-                              <IconeLupa className="h-3.5 w-3.5 shrink-0" />
-                              <span>Comparar preço</span>
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                )
-              })}
+              {itensVisiveis.map((item) => (
+                <ItemListaCard
+                  key={item.id}
+                  item={item}
+                  textoPreco={rascunhoPrecos[item.id] ?? formatarCampoPreco(item.precoGondola)}
+                  mostrarTagSetor
+                  onAlternarPego={alternarPego}
+                  onAlterarQuantidade={alterarQuantidade}
+                  onAlterarPreco={alterarPrecoGondola}
+                  onAlternarModoPreco={alternarModoPreco}
+                  onSalvarEdicao={salvarEdicaoItem}
+                  onRemover={removerItem}
+                />
+              ))}
             </ul>
           )}
 
@@ -648,7 +957,7 @@ export default function ListaGenerica() {
             <div>
               <h2 className="text-lg font-bold text-tinta-900">Conferir no caixa (Gôndola × Caixa)</h2>
               <p className="text-sm text-slate-600">
-                Escolha o mercado, marque só o que passou diferente no caixa e salve no seu histórico.
+                Lista &quot;{nomeListaAtiva}&quot;: escolha o mercado, marque só o que passou diferente no caixa e salve no seu histórico.
               </p>
             </div>
             <button
@@ -743,19 +1052,20 @@ export default function ListaGenerica() {
                 const aberto = Boolean(div?.divergente)
                 const calculado = conferencia.itens[idx]
                 const diff = calculado?.divergenciaValor ?? 0
+                const unidadeItem: UnidadeItem = item.unidade ?? 'un'
+                const qtdUnidade = formatarQuantidadeUnidade(item.quantidade, unidadeItem)
                 return (
                   <li key={item.id} className="py-3 first:pt-1 last:pb-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold text-tinta-900">
-                          {item.quantidade > 1 ? `${item.quantidade}× ` : ''}
-                          {item.nome}
+                          {qtdUnidade} · {item.nome}
                         </p>
                         <p className="text-xs text-slate-600 tabular-nums">
                           Gôndola:{' '}
                           {item.precoGondola !== null
-                            ? item.quantidade > 1 && item.modoPreco === 'unitario'
-                              ? `${brl(item.precoGondola)} un. (${brl(subtotalGondolaItem(item))})`
+                            ? item.quantidade !== 1 && item.modoPreco === 'unitario'
+                              ? `${qtdUnidade} × ${brl(item.precoGondola)} = ${brl(subtotalGondolaItem(item))}`
                               : brl(subtotalGondolaItem(item))
                             : 'sem preço anotado'}
                         </p>
@@ -778,7 +1088,7 @@ export default function ListaGenerica() {
                     {aberto && (
                       <div className="mt-2.5 flex flex-wrap items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3">
                         <label htmlFor={`caixa-preco-${item.id}`} className="text-xs font-semibold text-tinta-900">
-                          Preço no caixa ({item.quantidade > 1 && item.modoPreco === 'unitario' ? 'unitário' : 'total'}):
+                          Preço no caixa ({item.quantidade !== 1 && item.modoPreco === 'unitario' ? `por ${rotuloPorUnidade(unidadeItem)}` : 'total'}):
                         </label>
                         <div className="flex w-36 items-center gap-1 rounded-xl border border-amber-300 bg-white px-2.5">
                           <span className="text-xs font-semibold text-slate-500">R$</span>
@@ -1011,8 +1321,7 @@ export default function ListaGenerica() {
                         {compra.itens.map((item, idx) => (
                           <li key={`${compra.clientUuid}-${idx}`} className="flex flex-wrap items-center justify-between gap-2 py-1.5">
                             <span className="font-medium text-tinta-900">
-                              {item.quantidade > 1 ? `${item.quantidade}× ` : ''}
-                              {item.nomeItem}
+                              {formatarQuantidadeUnidade(item.quantidade, item.unidade ?? 'un')} · {item.nomeItem}
                             </span>
                             <span className="tabular-nums text-slate-700">
                               Gôndola {brl(item.subtotalGondola)}

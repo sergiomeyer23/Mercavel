@@ -3,12 +3,15 @@ import {
   CHAVE_FILA_SYNC,
   CHAVE_HISTORICO,
   CHAVE_LISTA_ATIVA,
+  CHAVE_LISTAS_V2,
   enfileirarSync,
+  lerColecaoListas,
   lerFilaSync,
   lerHistoricoCompras,
   lerListaAtiva,
   registrarCompraNoHistorico,
   removerDaFilaSync,
+  salvarColecaoListas,
   salvarListaAtiva,
 } from './armazenamento'
 import type { StorageLike } from './armazenamento'
@@ -20,6 +23,15 @@ import {
   subtotalGondolaItem,
   validarPayloadCompra,
 } from './calculos'
+import {
+  agruparItensPorSetor,
+  formatarListaParaCompartilhar,
+  formatarQuantidadeExtenso,
+  formatarQuantidadeUnidade,
+  sugerirSetor,
+  sugerirUnidade,
+  UNIDADES_ITEM,
+} from './setores'
 import { salvarEEnfileirarCompra, sincronizarFilaPendente } from './sincronizacao'
 import type { CompraFechada, ItemListaGenerica } from './tipos'
 
@@ -326,5 +338,208 @@ describe('sincronizacao offline-first', () => {
     expect(res.compra.statusSync).toBe('local')
     expect(lerHistoricoCompras(storage)).toHaveLength(1)
     expect(lerHistoricoCompras(storage)[0].statusSync).toBe('local')
+  })
+})
+
+describe('setores, unidades, múltiplas listas e compartilhamento (adaptação Suas Compras)', () => {
+  it('mantém ordem intuitiva das unidades com fardo, singular/plural e cálculo decimal', () => {
+    expect(UNIDADES_ITEM.map((u) => u.id)).toEqual([
+      'un',
+      'kg',
+      'L',
+      'fardo',
+      'pct',
+      'cx',
+      'g',
+      'ml',
+      'gf',
+      'dz',
+    ])
+    expect(formatarQuantidadeUnidade(1, 'fardo')).toBe('1 fardo')
+    expect(formatarQuantidadeUnidade(2, 'fardo')).toBe('2 fardos')
+    expect(formatarQuantidadeExtenso(1, 'fardo')).toBe('1 fardo')
+    expect(formatarQuantidadeExtenso(2, 'fardo')).toBe('2 fardos')
+    expect(formatarQuantidadeUnidade(1.5, 'kg')).toBe('1,5 kg')
+    expect(formatarQuantidadeUnidade(2, 'L')).toBe('2 L')
+    expect(formatarQuantidadeUnidade(1, 'un')).toBe('1 un')
+    expect(subtotalGondolaItem({ quantidade: 2, precoGondola: 15, modoPreco: 'unitario' })).toBe(30)
+    expect(subtotalGondolaItem({ quantidade: 1.5, precoGondola: 60, modoPreco: 'unitario' })).toBe(90)
+
+    const conf = calcularConferenciaCaixa(
+      [
+        {
+          id: 'agua-1',
+          nome: 'Água mineral',
+          quantidade: 2,
+          unidade: 'fardo',
+          setor: 'bebidas',
+          modoPreco: 'unitario',
+          precoGondola: 15,
+          divergenteNoCaixa: true,
+          precoCaixa: 16.5,
+        },
+      ],
+      null,
+    )
+    expect(conf.totalGondola).toBe(30)
+    expect(conf.totalCaixa).toBe(33)
+    expect(conf.divergenciaTotal).toBe(3)
+    expect(conf.itens[0].unidade).toBe('fardo')
+    expect(conf.itens[0].setor).toBe('bebidas')
+  })
+
+  it('sugere unidade suavemente sem disparar falsos positivos em nomes de embalagem', () => {
+    expect(sugerirUnidade('Fardo de água')).toBe('fardo')
+    expect(sugerirUnidade('Água mineral fardo')).toBe('fardo')
+    expect(sugerirUnidade('Picanha kg')).toBe('kg')
+    expect(sugerirUnidade('Carne por quilo')).toBe('kg')
+    expect(sugerirUnidade('Leite 1 litro')).toBe('L')
+    expect(sugerirUnidade('Suco 2 litros')).toBe('L')
+    expect(sugerirUnidade('Ovos dúzia')).toBe('dz')
+    expect(sugerirUnidade('Arroz 5kg')).toBeNull()
+    expect(sugerirUnidade('Leite Integral 1L')).toBeNull()
+    expect(sugerirUnidade('Água mineral')).toBeNull()
+  })
+
+  it('classifica produtos nas categorias corretas de forma determinística (incluindo água/bebidas) e usa contexto da lista', () => {
+    expect(sugerirSetor('Picanha bovina')).toBe('acougue')
+    expect(sugerirSetor('Banana prata')).toBe('hortifruti')
+    expect(sugerirSetor('Pão francês')).toBe('padaria')
+    expect(sugerirSetor('Leite Integral 1L')).toBe('frios')
+    expect(sugerirSetor('Arroz 5kg')).toBe('mercearia')
+    expect(sugerirSetor('Molho de tomate')).toBe('mercearia')
+    expect(sugerirSetor('Leite condensado')).toBe('mercearia')
+    expect(sugerirSetor('Água')).toBe('bebidas')
+    expect(sugerirSetor('Água mineral')).toBe('bebidas')
+    expect(sugerirSetor('Fardo de água')).toBe('bebidas')
+    expect(sugerirSetor('Refrigerante')).toBe('bebidas')
+    expect(sugerirSetor('Suco de laranja')).toBe('bebidas')
+    expect(sugerirSetor('Cerveja Heineken 350ml')).toBe('bebidas')
+    expect(sugerirSetor('Detergente neutro')).toBe('limpeza')
+    expect(sugerirSetor('Água sanitária')).toBe('limpeza')
+    expect(sugerirSetor('Água oxigenada')).toBe('farmacia')
+    expect(sugerirSetor('Papel higiênico folha dupla')).toBe('higiene')
+    expect(sugerirSetor('Dipirona gotas')).toBe('farmacia')
+    expect(sugerirSetor('Ração adulto')).toBe('pet')
+    expect(sugerirSetor('Item avulso', 'Farmácia')).toBe('farmacia')
+    expect(sugerirSetor('Item avulso', 'Supermercado')).toBe('geral')
+  })
+
+  it('agrupa itens na ordem natural de corredores e calcula pendentes por setor', () => {
+    const itens: ItemListaGenerica[] = [
+      { id: '1', nome: 'Cerveja', quantidade: 6, unidade: 'gf', setor: 'bebidas', pego: false, precoGondola: 5, modoPreco: 'unitario' },
+      { id: '2', nome: 'Picanha', quantidade: 1.5, unidade: 'kg', setor: 'acougue', pego: true, precoGondola: 59.9, modoPreco: 'unitario' },
+      { id: '3', nome: 'Banana', quantidade: 1, unidade: 'dz', setor: 'hortifruti', pego: false, precoGondola: 8, modoPreco: 'unitario' },
+      { id: '4', nome: 'Água mineral', quantidade: 2, unidade: 'fardo', setor: 'bebidas', pego: true, precoGondola: 15, modoPreco: 'unitario' },
+    ]
+    const grupos = agruparItensPorSetor(itens)
+    expect(grupos.map((g) => g.setor)).toEqual(['hortifruti', 'acougue', 'bebidas'])
+    expect(grupos[2].qtdPegos).toBe(1)
+    expect(grupos[2].qtdPendentes).toBe(1)
+    expect(formatarQuantidadeUnidade(6, 'gf')).toBe('6 gf')
+    expect(formatarQuantidadeUnidade(2, 'fardo')).toBe('2 fardos')
+  })
+
+  it('gera texto organizado por categoria para compartilhar no WhatsApp preservando unidades e filtro apenasPendentes', () => {
+    const itens: ItemListaGenerica[] = [
+      { id: '1', nome: 'Picanha', quantidade: 1.5, unidade: 'kg', setor: 'acougue', pego: false, precoGondola: 60, modoPreco: 'unitario' },
+      { id: '2', nome: 'Água mineral', quantidade: 2, unidade: 'fardo', setor: 'bebidas', pego: true, precoGondola: 15, modoPreco: 'unitario' },
+    ]
+    const completo = formatarListaParaCompartilhar('Churrasco', itens, false)
+    expect(completo).toContain('Lista de compras: Churrasco (Mercavel)')
+    expect(completo).toContain('*Açougue e Peixaria*')
+    expect(completo).toContain('☐ 1,5 kg Picanha — R$ 90,00')
+    expect(completo).toContain('*Bebidas*')
+    expect(completo).toContain('☑ 2 fardos Água mineral — R$ 30,00')
+
+    const soPendentes = formatarListaParaCompartilhar('Churrasco', itens, true)
+    expect(soPendentes).toContain('Picanha')
+    expect(soPendentes).not.toContain('Água mineral')
+  })
+
+  it('migra automaticamente a lista v1 para múltiplas listas v2 sem perder itens e preserva unidade fardo', () => {
+    const storage = criarStorageMemoria()
+    salvarListaAtiva(
+      [{ id: 'legado-1', nome: 'Arroz 5kg', quantidade: 2, pego: false, precoGondola: 24.9, modoPreco: 'unitario' }],
+      storage,
+    )
+
+    const migrada = lerColecaoListas(storage)
+    expect(migrada.listas).toHaveLength(1)
+    expect(migrada.listas[0].nome).toBe('Supermercado')
+    expect(migrada.listas[0].itens[0].setor).toBe('mercearia')
+    expect(migrada.listas[0].itens[0].unidade).toBe('un')
+
+    // Salva múltiplas listas em v2 incluindo unidade fardo e verifica leitura
+    salvarColecaoListas(
+      {
+        listaAtivaId: 'farmacia-1',
+        listas: [
+          {
+            ...migrada.listas[0],
+            itens: [
+              ...migrada.listas[0].itens,
+              { id: 'agua-fardo', nome: 'Água mineral', quantidade: 2, unidade: 'fardo', setor: 'bebidas', pego: false, precoGondola: 15, modoPreco: 'unitario' },
+            ],
+          },
+          {
+            id: 'farmacia-1',
+            nome: 'Farmácia',
+            criadaEm: '2026-12-26T00:00:00.000Z',
+            itens: [{ id: 'f1', nome: 'Dipirona', quantidade: 1, unidade: 'cx', setor: 'farmacia', pego: false, precoGondola: null, modoPreco: 'unitario' }],
+          },
+        ],
+      },
+      storage,
+    )
+    const lida = lerColecaoListas(storage)
+    expect(lida.listas).toHaveLength(2)
+    expect(lida.listaAtivaId).toBe('farmacia-1')
+    expect(lida.listas[0].itens[1].unidade).toBe('fardo')
+    expect(lida.listas[1].itens[0].unidade).toBe('cx')
+    expect(storage.getItem(CHAVE_LISTAS_V2)).toBeTruthy()
+  })
+
+  it('preserva unidade fardo e setor ao reusar compra fechada do histórico e mantém contrato Supabase', () => {
+    const compra = compraExemplo({
+      itens: [
+        {
+          nomeItem: 'Água mineral',
+          quantidade: 2,
+          unidade: 'fardo',
+          setor: 'bebidas',
+          modoPreco: 'unitario',
+          precoGondola: 15,
+          precoCaixa: 16,
+          subtotalGondola: 30,
+          subtotalCaixa: 32,
+          divergente: true,
+          divergenciaValor: 2,
+        },
+      ],
+      totalGondola: 30,
+      totalCaixa: 32,
+      divergenciaItens: 2,
+      divergenciaTotal: 2,
+      qtdItens: 1,
+      qtdDivergentes: 1,
+    })
+    const reusada = prepararReusoLista(compra, () => 'reuso-1')
+    expect(reusada[0].unidade).toBe('fardo')
+    expect(reusada[0].setor).toBe('bebidas')
+    expect(reusada[0].precoAnterior).toBe(16)
+
+    const validacao = validarPayloadCompra(compra)
+    expect(validacao.ok).toBe(true)
+    if (validacao.ok) {
+      expect(validacao.payload.p_itens[0]).toEqual({
+        nome_item: 'Água mineral',
+        quantidade: 2,
+        preco_gondola: 15,
+        preco_caixa: 16,
+        divergente: true,
+        divergencia_valor: 2,
+      })
+    }
   })
 })

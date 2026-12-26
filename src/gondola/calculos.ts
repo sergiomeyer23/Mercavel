@@ -144,6 +144,8 @@ export function calcularConferenciaCaixa(
     return {
       nomeItem: entrada.nome.trim().slice(0, LIMITES_COMPRA.maxNomeItem),
       quantidade: qtd,
+      ...(entrada.unidade ? { unidade: entrada.unidade } : {}),
+      ...(entrada.setor ? { setor: entrada.setor } : {}),
       modoPreco: entrada.modoPreco,
       precoGondola: precoUnitGondola,
       precoCaixa: precoUnitCaixa,
@@ -188,6 +190,8 @@ export function prepararReusoLista(compra: CompraFechada, gerarId: () => string)
     id: gerarId(),
     nome: item.nomeItem,
     quantidade: limparQuantidade(item.quantidade),
+    ...(item.unidade ? { unidade: item.unidade } : {}),
+    ...(item.setor ? { setor: item.setor } : {}),
     pego: false,
     precoGondola: null,
     modoPreco: item.modoPreco ?? 'unitario',
