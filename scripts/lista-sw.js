@@ -123,7 +123,10 @@ if (MANIFESTO.ativo) {
     const requisicao = evento.request
     const url = new URL(requisicao.url)
     if (requisicao.method !== 'GET' || url.origin !== self.location.origin) return
-    if (requisicao.mode === 'navigate' && url.pathname.replace(/\/$/, '') === PAGINA) {
+    if (requisicao.mode === 'navigate' && url.pathname === `${PAGINA}/`) {
+      url.pathname = PAGINA
+      evento.respondWith(Response.redirect(url, 308))
+    } else if (requisicao.mode === 'navigate' && url.pathname === PAGINA) {
       evento.respondWith(abrirLista(requisicao))
     } else if (evento.clientId && url.pathname.startsWith('/_next/static/') &&
       (requisicao.destination === 'script' || requisicao.destination === 'style')) {

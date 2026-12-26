@@ -89,6 +89,32 @@ test('lista online se o navegador bloquear Service Worker', async ({ browser, ba
   }
 })
 
+test('endereço com barra final abre a lista canônica offline e online sem casca', async ({ page, context, baseURL }) => {
+  await page.goto('/lista')
+  const produto = page.getByLabel('Produto', { exact: true })
+  await produto.fill('Farinha fictícia')
+  await produto.press('Enter')
+  await expect(page.getByText(PRONTIDAO)).toBeVisible()
+  const canonico = new URL('/lista?origem=teste#teste', baseURL!).href
+  const comBarra = '/lista/?origem=teste#teste'
+
+  await context.setOffline(true)
+  await page.goto(comBarra)
+  await expect(page).toHaveURL(canonico)
+  await expect(page.getByLabel('Marcar Farinha fictícia como pego')).toBeVisible()
+
+  await page.evaluate(async (prefixo) => {
+    const nome = (await caches.keys()).find((chave) => chave.startsWith(prefixo))!
+    const cache = await caches.open(nome)
+    await cache.delete('/lista')
+  }, CASCA)
+  await context.setOffline(false)
+  const resposta = await page.goto(comBarra)
+  expect(resposta?.status()).toBe(200)
+  await expect(page).toHaveURL(canonico)
+  await expect(page.getByLabel('Marcar Farinha fictícia como pego')).toBeVisible()
+})
+
 test('aviso de prontidão some com arquivo removido e volta só depois de restaurar a casca', async ({ page, context }) => {
   await page.goto('/lista')
   const produto = page.getByLabel('Produto', { exact: true })
