@@ -4,7 +4,7 @@ import { gerarListaOffline } from './gerar-lista-offline.mjs'
 const caminho = process.env.NEXT_ADAPTER_PATH
 const plataforma = caminho ? (await import(pathToFileURL(caminho).href)).default : undefined
 
-export default {
+const adapterListaOffline = {
   name: 'Mercavel',
   modifyConfig: plataforma?.modifyConfig?.bind(plataforma),
   async onBuildComplete(contexto) {
@@ -20,3 +20,5 @@ export default {
     await plataforma.onBuildComplete(contexto)
   },
 }
+
+export default adapterListaOffline
