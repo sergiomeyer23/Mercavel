@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, entrega-3-lista-offline]
   pull_request:
 
 permissions:
