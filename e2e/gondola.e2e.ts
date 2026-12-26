@@ -247,3 +247,109 @@ test('categorias automáticas, unidades (fardo/kg/L), persistência, atalho Comp
 
   expect(erros).toEqual([])
 })
+
+test('continuidade da lista na home (zero deslocamento em 360px) e backup/importação por link no fragmento', async ({
+  page,
+  browser,
+}) => {
+  const erros: string[] = []
+  page.on('pageerror', (e) => erros.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') erros.push(m.text())
+  })
+
+  await page.setViewportSize({ width: 360, height: 800 })
+
+  // 1. Sem lista: home exibe estado genérico e guarda a posição Y do campo de busca
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  const buscaBoxAntes = await page.locator('input[type="search"]').first().boundingBox()
+  expect(buscaBoxAntes).not.toBeNull()
+  await expect(page.getByRole('link', { name: 'Montar minha lista no mercado' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // 2. Cria itens em /lista (1 pego, 2 pendentes) + testa backup com telemetria sem conteúdo
+  await page.goto('/lista')
+  await page.evaluate(() => {
+    ;(window as unknown as { __mercavelEventos: unknown[] }).__mercavelEventos = []
+  })
+
+  const campoProduto = page.getByLabel('Produto', { exact: true })
+  await campoProduto.fill('Água mineral')
+  await page.getByLabel('Qtd', { exact: true }).fill('2')
+  await page.getByLabel('Unidade', { exact: true }).selectOption('fardo')
+  await campoProduto.press('Enter')
+
+  await campoProduto.fill('Picanha')
+  await page.getByLabel('Qtd', { exact: true }).fill('1,5')
+  await page.getByLabel('Unidade', { exact: true }).selectOption('kg')
+  await campoProduto.press('Enter')
+
+  await campoProduto.fill('Leite')
+  await campoProduto.press('Enter')
+  await page.getByLabel('Marcar Leite como pego').check()
+
+  // 3. Volta na home: mostra "Continuar lista: 2 pendentes", sem nome de item e sem empurrar a busca
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByRole('link', { name: /Continuar lista: 2 pendentes/ })).toBeVisible()
+  const textoHero = await page.locator('main section').first().innerText()
+  expect(textoHero).not.toContain('Água mineral')
+  expect(textoHero).not.toContain('Picanha')
+  const buscaBoxDepois = await page.locator('input[type="search"]').first().boundingBox()
+  expect(Math.abs((buscaBoxDepois?.y ?? 0) - (buscaBoxAntes?.y ?? 0))).toBeLessThanOrEqual(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // 4. Gera backup desta lista em /lista e verifica aviso + link no fragmento + evento sem conteúdo
+  await page.getByRole('link', { name: /Continuar lista: 2 pendentes/ }).click()
+  await expect(page).toHaveURL(/\/lista$/)
+  await page.evaluate(() => {
+    ;(window as unknown as { __mercavelEventos: unknown[] }).__mercavelEventos = []
+  })
+  await page.getByRole('button', { name: 'Backup desta lista' }).click()
+  await expect(page.getByText(/quem tiver este link consegue ver os itens desta lista/i)).toBeVisible()
+  const linkBackup = await page.getByLabel('Endereço do backup desta lista').inputValue()
+  expect(linkBackup).toContain('#backup-lista=v1.')
+
+  const eventosGeracao = await page.evaluate(
+    () => (window as unknown as { __mercavelEventos: { nome: string; dados?: unknown }[] }).__mercavelEventos,
+  )
+  expect(eventosGeracao.map((e) => e.nome)).toContain('backup_lista_gerado')
+  expect(JSON.stringify(eventosGeracao)).not.toContain('Água mineral')
+  expect(JSON.stringify(eventosGeracao)).not.toContain('Picanha')
+  expect(JSON.stringify(eventosGeracao)).not.toContain('#backup-lista=')
+
+  // 5. Abre o link em outro perfil limpo: prévia antes de salvar, importa como nova lista e limpa hash
+  const outroContexto = await browser.newContext({ viewport: { width: 360, height: 800 } })
+  const outraPagina = await outroContexto.newPage()
+  await outraPagina.addInitScript(() => {
+    ;(window as unknown as { __mercavelEventos: unknown[] }).__mercavelEventos = []
+  })
+  const urlObj = new URL(linkBackup)
+  await outraPagina.goto(`/lista${urlObj.hash}`)
+  await expect(outraPagina.getByRole('region', { name: 'Prévia do backup da lista' })).toBeVisible()
+  await expect(outraPagina.getByText('3 itens')).toBeVisible()
+  await expect(outraPagina.getByRole('button', { name: 'Importar como nova lista' })).toBeVisible()
+  await expect(outraPagina.getByRole('button', { name: 'Cancelar' })).toBeVisible()
+  await outraPagina.getByRole('button', { name: 'Importar como nova lista' }).click()
+
+  // Hash some da URL e reload não importa de novo
+  await expect(outraPagina).toHaveURL(/\/lista$/)
+  await expect(outraPagina.getByText('2 fardos').first()).toBeVisible()
+  await expect(outraPagina.getByText('1,5 kg').first()).toBeVisible()
+  await expect(outraPagina.getByLabel('Marcar Leite como pego')).toBeChecked()
+
+  await outraPagina.reload()
+  await expect(outraPagina.getByRole('region', { name: 'Prévia do backup da lista' })).toHaveCount(0)
+
+  // 6. Link adulterado/truncado mostra erro claro e preserva listas existentes
+  await outraPagina.goto(`/lista${urlObj.hash.slice(0, -5)}`)
+  const alertaBackup = outraPagina.getByRole('alert').filter({ hasText: 'Não foi possível abrir o link' })
+  await expect(alertaBackup).toContainText(/cortado ou alterado|incompleto/i)
+  await alertaBackup.getByRole('button', { name: 'Fechar' }).click()
+  await expect(outraPagina).toHaveURL(/\/lista$/)
+  await expect(outraPagina.getByText('2 fardos').first()).toBeVisible()
+
+  await outroContexto.close()
+  expect(erros).toEqual([])
+})

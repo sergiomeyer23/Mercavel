@@ -13,7 +13,7 @@ export default function Pagina() {
     <article className="mx-auto max-w-2xl space-y-6 text-sm leading-relaxed text-gray-700">
       <header>
         <h1 className="text-2xl font-extrabold text-gray-900">Privacidade</h1>
-        <p className="mt-1 text-xs text-gray-500">Atualizada em 7 de dezembro de 2026.</p>
+        <p className="mt-1 text-xs text-gray-500">Atualizada em 26 de dezembro de 2026.</p>
       </header>
 
       <section className="space-y-2">
@@ -42,8 +42,17 @@ export default function Pagina() {
         <h2 className="text-base font-bold text-gray-900">Quando você só navega</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Cesta e preferências</strong> ficam no seu próprio navegador (armazenamento local) e não são enviadas
-            a nós.
+            <strong>Lista de compras, histórico e preferências</strong> ficam no seu próprio navegador (armazenamento
+            local) e não são enviados a nós enquanto você monta a lista. Se você gerar um link de backup, os dados dessa
+            lista ficam apenas no fragmento do endereço (<code>#...</code>), que não é enviado ao servidor, mas pode ser
+            lido por qualquer pessoa com quem você compartilhar esse link.
+          </li>
+          <li>
+            <strong>Fechamento de compra (Gôndola × Caixa):</strong> se você concluir a conferência no caixa, podemos
+            registrar apenas mercado, itens e diferenças de preço associados a um{' '}
+            <strong>identificador pseudônimo</strong> gerado no aparelho (sem nome, e-mail, telefone nem CPF). Limpar os
+            dados do navegador apaga esse identificador no aparelho; os registros agregados ficam armazenados para
+            melhorar a conferência de preços até pedido de exclusão ou revisão da base.
           </li>
           <li>
             <strong>Medição de visitas:</strong> usamos o Vercel Web Analytics, que conta páginas vistas, origem da visita,
@@ -69,8 +78,10 @@ export default function Pagina() {
         <h2 className="text-base font-bold text-gray-900">Quando você envia um preço (Contribuir)</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Login anônimo:</strong> criamos uma identificação sem nome e sem e-mail para ligar os envios ao seu
-            aparelho. Se você limpar os dados do navegador, perde o acesso a eles.
+            <strong>Identificador pseudônimo (sem cadastro):</strong> criamos uma identificação técnica sem nome e sem
+            e-mail para ligar os envios ao seu aparelho. Como esse código persiste no navegador, trata-se de dado
+            pseudônimo, não totalmente anônimo; se você limpar os dados do navegador, esse vínculo é apagado no
+            aparelho.
           </li>
           <li>
             <strong>Foto da etiqueta:</strong> fica em armazenamento privado. Só você a vê, em &quot;Meus envios&quot;, por

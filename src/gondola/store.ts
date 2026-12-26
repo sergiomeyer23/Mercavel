@@ -13,6 +13,7 @@ import {
 } from './armazenamento'
 import { LIMITES_COMPRA } from './tipos'
 import type { CompraFechada, ItemListaGenerica, ListaSalva } from './tipos'
+import type { ItemBackupImportavel } from './backup'
 
 export interface EstadoGondola {
   listas: ListaSalva[]
@@ -74,18 +75,35 @@ export function obterEstadoCliente(): EstadoGondola {
   return cache
 }
 
+let ouvintesJanelaAtivos = false
+
+function aoMudarStorageOuFoco() {
+  recarregarEstadoDoStorage()
+}
+
 export function assinarEstadoGondola(cb: () => void): () => void {
   ouvintes.add(cb)
+  if (!ouvintesJanelaAtivos && typeof window !== 'undefined') {
+    ouvintesJanelaAtivos = true
+    window.addEventListener('storage', aoMudarStorageOuFoco)
+    window.addEventListener('focus', aoMudarStorageOuFoco)
+  }
   return () => {
     ouvintes.delete(cb)
+    if (ouvintes.size === 0 && ouvintesJanelaAtivos && typeof window !== 'undefined') {
+      ouvintesJanelaAtivos = false
+      window.removeEventListener('storage', aoMudarStorageOuFoco)
+      window.removeEventListener('focus', aoMudarStorageOuFoco)
+    }
   }
 }
 
 export function atualizarListaNoStore(mudar: (atual: ItemListaGenerica[]) => ItemListaGenerica[]) {
   const atual = obterEstadoCliente()
   const proximosItens = mudar(atual.itens).slice(0, LIMITES_COMPRA.maxItens)
+  const agora = new Date().toISOString()
   const proximasListas = atual.listas.map((l) =>
-    l.id === atual.listaAtivaId ? { ...l, itens: proximosItens } : l,
+    l.id === atual.listaAtivaId ? { ...l, itens: proximosItens, atualizadaEm: agora } : l,
   )
   salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximasListas })
   cache = montarEstado(proximasListas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
@@ -95,8 +113,12 @@ export function atualizarListaNoStore(mudar: (atual: ItemListaGenerica[]) => Ite
 export function selecionarListaNoStore(listaId: string) {
   const atual = obterEstadoCliente()
   if (!atual.listas.some((l) => l.id === listaId)) return
-  salvarColecaoListas({ listaAtivaId: listaId, listas: atual.listas })
-  cache = montarEstado(atual.listas, listaId, atual.historico, atual.qtdPendentes)
+  const agora = new Date().toISOString()
+  const proximasListas = atual.listas.map((l) =>
+    l.id === listaId ? { ...l, atualizadaEm: agora } : l,
+  )
+  salvarColecaoListas({ listaAtivaId: listaId, listas: proximasListas })
+  cache = montarEstado(proximasListas, listaId, atual.historico, atual.qtdPendentes)
   notificar()
 }
 
@@ -104,11 +126,48 @@ export function criarListaNoStore(nomeBruto: string): ListaSalva | null {
   const atual = obterEstadoCliente()
   const nome = nomeBruto.trim().slice(0, LIMITES_COMPRA.maxNomeLista)
   if (!nome || atual.listas.length >= LIMITES_COMPRA.maxListas) return null
+  const agora = new Date().toISOString()
   const nova: ListaSalva = {
     id: gerarUuid(),
     nome,
-    criadaEm: new Date().toISOString(),
+    criadaEm: agora,
+    atualizadaEm: agora,
     itens: [],
+  }
+  const proximas = [...atual.listas, nova]
+  salvarColecaoListas({ listaAtivaId: nova.id, listas: proximas })
+  cache = montarEstado(proximas, nova.id, atual.historico, atual.qtdPendentes)
+  notificar()
+  return nova
+}
+
+export function importarListaBackupNoStore(
+  nomeBruto: string,
+  itensBackup: readonly ItemBackupImportavel[],
+): ListaSalva | null {
+  const atual = obterEstadoCliente()
+  const nome = nomeBruto.trim().slice(0, LIMITES_COMPRA.maxNomeLista)
+  if (!nome || itensBackup.length === 0 || atual.listas.length >= LIMITES_COMPRA.maxListas) {
+    return null
+  }
+  const agora = new Date().toISOString()
+  const itens: ItemListaGenerica[] = itensBackup.slice(0, LIMITES_COMPRA.maxItens).map((it) => ({
+    id: gerarUuid(),
+    nome: it.nome,
+    quantidade: it.quantidade,
+    unidade: it.unidade,
+    setor: it.setor,
+    pego: it.pego,
+    precoGondola: it.precoGondola,
+    modoPreco: it.modoPreco,
+    ...(it.produtoId ? { produtoId: it.produtoId } : {}),
+  }))
+  const nova: ListaSalva = {
+    id: gerarUuid(),
+    nome,
+    criadaEm: agora,
+    atualizadaEm: agora,
+    itens,
   }
   const proximas = [...atual.listas, nova]
   salvarColecaoListas({ listaAtivaId: nova.id, listas: proximas })
@@ -121,7 +180,10 @@ export function renomearListaNoStore(listaId: string, novoNomeBruto: string) {
   const atual = obterEstadoCliente()
   const nome = novoNomeBruto.trim().slice(0, LIMITES_COMPRA.maxNomeLista)
   if (!nome) return
-  const proximas = atual.listas.map((l) => (l.id === listaId ? { ...l, nome } : l))
+  const agora = new Date().toISOString()
+  const proximas = atual.listas.map((l) =>
+    l.id === listaId ? { ...l, nome, atualizadaEm: agora } : l,
+  )
   salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximas })
   cache = montarEstado(proximas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
   notificar()

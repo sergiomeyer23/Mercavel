@@ -45,12 +45,16 @@ export interface ItemListaGenerica {
   modoPreco: ModoPrecoItem
   /** Referência visual opcional herdada de uma compra anterior ao reusar a lista. */
   precoAnterior?: number | null
+  /** Identificador opcional do produto no catálogo Mercavel (preservado no backup). */
+  produtoId?: string | null
 }
 
 export interface ListaSalva {
   id: string
   nome: string
   criadaEm: string
+  /** Última alteração ou seleção da lista (ISO); usada para priorizar "Continuar lista" na home. */
+  atualizadaEm?: string
   itens: ItemListaGenerica[]
 }
 

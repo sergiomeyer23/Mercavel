@@ -10,6 +10,9 @@ export const NOMES_EVENTOS = [
   'compartilhamento_whatsapp',
   'clique_combustivel',
   'clique_farmacia',
+  'backup_lista_gerado',
+  'backup_lista_previa_aberta',
+  'backup_lista_importada',
 ] as const
 
 export type NomeEvento = (typeof NOMES_EVENTOS)[number]

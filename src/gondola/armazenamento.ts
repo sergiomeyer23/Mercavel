@@ -122,6 +122,10 @@ export function sanitizarItemLista(raw: unknown): ItemListaGenerica | null {
   const precoAnterior = sanitizarPrecoNullable(r.precoAnterior)
   const unidade = sanitizarUnidade(r.unidade)
   const setor = sanitizarSetor(r.setor)
+  const produtoId =
+    typeof r.produtoId === 'string' && r.produtoId.trim()
+      ? r.produtoId.trim().slice(0, LIMITES_COMPRA.maxNomeItem)
+      : undefined
   return {
     id: r.id.trim(),
     nome: r.nome.trim().slice(0, LIMITES_COMPRA.maxNomeItem),
@@ -132,6 +136,7 @@ export function sanitizarItemLista(raw: unknown): ItemListaGenerica | null {
     precoGondola: sanitizarPrecoNullable(r.precoGondola),
     modoPreco: sanitizarModo(r.modoPreco),
     ...(precoAnterior !== null ? { precoAnterior } : {}),
+    ...(produtoId ? { produtoId } : {}),
   }
 }
 
@@ -284,13 +289,19 @@ function sanitizarListaSalva(raw: unknown): ListaSalva | null {
       })
     }
   }
+  const criadaEm =
+    typeof r.criadaEm === 'string' && !Number.isNaN(Date.parse(r.criadaEm))
+      ? r.criadaEm
+      : new Date().toISOString()
+  const atualizadaEm =
+    typeof r.atualizadaEm === 'string' && !Number.isNaN(Date.parse(r.atualizadaEm))
+      ? r.atualizadaEm
+      : undefined
   return {
     id: r.id.trim(),
     nome,
-    criadaEm:
-      typeof r.criadaEm === 'string' && !Number.isNaN(Date.parse(r.criadaEm))
-        ? r.criadaEm
-        : new Date().toISOString(),
+    criadaEm,
+    ...(atualizadaEm ? { atualizadaEm } : {}),
     itens: itens.slice(0, LIMITES_COMPRA.maxItens),
   }
 }

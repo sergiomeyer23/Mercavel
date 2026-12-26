@@ -2,6 +2,7 @@
 
 import BarraDoPortal from '../components/portal/BarraDoPortal'
 import BuscaDoPortal from '../components/portal/BuscaDoPortal'
+import ContinuarListaHome from '../components/portal/ContinuarListaHome'
 import { IconeCheck } from '../components/portal/Icones'
 import RadarEconomia from '../components/portal/RadarEconomia'
 import RodapeDoPortal from '../components/portal/RodapeDoPortal'
@@ -52,6 +53,8 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
             <div className="mt-6">
               <BuscaDoPortal />
             </div>
+
+            <ContinuarListaHome />
 
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700">
               <IconeCheck className="h-4 w-4 shrink-0 text-marca-700" />

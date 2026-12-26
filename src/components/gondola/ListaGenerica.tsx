@@ -3,14 +3,25 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { FormEvent } from 'react'
 import marketsJson from '../../data/markets.json'
+import { registrarEvento } from '../../eventos'
 import { supabaseAtivo } from '../../colaboracao/supabase'
 import { gerarUuid, obterIdAnonimo } from '../../gondola/armazenamento'
+import {
+  assinarHashBackup,
+  codificarBackupLista,
+  decodificarBackupLista,
+  limparHashBackupDaUrl,
+  obterHashBackupCliente,
+  obterHashBackupServidor,
+} from '../../gondola/backup'
+import type { BackupListaDecodificado } from '../../gondola/backup'
 import {
   assinarEstadoGondola,
   atualizarHistoricoNoStore,
   atualizarListaNoStore,
   criarListaNoStore,
   excluirListaNoStore,
+  importarListaBackupNoStore,
   obterEstadoCliente,
   obterEstadoServidor,
   recarregarEstadoDoStorage,
@@ -116,6 +127,31 @@ export default function ListaGenerica({ onAbrirComparador }: Props) {
   const [visao, setVisao] = useState<'lista' | 'caixa' | 'historico'>('lista')
   const [avisoSalvo, setAvisoSalvo] = useState<string | null>(null)
   const [sincronizando, setSincronizando] = useState(false)
+
+  // Backup da lista ativa no fragmento da URL + prévia de importação
+  const hashAtual = useSyncExternalStore(
+    assinarHashBackup,
+    obterHashBackupCliente,
+    obterHashBackupServidor,
+  )
+  const resultadoImportacao = useMemo(() => decodificarBackupLista(hashAtual), [hashAtual])
+  const ultimoHashPreviaRegistrado = useRef<string | null>(null)
+  const [backupGerado, setBackupGerado] = useState<{
+    listaId: string
+    nomeLista: string
+    url: string
+    totalItens: number
+    qtdPendentes: number
+    feedbackCopia: string | null
+  } | null>(null)
+  const [erroImportacaoLimite, setErroImportacaoLimite] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (resultadoImportacao.tipo === 'valido' && hashAtual && ultimoHashPreviaRegistrado.current !== hashAtual) {
+      ultimoHashPreviaRegistrado.current = hashAtual
+      registrarEvento('backup_lista_previa_aberta')
+    }
+  }, [resultadoImportacao, hashAtual])
 
   // Múltiplas listas (criação rápida)
   const [criandoLista, setCriandoLista] = useState(false)
@@ -335,6 +371,80 @@ export default function ListaGenerica({ onAbrirComparador }: Props) {
     setAvisoSalvo('Use o botão WhatsApp ao lado para enviar sua lista organizada por categoria.')
   }
 
+  function gerarBackupListaAtiva() {
+    if (!listaAtiva || listaAtiva.itens.length === 0) return
+    const origem = typeof window !== 'undefined' ? window.location.origin : 'https://www.mercavel.com.br'
+    const gerado = codificarBackupLista(listaAtiva, origem)
+    setBackupGerado({
+      listaId: listaAtiva.id,
+      nomeLista: listaAtiva.nome,
+      url: gerado.url,
+      totalItens: gerado.totalItens,
+      qtdPendentes: gerado.qtdPendentes,
+      feedbackCopia: null,
+    })
+    registrarEvento('backup_lista_gerado')
+  }
+
+  async function copiarLinkBackup(url: string) {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setBackupGerado((atual) =>
+          atual ? { ...atual, feedbackCopia: 'Link de backup copiado! Guarde em um lugar seguro.' } : null,
+        )
+        return
+      }
+    } catch {
+      // Fallback manual no campo abaixo
+    }
+    setBackupGerado((atual) =>
+      atual ? { ...atual, feedbackCopia: 'Selecione e copie o link no campo abaixo.' } : null,
+    )
+  }
+
+  async function compartilharLinkBackup(url: string) {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'Backup da lista no Mercavel',
+          text: 'Link de backup da minha lista de compras no Mercavel:',
+          url,
+        })
+        setBackupGerado((atual) =>
+          atual ? { ...atual, feedbackCopia: 'Link compartilhado.' } : null,
+        )
+        return
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return
+      }
+    }
+    await copiarLinkBackup(url)
+  }
+
+  function confirmarImportacaoBackup(backup: BackupListaDecodificado) {
+    setErroImportacaoLimite(null)
+    const criada = importarListaBackupNoStore(backup.nome, backup.itens)
+    if (!criada) {
+      setErroImportacaoLimite(
+        `Você já atingiu o limite de ${LIMITES_COMPRA.maxListas} listas salvas. Exclua uma lista antiga antes de importar.`,
+      )
+      return
+    }
+    limparHashBackupDaUrl()
+    registrarEvento('backup_lista_importada')
+    setVisao('lista')
+    setApenasPendentes(false)
+    setAvisoSalvo(
+      `Lista "${criada.nome}" importada como nova lista (${criada.itens.length} ${criada.itens.length === 1 ? 'item' : 'itens'}). Suas outras listas foram mantidas.`,
+    )
+  }
+
+  function cancelarImportacaoBackup() {
+    setErroImportacaoLimite(null)
+    limparHashBackupDaUrl()
+  }
+
   function abrirConferenciaCaixa() {
     setErroFechamento(null)
     setAvisoSalvo(null)
@@ -510,6 +620,85 @@ export default function ListaGenerica({ onAbrirComparador }: Props) {
                 {qtdPendentes} pendente{qtdPendentes > 1 ? 's' : ''}
               </span>
             )}
+          </button>
+        </div>
+      )}
+
+      {resultadoImportacao.tipo === 'valido' && (
+        <section
+          role="region"
+          aria-label="Prévia do backup da lista"
+          className="rounded-2xl border-2 border-marca-500 bg-white p-4 shadow-sm sm:p-5"
+        >
+          <p className="text-xs font-bold uppercase tracking-wide text-marca-800">
+            Backup de lista encontrado no link
+          </p>
+          <h2 className="mt-1 text-lg font-extrabold text-tinta-900">
+            {resultadoImportacao.backup.nome}
+          </h2>
+          <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
+            <div>
+              <dt className="inline font-semibold text-slate-500">Data do backup: </dt>
+              <dd className="inline font-semibold tabular-nums">
+                {formatarDataHora(resultadoImportacao.backup.criadoEm)}
+              </dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-slate-500">Total: </dt>
+              <dd className="inline font-semibold tabular-nums">
+                {resultadoImportacao.backup.totalItens}{' '}
+                {resultadoImportacao.backup.totalItens === 1 ? 'item' : 'itens'}
+              </dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-slate-500">Pendentes: </dt>
+              <dd className="inline font-semibold tabular-nums">
+                {resultadoImportacao.backup.qtdPendentes}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-2 text-xs text-slate-600">
+            Ao importar, uma nova lista será criada neste aparelho. Suas listas atuais não serão substituídas nem alteradas.
+          </p>
+          {erroImportacaoLimite && (
+            <p role="alert" className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800">
+              {erroImportacaoLimite}
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => confirmarImportacaoBackup(resultadoImportacao.backup)}
+              className="min-h-[44px] rounded-xl bg-marca-500 px-4 text-sm font-bold text-tinta-900 transition hover:bg-marca-400"
+            >
+              Importar como nova lista
+            </button>
+            <button
+              type="button"
+              onClick={cancelarImportacaoBackup}
+              className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Cancelar
+            </button>
+          </div>
+        </section>
+      )}
+
+      {resultadoImportacao.tipo === 'erro' && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+        >
+          <div>
+            <p className="font-bold">Não foi possível abrir o link de backup</p>
+            <p className="mt-0.5 text-xs text-red-800">{resultadoImportacao.mensagem}</p>
+          </div>
+          <button
+            type="button"
+            onClick={cancelarImportacaoBackup}
+            className="min-h-[44px] shrink-0 rounded-xl border border-red-300 bg-white px-3 text-xs font-bold text-red-900 hover:bg-red-100"
+          >
+            Fechar
           </button>
         </div>
       )}
@@ -787,6 +976,14 @@ export default function ListaGenerica({ onAbrirComparador }: Props) {
               <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
                 <button
                   type="button"
+                  onClick={gerarBackupListaAtiva}
+                  className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+                >
+                  Backup desta lista
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => void copiarListaOrganizada()}
                   className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
                 >
@@ -813,6 +1010,72 @@ export default function ListaGenerica({ onAbrirComparador }: Props) {
                 )}
               </div>
             </div>
+          )}
+
+          {backupGerado && backupGerado.listaId === listaAtivaId && (
+            <section
+              role="region"
+              aria-label="Link de backup desta lista"
+              className="rounded-2xl border border-marca-300 bg-marca-50/70 p-4 shadow-sm"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="text-sm font-bold text-tinta-900">
+                    Backup da lista &quot;{backupGerado.nomeLista}&quot; ({backupGerado.totalItens}{' '}
+                    {backupGerado.totalItens === 1 ? 'item' : 'itens'})
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                    Este link salva apenas esta lista (não inclui outras listas nem o histórico) dentro do próprio
+                    endereço, sem enviar ao servidor.{' '}
+                    <strong className="font-semibold text-tinta-900">
+                      Atenção: quem tiver este link consegue ver os itens desta lista.
+                    </strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBackupGerado(null)}
+                  className="min-h-[44px] px-2 text-xs font-bold text-slate-600 underline"
+                >
+                  Fechar
+                </button>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => void compartilharLinkBackup(backupGerado.url)}
+                  className="min-h-[44px] rounded-xl bg-marca-500 px-4 text-xs font-bold text-tinta-900 hover:bg-marca-400"
+                >
+                  Compartilhar link
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void copiarLinkBackup(backupGerado.url)}
+                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-tinta-900 hover:border-marca-500 hover:bg-white"
+                >
+                  Copiar link
+                </button>
+              </div>
+
+              {backupGerado.feedbackCopia && (
+                <p role="status" className="mt-2 text-xs font-semibold text-marca-900">
+                  {backupGerado.feedbackCopia}
+                </p>
+              )}
+
+              <label htmlFor="gondola-link-backup" className="sr-only">
+                Endereço do backup desta lista
+              </label>
+              <input
+                id="gondola-link-backup"
+                type="text"
+                readOnly
+                value={backupGerado.url}
+                onFocus={(e) => e.currentTarget.select()}
+                className="mt-2 min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 text-xs text-slate-700"
+              />
+            </section>
           )}
 
           {itens.length === 0 ? (

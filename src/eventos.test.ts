@@ -7,7 +7,7 @@ describe('registrarEvento', () => {
     vi.unstubAllGlobals()
   })
 
-  it('exporta os 6 eventos mínimos esperados', () => {
+  it('exporta os eventos mínimos esperados (home + backup sem conteúdo)', () => {
     expect(NOMES_EVENTOS).toEqual([
       'busca_feita',
       'atalho_tocado',
@@ -15,6 +15,9 @@ describe('registrarEvento', () => {
       'compartilhamento_whatsapp',
       'clique_combustivel',
       'clique_farmacia',
+      'backup_lista_gerado',
+      'backup_lista_previa_aberta',
+      'backup_lista_importada',
     ])
   })
 
