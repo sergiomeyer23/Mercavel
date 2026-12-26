@@ -62,19 +62,31 @@ export function gerarUuid(): string {
   return out
 }
 
-function lerJsonSeguro(chave: string, storage: StorageLike | null): unknown {
+function lerJsonBruto(chave: string, storage: StorageLike | null): unknown {
   if (!storage) return null
   try {
     const bruto = storage.getItem(chave)
-    if (!bruto) return null
-    const parsed: unknown = JSON.parse(bruto)
-    if (parsed && typeof parsed === 'object' && 'dados' in parsed) {
-      return (parsed as Envelope<unknown>).dados
-    }
-    return parsed
+    return bruto ? JSON.parse(bruto) : null
   } catch {
     return null
   }
+}
+
+function lerJsonSeguro(chave: string, storage: StorageLike | null): unknown {
+  const parsed = lerJsonBruto(chave, storage)
+  return parsed && typeof parsed === 'object' && 'dados' in parsed ? parsed.dados : parsed
+}
+
+function registroBruto(valor: unknown): Record<string, unknown> {
+  return valor && typeof valor === 'object' && !Array.isArray(valor) ? valor as Record<string, unknown> : {}
+}
+
+function versaoPosterior(envelope: Record<string, unknown>): boolean {
+  return typeof envelope.schemaVersion === 'number' && envelope.schemaVersion > SCHEMA_VERSION_LISTAS
+}
+
+export function colecaoDeVersaoFutura(storage: StorageLike | null = storagePadrao()): boolean {
+  return versaoPosterior(registroBruto(lerJsonBruto(CHAVE_LISTAS_V2, storage)))
 }
 
 function gravarEnvelope<T>(chave: string, dados: T, storage: StorageLike | null): boolean {
@@ -348,6 +360,8 @@ export function salvarColecaoListas(
   storage: StorageLike | null = storagePadrao(),
 ): boolean {
   if (!storage) return false
+  const anterior = registroBruto(lerJsonBruto(CHAVE_LISTAS_V2, storage))
+  if (versaoPosterior(anterior)) return false
   const listasSeguras =
     colecao.listas.length > 0 ? colecao.listas.slice(0, LIMITES_COMPRA.maxListas) : [criarListaPadrao()]
   const listaAtivaId = listasSeguras.some((l) => l.id === colecao.listaAtivaId)
@@ -358,15 +372,45 @@ export function salvarColecaoListas(
   // Mantém a chave v1 espelhada com a lista ativa para compatibilidade regressiva
   salvarListaAtiva(ativa.itens, storage)
   try {
+    const dadosAnteriores = registroBruto('dados' in anterior ? anterior.dados : anterior)
+    const listasPorId = registrosPorId(dadosAnteriores.listas)
+    const listas = listasSeguras.map((lista) => {
+      const listaAnterior = listasPorId.get(lista.id)
+      const itensPorId = registrosPorId(listaAnterior?.itens)
+      const itens = lista.itens.map((item) => ({
+        ...itensPorId.get(item.id),
+        // Campos opcionais conhecidos podem ter sido removidos pela edição.
+        precoAnterior: undefined,
+        produtoId: undefined,
+        unidade: undefined,
+        setor: undefined,
+        ...item,
+      }))
+      return { ...listaAnterior, ...lista, itens }
+    })
     const env: Envelope<ColecaoListas> = {
+      ...('dados' in anterior ? anterior : {}),
       schemaVersion: SCHEMA_VERSION_LISTAS,
-      dados: { listaAtivaId, listas: listasSeguras },
+      dados: { ...dadosAnteriores, listaAtivaId, listas },
     }
     storage.setItem(CHAVE_LISTAS_V2, JSON.stringify(env))
     return true
   } catch {
     return false
   }
+}
+
+function registrosPorId(valor: unknown): Map<string, Record<string, unknown>> {
+  const registros = new Map<string, Record<string, unknown>>()
+  if (Array.isArray(valor)) {
+    for (const bruto of valor) {
+      const registro = registroBruto(bruto)
+      if (typeof registro.id === 'string' && !registros.has(registro.id.trim())) {
+        registros.set(registro.id.trim(), registro)
+      }
+    }
+  }
+  return registros
 }
 
 export function lerHistoricoCompras(storage: StorageLike | null = storagePadrao()): CompraFechada[] {

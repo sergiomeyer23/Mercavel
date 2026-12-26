@@ -7,7 +7,7 @@
   "license": "ISC",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/gerar-lista-offline.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

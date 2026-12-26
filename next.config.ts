@@ -37,6 +37,13 @@ const config: NextConfig = {
     if (process.env.NODE_ENV !== 'production') return []
     return [
       {
+        source: '/lista/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'Service-Worker-Allowed', value: '/lista' },
+        ],
+      },
+      {
         source: '/dados/busca-indice.json',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },

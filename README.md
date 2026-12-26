@@ -171,6 +171,17 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 hoje todos os preços são de e-commerce. o tipo (online ou loja física) fica marcado em cada um porque
 um não vale pro outro, e os envios das pessoas entram como loja física quando houver servidor.
 
+## Lista sem internet
+
+Abra `/lista` com conexão antes de usar no mercado. Após a primeira visita, o navegador pode
+guardar a página e abrir a lista sem sinal. A comparação de preços precisa de internet.
+
+O build gera `/lista/sw.js` e mede o HTML, JS e CSS da lista em `.next/lista-offline.json`.
+Se a casca passar de 500 KB gzip, o build pede revisão antes de habilitar o pré-cache.
+Para desligar o modo offline, gere um novo deploy com `MERCAVEL_LISTA_OFFLINE=0`.
+O navegador aplica o desligamento quando volta a acessar a lista com internet, preservando
+as listas no aparelho e o cache da busca.
+
 ## Como tá organizado
 
 ```

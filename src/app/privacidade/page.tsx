@@ -60,6 +60,10 @@ export default function Pagina() {
             ninguém.
           </li>
           <li>
+            <strong>Lista sem internet:</strong> guardamos no aparelho quantas vezes a lista abriu com os arquivos salvos.
+            Ao voltar a conexão, enviamos apenas a contagem, sem itens, preços ou identificador do aparelho.
+          </li>
+          <li>
             <strong>Hospedagem:</strong> o site roda na Vercel, que registra o endereço IP das requisições por segurança e
             funcionamento.
           </li>

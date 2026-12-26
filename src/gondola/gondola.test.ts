@@ -500,6 +500,45 @@ describe('setores, unidades, múltiplas listas e compartilhamento (adaptação S
     expect(storage.getItem(CHAVE_LISTAS_V2)).toBeTruthy()
   })
 
+  it('preserva campos desconhecidos na v2 e recusa gravar por cima de uma versão futura', () => {
+    const storage = criarStorageMemoria()
+    const nova = {
+      schemaVersion: 2,
+      extensaoEnvelope: true,
+      dados: {
+        listaAtivaId: 'teste',
+        extensaoColecao: 'manter',
+        listas: [{
+          id: 'teste',
+          nome: 'Supermercado',
+          extensaoLista: 8,
+          itens: [{ id: 'arroz', nome: 'Arroz', quantidade: 1, precoAnterior: 9.99, extensaoItem: [1, 2] }],
+        }],
+      },
+    }
+    storage.setItem(CHAVE_LISTAS_V2, JSON.stringify(nova))
+    const colecao = lerColecaoListas(storage)
+    const item = colecao.listas[0].itens[0]
+    colecao.listas[0].itens[0] = { ...item, pego: true, precoAnterior: undefined }
+    expect(salvarColecaoListas(colecao, storage)).toBe(true)
+    const salva = JSON.parse(storage.getItem(CHAVE_LISTAS_V2)!)
+    expect(salva).toMatchObject({
+      extensaoEnvelope: true,
+      dados: {
+        extensaoColecao: 'manter',
+        listas: [{ extensaoLista: 8, itens: [{ extensaoItem: [1, 2], pego: true }] }],
+      },
+    })
+    expect(salva.dados.listas[0].itens[0]).not.toHaveProperty('precoAnterior')
+
+    const futura = JSON.stringify({ ...nova, schemaVersion: 3 })
+    storage.setItem(CHAVE_LISTAS_V2, futura)
+    const legado = storage.getItem(CHAVE_LISTA_ATIVA)
+    expect(salvarColecaoListas(colecao, storage)).toBe(false)
+    expect(storage.getItem(CHAVE_LISTAS_V2)).toBe(futura)
+    expect(storage.getItem(CHAVE_LISTA_ATIVA)).toBe(legado)
+  })
+
   it('preserva unidade fardo e setor ao reusar compra fechada do histórico e mantém contrato Supabase', () => {
     const compra = compraExemplo({
       itens: [

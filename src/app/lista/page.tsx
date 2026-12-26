@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Pagina() {
   return (
     <Suspense fallback={<div className="py-10 text-center text-sm text-slate-500">Carregando lista...</div>}>
-      <ListaHub />
+      <ListaHub offlineAtivo={process.env.MERCAVEL_LISTA_OFFLINE !== '0'} />
     </Suspense>
   )
 }

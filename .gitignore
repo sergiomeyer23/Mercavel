@@ -3,6 +3,7 @@ dist
 dist-ssr
 # Next.js e Vercel
 .next/
+/public/lista/sw.js
 next-env.d.ts
 .vercel
 *.local

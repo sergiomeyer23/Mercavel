@@ -1,0 +1,191 @@
+import { readFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { expect, test } from 'playwright/test'
+
+const CASCA = 'mercavel-lista-casca-'
+const BUSCA = 'mercavel-busca-v1'
+const LISTAS = 'mercavel:listas-genericas:v2'
+const METRICA = 'mercavel:lista-offline:aberturas'
+
+test('lista offline conserva os itens, abre backup, isola o cache e envia só a contagem', async ({ page, context }) => {
+  await page.goto('/busca?q=arroz')
+  await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([BUSCA])
+  await page.goto('/')
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0)
+
+  await page.goto('/lista')
+  const produto = page.getByLabel('Produto', { exact: true })
+  await produto.fill('Aveia fictícia')
+  await produto.press('Enter')
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated')
+
+  const inventario = await page.evaluate(async (prefixo) => {
+    const nomes = await caches.keys()
+    const nome = nomes.find((chave) => chave.startsWith(prefixo))!
+    const arquivos = (await (await caches.open(nome)).keys()).map((r) => new URL(r.url).pathname)
+    return { nomes, arquivos, escopo: (await navigator.serviceWorker.getRegistration('/lista'))?.scope }
+  }, CASCA)
+  expect(inventario.escopo).toBe(new URL('/lista', page.url()).href)
+  expect(inventario.nomes).toContain(BUSCA)
+  expect(inventario.arquivos).toContain('/lista')
+  expect(inventario.arquivos.every((url) => url === '/lista' || /^\/_next\/static\/.*\.(?:js|css)$/.test(url))).toBe(true)
+
+  await page.getByRole('button', { name: 'Backup desta lista' }).click()
+  const link = await page.getByLabel('Endereço do backup desta lista').inputValue()
+  await context.setOffline(true)
+  const respostaOffline = await page.reload()
+  expect(respostaOffline?.fromServiceWorker()).toBe(true)
+  await expect(page.getByLabel('Marcar Aveia fictícia como pego')).toBeVisible()
+  await page.getByLabel('Marcar Aveia fictícia como pego').check()
+  await page.getByRole('button', { name: 'Editar Aveia fictícia' }).click()
+  await page.locator('input[id^="editar-nome-"]').fill('Aveia editada')
+  await page.getByRole('button', { name: 'Salvar item' }).click()
+  await produto.fill('Item para excluir')
+  await produto.press('Enter')
+  await page.getByRole('button', { name: 'Remover Item para excluir' }).click()
+
+  const downloads: string[] = []
+  page.on('request', (requisicao) => downloads.push(requisicao.url()))
+  await page.getByRole('tab', { name: /Comparar nos mercados/ }).click()
+  await expect(page.getByRole('status')).toContainText('Conecte-se à internet para comparar')
+  await page.getByRole('button', { name: 'Voltar para minha lista' }).click()
+  await page.reload()
+  await expect(page.getByLabel('Marcar Aveia editada como pego')).toBeChecked()
+  await expect(page.getByText('Item para excluir')).toHaveCount(0)
+  expect(downloads).not.toEqual(expect.arrayContaining([expect.stringMatching(/\/dados\/|busca-indice/)]))
+
+  const backup = await context.newPage()
+  await backup.goto(link)
+  await expect(backup.getByRole('region', { name: 'Prévia do backup da lista' })).toBeVisible()
+  await backup.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(backup.getByLabel('Marcar Aveia editada como pego')).toBeChecked()
+  await backup.close()
+  await expect.poll(() => page.evaluate((chave) => localStorage.getItem(chave), METRICA)).toBe('3')
+
+  const requisicaoMetrica = page.waitForResponse((resposta) => resposta.url().endsWith('/api/lista-offline'))
+  await context.setOffline(false)
+  const metrica = await requisicaoMetrica
+  expect(metrica.status()).toBe(204)
+  expect(metrica.request().postData()).toBe('3')
+  expect(metrica.request().headers().referer ?? '').toBe('')
+  await expect.poll(() => page.evaluate((chave) => localStorage.getItem(chave), METRICA)).toBeNull()
+  await page.reload()
+  await expect(page.getByLabel('Marcar Aveia editada como pego')).toBeChecked()
+})
+
+test('lista online se o navegador bloquear Service Worker', async ({ browser, baseURL }) => {
+  const contexto = await browser.newContext({ serviceWorkers: 'block' })
+  try {
+    const pagina = await contexto.newPage()
+    await pagina.goto(new URL('/lista', baseURL).href)
+    await expect(pagina.getByLabel('Produto', { exact: true })).toBeVisible()
+    expect(await pagina.evaluate(() => navigator.serviceWorker.controller)).toBeNull()
+  } finally {
+    await contexto.close()
+  }
+})
+
+test('dados de uma lista de versão futura permanecem intactos ao abrir a casca offline', async ({ page, context }) => {
+  await page.goto('/lista')
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated')
+  const original = JSON.stringify({ schemaVersion: 999, dados: { campoFuturo: [1, 2, 3] } })
+  await page.evaluate(([chave, valor]) => localStorage.setItem(chave, valor), [LISTAS, original])
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('status')).toContainText('Sua lista foi salva por uma versão mais nova')
+  expect(await page.evaluate((chave) => localStorage.getItem(chave), LISTAS)).toBe(original)
+})
+
+test('publicações sucessivas, timeout, instalação incompleta e desligamento no mesmo domínio', async ({ page, context }) => {
+  const template = readFileSync('scripts/lista-sw.js', 'utf8')
+  let versao = 'v1'
+  let ativo = true
+  let quebrado = false
+  let redeLenta = false
+  const servidor = createServer((pedido, resposta) => {
+    const caminho = new URL(pedido.url ?? '/', 'http://localhost').pathname
+    const js = `/_next/static/chunks/${versao}.js`
+    if (caminho === '/lista/sw.js') {
+      resposta.setHeader('Content-Type', 'text/javascript')
+      resposta.setHeader('Cache-Control', 'no-store')
+      resposta.setHeader('Service-Worker-Allowed', '/lista')
+      resposta.end(`const MANIFESTO = ${JSON.stringify({ ativo, versao, arquivos: [js] })};\n${template}`)
+    } else if (caminho === '/lista' && !redeLenta) {
+      resposta.setHeader('Content-Type', 'text/html')
+      resposta.end(`<!doctype html><title>${versao}</title><body style="min-height:2000px"><script src="${js}"></script></body>`)
+    } else if (caminho === js && !quebrado) {
+      resposta.setHeader('Content-Type', 'text/javascript')
+      resposta.end('document.body.dataset.pronto = "sim";')
+    } else if (caminho !== '/lista') {
+      resposta.writeHead(404).end()
+    }
+  })
+  await new Promise<void>((ok) => servidor.listen(0, '127.0.0.1', ok))
+  const destino = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/lista`
+  const atualizar = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/lista'))?.update())
+  const verificarCache = (nomes: string[]) => expect.poll(async () => (await page.evaluate(() => caches.keys())).sort()).toEqual(nomes.sort())
+
+  try {
+    await page.goto(destino)
+    await page.evaluate(async ([busca, listas]) => {
+      await caches.open(busca)
+      localStorage.setItem(listas, 'compra em andamento')
+      await navigator.serviceWorker.register('/lista/sw.js', { scope: '/lista', updateViaCache: 'none' })
+    }, [BUSCA, LISTAS])
+    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated')
+    await page.evaluate(() => window.scrollTo(0, 500))
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(500)
+
+    versao = 'v2'
+    await atualizar()
+    await verificarCache([BUSCA, CASCA + 'v1', CASCA + 'v2'])
+    await expect(page).toHaveTitle('v1')
+    expect(await page.evaluate(() => scrollY)).toBe(500)
+    expect(await page.evaluate((chave) => localStorage.getItem(chave), LISTAS)).toBe('compra em andamento')
+    await page.reload()
+    await expect(page).toHaveTitle('v2')
+
+    versao = 'v3'
+    await atualizar()
+    await verificarCache([BUSCA, CASCA + 'v2', CASCA + 'v3'])
+    const novaAba = await context.newPage()
+    await novaAba.goto(destino)
+    await expect(novaAba).toHaveTitle('v3')
+    await novaAba.close()
+
+    versao = 'incompleta'
+    quebrado = true
+    await page.evaluate(async () => {
+      const registro = (await navigator.serviceWorker.getRegistration('/lista'))!
+      await new Promise<void>((ok) => {
+        registro.addEventListener('updatefound', () => {
+          const instalando = registro.installing!
+          instalando.addEventListener('statechange', () => { if (instalando.state === 'redundant') ok() })
+        }, { once: true })
+        void registro.update()
+      })
+    })
+    await verificarCache([BUSCA, CASCA + 'v2', CASCA + 'v3'])
+    redeLenta = true
+    const inicio = Date.now()
+    await page.reload({ timeout: 10_000 })
+    expect(Date.now() - inicio).toBeLessThan(8000)
+    await expect(page).toHaveTitle('v3')
+    await expect(page.locator('body')).toHaveAttribute('data-pronto', 'sim')
+    redeLenta = false
+
+    ativo = false
+    quebrado = false
+    versao = 'desligada'
+    await atualizar()
+    await verificarCache([BUSCA])
+    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.getRegistration('/lista').then(Boolean))).toBe(false)
+    await page.reload()
+    await expect(page).toHaveTitle('desligada')
+    expect(await page.evaluate((chave) => localStorage.getItem(chave), LISTAS)).toBe('compra em andamento')
+  } finally {
+    servidor.closeAllConnections()
+    servidor.close()
+  }
+})

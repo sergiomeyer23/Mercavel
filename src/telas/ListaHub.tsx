@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import ComDados from '../components/ComDados'
 import ListaGenerica from '../components/gondola/ListaGenerica'
 import { useCesta } from '../context/BasketContext'
+import { colecaoDeVersaoFutura } from '../gondola/armazenamento'
+import { useListaOffline, useListaOnline } from '../gondola/lista-offline'
+import { assinarEstadoGondola } from '../gondola/store'
 import {
   abaInicialDaLista,
   rotuloAbaComparar,
@@ -16,7 +19,10 @@ import Cesta from './Cesta'
 // - Aba padrão "Minha lista no mercado": 100% local-first e offline (não baixa prices.json/products.json).
 // - Aba "Comparar nos mercados": carrega a base sob demanda via <ComDados> e concentra toda a
 //   comparação entre mercados (totais, divisão ótima, compartilhamento e adição do catálogo).
-export default function ListaHub() {
+export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
+  useListaOffline(offlineAtivo)
+  const online = useListaOnline()
+  const listaMaisNova = useSyncExternalStore(assinarEstadoGondola, colecaoDeVersaoFutura, () => false)
   const [params] = useSearchParams()
   const { qtdItens } = useCesta()
 
@@ -36,7 +42,7 @@ export default function ListaHub() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-lista-hub>
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-tinta-900 sm:text-2xl">Lista de compras</h1>
         <p className="mt-0.5 text-sm text-slate-600">
@@ -78,8 +84,19 @@ export default function ListaHub() {
       </div>
 
       {modo === 'mercado' ? (
-        <ListaGenerica onAbrirComparador={() => trocarModo('comparar')} />
-      ) : (
+        listaMaisNova ? (
+          <p role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+            Sua lista foi salva por uma versão mais nova. Abra a página com internet para atualizar o Mercavel.
+          </p>
+        ) : <ListaGenerica onAbrirComparador={() => trocarModo('comparar')} />
+      ) : online === false ? (
+        <div role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+          <p>Conecte-se à internet para comparar os preços. Você ainda pode usar sua lista no mercado.</p>
+          <button type="button" className="mt-2 min-h-[44px] font-bold underline" onClick={() => trocarModo('mercado')}>
+            Voltar para minha lista
+          </button>
+        </div>
+      ) : online && (
         <ComDados>
           <Cesta embutida />
         </ComDados>
