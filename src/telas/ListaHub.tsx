@@ -48,7 +48,9 @@ export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
         <p className="mt-0.5 text-sm text-slate-600">
           Use sua lista no mercado para conferir Gôndola × Caixa, ou compare seus itens nos supermercados de Cascavel.
         </p>
-        {offlinePronto && <p className="mt-1 text-sm text-slate-600">Lista pronta para abrir sem internet neste navegador.</p>}
+        <p aria-live="polite" className="text-sm text-slate-600">
+          {offlinePronto ? 'Arquivos para abrir a lista offline estão guardados agora neste navegador.' : null}
+        </p>
       </div>
 
       <div

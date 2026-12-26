@@ -173,8 +173,9 @@ um não vale pro outro, e os envios das pessoas entram como loja física quando 
 
 ## Lista sem internet
 
-Abra `/lista` com conexão e espere a mensagem de que a lista está pronta para abrir sem internet.
-O navegador guarda a página para as próximas visitas. A comparação de preços precisa de internet.
+Abra `/lista` com conexão e espere a confirmação de que os arquivos para abrir a lista offline
+estão guardados no navegador. A confirmação aparece por alguns segundos. A comparação de preços
+precisa de internet.
 
 O build gera `/lista/sw.js` e mede o HTML, JS e CSS da lista em `.next/lista-offline.json`.
 Com o modo offline habilitado, passar de 500 KB gzip faz o build falhar.

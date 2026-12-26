@@ -6,6 +6,8 @@ import { expect, test } from 'playwright/test'
 const CASCA = 'mercavel-lista-casca-'
 const BUSCA = 'mercavel-busca-v1'
 const LISTAS = 'mercavel:listas-genericas:v2'
+const PRONTIDAO = 'Arquivos para abrir a lista offline estão guardados agora neste navegador.'
+
 test('lista offline conserva os itens, abre backup e isola o cache', async ({ page, context }) => {
   await page.goto('/busca?q=arroz')
   await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([BUSCA])
@@ -16,7 +18,7 @@ test('lista offline conserva os itens, abre backup e isola o cache', async ({ pa
   const produto = page.getByLabel('Produto', { exact: true })
   await produto.fill('Aveia fictícia')
   await produto.press('Enter')
-  const pronta = page.getByText('Lista pronta para abrir sem internet neste navegador.')
+  const pronta = page.getByText(PRONTIDAO)
   await expect(pronta).toBeVisible()
   const respostaOnline = await page.reload()
   await expect(pronta).toBeVisible()
@@ -81,9 +83,33 @@ test('lista online se o navegador bloquear Service Worker', async ({ browser, ba
     await pagina.goto(new URL('/lista', baseURL).href)
     await expect(pagina.getByLabel('Produto', { exact: true })).toBeVisible()
     expect(await pagina.evaluate(() => navigator.serviceWorker.controller)).toBeNull()
+    await expect(pagina.getByText(PRONTIDAO)).toHaveCount(0)
   } finally {
     await contexto.close()
   }
+})
+
+test('aviso de prontidão some com arquivo removido e volta só depois de restaurar a casca', async ({ page, context }) => {
+  await page.goto('/lista')
+  const produto = page.getByLabel('Produto', { exact: true })
+  await produto.focus()
+  const aviso = page.getByText(PRONTIDAO)
+  await expect(aviso).toBeVisible()
+  await expect(produto).toBeFocused()
+  await context.setOffline(true)
+  await page.evaluate(async (prefixo) => {
+    const nome = (await caches.keys()).find((chave) => chave.startsWith(prefixo))!
+    const cache = await caches.open(nome)
+    const arquivo = (await cache.keys()).find((entrada) => new URL(entrada.url).pathname.endsWith('.css'))!
+    await cache.delete(arquivo)
+  }, CASCA)
+  await expect(aviso).toBeHidden({ timeout: 5000 })
+  expect(await page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated')
+
+  await context.setOffline(false)
+  await expect(aviso).toBeVisible({ timeout: 10000 })
+  await expect(produto).toBeFocused()
+  await expect(aviso).toBeHidden({ timeout: 10000 })
 })
 
 test('dados de uma lista de versão futura permanecem intactos ao abrir a casca offline', async ({ page, context }) => {
@@ -102,7 +128,7 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
   let versao = 'v1'
   let ativo = true
   let quebrado = false
-  let redeLenta = false
+  let rede: 'normal' | 'lenta' | 'corpo-lento' | 'erro' | 'portal' | 'redirect' = 'normal'
   const servidor = createServer((pedido, resposta) => {
     const caminho = new URL(pedido.url ?? '/', 'http://localhost').pathname
     const js = `/_next/static/chunks/${versao}.js`
@@ -111,18 +137,25 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
       resposta.setHeader('Cache-Control', 'no-store')
       resposta.setHeader('Service-Worker-Allowed', '/lista')
       resposta.end(`const MANIFESTO = ${JSON.stringify({ ativo, versao, arquivos: [js] })};\n${template}`)
-    } else if (caminho === '/lista' && !redeLenta) {
+    } else if (caminho === '/lista' && rede === 'normal') {
       resposta.setHeader('Content-Type', 'text/html')
-      resposta.end(`<!doctype html><title>${versao}</title><body style="min-height:2000px"><script src="${js}"></script></body>`)
+      resposta.end(`<!doctype html><title>${versao}</title><body style="min-height:2000px"><div data-mercavel-pagina="lista"><script src="${js}"></script></div></body>`)
     } else if (caminho === js && !quebrado) {
       resposta.setHeader('Content-Type', 'text/javascript')
       resposta.end('document.body.dataset.pronto = "sim";')
     } else if (caminho === '/lista') {
+      if (rede === 'erro') return resposta.writeHead(503).end('Indisponível')
+      if (rede === 'redirect') return resposta.writeHead(302, { Location: '/portal' }).end()
+      if (rede === 'portal') return resposta.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Portal do Wi-Fi</title>')
+      const inicioHtml = '<!doctype html><title>Resposta lenta da rede</title><div data-mercavel-pagina="lista">'
+      resposta.setHeader('Content-Type', 'text/html')
+      if (rede === 'corpo-lento') resposta.write(inicioHtml)
       const espera = setTimeout(() => {
-        resposta.setHeader('Content-Type', 'text/html')
-        resposta.end('<!doctype html><title>Resposta lenta da rede</title>')
+        resposta.end(rede === 'corpo-lento' ? '</div>' : `${inicioHtml}</div>`)
       }, 3000)
       resposta.on('close', () => clearTimeout(espera))
+    } else if (caminho === '/portal') {
+      resposta.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Portal do Wi-Fi</title>')
     } else {
       resposta.writeHead(404).end()
     }
@@ -173,12 +206,16 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
       })
     })
     await verificarCache([BUSCA, CASCA + 'v2', CASCA + 'v3'])
-    redeLenta = true
-    const inicio = Date.now()
-    await page.reload({ timeout: 10_000 })
-    await expect(page).toHaveTitle('v3')
-    await expect(page.locator('body')).toHaveAttribute('data-pronto', 'sim')
-    expect(Date.now() - inicio).toBeLessThan(2400)
+    for (const falha of ['lenta', 'erro', 'corpo-lento', 'portal', 'redirect'] as const) {
+      rede = falha
+      const inicio = Date.now()
+      await page.reload({ timeout: 10_000 })
+      await expect(page).toHaveTitle('v3')
+      await expect(page.locator('body')).toHaveAttribute('data-pronto', 'sim')
+      expect(page.url()).toBe(destino)
+      expect(Date.now() - inicio, falha).toBeLessThan(2400)
+    }
+    await verificarCache([BUSCA, CASCA + 'v2', CASCA + 'v3'])
 
     const vizinha = await context.newPage()
     const urlVizinha = new URL('/lista-vizinha', destino).href
@@ -191,9 +228,10 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
     await vizinha.close()
 
     await page.evaluate(async (nome) => (await caches.open(nome)).delete('/lista'), CASCA + 'v3')
+    rede = 'lenta'
     await page.reload({ timeout: 10_000 })
     await expect(page).toHaveTitle('Resposta lenta da rede')
-    redeLenta = false
+    rede = 'normal'
 
     ativo = false
     quebrado = false

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 export function estaOnline(): boolean {
   return navigator.onLine !== false
@@ -19,18 +19,60 @@ export function useListaOnline(): boolean | null {
   return useSyncExternalStore(assinarConexao, estaOnline, () => null)
 }
 
-function assinarControle(ouv: () => void) {
-  const serviceWorker = navigator.serviceWorker
-  serviceWorker?.addEventListener('controllerchange', ouv)
-  return () => serviceWorker?.removeEventListener('controllerchange', ouv)
-}
-
-function temCascaAtiva(): boolean {
-  return navigator.serviceWorker?.controller?.scriptURL === new URL('/lista/sw.js', location.origin).href
-}
-
 export function useListaOffline(ativo: boolean): boolean {
-  const pronta = useSyncExternalStore(assinarControle, temCascaAtiva, () => false)
+  const [mostrarProntidao, setMostrarProntidao] = useState(false)
+
+  useEffect(() => {
+    if (!ativo || !('serviceWorker' in navigator)) return
+
+    const registro = navigator.serviceWorker
+    const workerLista = new URL('/lista/sw.js', location.origin).href
+    let pronta = false
+    let esconder: number | undefined
+    let resposta: MessagePort | undefined
+
+    function atualizarProntidao(presente: boolean) {
+      if (pronta === presente) return
+      pronta = presente
+      clearTimeout(esconder)
+      setMostrarProntidao(pronta)
+      if (pronta) esconder = window.setTimeout(() => setMostrarProntidao(false), 8000)
+    }
+
+    function conferir() {
+      if (document.visibilityState === 'hidden') return
+      resposta?.close()
+      const worker = registro.controller
+      if (worker?.scriptURL !== workerLista || worker.state !== 'activated') {
+        atualizarProntidao(false)
+        return
+      }
+
+      const canal = new MessageChannel()
+      resposta = canal.port1
+      resposta.onmessage = (evento) => {
+        canal.port1.close()
+        if (registro.controller === worker) atualizarProntidao(evento.data === true)
+      }
+      worker.postMessage({ tipo: 'conferir-casca-lista', online: estaOnline() }, [canal.port2])
+    }
+
+    conferir()
+    const intervalo = window.setInterval(conferir, 2500)
+    registro.addEventListener('controllerchange', conferir)
+    document.addEventListener('visibilitychange', conferir)
+    window.addEventListener('online', conferir)
+    window.addEventListener('offline', conferir)
+    return () => {
+      resposta?.close()
+      clearTimeout(esconder)
+      clearInterval(intervalo)
+      registro.removeEventListener('controllerchange', conferir)
+      document.removeEventListener('visibilitychange', conferir)
+      window.removeEventListener('online', conferir)
+      window.removeEventListener('offline', conferir)
+    }
+  }, [ativo])
 
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return
@@ -74,5 +116,5 @@ export function useListaOffline(ativo: boolean): boolean {
     }
   }, [ativo])
 
-  return ativo && pronta
+  return ativo && mostrarProntidao
 }
