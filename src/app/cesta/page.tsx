@@ -1,10 +1,11 @@
-import ComDados from '../../components/ComDados'
-import Cesta from '../../telas/Cesta'
+import { permanentRedirect } from 'next/navigation'
+import { urlListaDeCesta } from '../../lista-unificada'
 
-export default function Pagina() {
-  return (
-    <ComDados>
-      <Cesta />
-    </ComDados>
-  )
+export default async function Pagina({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  permanentRedirect(urlListaDeCesta(params))
 }

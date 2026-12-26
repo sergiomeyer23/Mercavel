@@ -13,7 +13,7 @@ export function textoCompartilharCesta(
   nomeDoMercado: (marketId: string) => string,
 ): string {
   if (dividida.compras.length === 0) return ''
-  const linhas = ['Minha cesta no Mercavel 🧺']
+  const linhas = ['Minha lista no Mercavel 🧺']
   for (const compra of dividida.compras) {
     for (const item of compra.itens) {
       const qtd = item.qtd > 1 ? `${item.qtd}× ` : ''

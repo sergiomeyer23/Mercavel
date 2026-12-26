@@ -90,7 +90,7 @@ export default function RadarEconomia({
                   }}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-marca-500 px-4 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
                 >
-                  + cesta
+                  + lista
                 </button>
                 <a
                   href={linkWhatsAppDiferenca(item.id)}

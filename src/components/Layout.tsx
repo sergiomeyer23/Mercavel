@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
+import { rotuloBotaoListaTopo } from '../lista-unificada'
 import { LINK_AVISAR_ERRO } from '../contato'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
@@ -42,7 +43,6 @@ const links: { to: string; texto: string; marca?: Brand }[] = [
   { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
   { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
   { to: '/categorias', texto: 'Categorias' },
-  { to: '/lista', texto: 'Lista de compras' },
   { to: '/mercados', texto: 'Empresas' },
   { to: '/clubes', texto: 'Clubes' },
   { to: '/dashboard', texto: 'Economia' },
@@ -87,8 +87,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div className="hidden xl:block">
               <CampoBusca />
             </div>
-            <Link to="/cesta" className="whitespace-nowrap rounded-full bg-marca-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-marca-800">
-              Cesta ({qtdItens})
+            <Link to="/lista" className="whitespace-nowrap rounded-full bg-marca-700 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-marca-800">
+              {rotuloBotaoListaTopo(qtdItens)}
             </Link>
             <button
               type="button"

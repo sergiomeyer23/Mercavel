@@ -7,17 +7,19 @@ const exemplo = [...produtos].sort((a, b) => a.n.length - b.n.length)[Math.floor
 
 test.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true })
 
-test('no celular o aviso da cesta não corta o texto e o "Ver cesta" dá pra tocar', async ({ page }) => {
+test('no celular o aviso da lista não corta o texto e o "Ver lista" dá pra tocar', async ({ page }) => {
   await page.goto(`/produto/${exemplo.id}`)
-  await page.getByRole('button', { name: '+ cesta' }).first().click()
-  const aviso = page.getByRole('status').filter({ hasText: 'Ver cesta' })
-  await expect(aviso.getByText('Adicionado à cesta')).toBeVisible()
+  await page.getByRole('button', { name: '+ lista' }).first().click()
+  const aviso = page.getByRole('status').filter({ hasText: 'Ver lista' })
+  await expect(aviso.getByText('Adicionado à lista')).toBeVisible()
   await expect(aviso.getByText(exemplo.n)).toBeVisible()
   const cortados = await aviso.locator('p').evaluateAll((textos) =>
     textos.filter((t) => t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1).map((t) => t.textContent),
   )
   expect(cortados).toEqual([])
-  expect((await aviso.getByRole('link', { name: 'Ver cesta' }).boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  const verLista = aviso.getByRole('link', { name: 'Ver lista' })
+  expect((await verLista.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  await expect(verLista).toHaveAttribute('href', '/lista?aba=comparar')
   // dá tempo de ler o nome e tocar no link
   await page.waitForTimeout(4000)
   await expect(aviso).toBeVisible()

@@ -190,13 +190,13 @@ export function CestaProvider({ children }: { children: ReactNode }) {
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00C78A] text-sm font-bold text-[#111214]">
             ✓
           </span>
-          <p className="font-semibold">Adicionado à cesta</p>
+          <p className="font-semibold">Adicionado à lista</p>
           <Link
-            href="/cesta"
+            href="/lista?aba=comparar"
             className="-mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-sm font-semibold text-[#00C78A]"
             onClick={() => setAviso(null)}
           >
-            Ver cesta
+            Ver lista
           </Link>
           {/* o nome usa a largura toda e não é cortado: é no fim dele que vem o tamanho do produto */}
           {aviso.nome && <p className="col-span-3 pb-1 text-gray-300">{aviso.nome}</p>}

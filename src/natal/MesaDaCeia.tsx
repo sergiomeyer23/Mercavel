@@ -74,8 +74,8 @@ export default function MesaDaCeia({ dados }: { dados: DadosPortal }) {
   const { resumo, radar, ceia, imagensDeNatal } = dados
   const dia = diaDaAtualizacao(dados)
   const cesta = ceia
-    ? '/cesta?c=' + encodeURIComponent(ceia.itens.map((i) => `${i.id}:1`).join(','))
-    : '/cesta'
+    ? '/lista?aba=comparar&c=' + encodeURIComponent(ceia.itens.map((i) => `${i.id}:1`).join(','))
+    : '/lista?aba=comparar'
   const areas: { to: string; marca: Brand; nome: string; dado: string }[] = [
     {
       to: '/supermercados',

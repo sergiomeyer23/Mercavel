@@ -25,6 +25,9 @@ import {
 import { salvarEEnfileirarCompra, sincronizarFilaPendente } from '../../gondola/sincronizacao'
 import { LIMITES_COMPRA } from '../../gondola/tipos'
 import type { CompraFechada, ItemConferenciaEntrada, ItemListaGenerica } from '../../gondola/tipos'
+import { urlCompararItem } from '../../lista-unificada'
+import { Link } from '../../navegacao'
+import { IconeLupa } from '../portal/Icones'
 import { brl } from '../../utils'
 
 interface MercadoOpcao {
@@ -584,6 +587,17 @@ export default function ListaGenerica() {
                             <span className="ml-auto text-sm font-bold tabular-nums text-marca-800">
                               = {brl(subtotal)}
                             </span>
+                          )}
+
+                          {urlCompararItem(item.nome) && (
+                            <Link
+                              to={urlCompararItem(item.nome)}
+                              aria-label={`Comparar preço de ${item.nome} nos mercados`}
+                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:border-marca-500 hover:bg-marca-50 hover:text-marca-800"
+                            >
+                              <IconeLupa className="h-3.5 w-3.5 shrink-0" />
+                              <span>Comparar preço</span>
+                            </Link>
                           )}
                         </div>
                       </div>

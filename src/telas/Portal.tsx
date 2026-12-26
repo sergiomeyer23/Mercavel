@@ -23,8 +23,8 @@ const PASSOS = [
   },
   {
     numero: '3',
-    titulo: 'Monte sua cesta.',
-    texto: 'Adicione o que você compra e veja o total por mercado antes de sair.',
+    titulo: 'Monte sua lista.',
+    texto: 'Adicione o que você compra e compare o total por mercado antes de sair.',
   },
 ]
 
@@ -84,10 +84,10 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
             </ol>
             <div className="mt-5">
               <Link
-                to="/cesta"
+                to="/lista"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-marca-500 px-5 py-2.5 text-sm font-bold text-tinta-900 hover:bg-marca-400"
               >
-                Montar minha cesta
+                Montar minha lista
               </Link>
             </div>
           </section>

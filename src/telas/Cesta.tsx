@@ -5,12 +5,14 @@ import { Link, useSearchParams } from '../navegacao'
 import Chip from '../components/Chip'
 import MarketLogo from '../components/MarketLogo'
 import IconeComida from '../components/IconeComida'
+import NavegarItens from '../components/NavegarItens'
 import { emojiDoProduto } from '../emoji'
 import { acharProduto, mercadosComPrecos, temPrecoDeLoja } from '../data'
 import { cestaDoTexto, cestaParaTexto, useCesta } from '../context/BasketContext'
 import { dividirCesta } from '../cestaOtimizada'
 import type { CestaDividida } from '../cestaOtimizada'
 import { linkWhatsAppCesta } from '../compartilhar'
+import { parametroListaCompartilhada } from '../lista-unificada'
 import type { Market, PriceType } from '../types'
 import { lerGenerico } from '../generico'
 import { acharMarket, acharProdutoComparavel, brl, precosDoProduto } from '../utils'
@@ -44,15 +46,15 @@ function cestaDeExemplo() {
   return modeloEmCache
 }
 
-export default function Cesta() {
+export default function Cesta({ embutida = false }: { embutida?: boolean }) {
   const cestaModelo = cestaDeExemplo()
   const { itens, qtdItens, adicionar, remover, mudarQtd, limpar, substituir } = useCesta()
   const [tipo, setTipo] = useState<'todos' | PriceType>('todos')
   const [params, setParams] = useSearchParams()
   const [copiado, setCopiado] = useState(false)
 
-  // abre uma cesta compartilhada (?c=id:qtd,id:qtd) e tira o parâmetro da URL
-  const compartilhada = params.get('c')
+  // abre uma lista compartilhada (?c=id:qtd,id:qtd ou ?i=...) e limpa o parâmetro da URL
+  const compartilhada = parametroListaCompartilhada(params)
   useEffect(() => {
     if (compartilhada === null) return
     const recebidos = cestaDoTexto(compartilhada).flatMap((i) => {
@@ -60,18 +62,18 @@ export default function Cesta() {
       return produto ? [{ ...i, productId: produto.id }] : []
     })
     if (recebidos.length > 0) substituir(recebidos)
-    setParams({}, { replace: true })
+    setParams({ aba: 'comparar' }, { replace: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compartilhada])
 
   async function copiarLink() {
-    const url = `${window.location.origin}${window.location.pathname}?c=${encodeURIComponent(cestaParaTexto(itens))}`
+    const url = `${window.location.origin}/lista?aba=comparar&c=${encodeURIComponent(cestaParaTexto(itens))}`
     try {
       await navigator.clipboard.writeText(url)
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     } catch {
-      window.prompt('copie o link da sua cesta:', url)
+      window.prompt('copie o link da sua lista:', url)
     }
   }
 
@@ -102,26 +104,20 @@ export default function Cesta() {
   if (itens.length === 0) {
     return (
       <div className="space-y-4">
-        <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
-        <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
-        <Link
-          to="/lista"
-          className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-marca-200 bg-marca-50 px-4 py-3 text-sm font-semibold text-marca-900 hover:border-marca-400"
-        >
-          <span>Já está no mercado? Use a lista livre com conferência Gôndola × Caixa</span>
-          <span aria-hidden="true" className="shrink-0 font-bold">→</span>
-        </Link>
-        <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
+        {!embutida && <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />}
+        {!embutida && <h1 className="text-xl font-bold text-gray-900">Compare sua lista</h1>}
+        <NavegarItens itens={itens} adicionar={adicionar} />
+        <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
           <p className="text-3xl">🧺</p>
-          <p className="mt-2 font-semibold text-gray-700">sua cesta tá vazia</p>
+          <p className="mt-2 font-semibold text-gray-700">sua lista de comparação está vazia</p>
           <p className="mt-1 text-sm text-gray-500">
-            adiciona produtos pelo botão &quot;+ cesta&quot; nas listagens, ou usa a cesta de exemplo aqui embaixo
+            busque um item acima, adicione produtos pelo botão &quot;+ lista&quot; nas buscas ou use uma lista de exemplo
           </p>
           <button
             onClick={() => cestaModelo.forEach((id) => adicionar(id))}
-            className="mt-4 rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700"
+            className="mt-4 min-h-[44px] rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700"
           >
-            usar cesta de exemplo ({cestaModelo.length} itens)
+            usar lista de exemplo ({cestaModelo.length} itens)
           </button>
         </div>
 
@@ -159,16 +155,14 @@ export default function Cesta() {
 
   return (
     <div className="space-y-6">
-      <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />
+      {!embutida && <FaixaDeFoto ids={FOTOS_POR_VERTICAL.mercavel} inicio={1} />}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold text-gray-900">Compare sua cesta</h1>
+        {embutida ? (
+          <h2 className="text-lg font-bold text-gray-900">Compare sua lista nos mercados</h2>
+        ) : (
+          <h1 className="text-xl font-bold text-gray-900">Compare sua lista</h1>
+        )}
         <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to="/lista"
-            className="inline-flex min-h-[44px] items-center rounded-xl border border-marca-300 bg-marca-50 px-3 text-xs font-bold text-marca-900 hover:bg-marca-100"
-          >
-            Lista no mercado (Gôndola × Caixa) →
-          </Link>
           {temPrecoDeLoja && (
             <div className="flex gap-1.5">
               {(['todos', 'ONLINE', 'PHYSICAL'] as const).map((t) => (
@@ -181,11 +175,13 @@ export default function Cesta() {
         </div>
       </div>
 
+      <NavegarItens itens={itens} adicionar={adicionar} />
+
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="rounded-xl border border-gray-200 bg-white p-5 lg:col-span-2">
           <h2 className="text-sm font-bold text-gray-900">Total em cada supermercado</h2>
           <p className="mt-0.5 text-xs text-gray-400">
-            {itens.length} produtos · {qtdItens} itens · só quem tem a cesta completa ganha posição; total parcial não
+            {itens.length} produtos · {qtdItens} itens · só quem tem a lista completa ganha posição; total parcial não
             se compara
           </p>
           <ul className="mt-4 space-y-2">
@@ -215,7 +211,7 @@ export default function Cesta() {
                         <p className="mt-0.5">{r.faltantes.join(', ')}</p>
                       </details>
                     ) : (
-                      <p className="text-[11px] text-gray-400">cesta completa</p>
+                      <p className="text-[11px] text-gray-400">lista completa</p>
                     )}
                   </div>
                   <div className="text-right">
@@ -243,7 +239,7 @@ export default function Cesta() {
 
         <div className="space-y-3">
           <div className="rounded-xl bg-marca-600 p-5 text-white">
-            <p className="text-xs font-semibold uppercase text-marca-200">cesta mais barata</p>
+            <p className="text-xs font-semibold uppercase text-marca-200">lista mais barata</p>
             <p className="mt-1 text-2xl font-bold">{menor !== null ? brl(menor) : '—'}</p>
             <p className="mt-1 text-sm text-marca-100">
               {completos.length > 0
@@ -279,13 +275,13 @@ export default function Cesta() {
             onClick={copiarLink}
             className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-600 hover:border-marca-400 hover:text-marca-700"
           >
-            {copiado ? 'link copiado!' : 'copiar link da cesta'}
+            {copiado ? 'link copiado!' : 'copiar link da lista'}
           </button>
           <button
             onClick={limpar}
             className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-500 hover:border-red-300 hover:text-red-600"
           >
-            limpar cesta
+            limpar lista
           </button>
         </div>
       </div>
@@ -418,7 +414,7 @@ function PainelCestaDividida({ dividida }: { dividida: CestaDividida }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="cesta-dividida" className="text-sm font-bold text-gray-900">
-            Cesta otimizada: dividindo a compra entre mercados
+            Lista otimizada: dividindo a compra entre mercados
           </h2>
           <p className="mt-0.5 text-xs text-gray-400">cada item no mercado onde ele está mais barato</p>
         </div>
@@ -451,7 +447,7 @@ function PainelCestaDividida({ dividida }: { dividida: CestaDividida }) {
           </>
         )}
       </p>
-      {!refCompleta && <p className="mt-2 text-xs text-amber-700">nenhum mercado tem todos os itens da cesta.</p>}
+      {!refCompleta && <p className="mt-2 text-xs text-amber-700">nenhum mercado tem todos os itens da lista.</p>}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {r.compras.map((compra) => {
@@ -522,7 +518,7 @@ function PainelVetorial({ nomes, q, vetores }: PainelProps) {
   return (
     <details className="rounded-xl border border-gray-200 bg-white p-5">
       <summary className="cursor-pointer text-sm font-bold text-gray-900">
-        a matemática da cesta: vetores e produto escalar
+        a matemática da lista: vetores e produto escalar
       </summary>
 
       <div className="mt-4 space-y-5 text-sm text-gray-600">

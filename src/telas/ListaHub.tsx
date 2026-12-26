@@ -3,21 +3,36 @@
 import { useState } from 'react'
 import ComDados from '../components/ComDados'
 import ListaGenerica from '../components/gondola/ListaGenerica'
+import { useCesta } from '../context/BasketContext'
+import {
+  abaInicialDaLista,
+  rotuloAbaComparar,
+  type AbaDaLista,
+} from '../lista-unificada'
 import { useSearchParams } from '../navegacao'
-import Lista from './Lista'
+import Cesta from './Cesta'
 
-// Hub da rota /lista:
+// Hub unificado da rota /lista:
 // - Aba padrão "Minha lista no mercado": 100% local-first e offline (não baixa prices.json/products.json).
-// - Aba "Comparar nos mercados": carrega a base sob demanda via <ComDados> e preserva toda a lista comparativa.
+// - Aba "Comparar nos mercados": carrega a base sob demanda via <ComDados> e concentra toda a
+//   comparação entre mercados (totais, divisão ótima, compartilhamento e adição do catálogo).
 export default function ListaHub() {
-  const [params, setParams] = useSearchParams()
-  const modoInicial = params.get('modo') === 'comparar' ? 'comparar' : 'mercado'
-  const [modo, setModo] = useState<'mercado' | 'comparar'>(modoInicial)
+  const [params] = useSearchParams()
+  const { qtdItens } = useCesta()
 
-  function trocarModo(novo: 'mercado' | 'comparar') {
-    setModo(novo)
-    if (novo === 'comparar') setParams({ modo: 'comparar' }, { replace: true })
-    else setParams({}, { replace: true })
+  const chaveUrl = params.toString()
+  const abaDaUrl = abaInicialDaLista(params)
+  const [escolhaManual, setEscolhaManual] = useState<{ chave: string; aba: AbaDaLista } | null>(null)
+
+  const modo: AbaDaLista =
+    escolhaManual && escolhaManual.chave === chaveUrl ? escolhaManual.aba : abaDaUrl
+
+  function trocarModo(novo: AbaDaLista) {
+    setEscolhaManual({ chave: chaveUrl, aba: novo })
+    if (typeof window !== 'undefined') {
+      const proximaUrl = novo === 'comparar' ? '/lista?aba=comparar' : '/lista'
+      window.history.replaceState(null, '', proximaUrl)
+    }
   }
 
   return (
@@ -25,7 +40,7 @@ export default function ListaHub() {
       <div>
         <h1 className="text-xl font-extrabold tracking-tight text-tinta-900 sm:text-2xl">Lista de compras</h1>
         <p className="mt-0.5 text-sm text-slate-600">
-          Use sua lista livre no corredor para conferir Gôndola × Caixa, ou compare a cesta nos mercados de Cascavel.
+          Use sua lista no mercado para conferir Gôndola × Caixa, ou compare seus itens nos supermercados de Cascavel.
         </p>
       </div>
 
@@ -58,7 +73,7 @@ export default function ListaHub() {
               : 'text-slate-600 hover:bg-slate-100 hover:text-tinta-900'
           }`}
         >
-          Comparar nos mercados
+          {rotuloAbaComparar(qtdItens)}
         </button>
       </div>
 
@@ -66,7 +81,7 @@ export default function ListaHub() {
         <ListaGenerica />
       ) : (
         <ComDados>
-          <Lista ocultarCabecalho />
+          <Cesta embutida />
         </ComDados>
       )}
     </div>

@@ -71,16 +71,16 @@ function MaioresDiferencas() {
         ))}
       </div>
       <div className="rounded-xl border border-marca-200 bg-marca-50 p-5">
-        <h2 className="text-sm font-bold text-gray-900">E a tua lista inteira?</h2>
+        <h2 className="text-sm font-bold text-gray-900">E a sua lista inteira?</h2>
         <p className="mt-1 text-sm text-gray-600">
-          Monta a cesta com o que tu vai comprar e o Mercavel mostra em qual mercado ela sai mais barata, item por
+          Monte sua lista com o que você vai comprar e o Mercavel mostra em qual mercado ela sai mais barata, item por
           item.
         </p>
         <Link
-          to="/cesta"
+          to="/lista"
           className="mt-3 inline-block rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700"
         >
-          Montar minha cesta
+          Montar minha lista
         </Link>
       </div>
     </div>

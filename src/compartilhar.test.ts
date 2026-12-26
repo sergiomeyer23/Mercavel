@@ -44,7 +44,7 @@ describe('textoCompartilharCesta', () => {
     )
     expect(textoCompartilharCesta(dividida, nomeDoProduto, nomeDoMercado)).toBe(
       [
-        'Minha cesta no Mercavel 🧺',
+        'Minha lista no Mercavel 🧺',
         `4× Leite Integral 1L — Atacadão ${brl(18)}`,
         `Café Torrado 500g — Atacadão ${brl(15)}`,
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
@@ -60,7 +60,7 @@ describe('textoCompartilharCesta', () => {
     const texto = textoCompartilharCesta(dividida, nomeDoProduto, nomeDoMercado)
     expect(texto).toBe(
       [
-        'Minha cesta no Mercavel 🧺',
+        'Minha lista no Mercavel 🧺',
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
         `Total: ${brl(20)}`,
         'https://mercavel.vercel.app',
@@ -80,7 +80,7 @@ describe('textoCompartilharCesta', () => {
     )
     expect(textoCompartilharCesta(dividida, nomeDoProduto, nomeDoMercado)).toBe(
       [
-        'Minha cesta no Mercavel 🧺',
+        'Minha lista no Mercavel 🧺',
         `Arroz Prato Fino 5kg — Muffato ${brl(20)}`,
         `Total: ${brl(20)}`,
         'sem preço em nenhum mercado: Feijão Carioca 1kg',

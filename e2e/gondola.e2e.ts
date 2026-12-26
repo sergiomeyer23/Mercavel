@@ -92,3 +92,64 @@ test('lista genérica + conferência Gôndola × Caixa: fluxo completo com persi
 
   expect(erros).toEqual([])
 })
+
+test('unificação Cesta -> Lista: botão Lista no topo, comparar item individual, contador na aba e compatibilidade /cesta', async ({
+  page,
+}) => {
+  const erros: string[] = []
+  page.on('pageerror', (e) => erros.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') erros.push(m.text())
+  })
+
+  // 1. Home em 360px mostra botão "Lista" no topo e abre /lista em "Minha lista no mercado"
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  const botaoLista = page.locator('header').getByRole('link', { name: /^Lista$/ })
+  await expect(botaoLista).toBeVisible()
+  await expect(botaoLista).toHaveAttribute('href', '/lista')
+  await botaoLista.click()
+  await expect(page).toHaveURL(/\/lista$/)
+  await expect(page.getByRole('tab', { name: 'Minha lista no mercado' })).toHaveAttribute('aria-selected', 'true')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // 2. Item na lista livre oferece atalho discreto para comparar preço individual em /busca?q=...
+  const campoProduto = page.getByLabel('Produto', { exact: true })
+  await campoProduto.fill('Arroz 5kg')
+  await campoProduto.press('Enter')
+  const linkComparar = page.getByRole('link', { name: 'Comparar preço de Arroz 5kg nos mercados' })
+  await expect(linkComparar).toBeVisible()
+  await expect(linkComparar).toHaveAttribute('href', '/busca?q=Arroz%205kg')
+  await linkComparar.click()
+  await expect(page).toHaveURL(/\/busca\?q=Arroz%205kg/)
+
+  // 3. Adicionar produto pela busca -> contador no topo + aba "Comparar nos mercados (1)" com comparador completo
+  await page.getByRole('button', { name: '+ lista' }).first().click()
+  await expect(page.locator('header').getByRole('link', { name: 'Lista (1)' })).toBeVisible()
+  await page.locator('header').getByRole('link', { name: 'Lista (1)' }).click()
+  await expect(page).toHaveURL(/\/lista$/)
+  const abaComparar = page.getByRole('tab', { name: 'Comparar nos mercados (1)' })
+  await expect(abaComparar).toBeVisible()
+  await abaComparar.click()
+  await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Total em cada supermercado' })).toBeVisible()
+  await expect(page.getByRole('region', { name: /Lista otimizada/ })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  // 4. Desktop (1280px): /cesta puro e /cesta?i=... redirecionam para /lista?aba=comparar sem 404
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const resCesta = await page.goto('/cesta')
+  expect(resCesta?.status()).toBe(200)
+  await expect(page).toHaveURL(/\/lista\?aba=comparar/)
+  await expect(page.getByRole('tab', { name: /Comparar nos mercados/ })).toHaveAttribute('aria-selected', 'true')
+
+  const primeiroId = produtos[0].id
+  const resComp = await page.goto(`/cesta?i=${encodeURIComponent(`${primeiroId}:2`)}`)
+  expect(resComp?.status()).toBe(200)
+  await expect(page).toHaveURL(/\/lista\?.*aba=comparar/)
+  await expect(page.getByRole('tab', { name: 'Comparar nos mercados (2)' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('heading', { name: 'Total em cada supermercado' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+
+  expect(erros).toEqual([])
+})

@@ -109,21 +109,23 @@ test('a cesta soma os itens, compara os mercados e sugere a divisão', async ({ 
   const preco = (produto: string, mercado: string) => emEstoque(produto).find((p) => p.m === mercado)!.v
 
   await page.goto(`/cesta?c=${encodeURIComponent(`${a}:2,${b}:1`)}`)
-  await expect(page.getByRole('heading', { name: 'Compare sua cesta' })).toBeVisible()
+  await expect(page).toHaveURL(/\/lista\?.*aba=comparar/)
+  await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
   await expect(page.getByText('2 produtos · 3 itens')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Cesta \(3\)/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Lista \(3\)/ })).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Comparar nos mercados (3)' })).toHaveAttribute('aria-selected', 'true')
 
   const totais = page.getByRole('heading', { name: 'Total em cada supermercado' }).locator('..')
   for (const m of comuns) {
     const nome = mercados.find((x) => x.id === m)!.name
     const linha = totais.locator('li', { hasText: nome })
-    await expect(linha).toContainText('cesta completa')
+    await expect(linha).toContainText('lista completa')
     await expect(linha).toContainText(brl(2 * preco(a, m) + preco(b, m)))
   }
 
   const menorA = Math.min(...emEstoque(a).map((p) => p.v))
   const menorB = Math.min(...emEstoque(b).map((p) => p.v))
-  const dividida = page.getByRole('region', { name: /Cesta otimizada/ })
+  const dividida = page.getByRole('region', { name: /Lista otimizada/ })
   await expect(dividida).toBeVisible()
   await expect(dividida).toContainText(brl(Math.round((2 * menorA + menorB) * 100) / 100))
 })
@@ -171,14 +173,14 @@ test('a home é estática e focada em mercados: abre sem baixar a base, mostra d
   await expect(page).toHaveURL(/\/medivel$/)
 })
 
-test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + cesta atualiza o contador', async ({ page }) => {
+test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + lista atualiza o contador', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Onde a diferença está grande' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
-  await page.getByRole('button', { name: '+ cesta' }).first().click()
-  await expect(page.getByRole('link', { name: /Cesta \(1\)/ })).toBeVisible()
+  await page.getByRole('button', { name: '+ lista' }).first().click()
+  await expect(page.getByRole('link', { name: /Lista \(1\)/ })).toBeVisible()
 
   await page.getByRole('button', { name: 'arroz 5kg' }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz%205kg/)
@@ -344,7 +346,7 @@ test('cada página mostra as fotos do seu assunto e a página de créditos lista
     ['/mercados', 9],
     ['/categorias', 9],
     ['/dashboard', 9],
-    ['/cesta', 3],
+    ['/lista', 0],
     ['/contribuir', 3],
     ['/precificacao', 3],
     ['/mercado/festval', 1], // a loja do mercado: uma foto só, parada

@@ -3,10 +3,11 @@
 import type { ReactNode } from 'react'
 import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
-import { IconeCesta } from './Icones'
+import { rotuloBotaoListaTopo } from '../../lista-unificada'
+import { IconeLista } from './Icones'
 import BrandLogo from '../brand/BrandLogo'
 
-// Topo fixo e enxuto da home: logo à esquerda, apenas Cesta e Economia à direita,
+// Topo fixo e enxuto da home: logo à esquerda, apenas Economia e Lista à direita,
 // e linha de confiança com data e hora reais da última coleta sempre visível.
 export default function BarraDoPortal({ atualizado, logo }: { atualizado: string | null; logo?: ReactNode }) {
   const { qtdItens } = useCesta()
@@ -33,11 +34,11 @@ export default function BarraDoPortal({ atualizado, logo }: { atualizado: string
               Economia
             </Link>
             <Link
-              to="/cesta"
+              to="/lista"
               className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-marca-500 px-3.5 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
             >
-              <IconeCesta className="h-4 w-4 shrink-0" />
-              <span>Cesta{qtdItens > 0 ? ` (${qtdItens})` : ''}</span>
+              <IconeLista className="h-4 w-4 shrink-0" />
+              <span>{rotuloBotaoListaTopo(qtdItens)}</span>
             </Link>
           </nav>
         </div>

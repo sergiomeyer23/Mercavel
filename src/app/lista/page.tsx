@@ -3,9 +3,9 @@ import type { Metadata } from 'next'
 import ListaHub from '../../telas/ListaHub'
 
 export const metadata: Metadata = {
-  title: 'Lista de compras e conferência Gôndola × Caixa',
+  title: 'Lista de compras — mercado, Gôndola × Caixa e comparação',
   description:
-    'Monte sua lista livre, anote o preço da gôndola e confira no caixa se o valor bateu. Salva no seu celular, sem login.',
+    'Monte sua lista livre no mercado para conferir Gôndola × Caixa ou compare seus itens entre os supermercados de Cascavel. Sem login.',
   alternates: { canonical: '/lista' },
 }
 

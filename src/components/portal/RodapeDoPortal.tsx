@@ -2,7 +2,7 @@ import { Link } from '../../navegacao'
 import BrandLogo from '../brand/BrandLogo'
 
 const LINKS_RODAPE = [
-  { to: '/cesta', texto: 'Cesta' },
+  { to: '/lista', texto: 'Lista' },
   { to: '/dashboard', texto: 'Economia' },
   { to: '/contribuir', texto: 'Contribuir' },
   { to: '/bomba', texto: 'Combustível' },

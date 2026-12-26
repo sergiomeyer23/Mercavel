@@ -26,6 +26,15 @@ export function IconeCesta({ className }: IconeProps) {
   )
 }
 
+export function IconeLista({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} d="M9 6h10M9 12h10M9 18h10" />
+      <path {...traco} d="M4.5 6.5l1 1 2-2.2M4.5 12.5l1 1 2-2.2M4.5 18.5l1 1 2-2.2" />
+    </svg>
+  )
+}
+
 export function IconePerfil({ className }: IconeProps) {
   return (
     <svg {...base} viewBox="0 0 24 24" className={className}>
