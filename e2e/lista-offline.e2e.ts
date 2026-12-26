@@ -6,9 +6,7 @@ import { expect, test } from 'playwright/test'
 const CASCA = 'mercavel-lista-casca-'
 const BUSCA = 'mercavel-busca-v1'
 const LISTAS = 'mercavel:listas-genericas:v2'
-const METRICA = 'mercavel:lista-offline:aberturas'
-
-test('lista offline conserva os itens, abre backup, isola o cache e envia só a contagem', async ({ page, context }) => {
+test('lista offline conserva os itens, abre backup e isola o cache', async ({ page, context }) => {
   await page.goto('/busca?q=arroz')
   await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([BUSCA])
   await page.goto('/')
@@ -18,18 +16,26 @@ test('lista offline conserva os itens, abre backup, isola o cache e envia só a 
   const produto = page.getByLabel('Produto', { exact: true })
   await produto.fill('Aveia fictícia')
   await produto.press('Enter')
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated')
+  const pronta = page.getByText('Lista pronta para abrir sem internet neste navegador.')
+  await expect(pronta).toBeVisible()
+  const respostaOnline = await page.reload()
+  await expect(pronta).toBeVisible()
+  const html = await respostaOnline!.text()
 
-  const inventario = await page.evaluate(async (prefixo) => {
+  const inventario = await page.evaluate(async ({ prefixo, html }) => {
     const nomes = await caches.keys()
     const nome = nomes.find((chave) => chave.startsWith(prefixo))!
-    const arquivos = (await (await caches.open(nome)).keys()).map((r) => new URL(r.url).pathname)
-    return { nomes, arquivos, escopo: (await navigator.serviceWorker.getRegistration('/lista'))?.scope }
-  }, CASCA)
+    const arquivos = (await (await caches.open(nome)).keys()).map((r) => r.url)
+    const documento = new DOMParser().parseFromString(html, 'text/html')
+    const recursosDoHtml = [...documento.querySelectorAll('[src], [href]')]
+      .map((el) => el.getAttribute('src') ?? el.getAttribute('href') ?? '')
+      .filter((url) => /^\/_next\/static\/.*\.(?:js|css)(?:\?|$)/.test(url))
+      .map((url) => new URL(url, location.origin).href)
+    return { nomes, arquivos, recursosDoHtml, escopo: (await navigator.serviceWorker.getRegistration('/lista'))?.scope }
+  }, { prefixo: CASCA, html })
   expect(inventario.escopo).toBe(new URL('/lista', page.url()).href)
   expect(inventario.nomes).toContain(BUSCA)
-  expect(inventario.arquivos).toContain('/lista')
-  expect(inventario.arquivos.every((url) => url === '/lista' || /^\/_next\/static\/.*\.(?:js|css)$/.test(url))).toBe(true)
+  expect(inventario.arquivos.sort()).toEqual([...new Set([inventario.escopo, ...inventario.recursosDoHtml])].sort())
 
   await page.getByRole('button', { name: 'Backup desta lista' }).click()
   const link = await page.getByLabel('Endereço do backup desta lista').inputValue()
@@ -61,17 +67,11 @@ test('lista offline conserva os itens, abre backup, isola o cache e envia só a 
   await backup.getByRole('button', { name: 'Cancelar' }).click()
   await expect(backup.getByLabel('Marcar Aveia editada como pego')).toBeChecked()
   await backup.close()
-  await expect.poll(() => page.evaluate((chave) => localStorage.getItem(chave), METRICA)).toBe('3')
 
-  const requisicaoMetrica = page.waitForResponse((resposta) => resposta.url().endsWith('/api/lista-offline'))
   await context.setOffline(false)
-  const metrica = await requisicaoMetrica
-  expect(metrica.status()).toBe(204)
-  expect(metrica.request().postData()).toBe('3')
-  expect(metrica.request().headers().referer ?? '').toBe('')
-  await expect.poll(() => page.evaluate((chave) => localStorage.getItem(chave), METRICA)).toBeNull()
   await page.reload()
   await expect(page.getByLabel('Marcar Aveia editada como pego')).toBeChecked()
+  expect(downloads.some((url) => new URL(url).pathname === '/api/lista-offline')).toBe(false)
 })
 
 test('lista online se o navegador bloquear Service Worker', async ({ browser, baseURL }) => {
@@ -117,7 +117,13 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
     } else if (caminho === js && !quebrado) {
       resposta.setHeader('Content-Type', 'text/javascript')
       resposta.end('document.body.dataset.pronto = "sim";')
-    } else if (caminho !== '/lista') {
+    } else if (caminho === '/lista') {
+      const espera = setTimeout(() => {
+        resposta.setHeader('Content-Type', 'text/html')
+        resposta.end('<!doctype html><title>Resposta lenta da rede</title>')
+      }, 3000)
+      resposta.on('close', () => clearTimeout(espera))
+    } else {
       resposta.writeHead(404).end()
     }
   })
@@ -170,9 +176,23 @@ test('publicações sucessivas, timeout, instalação incompleta e desligamento 
     redeLenta = true
     const inicio = Date.now()
     await page.reload({ timeout: 10_000 })
-    expect(Date.now() - inicio).toBeLessThan(8000)
     await expect(page).toHaveTitle('v3')
     await expect(page.locator('body')).toHaveAttribute('data-pronto', 'sim')
+    expect(Date.now() - inicio).toBeLessThan(2400)
+
+    const vizinha = await context.newPage()
+    const urlVizinha = new URL('/lista-vizinha', destino).href
+    const respostaVizinha = await vizinha.goto(urlVizinha)
+    expect(respostaVizinha?.status()).toBe(404)
+    expect(respostaVizinha?.fromServiceWorker()).toBe(false)
+    await context.setOffline(true)
+    await expect(vizinha.goto(urlVizinha)).rejects.toThrow()
+    await context.setOffline(false)
+    await vizinha.close()
+
+    await page.evaluate(async (nome) => (await caches.open(nome)).delete('/lista'), CASCA + 'v3')
+    await page.reload({ timeout: 10_000 })
+    await expect(page).toHaveTitle('Resposta lenta da rede')
     redeLenta = false
 
     ativo = false

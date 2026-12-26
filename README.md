@@ -173,11 +173,11 @@ um não vale pro outro, e os envios das pessoas entram como loja física quando 
 
 ## Lista sem internet
 
-Abra `/lista` com conexão antes de usar no mercado. Após a primeira visita, o navegador pode
-guardar a página e abrir a lista sem sinal. A comparação de preços precisa de internet.
+Abra `/lista` com conexão e espere a mensagem de que a lista está pronta para abrir sem internet.
+O navegador guarda a página para as próximas visitas. A comparação de preços precisa de internet.
 
 O build gera `/lista/sw.js` e mede o HTML, JS e CSS da lista em `.next/lista-offline.json`.
-Se a casca passar de 500 KB gzip, o build pede revisão antes de habilitar o pré-cache.
+Com o modo offline habilitado, passar de 500 KB gzip faz o build falhar.
 Para desligar o modo offline, gere um novo deploy com `MERCAVEL_LISTA_OFFLINE=0`.
 O navegador aplica o desligamento quando volta a acessar a lista com internet, preservando
 as listas no aparelho e o cache da busca.

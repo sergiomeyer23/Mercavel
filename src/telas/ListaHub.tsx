@@ -20,7 +20,7 @@ import Cesta from './Cesta'
 // - Aba "Comparar nos mercados": carrega a base sob demanda via <ComDados> e concentra toda a
 //   comparação entre mercados (totais, divisão ótima, compartilhamento e adição do catálogo).
 export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
-  useListaOffline(offlineAtivo)
+  const offlinePronto = useListaOffline(offlineAtivo)
   const online = useListaOnline()
   const listaMaisNova = useSyncExternalStore(assinarEstadoGondola, colecaoDeVersaoFutura, () => false)
   const [params] = useSearchParams()
@@ -48,6 +48,7 @@ export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
         <p className="mt-0.5 text-sm text-slate-600">
           Use sua lista no mercado para conferir Gôndola × Caixa, ou compare seus itens nos supermercados de Cascavel.
         </p>
+        {offlinePronto && <p className="mt-1 text-sm text-slate-600">Lista pronta para abrir sem internet neste navegador.</p>}
       </div>
 
       <div

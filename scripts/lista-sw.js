@@ -3,7 +3,7 @@
 const PREFIXO = 'mercavel-lista-casca-'
 const PAGINA = '/lista'
 const NOME_CACHE = PREFIXO + MANIFESTO.versao
-const TEMPO_REDE_MS = 3000
+const TEMPO_REDE_COM_CASCA_MS = 1000
 
 const cachesDaLista = async () => (await caches.keys()).filter((nome) => nome.startsWith(PREFIXO))
 
@@ -53,8 +53,11 @@ self.addEventListener('activate', (evento) => {
 })
 
 async function abrirLista(requisicao) {
+  const salvo = await caches.match(PAGINA, { cacheName: NOME_CACHE }).catch(() => undefined)
+  if (!salvo) return fetch(requisicao, { cache: 'no-store' })
+
   const abortar = new AbortController()
-  const temporizador = setTimeout(() => abortar.abort(), TEMPO_REDE_MS)
+  const temporizador = setTimeout(() => abortar.abort(), TEMPO_REDE_COM_CASCA_MS)
   try {
     const resposta = await fetch(requisicao, { signal: abortar.signal, cache: 'no-store' })
     if (resposta.status < 500) return resposta
@@ -63,11 +66,7 @@ async function abrirLista(requisicao) {
   } finally {
     clearTimeout(temporizador)
   }
-  const salvo = await caches.match(PAGINA, { cacheName: NOME_CACHE })
-  if (!salvo) return Response.error()
-  const headers = new Headers(salvo.headers)
-  headers.set('Server-Timing', 'mercavel-lista-offline')
-  return new Response(salvo.body, { headers })
+  return salvo
 }
 
 async function carregarArquivo(requisicao, url, clienteId) {
