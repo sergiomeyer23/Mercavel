@@ -29,6 +29,21 @@
    "bloqueio": null,
    "parada": null,
    "gravado": true
+  },
+  {
+   "inicio": "2026-12-27T11:45:11Z",
+   "fim": "2026-12-27T13:09:48Z",
+   "planejados": 2426,
+   "comparados": 1498,
+   "lidos": 2426,
+   "emEstoque": 2069,
+   "sumiram": 0,
+   "erros": 0,
+   "suspeitos": 0,
+   "precosMudaram": 0,
+   "bloqueio": null,
+   "parada": null,
+   "gravado": true
   }
  ],
  "comparados": [
@@ -1464,8 +1479,9 @@
   "https://muffataosupermercado.instabuy.com.br/p/Tempero-Pasta-Alho-e-Sal-Arisco-Pote-300g",
   "https://muffataosupermercado.instabuy.com.br/p/Tempero-Completo-com-Pimenta-Arisco-Pote-300g",
   "https://muffataosupermercado.instabuy.com.br/p/Tempero-Completo-sem-Pimenta-Arisco-Pote-300g",
+  "https://muffataosupermercado.instabuy.com.br/p/Tempero-Completo-com-Pimenta-Sabor-a-Mi-Pote-300g",
+  "https://muffataosupermercado.instabuy.com.br/p/Tempero-Completo-sem-Pimenta-Sabor-a-Mi-Pote-300g",
   "https://muffataosupermercado.instabuy.com.br/p/Tempero-Alho-e-Sal-Sabor-a-Mi-Pote-1kg",
-  "https://muffataosupermercado.instabuy.com.br/p/Tempero-Alho-e-Sal-Sabor-a-Mi-Pote-300g",
   "https://muffataosupermercado.instabuy.com.br/p/Tempero-Completo-Zaeli-Alho-e-Sal-300g",
   "https://muffataosupermercado.instabuy.com.br/p/Tira-Manchas-Barra-Roupas-Brancas-Vanish-White-Flow-Pack-75g",
   "https://muffataosupermercado.instabuy.com.br/p/Tira-Manchas-Po-Roupas-Brancas-Vanish-Oxi-Action-Crystal-White-Pote-450g",
