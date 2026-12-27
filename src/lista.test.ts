@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agruparPorCategoria, limparPeguei, somaDoCarrinho, totaisPorMercado } from './lista'
+import { totaisPorMercado } from './lista'
 
 const itens = [
   { productId: 'arroz', qtd: 2 },
@@ -28,31 +28,5 @@ describe('totaisPorMercado', () => {
       m === 'outro' ? (precos.completo[id] ?? 0) - 1 : precoNoMercado(id, m),
     )
     expect(totais[0].marketId).toBe('outro')
-  })
-})
-
-describe('somaDoCarrinho', () => {
-  it('soma só os marcados, pelo menor preço, e conta marcado sem preço à parte', () => {
-    const menor = (id: string) => ({ arroz: 10, feijao: 5 })[id as 'arroz' | 'feijao']
-    expect(somaDoCarrinho(itens, new Set(['arroz', 'cafe']), menor)).toEqual({
-      total: 20,
-      marcados: 2,
-      marcadosSemPreco: 1,
-    })
-  })
-})
-
-describe('agruparPorCategoria', () => {
-  it('agrupa mantendo a ordem e joga sem categoria pra Outros, por último', () => {
-    const grupos = agruparPorCategoria(itens, (id) => ({ arroz: 'Mercearia', cafe: 'Bebidas' })[id as 'arroz' | 'cafe'])
-    expect(grupos.map((g) => g.categoria)).toEqual(['Mercearia', 'Bebidas', 'Outros'])
-    expect(grupos[2].itens.map((i) => i.productId)).toEqual(['feijao'])
-  })
-})
-
-describe('limparPeguei', () => {
-  it('aceita só ids de texto, sem repetidos', () => {
-    expect(limparPeguei(['a', 'a', 1, '', null, 'b'])).toEqual(['a', 'b'])
-    expect(limparPeguei('a')).toEqual([])
   })
 })

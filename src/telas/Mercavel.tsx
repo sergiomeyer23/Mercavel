@@ -85,7 +85,7 @@ export default function Mercavel({ resumo }: { resumo: ResumoHome }) {
         <div>
           <h2 className="text-base font-bold text-gray-900">Está no mercado agora?</h2>
           <p className="mt-0.5 text-sm text-gray-600">
-            Fotografe a etiqueta e ajude a manter o preço de loja física certo. É só uma demonstração por enquanto.
+            Fotografe a etiqueta e ajude a manter o preço de loja física certo.
           </p>
         </div>
         <Link

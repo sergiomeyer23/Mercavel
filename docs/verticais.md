@@ -147,7 +147,7 @@ rede (os preços vêm dos sites, sem endereço de loja), então o link procura a
 endereço nem coordenada guardados; quando algum coletor passar a trazer o endereço da loja, ele entra
 no lugar do texto da rede.
 
-## Categorias e telas gerais (Categorias, Mercados, Dashboard)
+## Categorias e telas gerais (Categorias, Mercados, Economia)
 
 As três telas gerais mostram as três verticais, com abas Tudo / Supermercados / Combustíveis / Remédios. Os
 números de combustível e de farmácia são calculados no build (`src/resumo-verticais.ts`, lido por

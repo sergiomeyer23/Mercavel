@@ -1,8 +1,8 @@
 import { agruparPorProduto, escolherComparavel, mediaValores, precosDisponiveis } from './calculos'
 import type { Category, Price, Product } from './types'
 
-// A home mostra só números gerais, as médias por categoria e 8 destaques. Esse resumo é calculado no build
-// (módulo virtual "virtual:resumo-home", ver vite.config.ts), assim a home abre sem baixar a base de preços
+// A home mostra só números gerais, as médias por categoria e 8 destaques. Esse resumo é calculado no
+// build (src/servidor.ts), assim a home abre sem baixar a base de preços.
 
 // itens do dia a dia que quase todo mundo compra; pega o primeiro de cada tipo que tem preço em 2+ mercados
 export const PADROES_DESTAQUE = [

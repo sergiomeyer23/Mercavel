@@ -2,7 +2,7 @@ import type { PrecoDeClube, Price, Product } from './types'
 
 // a base tem milhares de linhas, então os arquivos usam chaves curtas (ver scripts/montar-base.mjs)
 // e aqui elas viram as entidades que o resto do site usa. Fica separado do data.ts (sem importar json)
-// porque o build também usa pra montar o resumo da home (vite.config.ts)
+// porque o build também usa pra montar o resumo da home (src/servidor.ts)
 export interface ProdutoCompacto {
   id: string
   n: string

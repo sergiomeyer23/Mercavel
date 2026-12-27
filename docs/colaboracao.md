@@ -4,9 +4,10 @@ o que dá pra coletar dos sites dos mercados é preço de e-commerce. o preço d
 está lá, por isso existe a tela `/contribuir`: a pessoa fotografa a etiqueta e manda o preço.
 
 isso está ao vivo. os envios vão para o projeto Supabase "mercavel" (tabela `envios`, bucket privado
-`etiquetas`) e a confirmação por 2ª pessoa roda em triggers no Postgres. quando as variáveis do Supabase
-não estão configuradas (dev sem `.env.local`), a tela cai para o modo demonstração local
-(`localStorage`) — a página nunca quebra por falta de backend.
+`etiquetas`). o preço só vira confirmado quando o revisor (o Gabriel, no Table Editor) aprova; a
+confirmação automática por 2 pessoas saiu. quando as variáveis do Supabase não estão configuradas
+(dev sem `.env.local`), a tela cai para o modo demonstração local (`localStorage`) — a página nunca
+quebra por falta de backend.
 
 ## como ligar (deploy)
 

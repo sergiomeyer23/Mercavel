@@ -17,6 +17,7 @@ export const TINTA = '#0B1B2A'
 export const BRANDS: Record<Brand, BrandData> = {
   mercavel: {
     nome: 'Mercavel',
+    // mint da logo; o verde de botão/UI é `marca` #2FBF71 no Tailwind — não são a mesma cor
     cor: '#03E2A5',
     simbolo: {
       viewBox: '165 36.7 316 316',

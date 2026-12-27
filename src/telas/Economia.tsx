@@ -122,7 +122,7 @@ function EconomiaCombustiveis({ postos }: { postos: ResumoPostos }) {
         </table>
       </div>
       <Link
-        to="/bombavel"
+        to="/bomba"
         className="inline-block rounded-lg bg-bomba-600 px-4 py-2 text-sm font-semibold text-white hover:bg-bomba-700"
       >
         Ver postos e preços

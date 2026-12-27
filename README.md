@@ -1,7 +1,8 @@
 # Mercavel
 
-Site pra comparar preços de supermercados em Cascavel/PR. A ideia é pesquisar um produto e ver quanto
-cada mercado cobra, olhar a média por categoria e montar uma cesta pra ver onde a compra fica mais barata.
+Site pra comparar preços em Cascavel/PR: supermercados (Mercavel), combustível (Bombavel) e farmácia
+(Medivel). A ideia é pesquisar um produto e ver quanto cada mercado cobra, olhar a média por categoria
+e montar uma lista pra ver onde a compra fica mais barata.
 
 Os preços são coletados automaticamente nos sites dos mercados. São preços de e-commerce e podem mudar
 a qualquer momento. Nem todo produto tem preço em todo mercado: depende do que cada loja vende online,
@@ -48,9 +49,12 @@ npm run typecheck                             confere os tipos (depois do build)
 npm test                                      testes de unidade (vitest)
 npm run test:e2e                              testes de ponta a ponta (Playwright, no build de produção)
 npm run lint                                  eslint
-npm run varrer -- --mercado muffato           varre o catálogo inteiro de um mercado (muffato, festval, atacadao, irani, riviera)
+npm run varrer -- --mercado muffato           varre o catálogo inteiro de um mercado (muffato, festval, atacadao, irani, riviera, puppo)
 npm run montar                                junta o que foi varrido e gera a base do site (e atualiza o histórico)
 npm run historico                             refaz o histórico dos últimos 30 dias a partir das coletas gravadas no git
+npm run indice-busca                          gera o índice da busca leve (`public/dados/busca-indice.json`)
+npm run avaliar                               mede o casamento de produtos (precisão/revocação)
+npm run qualidade                             relatório da base publicada; sai com erro se houver alerta
 ```
 
 ## Testes
@@ -148,7 +152,8 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 ## O que tem no site
 
 - home como portal das três verticais (Mercavel, Bombavel e Medivel), com uma busca única e um número real em cada cartão
-- `/supermercados`: a antiga home do Mercavel, com busca, categorias, mercados e destaques
+- `/supermercados`: supermercados de Cascavel, com busca, categorias, mercados e destaques
+- `/bomba`: combustível da pesquisa da ANP; `/medivel`: remédios e farmácia (busca no servidor)
 - `/busca`: busca única, com abas por vertical (`?v=mercavel|bombavel|medivel`)
 - página de produto com tabela de preços por mercado (preço, tipo, origem do dado, data da coleta e diferença)
 - histórico de preços na página do produto: gráfico com a evolução do preço em cada mercado nos últimos
@@ -157,19 +162,21 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
 - página de cada mercado com os produtos e preços dele
 - `/clubes`: só os preços de clube de vantagens, separados por clube, com busca, categoria e ordenação
   (`src/clubes.ts`, regras em `docs/clubes.md`)
-- cesta de compras que compara o total em cada mercado (diferença em R$ e %), mostra total parcial e os
-  itens que faltam em cada mercado e gera um link pra compartilhar a cesta
-- cesta otimizada: sugere em qual mercado comprar cada item pra pagar o menor total, mostra a economia
-  em R$ e % em relação ao mercado único mais barato e avisa os itens que faltam em cada mercado
-  (`src/cestaOtimizada.ts`)
+- `/lista`: lista livre no mercado (Gôndola × Caixa, também offline) e comparação da cesta entre mercados
+  (`/cesta` redireciona pra `/lista?aba=comparar`). a cesta compara o total em cada mercado (diferença em
+  R$ e %), mostra total parcial e os itens que faltam, gera um link pra compartilhar e sugere a divisão
+  entre lojas (`src/cestaOtimizada.ts`)
 - preço por kg/L e há quantos dias o preço foi coletado (acima de 7 dias aparece em destaque)
 - busca com várias palavras, ordenação por preço e filtros guardados na URL
-- dashboard com números gerais
-- `/contribuir`: a pessoa fotografa a etiqueta de preço no mercado e envia, com triagem automática,
-  confirmação por 2 pessoas e pontos. ainda é uma demonstração, sem servidor: veja `docs/colaboracao.md`
+- `/dashboard`: Economia — as maiores diferenças de preço nos mercados, postos e farmácias
+- `/precificacao`: calculadora de markup pro lojista (fica no navegador, até 5 cálculos salvos)
+- `/contribuir`: a pessoa fotografa a etiqueta de preço no mercado e envia; triagem automática, revisão
+  manual e pontos. em produção os envios vão pro Supabase; sem as env vars, a tela cai no `localStorage`.
+  veja `docs/colaboracao.md`
 
-hoje todos os preços são de e-commerce. o tipo (online ou loja física) fica marcado em cada um porque
-um não vale pro outro, e os envios das pessoas entram como loja física quando houver servidor.
+hoje a coleta automática é de e-commerce (supermercado e farmácia) e da pesquisa da ANP (postos). o tipo
+(online ou loja física) fica marcado em cada preço de supermercado porque um não vale pro outro, e os
+envios das pessoas entram como loja física depois da revisão.
 
 ## Lista sem internet
 
@@ -191,9 +198,12 @@ src/
   data.ts        lê os jsons (produtos e preços sob demanda) e expande o formato compacto
   compacto.ts    conversão do formato compacto (usada pelo site e pelo build)
   calculos.ts    contas que não dependem da base carregada (média, preços disponíveis)
-  resumo-home.ts resumo da home calculado no build
+  resumo-home.ts resumo da home de supermercado calculado no build
   historico.ts   leitura do histórico de preços e série diária do gráfico
   cestaOtimizada.ts  divisão da cesta entre mercados
+  verticais.ts   identidade das três verticais (Mercavel, Bombavel, Medivel)
+  gondola/       lista livre no mercado, Gôndola × Caixa e backup
+  natal/         tema sazonal (some depois de 02/01/2027)
   servidor.ts    dados lidos só no servidor (resumo da home, menor preço, listas pras páginas estáticas)
   seo.ts         sitemap, robots e título/descrição das páginas de produto
   navegacao.tsx  links e parâmetros de rota em cima do next/navigation
@@ -211,16 +221,19 @@ scripts/
   historico-do-git.mjs  refaz o histórico a partir das coletas gravadas no git
   lib/                  config dos mercados, cliente VTEX, tamanho, categorias, casamento por nome, travas de qualidade e histórico
 e2e/                    testes de ponta a ponta (Playwright)
-docs/                   como funciona o envio de preço pelas pessoas
-supabase/               esquema de banco pra esse envio (não testado)
+docs/                   colaboração, verticais, clubes e qualidade dos dados
+supabase/               esquema do banco dos envios (aplicado no projeto; ver docs/colaboracao.md)
 ```
 
 ## Stack
 
-Next.js (App Router) + React + TypeScript, Tailwind pros estilos, publicado na Vercel. Sem backend por enquanto,
-os dados são os jsons em `src/data`.
+Next.js (App Router) + React + TypeScript, Tailwind pros estilos, publicado na Vercel. O catálogo
+vive em jsons em `src/data`. O envio de preço de gôndola usa Supabase (tabela `envios`, bucket
+`etiquetas`) quando `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` existem;
+sem isso, a tela `/contribuir` grava no `localStorage`.
 
-as cores da marca ficam no `tailwind.config.js`: `marca` é o verde do logo e `tinta` o azul-marinho do nome.
+as cores da marca ficam no `tailwind.config.js`: `marca` é o verde dos botões (`#2FBF71`) e `tinta` o
+azul-marinho do nome. a logo usa um mint mais claro (`#03E2A5` em `src/components/brand/brand-config.ts`).
 
 ## Logos dos mercados
 
@@ -235,5 +248,5 @@ as logos são marca dos respectivos mercados, então o certo é usar com autoriz
 
 ## Ideias pra depois
 
-- servidor pro envio de preço pelas pessoas (login, fotos e confirmação)
-- ler o preço da foto da etiqueta pra conferir com o que a pessoa digitou
+- ler o preço da foto da etiqueta (OCR) pra conferir com o que a pessoa digitou
+- painel de revisão dos envios dentro do app (hoje é no Table Editor do Supabase)

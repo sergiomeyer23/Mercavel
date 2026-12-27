@@ -1,5 +1,5 @@
 // Tabela nutricional do Open Food Facts, buscada pelo código de barras.
-// A base do Mercavel já tem o EAN de 3.865 produtos; a consulta é feita no navegador,
+// A base do Mercavel guarda o EAN de cada produto; a consulta é feita no navegador,
 // só quando a página do produto abre, e só pra categorias de comida.
 // O Open Food Facts é um banco aberto e gratuito, sem chave de API.
 

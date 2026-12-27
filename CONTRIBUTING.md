@@ -38,7 +38,7 @@ A coleta roda sozinha todo dia pelo GitHub Actions (`.github/workflows/coletar-p
 na sua máquina:
 
 ```
-npm run varrer -- --mercado muffato   # ou festval, atacadao, irani, riviera
+npm run varrer -- --mercado muffato   # ou festval, atacadao, irani, riviera, puppo
 npm run montar                        # junta o que foi varrido e gera src/data
 ```
 
@@ -49,6 +49,10 @@ npm run montar                        # junta o que foi varrido e gera src/data
   vier vazio ou a base encolher demais, ele para sem gravar nada (`npm run montar -- --forcar` grava assim
   mesmo).
 - `npm run historico` refaz o histórico dos últimos 30 dias a partir das coletas já gravadas no git.
+- O Muffatão (Instabuy, outra empresa) não entra no `varrer` comum: a leitura é o workflow
+  `ler-muffatao.yml` / `scripts/lib/muffatao.mjs`.
+- Qualidade do casamento e da base publicada: `npm run avaliar` e `npm run qualidade`
+  (regras em [docs/qualidade-dados.md](docs/qualidade-dados.md)).
 
 Regras da coleta:
 

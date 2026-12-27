@@ -6,10 +6,11 @@ import { pareceEnvio, type Repositorio } from './repositorio'
 import type { Envio, NovoEnvio, StatusEnvio } from './tipos'
 
 // Repositório que fala com o Supabase (projeto "mercavel"): a foto vai para o bucket privado
-// `etiquetas` e o envio vira uma linha na tabela `envios`. A triagem, o limite diário, a
-// confirmação por 2ª pessoa e os pontos rodam em triggers no Postgres (ver supabase/schema.sql);
-// o cliente só faz a primeira triagem e manda o status que ela deu (em_analise ou revisao_manual).
-// O que a triagem rejeita nem sai do navegador. A coordenada exata nunca sai do celular: o cliente
+// `etiquetas` e o envio vira uma linha na tabela `envios`. A triagem, o limite diário e os
+// pontos rodam em triggers no Postgres (ver supabase/schema.sql); a confirmação automática
+// por 2ª pessoa saiu — o preço só vira confirmado na revisão manual. O cliente só faz a
+// primeira triagem e manda o status que ela deu (em_analise ou revisao_manual). O que a
+// triagem rejeita nem sai do navegador. A coordenada exata nunca sai do celular: o cliente
 // calcula só se a foto foi tirada dentro de Cascavel e envia o booleano `em_cascavel`.
 
 // uma linha da tabela `envios`, como o Supabase devolve
