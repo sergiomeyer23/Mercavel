@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   abaInicialDaLista,
   parametroListaCompartilhada,
+  hrefBotaoListaTopo,
   rotuloAbaComparar,
   rotuloBotaoListaTopo,
   urlCompararItem,
@@ -77,5 +78,10 @@ describe('rótulos com contador de itens do catálogo', () => {
     expect(rotuloBotaoListaTopo(3)).toBe('Lista (3)')
     expect(rotuloAbaComparar(0)).toBe('Comparar nos mercados')
     expect(rotuloAbaComparar(3)).toBe('Comparar nos mercados (3)')
+  })
+
+  it('abre a comparação quando a cesta tem itens, senão a lista do mercado', () => {
+    expect(hrefBotaoListaTopo(0)).toBe('/lista')
+    expect(hrefBotaoListaTopo(3)).toBe('/lista?aba=comparar')
   })
 })

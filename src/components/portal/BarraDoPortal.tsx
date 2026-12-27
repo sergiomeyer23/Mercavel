@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import { Link } from '../../navegacao'
 import { useCesta } from '../../context/BasketContext'
-import { rotuloBotaoListaTopo } from '../../lista-unificada'
+import { hrefBotaoListaTopo, rotuloBotaoListaTopo } from '../../lista-unificada'
 import { IconeLista } from './Icones'
 import BrandLogo from '../brand/BrandLogo'
 
@@ -34,7 +34,7 @@ export default function BarraDoPortal({ atualizado, logo }: { atualizado: string
               Economia
             </Link>
             <Link
-              to="/lista"
+              to={hrefBotaoListaTopo(qtdItens)}
               className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-marca-500 px-3.5 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
             >
               <IconeLista className="h-4 w-4 shrink-0" />

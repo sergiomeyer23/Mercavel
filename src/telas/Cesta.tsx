@@ -111,7 +111,7 @@ export default function Cesta({ embutida = false }: { embutida?: boolean }) {
           <p className="text-3xl">🧺</p>
           <p className="mt-2 font-semibold text-gray-700">sua lista de comparação está vazia</p>
           <p className="mt-1 text-sm text-gray-500">
-            busque um item acima, adicione produtos pelo botão &quot;+ lista&quot; nas buscas ou use uma lista de exemplo
+            busque um item acima, adicione produtos pelo botão &quot;+ comparar&quot; nas buscas ou use uma lista de exemplo
           </p>
           <button
             onClick={() => cestaModelo.forEach((id) => adicionar(id))}

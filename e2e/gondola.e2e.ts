@@ -123,14 +123,13 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
   await linkComparar.click()
   await expect(page).toHaveURL(/\/busca\?q=Arroz%205kg/)
 
-  // 3. Adicionar produto pela busca -> contador no topo + aba "Comparar nos mercados (1)" com comparador completo
-  await page.getByRole('button', { name: '+ lista' }).first().click()
+  // 3. Adicionar produto pela busca -> contador no topo abre a aba Comparar
+  await page.getByRole('button', { name: '+ comparar' }).first().click()
   await expect(page.locator('header').getByRole('link', { name: 'Lista (1)' })).toBeVisible()
   await page.locator('header').getByRole('link', { name: 'Lista (1)' }).click()
-  await expect(page).toHaveURL(/\/lista$/)
+  await expect(page).toHaveURL(/\/lista\?aba=comparar/)
   const abaComparar = page.getByRole('tab', { name: 'Comparar nos mercados (1)' })
-  await expect(abaComparar).toBeVisible()
-  await abaComparar.click()
+  await expect(abaComparar).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Total em cada supermercado' })).toBeVisible()
   await expect(page.getByRole('region', { name: /Lista otimizada/ })).toBeVisible()

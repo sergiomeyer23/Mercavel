@@ -77,13 +77,13 @@ test('home não baixa índice nem base completa; foco na busca baixa só o índi
 
   // Buscar e adicionar item a partir do resultado não baixa a base completa
   await campo.fill('arroz')
-  await page.getByRole('button', { name: 'Comparar' }).click()
+  await page.getByRole('button', { name: 'Comparar', exact: true }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz/)
   await expect(page.locator('[data-produto-id]').first()).toBeVisible()
   await expect(page.locator('[data-base-gerado-em]')).toBeVisible()
 
-  await page.getByRole('button', { name: '+ lista' }).first().click()
-  await expect(page.getByRole('status').filter({ hasText: 'Adicionado à lista' })).toBeVisible()
+  await page.getByRole('button', { name: '+ comparar' }).first().click()
+  await expect(page.getByRole('status').filter({ hasText: 'Adicionado para comparar' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(await rede.baixouBaseCompleta()).toBe(false)
   expect(await rede.baixouEan()).toBe(false)
@@ -104,7 +104,7 @@ test('busca sem resultado oferece adicionar como item livre na lista sem baixar 
 
   await page.goto(`/busca?q=${encodeURIComponent(termo)}`)
   await expect(page.getByText('Nenhum produto de supermercado com esse nome.')).toBeVisible()
-  const btnLivre = page.getByRole('button', { name: new RegExp(`Adicionar.*${termo}.*item livre`, 'i') })
+  const btnLivre = page.getByRole('button', { name: new RegExp(`Adicionar.*${termo}.*lista do mercado`, 'i') })
   await expect(btnLivre).toBeVisible()
   await btnLivre.click()
 

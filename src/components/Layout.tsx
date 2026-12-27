@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
 import { useCesta } from '../context/BasketContext'
-import { rotuloBotaoListaTopo } from '../lista-unificada'
+import { hrefBotaoListaTopo, rotuloBotaoListaTopo } from '../lista-unificada'
 import { LINK_AVISAR_ERRO } from '../contato'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
@@ -13,7 +13,7 @@ import type { Brand } from './brand/brand-config'
 import { precarregarIndiceBusca } from '../prefetch-busca'
 import { caminhoDaBusca } from '../utils'
 
-function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => void }) {
+function CampoBusca({ aoBuscar }: { aoBuscar?: () => void }) {
   const [texto, setTexto] = useState('')
   const navigate = useNavigate()
 
@@ -27,7 +27,7 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
   }
 
   return (
-    <form onSubmit={enviar}>
+    <form onSubmit={enviar} role="search" className="flex w-full min-w-0 items-center gap-1.5">
       <input
         type="search"
         aria-label="buscar produto, remédio ou combustível"
@@ -39,8 +39,15 @@ function CampoBusca({ largo, aoBuscar }: { largo?: boolean; aoBuscar?: () => voi
           setTexto(e.target.value)
         }}
         placeholder="buscar em tudo..."
-        className={(largo ? 'w-full px-3 text-base' : 'w-36 px-2.5 text-sm 2xl:w-48') + ' rounded-lg border border-gray-300 py-2 focus:border-marca-700 focus:ring-2 focus:ring-marca-300'}
+        className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300"
       />
+      <button
+        type="submit"
+        aria-label="Buscar em tudo"
+        className="min-h-[44px] shrink-0 rounded-lg bg-marca-500 px-3 text-sm font-bold text-tinta-900 hover:bg-marca-400"
+      >
+        Buscar
+      </button>
     </form>
   )
 }
@@ -61,25 +68,53 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const { qtdItens } = useCesta()
 
-  // a home (portal) tem topo, fundo e rodapé próprios, em tema escuro: aqui não entra o cabeçalho claro
+  // a home (portal) tem topo, fundo e rodapé próprios: aqui não entra o cabeçalho claro
   if (usePathname() === '/') return <>{children}</>
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f5f8f7]">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
-          <Link to="/" aria-label="página inicial" className="shrink-0">
-            <BrandLogo brand="mercavel" size={32} theme="light" />
-          </Link>
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="flex min-h-16 items-center gap-2 py-2">
+            <Link to="/" aria-label="página inicial" className="shrink-0">
+              <BrandLogo brand="mercavel" size={32} theme="light" />
+            </Link>
 
-          <nav className="ml-1 hidden items-center gap-0.5 xl:flex 2xl:ml-2 2xl:gap-1">
+            <div className="hidden min-w-0 flex-1 md:block">
+              <CampoBusca />
+            </div>
+
+            <div className="ml-auto flex items-center gap-2 md:ml-0">
+              <Link
+                to={hrefBotaoListaTopo(qtdItens)}
+                className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-marca-500 px-3.5 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
+              >
+                {rotuloBotaoListaTopo(qtdItens)}
+              </Link>
+              <button
+                type="button"
+                aria-label={menuAberto ? 'fechar menu' : 'abrir menu'}
+                aria-expanded={menuAberto}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-gray-300 px-3 text-sm md:hidden"
+                onClick={() => setMenuAberto(!menuAberto)}
+              >
+                ☰
+              </button>
+            </div>
+          </div>
+
+          <div className="pb-2 md:hidden">
+            <CampoBusca />
+          </div>
+
+          <nav className="hidden flex-wrap items-center gap-0.5 pb-2 md:flex">
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  'inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[13px] 2xl:px-2 2xl:text-sm ' +
+                  'inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm ' +
                   (isActive ? 'bg-marca-50 font-semibold text-marca-700' : 'text-gray-600 hover:bg-gray-100')
                 }
               >
@@ -89,37 +124,16 @@ export default function Layout({ children }: { children: ReactNode }) {
               </NavLink>
             ))}
           </nav>
-
-          <div className="ml-auto flex items-center gap-2">
-            <div className="hidden xl:block">
-              <CampoBusca />
-            </div>
-            <Link to="/lista" className="whitespace-nowrap rounded-full bg-marca-700 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-marca-800">
-              {rotuloBotaoListaTopo(qtdItens)}
-            </Link>
-            <button
-              type="button"
-              aria-label={menuAberto ? 'fechar menu' : 'abrir menu'}
-              aria-expanded={menuAberto}
-              className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm xl:hidden"
-              onClick={() => setMenuAberto(!menuAberto)}
-            >
-              ☰
-            </button>
-          </div>
         </div>
 
         {menuAberto && (
-          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 xl:hidden">
-            <div className="pb-2">
-              <CampoBusca largo aoBuscar={() => setMenuAberto(false)} />
-            </div>
+          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 md:hidden">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setMenuAberto(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700"
               >
                 {l.marca && <BrandSymbol brand={l.marca} size={18} mono />}
                 {l.texto}

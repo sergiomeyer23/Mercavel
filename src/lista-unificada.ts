@@ -75,6 +75,11 @@ export function rotuloBotaoListaTopo(qtdItens: number): string {
   return qtdItens > 0 ? `Lista (${qtdItens})` : 'Lista'
 }
 
+/** Com itens na cesta de comparação, o botão do topo abre a aba Comparar; vazia, a lista do mercado. */
+export function hrefBotaoListaTopo(qtdItens: number): string {
+  return qtdItens > 0 ? '/lista?aba=comparar' : '/lista'
+}
+
 export function rotuloAbaComparar(qtdItens: number): string {
   return qtdItens > 0 ? `Comparar nos mercados (${qtdItens})` : 'Comparar nos mercados'
 }

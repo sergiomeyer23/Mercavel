@@ -187,16 +187,16 @@ export function CestaProvider({ children }: { children: ReactNode }) {
           aria-live="polite"
           className="fixed inset-x-4 bottom-4 z-50 mx-auto grid max-w-md grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl bg-[#111214] px-4 py-2 text-sm text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00C78A] text-sm font-bold text-[#111214]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca-500 text-sm font-bold text-tinta-900">
             ✓
           </span>
-          <p className="font-semibold">Adicionado à lista</p>
+          <p className="font-semibold">Adicionado para comparar</p>
           <Link
             href="/lista?aba=comparar"
-            className="-mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-sm font-semibold text-[#00C78A]"
+            className="-mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-sm font-semibold text-marca-400"
             onClick={() => setAviso(null)}
           >
-            Ver lista
+            Ver comparação
           </Link>
           {/* o nome usa a largura toda e não é cortado: é no fim dele que vem o tamanho do produto */}
           {aviso.nome && <p className="col-span-3 pb-1 text-gray-300">{aviso.nome}</p>}

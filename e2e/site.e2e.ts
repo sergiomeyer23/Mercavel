@@ -61,7 +61,7 @@ test('a página do Mercavel carrega sem baixar a base de preços e a busca acha 
   expect(await baixouABase()).toBe(false)
 
   await page.getByRole('textbox', { name: 'Buscar produto', exact: true }).fill('arroz')
-  await page.getByRole('button', { name: 'Buscar' }).click()
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz/)
   await expect(page.getByRole('heading', { name: 'Resultados pra "arroz"' })).toBeVisible()
   // mesma regra da busca: nome + marca, sem acento
@@ -178,13 +178,13 @@ test('a home é estática e focada em mercados: abre sem baixar a base, mostra d
   await expect(page).toHaveURL(/\/medivel$/)
 })
 
-test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + lista atualiza o contador', async ({ page }) => {
+test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + comparar atualiza o contador', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Onde a diferença está grande' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
-  await page.getByRole('button', { name: '+ lista' }).first().click()
+  await page.getByRole('button', { name: '+ comparar' }).first().click()
   await expect(page.getByRole('link', { name: /Lista \(1\)/ })).toBeVisible()
 
   await page.getByRole('button', { name: 'arroz 5kg' }).click()
@@ -194,7 +194,7 @@ test('a home no celular (360px): sem estourar largura, atalho busca em um toque 
 test('a busca única do portal acha combustível e remédio, cada um na sua vertical', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('searchbox', { name: 'Buscar produto nos mercados de Cascavel' }).fill('gasolina')
-  await page.getByRole('button', { name: 'Comparar' }).click()
+  await page.getByRole('button', { name: 'Comparar', exact: true }).click()
   await expect(page).toHaveURL(/\/busca\?q=gasolina/)
   const combustiveis = page.locator('section[aria-labelledby="busca-bombavel"]')
   await expect(combustiveis.getByRole('link', { name: /Google Maps/ }).first()).toBeVisible()
@@ -264,7 +264,7 @@ test('Categorias, Mercados e Dashboard mostram uma vertical por vez e as abas tr
   await page.getByRole('link', { name: /Cuidados com a pele/ }).click()
   await expect(page).toHaveURL(/\/medivel\?categoria=pele$/)
   await expect(page.getByLabel('filtrar por categoria')).toHaveValue('pele')
-  await expect(page.getByText(/Preços coletados \(/)).toBeVisible()
+  await expect(page.getByText(/preços coletados:/i)).toBeVisible()
   await expect(page.getByText(/protetor|hidratante|sérum|serum|facial|creme/i).first()).toBeVisible()
 
   await page.goto('/mercados')
@@ -279,13 +279,16 @@ test('Categorias, Mercados e Dashboard mostram uma vertical por vez e as abas tr
 
   await page.goto('/dashboard')
   await expect(page.getByRole('button', { name: 'Tudo', exact: true })).toHaveCount(0)
-  await expect(page.getByText('maior diferença encontrada').first()).toBeVisible() // abre em Supermercados
-  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Supermercados' })).toBeVisible() // abre em Supermercados
+  await expect(page.getByText(/Comparando \d+ mercados de Cascavel/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Combustíveis' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Combustíveis' }).click()
-  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Combustíveis' })).toBeVisible()
+  await expect(page.getByText(/Pesquisa semanal da ANP/)).toBeVisible()
   await page.getByRole('button', { name: 'Remédios' }).click()
-  await expect(page.getByRole('heading', { name: 'Preços coletados por rede' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Preço por combustível' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Remédios e farmácia' })).toBeVisible()
+  await expect(page.getByText('maior diferença encontrada')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Combustíveis' })).toHaveCount(0)
 })
 
 test('o Medivel abre em Medicamentos, e a URL e a busca continuam valendo', async ({ page }) => {
@@ -293,7 +296,7 @@ test('o Medivel abre em Medicamentos, e a URL e a busca continuam valendo', asyn
   // sem nada na URL: Medicamentos, e o primeiro preço não é de perfume
   await page.goto('/medivel')
   await expect(categoria).toHaveValue('medicamentos')
-  await expect(page.getByText(/Preços coletados \(/)).toBeVisible()
+  await expect(page.getByText(/preços coletados:/i)).toBeVisible()
   await expect(page.getByText(/Paco Rabanne/i)).toHaveCount(0)
   // a pessoa pode trocar para todas as categorias
   await categoria.selectOption('')
@@ -359,7 +362,7 @@ test('cada página mostra as fotos do seu assunto e a página de créditos lista
   ]
   for (const [rota, quantas] of rotas) {
     await page.goto(rota)
-    const fotos = page.locator('img[src^="/fotos/"]')
+    const fotos = page.locator(SELETOR_FOTOS)
     await expect(fotos, rota).toHaveCount(quantas)
     for (let i = 0; i < quantas; i++) {
       const foto = fotos.nth(i)
@@ -375,9 +378,27 @@ test('cada página mostra as fotos do seu assunto e a página de créditos lista
   await expect(page.getByRole('link', { name: 'ver no Commons' })).toHaveCount(5)
 })
 
+// o Next serve as fotos por /_next/image?url=%2Ffotos%2F...; o arquivo original continua em public/fotos
+const SELETOR_FOTOS = 'img[src^="/fotos/"], img[src*="%2Ffotos%2F"]'
+
 // a foto que está à vista no destaque: a única com opacidade 1 (as outras ficam transparentes por baixo)
 const fotoAVista = (page: Page) =>
-  page.locator('section img[src^="/fotos/"]').evaluateAll((imgs) => imgs.filter((i) => getComputedStyle(i).opacity === '1').map((i) => i.getAttribute('src')))
+  page.locator(`section :is(${SELETOR_FOTOS})`).evaluateAll((imgs) =>
+    imgs
+      .filter((i) => getComputedStyle(i).opacity === '1')
+      .map((i) => {
+        const src = i.getAttribute('src')
+        if (!src) return null
+        if (src.startsWith('/fotos/')) return src.split('?')[0]
+        try {
+          const original = new URL(src, 'http://localhost').searchParams.get('url')
+          if (original?.startsWith('/fotos/')) return original
+        } catch {
+          // src relativo do otimizador
+        }
+        return src
+      }),
+  )
 
 test('o destaque troca de foto sozinho, os pontos escolhem a foto e a pausa segura a troca', async ({ page }) => {
   await page.clock.install()

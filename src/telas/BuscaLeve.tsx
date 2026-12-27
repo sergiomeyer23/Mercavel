@@ -330,7 +330,7 @@ export default function BuscaLeve() {
                     <div className="flex flex-col items-center gap-2 pt-1">
                       {jaAdicionouEsteTermo ? (
                         <p role="status" className="text-sm font-semibold text-marca-700">
-                          &ldquo;{termoLimpo}&rdquo; adicionado como item livre na sua lista.{' '}
+                          &ldquo;{termoLimpo}&rdquo; adicionado na lista do mercado.{' '}
                           <Link to="/lista" className="underline">
                             Abrir lista
                           </Link>
@@ -341,7 +341,7 @@ export default function BuscaLeve() {
                           onClick={() => adicionarItemLivreNaLista(termoLimpo)}
                           className="min-h-[44px] rounded-xl bg-marca-500 px-4 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
                         >
-                          + Adicionar &ldquo;{termoLimpo}&rdquo; como item livre na lista
+                          + Adicionar &ldquo;{termoLimpo}&rdquo; na lista do mercado
                         </button>
                       )}
                     </div>
