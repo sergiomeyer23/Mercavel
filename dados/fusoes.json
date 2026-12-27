@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-26T16:02:34.045Z",
+ "geradoEm": "2026-12-27T16:32:35.541Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -943,36 +943,6 @@
    "revisar": []
   },
   {
-   "vencedor": "wafer-bauducco-morango-140g-16bbf9",
-   "perdedores": [
-    {
-     "id": "wafer-bauducco-140g-morango-987b21",
-     "ean": "mf-irani-568974"
-    }
-   ],
-   "mercadosAntes": {
-    "wafer-bauducco-morango-140g-16bbf9": [
-     "muffato",
-     "festval"
-    ],
-    "wafer-bauducco-140g-morango-987b21": [
-     "irani",
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "wafer-bauducco-chocolate-com-avela-140g-e4ee90",
    "perdedores": [
     {
@@ -1025,6 +995,36 @@
     "muffato",
     "festval",
     "atacadao",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "wafer-bauducco-morango-140g-16bbf9",
+   "perdedores": [
+    {
+     "id": "wafer-bauducco-140g-morango-987b21",
+     "ean": "mf-irani-568974"
+    }
+   ],
+   "mercadosAntes": {
+    "wafer-bauducco-morango-140g-16bbf9": [
+     "muffato",
+     "festval"
+    ],
+    "wafer-bauducco-140g-morango-987b21": [
+     "irani",
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani",
     "riviera",
     "puppo"
    ],
@@ -2003,73 +2003,6 @@
    "revisar": []
   },
   {
-   "vencedor": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
-   "perdedores": [
-    {
-     "id": "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5",
-     "ean": "7896002302197"
-    }
-   ],
-   "mercadosAntes": {
-    "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": [
-     "muffato",
-     "festval"
-    ],
-    "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1": [
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [
-    {
-     "mercado": "festval",
-     "valores": [
-      16.9,
-      16.99
-     ]
-    }
-   ],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
-   "perdedores": [
-    {
-     "id": "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9",
-     "ean": "7896002310345"
-    }
-   ],
-   "mercadosAntes": {
-    "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": [
-     "muffato",
-     "atacadao"
-    ],
-    "pao-na-chapa-pullman-artesano-pacote-500g-105861": [
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "chocottone-bauducco-gotas-e-pedacos-450g-7a764c",
    "perdedores": [
     {
@@ -2190,36 +2123,6 @@
      ]
     }
    ],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "refrigerante-fanta-laranja-pet-200ml-da59dc",
-   "perdedores": [
-    {
-     "id": "refrigerante-laranja-fanta-garrafa-200ml-f0bad6",
-     "ean": "78936478"
-    }
-   ],
-   "mercadosAntes": {
-    "refrigerante-laranja-fanta-garrafa-200ml-f0bad6": [
-     "muffato",
-     "atacadao"
-    ],
-    "refrigerante-fanta-laranja-pet-200ml-da59dc": [
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
    "revisar": [
     "ean-ean"
    ]
@@ -2554,38 +2457,6 @@
    ]
   },
   {
-   "vencedor": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
-   "perdedores": [
-    {
-     "id": "refrigerante-schweppes-citrus-original-350ml-e9f641",
-     "ean": "7894900180503"
-    }
-   ],
-   "mercadosAntes": {
-    "refrigerante-citrus-schweppes-lata-350ml-b0763a": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "refrigerante-schweppes-citrus-original-350ml-e9f641": [
-     "muffato",
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "suco-concentrado-maguary-maracuja-500ml-989b30",
    "perdedores": [
     {
@@ -2628,6 +2499,38 @@
     ],
     "refrigerante-fanta-laranja-600ml-0ea307": [
      "atacadao",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
+   "perdedores": [
+    {
+     "id": "refrigerante-schweppes-citrus-original-350ml-e9f641",
+     "ean": "7894900180503"
+    }
+   ],
+   "mercadosAntes": {
+    "refrigerante-citrus-schweppes-lata-350ml-b0763a": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "refrigerante-schweppes-citrus-original-350ml-e9f641": [
+     "muffato",
+     "festval",
      "irani"
     ]
    },
