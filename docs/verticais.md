@@ -72,12 +72,22 @@ A aba nasce com duas fontes de preço, e nenhuma inventa dado:
    divididos a cada coleta, e a rota lê os 4 (a lista espelha os slugs do
    script); farmácia nova = arquivo novo nos dois lugares.
 
-   **Atualização automática.** O workflow
-   `.github/workflows/coletar-farmacia-combustivel.yml` roda todo dia:
-   combustível (ANP), São João, Preço Popular e Pague Menos. Se uma farmácia
-   vier com menos de 80% dos preços publicados, a base anterior é mantida e o
-   job acusa erro. A Estrela fica de fora: o site recusa (403) quem se
-   identifica como robô.
+   **Atualização automática.** O job `farmacia-combustivel` de
+   `.github/workflows/coletar-precos.yml` roda todo dia, no mesmo agendamento
+   dos supermercados e em paralelo com eles: combustível (ANP), São João,
+   Preço Popular, Pague Menos e Estrela. Na mão, pela aba Actions, a opção
+   `coleta` escolhe entre `tudo` (padrão), `supermercados` e
+   `farmacia-combustivel`. Se uma farmácia vier com menos de 80% dos preços
+   publicados, a base anterior é mantida e o job acusa erro (menos a Estrela,
+   que só gera aviso).
+
+   A Estrela entra de forma tolerante a falha. O site recusa (403) quem se
+   identifica como robô. O teste local de 28/12/2026 (1 página do catálogo)
+   passou sem 403, mas o script lê a home com User-Agent de navegador, então
+   isso não quer dizer que o site aceite robôs. No IP do GitHub Actions o
+   comportamento ainda não foi observado: se vier 403, se passar de 20 minutos
+   ou se a coleta vier incompleta, fica o preço anterior e sai só um aviso, sem
+   falhar o job.
 
    **Anomalias registradas, não corrigidas:** Pague Menos tem ~266 itens fora
    do teto VTEX de 2.450 por consulta; São João tem 59 itens acima de

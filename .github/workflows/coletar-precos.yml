@@ -2,13 +2,23 @@ name: Coletar preços
 
 # todo dia de manhã (horário de Brasília) e também sob demanda. minuto quebrado porque na hora cheia
 # o agendamento do Actions atrasa horas.
-# cada mercado é varrido num job separado (por categoria, dentro do script) e o montar junta tudo
+# cada mercado é varrido num job separado (por categoria, dentro do script) e o montar junta tudo.
+# farmácia e combustível rodam num job à parte, em paralelo, com commit próprio
 on:
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
+    inputs:
+      coleta:
+        description: 'O que coletar'
+        type: choice
+        options:
+          - tudo
+          - supermercados
+          - farmacia-combustivel
+        default: tudo
 
-# menor privilegio: so o job montar escreve no repositorio
+# menor privilegio: so os jobs montar e farmacia-combustivel escrevem no repositorio
 permissions:
   contents: read
 
@@ -18,7 +28,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # no agendamento não há inputs: inputs.coleta vem vazio e vale como 'tudo'
   varrer:
+    if: ${{ inputs.coleta != 'farmacia-combustivel' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -74,7 +86,8 @@ jobs:
 
   montar:
     needs: varrer
-    if: ${{ !cancelled() }}
+    # o !cancelled() sozinho rodaria mesmo com o varrer pulado: a escolha entra aqui também
+    if: ${{ !cancelled() && inputs.coleta != 'farmacia-combustivel' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -118,5 +131,83 @@ jobs:
               fi
               echo "push falhou (tentativa $tentativa/3)"; sleep $((tentativa * 5))
             done
+            exit 1
+          fi
+
+  farmacia-combustivel:
+    name: Coletar farmácia e combustível
+    if: ${{ inputs.coleta != 'supermercados' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # uma fonte que falha não derruba as outras: o que falhou mantém o preço anterior e o job acusa no fim
+      - name: Coletar combustível (ANP)
+        id: anp
+        continue-on-error: true
+        run: node scripts/coletar-combustivel.mjs
+      - name: Coletar farmácias
+        run: |
+          falhas=""
+          for farmacia in sao-joao preco-popular pague-menos; do
+            node "scripts/coletar-farmacia-$farmacia.mjs" || falhas="$falhas $farmacia"
+          done
+          echo "FALHAS=$falhas" >> "$GITHUB_ENV"
+      # a Estrela é tolerada: se a coleta dela falhar, sai só um aviso e fica o preço anterior. o site recusa (403)
+      # quem se identifica como robô; o teste local de 28/12/2026 (1 página) passou sem 403, mas o script lê a home
+      # com User-Agent de navegador. no IP do GitHub Actions o comportamento ainda não foi observado.
+      # passo próprio com prazo curto: se ela travar, não gasta o tempo do job e o resto é montado e gravado.
+      # o script só grava o arquivo no final, então falha ou prazo estourado não deixa dado parcial pra montagem
+      - name: Coletar farmácia Estrela
+        id: estrela
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/coletar-farmacia-estrela.mjs
+      - name: Avisar se a Estrela falhou
+        if: ${{ steps.estrela.outcome == 'failure' }}
+        run: echo "::warning::A coleta da Estrela falhou ou estourou o prazo (ficou o preço anterior)"
+      # a montagem sai com erro se uma farmácia perder mais de 20% dos preços (e mantém a base anterior dela).
+      # só a queda da Estrela é tolerada. a linha "total:" prova que a montagem foi até o fim: sem ela, houve outro erro
+      - name: Montar preços de farmácia
+        run: |
+          saida="$RUNNER_TEMP/montagem-farmacia.txt"
+          codigo=0
+          node scripts/montar-farmacia-precos.mjs > "$saida" 2>&1 || codigo=$?
+          cat "$saida"
+          if [ "$codigo" -ne 0 ]; then
+            quedas=$(sed -n 's/^ *\([a-z-]*\): .*mantive a base anterior$/\1/p' "$saida")
+            if [ "$quedas" = estrela ] && grep -q '^total: ' "$saida"; then
+              echo "::warning::A coleta da Estrela veio incompleta (ficou o preço anterior)"
+            else
+              echo "FALHAS=$FALHAS montagem" >> "$GITHUB_ENV"
+            fi
+          fi
+      - name: Gravar alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/postos.json src/data/farmacia-precos-*.json
+          if git diff --cached --quiet; then
+            echo "nada mudou"
+          else
+            git commit -m "chore: atualiza preços de farmácia e combustível"
+            # o montar dos mercados pode publicar ao mesmo tempo: reaplica por cima e tenta de novo
+            for tentativa in 1 2 3 4 5; do
+              git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+              echo "push falhou (tentativa $tentativa/5)"; sleep $((tentativa * 10))
+            done
+            exit 1
+          fi
+      - name: Avisar se alguma fonte falhou
+        env:
+          ANP: ${{ steps.anp.outcome }}
+        run: |
+          if [ "$ANP" = failure ] || [ -n "$FALHAS" ]; then
+            echo "::error::Falhou: ANP=$ANP farmácias:$FALHAS (ficou o preço anterior)"
             exit 1
           fi

@@ -34,7 +34,9 @@ describe('publicacao da base derivada', () => {
     const bloco = montar.split('await publicarArquivos(')[1].split('(caminho, conteudo) =>')[0]
     const publicados = [...bloco.matchAll(/'((?:src|dados|public)\/[^']+)':/g)].map((m) => m[1])
     expect(publicados.length).toBeGreaterThan(0)
-    const commitados = workflow.match(/^\s*git add (.+)$/m)[1].trim().split(/\s+/)
+    // só o job montar: o de farmácia e combustível tem o próprio git add
+    const jobMontar = workflow.split(/^ {2}montar:$/m)[1].split(/^ {2}[\w-]+:$/m)[0]
+    const commitados = jobMontar.match(/^\s*git add (.+)$/m)[1].trim().split(/\s+/)
     const fora = [...publicados, 'dados/manifesto-base.json'].filter((a) => !commitados.some((c) => a === c || a.startsWith(`${c}/`)))
     expect(fora).toEqual([])
   })

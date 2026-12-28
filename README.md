@@ -137,7 +137,11 @@ hortifruti e carnes a granel quase não entram, porque não têm código de barr
   `dados/muffatao-resumo.json`
 - `.github/workflows/coletar-precos.yml`: todo dia varre cada mercado num job (o Atacadão em 4 fatias),
   monta a base e faz commit se mudou. se algum mercado vier vazio ou a base cair mais de 30%, o montar
-  para com erro e nada é gravado (`npm run montar -- --forcar` grava assim mesmo). também dá pra disparar na mão pela aba Actions
+  para com erro e nenhum preço de supermercado é gravado (`npm run montar -- --forcar` grava assim mesmo). também dá
+  pra disparar na mão pela aba Actions.
+  farmácia e combustível rodam no mesmo workflow, num job à parte com commit próprio, e podem publicar mesmo
+  quando a montagem dos supermercados falha; na mão, a opção `coleta`
+  escolhe `tudo`, `supermercados` ou `farmacia-combustivel`
 - publicação: o site fica na Vercel (projeto `mercavel`, plano Hobby), ligada a este repositório. cada
   push na `main` vira deploy de produção, inclusive o commit diário da coleta, então os preços novos
   entram no ar sozinhos depois de cada coleta. push em outra branch vira um deploy de preview com
