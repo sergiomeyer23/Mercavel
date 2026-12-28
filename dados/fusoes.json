@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-27T16:32:35.541Z",
+ "geradoEm": "2026-12-28T20:26:09.890Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -75,6 +75,64 @@
      "atacadao"
     ],
     "detergente-liquido-ype-500ml-capim-limao-25fa98": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "detergente-ype-coco-500ml-ea1379",
+   "perdedores": [
+    {
+     "id": "detergente-liquido-ype-500ml-coco-e333ad",
+     "ean": "mf-irani-568222"
+    }
+   ],
+   "mercadosAntes": {
+    "detergente-ype-coco-500ml-ea1379": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "detergente-liquido-ype-500ml-coco-e333ad": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "detergente-ype-clear-care-500ml-1bb915",
+   "perdedores": [
+    {
+     "id": "detergente-liquido-ype-500ml-clear-care-45ea21",
+     "ean": "mf-irani-568385"
+    }
+   ],
+   "mercadosAntes": {
+    "detergente-ype-clear-care-500ml-1bb915": [
+     "muffato",
+     "atacadao"
+    ],
+    "detergente-liquido-ype-500ml-clear-care-45ea21": [
      "irani",
      "riviera"
     ]
@@ -385,6 +443,35 @@
    "revisar": []
   },
   {
+   "vencedor": "mortadela-copacol-com-toucinho-1kg-66b50c",
+   "perdedores": [
+    {
+     "id": "mortadela-copacol-sem-toucinho-1kg-e8fd87",
+     "ean": "7891527044874"
+    }
+   ],
+   "mercadosAntes": {
+    "mortadela-copacol-sem-toucinho-1kg-e8fd87": [
+     "muffato",
+     "atacadao"
+    ],
+    "mortadela-copacol-com-toucinho-1kg-66b50c": [
+     "muffato",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
    "vencedor": "creme-de-leite-nestle-300g-fca62e",
    "perdedores": [
     {
@@ -647,34 +734,6 @@
    "revisar": [
     "ean-ean"
    ]
-  },
-  {
-   "vencedor": "chocolate-granulado-dori-120g-fd2a24",
-   "perdedores": [
-    {
-     "id": "chocolate-granulado-dori-120g-original-982aea",
-     "ean": "mf-irani-570665"
-    }
-   ],
-   "mercadosAntes": {
-    "chocolate-granulado-dori-120g-fd2a24": [
-     "muffato",
-     "festval"
-    ],
-    "chocolate-granulado-dori-120g-original-982aea": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
   },
   {
    "vencedor": "biscoito-isabela-maizena-350g-4ffb54",

@@ -540,6 +540,21 @@
   ]
  },
  {
+  "produto": "limpa-forno-diabo-verde-250g-722569",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896495000051",
+    "nome": "Limpa Forno Diabo Verde 250g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4058",
+    "nome": "Limpa Forno Diabo Verde 250g Limpa Forno"
+   }
+  ]
+ },
+ {
   "produto": "alvejante-qboa-floral-1l-83f9ab",
   "itens": [
    {
@@ -755,21 +770,6 @@
   ]
  },
  {
-  "produto": "detergente-liquido-ype-500ml-maca-f84ee4",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568223",
-    "nome": "Detergente Líquido YPÊ 500ml Maçã"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-1908",
-    "nome": "Detergente Ype 500ml Maça"
-   }
-  ]
- },
- {
   "produto": "detergente-liquido-ype-500ml-capim-limao-25fa98",
   "itens": [
    {
@@ -796,6 +796,51 @@
     "mercado": "riviera",
     "ean": "mf-riviera-223",
     "nome": "Detergente Ype 500ml Clear"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-ype-500ml-coco-e333ad",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568222",
+    "nome": "Detergente Líquido YPÊ 500ml Coco"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2927",
+    "nome": "Detergente Ype 500ml Coco"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-ype-500ml-maca-f84ee4",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568223",
+    "nome": "Detergente Líquido YPÊ 500ml Maçã"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-1908",
+    "nome": "Detergente Ype 500ml Maça"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-liquido-ype-500ml-clear-care-45ea21",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568385",
+    "nome": "Detergente Líquido YPÊ 500ml Clear Care"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12303",
+    "nome": "Detergente Ype 500ml Clear Care"
    }
   ]
  },
@@ -845,12 +890,12 @@
   ]
  },
  {
-  "produto": "cereal-nestle-sachet-120g-snow-flakes-2aca7e",
+  "produto": "cereal-matinal-snow-flakes-120g-44bc15",
   "itens": [
    {
-    "mercado": "irani",
-    "ean": "mf-irani-600786",
-    "nome": "Cereal Nestlé Sachet 120g Snow Flakes"
+    "mercado": "muffato",
+    "ean": "7891000050880",
+    "nome": "Cereal Matinal Snow Flakes 120g"
    },
    {
     "mercado": "riviera",
@@ -920,6 +965,21 @@
   ]
  },
  {
+  "produto": "queijo-prato-president-gran-reserva-150g-14bb45",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891097104701",
+    "nome": "Queijo Prato Président Gran Reserva 150g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570915",
+    "nome": "Queijo Prato President 150g Gran Reserva"
+   }
+  ]
+ },
+ {
   "produto": "manteiga-lider-com-sal-200g-93adae",
   "itens": [
    {
@@ -950,21 +1010,6 @@
   ]
  },
  {
-  "produto": "apresuntado-perdigao-fatiado-200g-58cdc8",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891515435134",
-    "nome": "Apresuntado Perdigão Fatiado 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570090",
-    "nome": "Apresuntado Perdigao 200g Fatiado"
-   }
-  ]
- },
- {
   "produto": "molho-branco-president-200g-d15e49",
   "itens": [
    {
@@ -976,21 +1021,6 @@
     "mercado": "irani",
     "ean": "mf-irani-591315",
     "nome": "Molho Président 200g Branco"
-   }
-  ]
- },
- {
-  "produto": "requeijao-cremoso-batavo-com-queijo-light-400g-294f63",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891097104794",
-    "nome": "Requeijão Cremoso Batavo com Queijo Light 400g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570913",
-    "nome": "Requeijão Cremoso Batavo 400g Light"
    }
   ]
  },
@@ -1075,6 +1105,21 @@
   ]
  },
  {
+  "produto": "steak-de-frango-sadia-100g-044b1f",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591773",
+    "nome": "Steak de Frango Sadia 100g"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19074",
+    "nome": "Steak Sadia 100g Frango"
+   }
+  ]
+ },
+ {
   "produto": "queijo-mussarela-de-bufala-levitare-150g-82efb4",
   "itens": [
    {
@@ -1086,21 +1131,6 @@
     "mercado": "festval",
     "ean": "7898905835451",
     "nome": "Queijo Mussarela de Búfala Cereja Levitare 150g"
-   }
-  ]
- },
- {
-  "produto": "queijo-prato-president-gran-reserva-150g-14bb45",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891097104701",
-    "nome": "Queijo Prato Président Gran Reserva 150g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570915",
-    "nome": "Queijo Prato President 150g Gran Reserva"
    }
   ]
  },
@@ -1210,26 +1240,6 @@
   ]
  },
  {
-  "produto": "creme-de-leite-frimesa-200g-tp-tradicional-371632",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568246",
-    "nome": "Creme de Leite Frimesa 200g Tp - Tradicional"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-516",
-    "nome": "Creme Leite Frimesa 200g Emb Tp"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18650",
-    "nome": "Creme Leite Frimesa 200g Uht Tp"
-   }
-  ]
- },
- {
   "produto": "manteiga-extra-frimesa-200g-c-sal-725957",
   "itens": [
    {
@@ -1241,6 +1251,21 @@
     "mercado": "puppo",
     "ean": "mf-puppo-18617",
     "nome": "Manteiga Frimesa 200g C/Sal Extra"
+   }
+  ]
+ },
+ {
+  "produto": "requeijao-cremoso-batavo-com-queijo-light-400g-294f63",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891097104794",
+    "nome": "Requeijão Cremoso Batavo com Queijo Light 400g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570913",
+    "nome": "Requeijão Cremoso Batavo 400g Light"
    }
   ]
  },
@@ -1260,17 +1285,17 @@
   ]
  },
  {
-  "produto": "bebida-lactea-lider-com-aveia-1l-2ef6f6",
+  "produto": "queijo-mussarela-frimesa-fatiado-300g-37c57e",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7896569403306",
-    "nome": "Bebida Láctea Lider com Aveia 1L"
+    "ean": "7896275985318",
+    "nome": "Queijo Mussarela Frimesa Fatiado 300g"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-568655",
-    "nome": "Bebida Láctea Lider 1l Aveia"
+    "mercado": "puppo",
+    "ean": "mf-puppo-20207",
+    "nome": "Queijo Frimesa 300g Mussarela Fatiado"
    }
   ]
  },
@@ -1286,6 +1311,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-8417",
     "nome": "Margarina Delicia C/S 250g Com Sal Creme Leite"
+   }
+  ]
+ },
+ {
+  "produto": "margarina-delicia-sem-sal-500g-68ed83",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891080400070",
+    "nome": "Margarina Delícia Sem Sal 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567570",
+    "nome": "Margarina Delícia 500g Sem Sal"
    }
   ]
  },
@@ -1391,51 +1431,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-14057",
     "nome": "Iogurte Frimesa Liquido 170g Morango"
-   }
-  ]
- },
- {
-  "produto": "iogurte-grego-batavo-flocos-450g-257239",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891097104770",
-    "nome": "Iogurte Grego Batavo Flocos 450g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12699",
-    "nome": "Iogurte Grego Batavo Potao 450g Flocos"
-   }
-  ]
- },
- {
-  "produto": "iogurte-batavo-450g-pedacos-morango-1a3f89",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567605",
-    "nome": "Iogurte Batavo 450g Pedaços Morango"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-5563",
-    "nome": "Iogurte Batavo Pedacos 450g Morango"
-   }
-  ]
- },
- {
-  "produto": "iogurte-grego-batavo-450g-morango-d44717",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569356",
-    "nome": "Iogurte Grego Batavo 450g Morango"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7639",
-    "nome": "Iogurte Grego Batavo Potao 450g Morango"
    }
   ]
  },
@@ -1565,6 +1560,51 @@
   ]
  },
  {
+  "produto": "iogurte-grego-batavo-flocos-450g-257239",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891097104770",
+    "nome": "Iogurte Grego Batavo Flocos 450g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12699",
+    "nome": "Iogurte Grego Batavo Potao 450g Flocos"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-batavo-450g-pedacos-morango-1a3f89",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567605",
+    "nome": "Iogurte Batavo 450g Pedaços Morango"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-5563",
+    "nome": "Iogurte Batavo Pedacos 450g Morango"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-grego-batavo-450g-morango-d44717",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569356",
+    "nome": "Iogurte Grego Batavo 450g Morango"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7639",
+    "nome": "Iogurte Grego Batavo Potao 450g Morango"
+   }
+  ]
+ },
+ {
   "produto": "aveia-flocos-nestle-170g-finos-117548",
   "itens": [
    {
@@ -1576,6 +1616,21 @@
     "mercado": "puppo",
     "ean": "mf-puppo-19738",
     "nome": "Aveia Nestle 170g Flocos Finos"
+   }
+  ]
+ },
+ {
+  "produto": "mortadela-copacol-com-toucinho-1kg-66b50c",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891527044881",
+    "nome": "Mortadela Copacol com Toucinho 1kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568749",
+    "nome": "Mortadela Copacol 1kg Sem Toucinho"
    }
   ]
  },
@@ -1626,21 +1681,6 @@
     "mercado": "puppo",
     "ean": "mf-puppo-20078",
     "nome": "Leite Po Tirol 400g Integral Sache"
-   }
-  ]
- },
- {
-  "produto": "file-de-frango-sadia-parmegiana-500g-ca7dee",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7893000492394",
-    "nome": "Filé de Frango Sadia Parmegiana 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591974",
-    "nome": "Filé de Frango Sadia 500g Parmegiana"
    }
   ]
  },
@@ -1826,6 +1866,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-15064",
     "nome": "Lombo Tipo Canadense Ceratti 100g"
+   }
+  ]
+ },
+ {
+  "produto": "file-de-frango-sadia-parmegiana-500g-ca7dee",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7893000492394",
+    "nome": "Filé de Frango Sadia Parmegiana 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-591974",
+    "nome": "Filé de Frango Sadia 500g Parmegiana"
    }
   ]
  },
@@ -2665,8 +2720,13 @@
   ]
  },
  {
-  "produto": "chocolate-granulado-dori-120g-original-982aea",
+  "produto": "chocolate-granulado-dori-120g-fd2a24",
   "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896058599473",
+    "nome": "Chocolate Granulado Dori 120g"
+   },
    {
     "mercado": "irani",
     "ean": "mf-irani-570665",
@@ -2751,6 +2811,36 @@
     "mercado": "festval",
     "ean": "7896018213067",
     "nome": "Pão de Mel com Gotas de Chocolate Barion Pacote 90g"
+   }
+  ]
+ },
+ {
+  "produto": "chocottone-bauducco-mini-80g-f4df28",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891962000381",
+    "nome": "Chocottone Bauducco Mini 80g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-597600",
+    "nome": "Mini Chocottone Bauducco 80g"
+   }
+  ]
+ },
+ {
+  "produto": "bisc-choco-biscuit-ao-leite-80g-ffb41e",
+  "itens": [
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10673",
+    "nome": "Bisc Choco Biscuit Ao Leite 80g"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19434",
+    "nome": "Bisc Bauducco 80g Choco Biscuit Ao Leite"
    }
   ]
  },
@@ -3171,21 +3261,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-2702",
     "nome": "Macarrao C/Ovos Renata 500g Parafuso"
-   }
-  ]
- },
- {
-  "produto": "macarrao-c-ovos-renata-500g-espaguete-9-7a4d45",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568636",
-    "nome": "Macarrão C/Ovos Renata 500g Espaguete 9"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10064",
-    "nome": "Macarrao Renata C/Ovos 500g Espaguete 8"
    }
   ]
  },
@@ -4035,6 +4110,21 @@
   ]
  },
  {
+  "produto": "cafe-pilao-vacuo-500g-tradicional-249ace",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568124",
+    "nome": "Café Pilão Vácuo 500g Tradicional"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18755",
+    "nome": "Cafe Pilao 500g Vacuo Tradicional"
+   }
+  ]
+ },
+ {
   "produto": "cafe-melitta-500g-extra-forte-17d053",
   "itens": [
    {
@@ -4070,51 +4160,6 @@
   ]
  },
  {
-  "produto": "cafe-pilao-vacuo-500g-tradicional-249ace",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568124",
-    "nome": "Café Pilão Vácuo 500g Tradicional"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18755",
-    "nome": "Cafe Pilao 500g Vacuo Tradicional"
-   }
-  ]
- },
- {
-  "produto": "cha-leao-fases-mamae-serena-20g-4b2f60",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891098042262",
-    "nome": "Chá Leão Fases Mamãe Serena 20g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592601",
-    "nome": "Chá Fases Leão C/10 20g Mamãe Serena"
-   }
-  ]
- },
- {
-  "produto": "cha-leao-acai-e-guarana-20g-d5d7af",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891098042187",
-    "nome": "Chá Leão Açaí e Guaraná 20g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-592489",
-    "nome": "Chá Leão Vitamínico 20g Açaí + Guaraná"
-   }
-  ]
- },
- {
   "produto": "cafe-gourmet-3-coracoes-espirito-santo-250g-e0f907",
   "itens": [
    {
@@ -4146,6 +4191,36 @@
     "mercado": "riviera",
     "ean": "mf-riviera-1582",
     "nome": "Cafe 3 Coracoes Tradicional 250g Vacuo"
+   }
+  ]
+ },
+ {
+  "produto": "cha-leao-fases-mamae-serena-20g-4b2f60",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891098042262",
+    "nome": "Chá Leão Fases Mamãe Serena 20g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-592601",
+    "nome": "Chá Fases Leão C/10 20g Mamãe Serena"
+   }
+  ]
+ },
+ {
+  "produto": "cha-leao-acai-e-guarana-20g-d5d7af",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891098042187",
+    "nome": "Chá Leão Açaí e Guaraná 20g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-592489",
+    "nome": "Chá Leão Vitamínico 20g Açaí + Guaraná"
    }
   ]
  },
@@ -4515,21 +4590,6 @@
   ]
  },
  {
-  "produto": "bebida-not-milk-chocolate-1l-3bbe5a",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898686950282",
-    "nome": "Bebida Not Milk Chocolate 1L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-585284",
-    "nome": "Bebida Vegetal Not Milk 1l Chocolate"
-   }
-  ]
- },
- {
   "produto": "granola-jasmine-castanha-de-caju-integral-1kg-aba4a5",
   "itens": [
    {
@@ -4575,6 +4635,21 @@
   ]
  },
  {
+  "produto": "bebida-not-milk-chocolate-1l-3bbe5a",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898686950282",
+    "nome": "Bebida Not Milk Chocolate 1L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585284",
+    "nome": "Bebida Vegetal Not Milk 1l Chocolate"
+   }
+  ]
+ },
+ {
   "produto": "macarrao-de-arroz-urbano-kids-personagens-500g-59e5d5",
   "itens": [
    {
@@ -4605,21 +4680,6 @@
   ]
  },
  {
-  "produto": "macarrao-de-arroz-urbano-pena-500g-66a790",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "27896038305197",
-    "nome": "Macarrão de Arroz Urbano Pena 500g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602147",
-    "nome": "Macarrão Arroz Urbano 500g Pena"
-   }
-  ]
- },
- {
   "produto": "macarrao-integral-urbano-pena-500g-6e8ad2",
   "itens": [
    {
@@ -4631,6 +4691,21 @@
     "mercado": "irani",
     "ean": "mf-irani-602151",
     "nome": "Macarrão Arroz Urbano 500g Integral Pena"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-de-arroz-urbano-pena-500g-66a790",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "27896038305197",
+    "nome": "Macarrão de Arroz Urbano Pena 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602147",
+    "nome": "Macarrão Arroz Urbano 500g Pena"
    }
   ]
  },
@@ -4676,21 +4751,6 @@
     "mercado": "irani",
     "ean": "mf-irani-600797",
     "nome": "Cereal Nestlé 220g Nesfit Cacau"
-   }
-  ]
- },
- {
-  "produto": "bombom-nestle-especialidades-10-gratis-220g-a5e737",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891000474990",
-    "nome": "Bombom Nestlé Especialidades 10% Grátis 220g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602669",
-    "nome": "Bombom 220g Nestlé 10% Grátis Especialidades"
    }
   ]
  },
@@ -5645,6 +5705,21 @@
   ]
  },
  {
+  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896102593051",
+    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568893",
+    "nome": "Molho de Tomate Heinz 240g Tradicional"
+   }
+  ]
+ },
+ {
   "produto": "ketchup-heinz-picante-397g-a8163c",
   "itens": [
    {
@@ -5676,21 +5751,6 @@
     "mercado": "puppo",
     "ean": "mf-puppo-18924",
     "nome": "Ketchup Heinz 397g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896102593051",
-    "nome": "Molho de Tomate Tradicional Heinz Sachê 240g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568893",
-    "nome": "Molho de Tomate Heinz 240g Tradicional"
    }
   ]
  },
@@ -6645,36 +6705,6 @@
   ]
  },
  {
-  "produto": "chocottone-bauducco-mini-80g-f4df28",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891962000381",
-    "nome": "Chocottone Bauducco Mini 80g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-597600",
-    "nome": "Mini Chocottone Bauducco 80g"
-   }
-  ]
- },
- {
-  "produto": "bisc-choco-biscuit-ao-leite-80g-ffb41e",
-  "itens": [
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10673",
-    "nome": "Bisc Choco Biscuit Ao Leite 80g"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19434",
-    "nome": "Bisc Bauducco 80g Choco Biscuit Ao Leite"
-   }
-  ]
- },
- {
   "produto": "panettone-classic-trufado-450g-e02ad8",
   "itens": [
    {
@@ -6701,6 +6731,21 @@
     "mercado": "irani",
     "ean": "mf-irani-594714",
     "nome": "Aveia Flocos Nestle 450g"
+   }
+  ]
+ },
+ {
+  "produto": "paozinho-belive-batata-sem-gluten-198g-925348",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898380412734",
+    "nome": "Pãozinho Belive Batata Sem Glúten 198g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-597947",
+    "nome": "Pãozinho Belive 198g S/Glúten Batata"
    }
   ]
  },
@@ -6826,21 +6871,6 @@
     "mercado": "irani",
     "ean": "mf-irani-597593",
     "nome": "Panettone Santa Edwiges 500g Doce de Leite"
-   }
-  ]
- },
- {
-  "produto": "paozinho-belive-batata-sem-gluten-198g-925348",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898380412734",
-    "nome": "Pãozinho Belive Batata Sem Glúten 198g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-597947",
-    "nome": "Pãozinho Belive 198g S/Glúten Batata"
    }
   ]
  },
@@ -7015,36 +7045,6 @@
   ]
  },
  {
-  "produto": "cerveja-heineken-garrafa-330ml-d43ab6",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "78936683",
-    "nome": "Cerveja Heineken Garrafa 330ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896045506538",
-    "nome": "Cerveja Heineken 330ml"
-   }
-  ]
- },
- {
-  "produto": "cerveja-long-neck-heineken-330ml-e7e501",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896045506613",
-    "nome": "Cerveja Long Neck Heineken 330ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6031",
-    "nome": "Cerveja Heineken 330ml Long Neck"
-   }
-  ]
- },
- {
   "produto": "refrigerante-coca-cola-garrafa-200ml-0b1c67",
   "itens": [
    {
@@ -7081,6 +7081,36 @@
     "mercado": "irani",
     "ean": "mf-irani-569747",
     "nome": "Refrigerante Coca-Cola Sem Açúcar 200ml"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-heineken-garrafa-330ml-d43ab6",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "78936683",
+    "nome": "Cerveja Heineken Garrafa 330ml"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7896045506538",
+    "nome": "Cerveja Heineken 330ml"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-long-neck-heineken-330ml-e7e501",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896045506613",
+    "nome": "Cerveja Long Neck Heineken 330ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6031",
+    "nome": "Cerveja Heineken 330ml Long Neck"
    }
   ]
  },
@@ -7175,51 +7205,6 @@
   ]
  },
  {
-  "produto": "cerveja-amstel-ultra-lata-269ml-b24646",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896045506415",
-    "nome": "Cerveja Amstel Ultra Lata 269ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570561",
-    "nome": "Cerveja Amstel Ultra 269ml Lata"
-   }
-  ]
- },
- {
-  "produto": "cerveja-amstel-269ml-a35004",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896045505319",
-    "nome": "Cerveja Amstel 269ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569978",
-    "nome": "Cerveja Amstel 269ml Unidade"
-   }
-  ]
- },
- {
-  "produto": "cerveja-amstel-lt-269ml-puro-malte-da63fe",
-  "itens": [
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7069",
-    "nome": "Cerveja Amstel Lt 269ml Puro Malte"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19516",
-    "nome": "Cerveja Amstel 269ml Puro Malte"
-   }
-  ]
- },
- {
   "produto": "refrigerante-laranja-fanta-garrafa-200ml-f0bad6",
   "itens": [
    {
@@ -7286,6 +7271,51 @@
     "mercado": "riviera",
     "ean": "mf-riviera-4100",
     "nome": "Cerveja Skol Lata 350ml Pilsen"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-amstel-ultra-lata-269ml-b24646",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896045506415",
+    "nome": "Cerveja Amstel Ultra Lata 269ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570561",
+    "nome": "Cerveja Amstel Ultra 269ml Lata"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-amstel-269ml-a35004",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896045505319",
+    "nome": "Cerveja Amstel 269ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569978",
+    "nome": "Cerveja Amstel 269ml Unidade"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-amstel-lt-269ml-puro-malte-da63fe",
+  "itens": [
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7069",
+    "nome": "Cerveja Amstel Lt 269ml Puro Malte"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19516",
+    "nome": "Cerveja Amstel 269ml Puro Malte"
    }
   ]
  },
@@ -7381,21 +7411,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569446",
     "nome": "Refrigerante Coca-Cola 220ml Unidade Original"
-   }
-  ]
- },
- {
-  "produto": "refresco-trink-abacaxi-pacote-15g-25fe2a",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896004008844",
-    "nome": "Refresco Trink Abacaxi Pacote 15g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570967",
-    "nome": "Refresco Trink 15g Abacaxi"
    }
   ]
  },
@@ -7645,6 +7660,21 @@
   ]
  },
  {
+  "produto": "drink-pronto-beats-senses-269ml-lata-7a7d5d",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891149105564",
+    "nome": "Drink Pronto Beats Senses 269ml Lata"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891149105571",
+    "nome": "Drink Pronto Beats Senses Lata 269ml"
+   }
+  ]
+ },
+ {
   "produto": "drink-pronto-beats-gt-sabor-gin-tonica-long-neck-269ml-aba496",
   "itens": [
    {
@@ -7660,17 +7690,17 @@
   ]
  },
  {
-  "produto": "drink-pronto-beats-senses-269ml-lata-7a7d5d",
+  "produto": "refresco-trink-abacaxi-pacote-15g-25fe2a",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7891149105564",
-    "nome": "Drink Pronto Beats Senses 269ml Lata"
+    "ean": "7896004008844",
+    "nome": "Refresco Trink Abacaxi Pacote 15g"
    },
    {
-    "mercado": "festval",
-    "ean": "7891149105571",
-    "nome": "Drink Pronto Beats Senses Lata 269ml"
+    "mercado": "irani",
+    "ean": "mf-irani-570967",
+    "nome": "Refresco Trink 15g Abacaxi"
    }
   ]
  },
@@ -7691,6 +7721,21 @@
     "mercado": "irani",
     "ean": "mf-irani-570804",
     "nome": "Isotônico Powerade 500ml Frutas Tropicais"
+   }
+  ]
+ },
+ {
+  "produto": "isotonico-powerade-laranja-500ml-41c94f",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7894900503029",
+    "nome": "Isotônico Powerade Laranja 500ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570640",
+    "nome": "Isotônico Powerade 500ml Laranja"
    }
   ]
  },
@@ -7736,6 +7781,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-13598",
     "nome": "Cerveja Budweiser Zero Ln 330ml Long Neck"
+   }
+  ]
+ },
+ {
+  "produto": "nectar-del-valle-abacaxi-1l-a637fc",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898164662669",
+    "nome": "Néctar Del Valle Abacaxi 1L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568279",
+    "nome": "Nectar Del Valle 1l Abacaxi"
    }
   ]
  },
@@ -7790,6 +7850,26 @@
   ]
  },
  {
+  "produto": "suco-100-uva-del-valle-caixa-1l-c938e5",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7894900611014",
+    "nome": "Suco 100% Uva Del Valle Caixa 1L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569286",
+    "nome": "Suco Del Valle 1l 100% Uva"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18765",
+    "nome": "Suco Del Valle + 1l Uva"
+   }
+  ]
+ },
+ {
   "produto": "suco-del-valle-frut-laranja-1l-efda05",
   "itens": [
    {
@@ -7820,21 +7900,6 @@
   ]
  },
  {
-  "produto": "suco-del-valle-1l-100-uva-ac8b91",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569286",
-    "nome": "Suco Del Valle 1l 100% Uva"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18765",
-    "nome": "Suco Del Valle + 1l Uva"
-   }
-  ]
- },
- {
   "produto": "aperitivo-aperol-garrafa-750ml-c0a33c",
   "itens": [
    {
@@ -7855,27 +7920,17 @@
   ]
  },
  {
-  "produto": "suco-tampico-frutas-citricas-2l-947e10",
+  "produto": "cerveja-miller-genuine-draft-garrafa-600ml-d92ec8",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "95188878572",
-    "nome": "Suco Tampico Frutas Cítricas 2l"
+    "ean": "7898032910458",
+    "nome": "Cerveja Miller Genuine Draft Garrafa 600ml"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-568665",
-    "nome": "Suco Tampico Plus 2l Frutas Citricas"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6866",
-    "nome": "Suco Tampico 2 Litros Frutas Citricas"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19202",
-    "nome": "Suco Tampico 2lt Frutas Citricas"
+    "ean": "mf-irani-588412",
+    "nome": "Cerveja Miller Genuine Draft 600ml Garrafa Descartável"
    }
   ]
  },
@@ -7895,6 +7950,21 @@
   ]
  },
  {
+  "produto": "agua-mineral-itaipu-com-gas-500ml-4d265e",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896254307094",
+    "nome": "Água Mineral Itaipu com Gás 500ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-585785",
+    "nome": "Água Mineral Itaipu Com Gás 500ml"
+   }
+  ]
+ },
+ {
   "produto": "suco-maguary-concentrado-500ml-maracuja-ddf1fc",
   "itens": [
    {
@@ -7906,21 +7976,6 @@
     "mercado": "puppo",
     "ean": "mf-puppo-18480",
     "nome": "Suco Maguary 500ml Concentrado Maracuja"
-   }
-  ]
- },
- {
-  "produto": "cerveja-miller-genuine-draft-garrafa-600ml-d92ec8",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898032910458",
-    "nome": "Cerveja Miller Genuine Draft Garrafa 600ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-588412",
-    "nome": "Cerveja Miller Genuine Draft 600ml Garrafa Descartável"
    }
   ]
  },
@@ -7970,32 +8025,27 @@
   ]
  },
  {
-  "produto": "cha-matte-leao-natural-zero-1-5l-77e381",
+  "produto": "suco-tampico-frutas-citricas-2l-947e10",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7891098040572",
-    "nome": "Chá Matte Leão Natural Zero 1,5L"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891098000859",
-    "nome": "Chá Matte Leão Zero Natural 1,5L"
-   }
-  ]
- },
- {
-  "produto": "cha-ice-tea-leao-limao-1-5l-e477ce",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891098000576",
-    "nome": "Chá Ice Tea Leão Limão 1,5L"
+    "ean": "95188878572",
+    "nome": "Suco Tampico Frutas Cítricas 2l"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-587086",
-    "nome": "Chá Pronto Leão Ice Tea 1,5l Pet Limão"
+    "ean": "mf-irani-568665",
+    "nome": "Suco Tampico Plus 2l Frutas Citricas"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6866",
+    "nome": "Suco Tampico 2 Litros Frutas Citricas"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19202",
+    "nome": "Suco Tampico 2lt Frutas Citricas"
    }
   ]
  },
@@ -8045,6 +8095,36 @@
   ]
  },
  {
+  "produto": "cha-matte-leao-natural-zero-1-5l-77e381",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891098040572",
+    "nome": "Chá Matte Leão Natural Zero 1,5L"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7891098000859",
+    "nome": "Chá Matte Leão Zero Natural 1,5L"
+   }
+  ]
+ },
+ {
+  "produto": "cha-ice-tea-leao-limao-1-5l-e477ce",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891098000576",
+    "nome": "Chá Ice Tea Leão Limão 1,5L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-587086",
+    "nome": "Chá Pronto Leão Ice Tea 1,5l Pet Limão"
+   }
+  ]
+ },
+ {
   "produto": "agua-de-coco-obrigado-1l-534cfe",
   "itens": [
    {
@@ -8071,6 +8151,146 @@
     "mercado": "irani",
     "ean": "mf-irani-570217",
     "nome": "Espumante Garibaldi 750ml Prosecco Rosé"
+   }
+  ]
+ },
+ {
+  "produto": "cha-matte-leao-natural-300ml-8654db",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891098000620",
+    "nome": "Chá Matte Leão Natural 300ml"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7891098000644",
+    "nome": "Chá Matte Leão Natural 300ml"
+   }
+  ]
+ },
+ {
+  "produto": "cerveja-lager-puro-malte-amstel-sleek-350ml-d782d2",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896045506941",
+    "nome": "Cerveja Lager Puro Malte Amstel Sleek 350ml"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19970",
+    "nome": "Cerveja Amstel 350ml Sleek Puro Malte Lt"
+   }
+  ]
+ },
+ {
+  "produto": "energetico-caipirinha-baly-250ml-64fe7b",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898080665911",
+    "nome": "Energético Caipirinha Baly 250ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10954",
+    "nome": "Energetico Baly 250 Ml Caipirinha"
+   }
+  ]
+ },
+ {
+  "produto": "suco-del-valle-frut-laranja-450ml-389c44",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7894900556056",
+    "nome": "Suco Del Valle Frut Laranja 450ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568804",
+    "nome": "Suco Del Valle Frut 450ml Pet Laranja"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3765",
+    "nome": "Suco Del Valle Frut 450ml Laranja"
+   }
+  ]
+ },
+ {
+  "produto": "suco-del-valle-frut-450ml-pet-uva-e50adf",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568805",
+    "nome": "Suco Del Valle Frut 450ml Pet Uva"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-6899",
+    "nome": "Suco Del Valle Frut 450ml Uva"
+   }
+  ]
+ },
+ {
+  "produto": "whisky-jack-daniel-s-1l-df7a40",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "82184090442",
+    "nome": "Whisky Jack Daniel's 1L"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19757",
+    "nome": "Whisky Jack Daniel's 1l Original"
+   }
+  ]
+ },
+ {
+  "produto": "espumante-chandon-reserve-brut-750ml-04ba8c",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891083611138",
+    "nome": "Espumante Chandon Reserve Brut 750ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568132",
+    "nome": "Espumante Chandon Reserve Brut 750ml"
+   }
+  ]
+ },
+ {
+  "produto": "coquetel-alcoolico-corote-baunilha-com-limao-500ml-228f4f",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896547501444",
+    "nome": "Coquetel Alcóolico Corote Baunilha com Limão 500ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-4999",
+    "nome": "Coquetel Alcoolico Corote 500ml Limao"
+   }
+  ]
+ },
+ {
+  "produto": "coquetel-corote-limao-500ml-b75549",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896547501178",
+    "nome": "Coquetel Corote Limão 500ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569671",
+    "nome": "Coquetel Corote 500ml Limão"
    }
   ]
  },
@@ -8121,131 +8341,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569830",
     "nome": "Cerveja Patagonia 473ml Amber Lager"
-   }
-  ]
- },
- {
-  "produto": "agua-mineral-itaipu-sem-gas-5l-e18fb0",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896254307162",
-    "nome": "Água Mineral Itaipu sem Gás 5L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-587081",
-    "nome": "Água Mineral Itaipu 5l Sem Gás"
-   }
-  ]
- },
- {
-  "produto": "cha-matte-leao-natural-300ml-8654db",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891098000620",
-    "nome": "Chá Matte Leão Natural 300ml"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7891098000644",
-    "nome": "Chá Matte Leão Natural 300ml"
-   }
-  ]
- },
- {
-  "produto": "cerveja-lager-puro-malte-amstel-sleek-350ml-d782d2",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896045506941",
-    "nome": "Cerveja Lager Puro Malte Amstel Sleek 350ml"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19970",
-    "nome": "Cerveja Amstel 350ml Sleek Puro Malte Lt"
-   }
-  ]
- },
- {
-  "produto": "energetico-caipirinha-baly-250ml-64fe7b",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898080665911",
-    "nome": "Energético Caipirinha Baly 250ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10954",
-    "nome": "Energetico Baly 250 Ml Caipirinha"
-   }
-  ]
- },
- {
-  "produto": "whisky-jack-daniel-s-1l-df7a40",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "82184090442",
-    "nome": "Whisky Jack Daniel's 1L"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19757",
-    "nome": "Whisky Jack Daniel's 1l Original"
-   }
-  ]
- },
- {
-  "produto": "espumante-chandon-reserve-brut-750ml-04ba8c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891083611138",
-    "nome": "Espumante Chandon Reserve Brut 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568132",
-    "nome": "Espumante Chandon Reserve Brut 750ml"
-   }
-  ]
- },
- {
-  "produto": "suco-del-valle-frut-laranja-450ml-389c44",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7894900556056",
-    "nome": "Suco Del Valle Frut Laranja 450ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568804",
-    "nome": "Suco Del Valle Frut 450ml Pet Laranja"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3765",
-    "nome": "Suco Del Valle Frut 450ml Laranja"
-   }
-  ]
- },
- {
-  "produto": "suco-del-valle-frut-450ml-pet-uva-e50adf",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568805",
-    "nome": "Suco Del Valle Frut 450ml Pet Uva"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-6899",
-    "nome": "Suco Del Valle Frut 450ml Uva"
    }
   ]
  },
@@ -8340,21 +8435,6 @@
   ]
  },
  {
-  "produto": "aguardente-jamel-com-casco-965ml-a3857c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7898172660107",
-    "nome": "Aguardente Jamel com Casco 965ml"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18579",
-    "nome": "Aguardente Jamel 965ml C/Casco"
-   }
-  ]
- },
- {
   "produto": "whisky-white-horse-1l-fine-old-a0db8c",
   "itens": [
    {
@@ -8440,21 +8520,6 @@
   ]
  },
  {
-  "produto": "energetico-juice-monster-pacific-punch-lata-473ml-43f782",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "1220000250031",
-    "nome": "Energético Juice Monster Pacific Punch Lata 473ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-11367",
-    "nome": "Energetico Monster 473ml Pacific Punch"
-   }
-  ]
- },
- {
   "produto": "energetico-monster-energy-juice-rio-punch-473ml-024164",
   "itens": [
    {
@@ -8466,6 +8531,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-6009",
     "nome": "Energetico Monster Juice 473ml Rio Punch"
+   }
+  ]
+ },
+ {
+  "produto": "energetico-juice-monster-pacific-punch-lata-473ml-43f782",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "1220000250031",
+    "nome": "Energético Juice Monster Pacific Punch Lata 473ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-11367",
+    "nome": "Energetico Monster 473ml Pacific Punch"
    }
   ]
  },
@@ -8496,36 +8576,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-12951",
     "nome": "Energetico Furioso 2 Litros Melancia e Morango"
-   }
-  ]
- },
- {
-  "produto": "coquetel-alcoolico-corote-baunilha-com-limao-500ml-228f4f",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896547501444",
-    "nome": "Coquetel Alcóolico Corote Baunilha com Limão 500ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-4999",
-    "nome": "Coquetel Alcoolico Corote 500ml Limao"
-   }
-  ]
- },
- {
-  "produto": "coquetel-corote-limao-500ml-b75549",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7896547501178",
-    "nome": "Coquetel Corote Limão 500ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569671",
-    "nome": "Coquetel Corote 500ml Limão"
    }
   ]
  },
@@ -8715,21 +8765,6 @@
   ]
  },
  {
-  "produto": "refrigerante-fanta-laranja-zero-2l-b3ae12",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7894900151510",
-    "nome": "Refrigerante Fanta Laranja Zero 2L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568711",
-    "nome": "Refrigerante Fanta 2l Laranja Zero"
-   }
-  ]
- },
- {
   "produto": "energetico-furioso-melon-e-green-apple-250ml-2d1132",
   "itens": [
    {
@@ -8775,6 +8810,36 @@
   ]
  },
  {
+  "produto": "refrigerante-fanta-laranja-zero-2l-b3ae12",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7894900151510",
+    "nome": "Refrigerante Fanta Laranja Zero 2L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568711",
+    "nome": "Refrigerante Fanta 2l Laranja Zero"
+   }
+  ]
+ },
+ {
+  "produto": "agua-mineral-itaipu-sem-gas-5l-e18fb0",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7896254307162",
+    "nome": "Água Mineral Itaipu sem Gás 5L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-587081",
+    "nome": "Água Mineral Itaipu 5l Sem Gás"
+   }
+  ]
+ },
+ {
   "produto": "energetico-red-bull-energy-drink-355ml-1c0b21",
   "itens": [
    {
@@ -8786,6 +8851,21 @@
     "mercado": "festval",
     "ean": "9002490225353",
     "nome": "Energético Red Bull Energy Drink 355ml"
+   }
+  ]
+ },
+ {
+  "produto": "aguardente-jamel-com-casco-965ml-a3857c",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7898172660107",
+    "nome": "Aguardente Jamel com Casco 965ml"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18579",
+    "nome": "Aguardente Jamel 965ml C/Casco"
    }
   ]
  },
@@ -8880,21 +8960,6 @@
   ]
  },
  {
-  "produto": "shampoo-procao-neutro-500ml-102caa",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7897520009124",
-    "nome": "Shampoo Procão Neutro 500ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-601231",
-    "nome": "Shampoo Procão 500ml Neutro"
-   }
-  ]
- },
- {
   "produto": "bifinho-new-dots-caes-churrasco-400g-371168",
   "itens": [
    {
@@ -8906,6 +8971,21 @@
     "mercado": "irani",
     "ean": "mf-irani-570714",
     "nome": "Bifinho New Dots 400g Cães Adultos Churrasco"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-procao-neutro-500ml-102caa",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7897520009124",
+    "nome": "Shampoo Procão Neutro 500ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-601231",
+    "nome": "Shampoo Procão 500ml Neutro"
    }
   ]
  },
@@ -9255,36 +9335,6 @@
   ]
  },
  {
-  "produto": "pizza-frango-catupiry-sadia-460g-f7a75c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7893000672109",
-    "nome": "Pizza frango catupiry Sadia 460g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-583333",
-    "nome": "Pizza Sadia 460g Frango/Catupiry"
-   }
-  ]
- },
- {
-  "produto": "pizza-sadia-calabresa-460g-c0b6f1",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7893000632073",
-    "nome": "Pizza Sadia Calabresa 460g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-583330",
-    "nome": "Pizza Sadia 460g Calabresa"
-   }
-  ]
- },
- {
   "produto": "pizza-mussarela-sadia-440g-1e55fe",
   "itens": [
    {
@@ -9311,6 +9361,36 @@
     "mercado": "irani",
     "ean": "mf-irani-599974",
     "nome": "Folhados Forno De Minas 240g Frango"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-frango-catupiry-sadia-460g-f7a75c",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7893000672109",
+    "nome": "Pizza frango catupiry Sadia 460g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-583333",
+    "nome": "Pizza Sadia 460g Frango/Catupiry"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-sadia-calabresa-460g-c0b6f1",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7893000632073",
+    "nome": "Pizza Sadia Calabresa 460g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-583330",
+    "nome": "Pizza Sadia 460g Calabresa"
    }
   ]
  },
@@ -9345,21 +9425,6 @@
   ]
  },
  {
-  "produto": "creme-dental-colgate-total-12-whitening-180g-f261f3",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7509546670744",
-    "nome": "Creme Dental Colgate Total 12 Whitening 180g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570136",
-    "nome": "Creme Dental Colgate Total 12 180g"
-   }
-  ]
- },
- {
   "produto": "sabonete-palmolive-85g-tangerina-e-alecrim-5fedde",
   "itens": [
    {
@@ -9375,6 +9440,21 @@
   ]
  },
  {
+  "produto": "creme-dental-colgate-total-12-whitening-180g-f261f3",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7509546670744",
+    "nome": "Creme Dental Colgate Total 12 Whitening 180g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570136",
+    "nome": "Creme Dental Colgate Total 12 180g"
+   }
+  ]
+ },
+ {
   "produto": "sabonete-liquido-premisse-acai-e-camomila-1l-3b6957",
   "itens": [
    {
@@ -9386,36 +9466,6 @@
     "mercado": "irani",
     "ean": "mf-irani-570777",
     "nome": "Sabonete Líq Premisse Pump 1L Camomila e Açaí"
-   }
-  ]
- },
- {
-  "produto": "desodorante-antitranspirante-aerosol-dove-original-150ml-d013d9",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7506306241183",
-    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891150007697",
-    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
-   }
-  ]
- },
- {
-  "produto": "desodorante-aerosol-dove-men-care-invisible-fresh-150ml-820c25",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891150087347",
-    "nome": "Desodorante Aerosol Dove Men+Care Invisible Fresh 150ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-14728",
-    "nome": "Desodorante Dove Men Aerosol 150ml Invisible Fresh"
    }
   ]
  },
@@ -9525,6 +9575,36 @@
   ]
  },
  {
+  "produto": "condicionador-elseve-liso-dos-sonhos-frasco-400ml-6c5872",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7908785461609",
+    "nome": "Condicionador Elseve Liso dos Sonhos Frasco 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571569",
+    "nome": "Condicionador Elseve 400ml Liso Dos Sonhos"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-elseve-cachos-sonhos-400ml-8e03b5",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7899706197649",
+    "nome": "Shampoo Elseve Cachos Sonhos 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-596272",
+    "nome": "Shampoo Elseve 400ml Cachos Longos dos Sonhos"
+   }
+  ]
+ },
+ {
   "produto": "gel-dental-close-up-red-hot-130g-419a3c",
   "itens": [
    {
@@ -9600,6 +9680,36 @@
   ]
  },
  {
+  "produto": "desodorante-antitranspirante-aerosol-dove-original-150ml-d013d9",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7506306241183",
+    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891150007697",
+    "nome": "Desodorante Antitranspirante Aerosol Dove Original 150ml"
+   }
+  ]
+ },
+ {
+  "produto": "desodorante-aerosol-dove-men-care-invisible-fresh-150ml-820c25",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891150087347",
+    "nome": "Desodorante Aerosol Dove Men+Care Invisible Fresh 150ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-14728",
+    "nome": "Desodorante Dove Men Aerosol 150ml Invisible Fresh"
+   }
+  ]
+ },
+ {
   "produto": "rexona-desodorante-active-emotion-aerosol-150ml-28d4df",
   "itens": [
    {
@@ -9626,36 +9736,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569098",
     "nome": "Desodorante Rexona Aerossol 150ml Invisible"
-   }
-  ]
- },
- {
-  "produto": "desodorante-roll-on-nivea-men-protect-care-50ml-14d5f2",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "4006000305783",
-    "nome": "Desodorante Roll-On Nivea Men Protect & Care 50ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569444",
-    "nome": "Desodorante Nivea Men 50ml Roll on Original Protect"
-   }
-  ]
- },
- {
-  "produto": "antitranspirante-roll-on-nivea-men-active-dry-impact-50ml-302b46",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "4005808257553",
-    "nome": "Antitranspirante Roll-On Nivea Men Active Dry Impact 50ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "4005808816118",
-    "nome": "NIVEA MEN Desodorante Antitranspirante Roll-on Active Dry Impact 50ml"
    }
   ]
  },
@@ -9720,6 +9800,36 @@
   ]
  },
  {
+  "produto": "desodorante-roll-on-nivea-men-protect-care-50ml-14d5f2",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "4006000305783",
+    "nome": "Desodorante Roll-On Nivea Men Protect & Care 50ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569444",
+    "nome": "Desodorante Nivea Men 50ml Roll on Original Protect"
+   }
+  ]
+ },
+ {
+  "produto": "antitranspirante-roll-on-nivea-men-active-dry-impact-50ml-302b46",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "4005808257553",
+    "nome": "Antitranspirante Roll-On Nivea Men Active Dry Impact 50ml"
+   },
+   {
+    "mercado": "festval",
+    "ean": "4005808816118",
+    "nome": "NIVEA MEN Desodorante Antitranspirante Roll-on Active Dry Impact 50ml"
+   }
+  ]
+ },
+ {
   "produto": "nivea-sun-protetor-solar-protect-bronze-fps-30-200ml-3b9557",
   "itens": [
    {
@@ -9731,36 +9841,6 @@
     "mercado": "irani",
     "ean": "mf-irani-593831",
     "nome": "Protetor Solar Nivea 200ml Fps 30 Protect & Bronze"
-   }
-  ]
- },
- {
-  "produto": "condicionador-elseve-liso-dos-sonhos-frasco-400ml-6c5872",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7908785461609",
-    "nome": "Condicionador Elseve Liso dos Sonhos Frasco 400ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571569",
-    "nome": "Condicionador Elseve 400ml Liso Dos Sonhos"
-   }
-  ]
- },
- {
-  "produto": "shampoo-elseve-cachos-sonhos-400ml-8e03b5",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7899706197649",
-    "nome": "Shampoo Elseve Cachos Sonhos 400ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-596272",
-    "nome": "Shampoo Elseve 400ml Cachos Longos dos Sonhos"
    }
   ]
  },
@@ -9866,21 +9946,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568898",
     "nome": "Shampoo Naturre 300ml Leite De Cabra"
-   }
-  ]
- },
- {
-  "produto": "creme-para-pentear-elseve-liso-dos-sonhos-frasco-250ml-e96052",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7908785461500",
-    "nome": "Creme para Pentear Elseve Liso dos Sonhos Frasco 250ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-596284",
-    "nome": "Creme para Pentear Elseve 250ml Liso dos Sonhos"
    }
   ]
  },
@@ -10145,6 +10210,21 @@
   ]
  },
  {
+  "produto": "creme-para-pentear-elseve-liso-dos-sonhos-frasco-250ml-e96052",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7908785461500",
+    "nome": "Creme para Pentear Elseve Liso dos Sonhos Frasco 250ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-596284",
+    "nome": "Creme para Pentear Elseve 250ml Liso dos Sonhos"
+   }
+  ]
+ },
+ {
   "produto": "nivea-desodorante-aerossol-pearl-beauty-150ml-c7a419",
   "itens": [
    {
@@ -10156,86 +10236,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568469",
     "nome": "Desodorante Nivea 150ml Pearl & Beauty"
-   }
-  ]
- },
- {
-  "produto": "creme-para-pentear-seda-toque-de-seda-frasco-300ml-b0939c",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891150101593",
-    "nome": "Creme para Pentear Seda Toque de Seda Frasco 300ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599003",
-    "nome": "Creme P/Pentear Seda 300ml Toque de Seda"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-61",
-    "nome": "Creme Pentear Seda 300ml Toque De Seda"
-   }
-  ]
- },
- {
-  "produto": "condicionador-seda-300ml-luminous-uv-6c33a1",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571486",
-    "nome": "Condicionador Seda 300ml Luminous Uv"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-11007",
-    "nome": "Condicionador Seda Uv 300ml Luminous Uv"
-   }
-  ]
- },
- {
-  "produto": "shampoo-seda-300ml-toque-de-seda-b242de",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571673",
-    "nome": "Shampoo Seda 300ml Toque De Seda"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-762",
-    "nome": "Shampoo Seda 300ml Toque De Seda"
-   }
-  ]
- },
- {
-  "produto": "creme-p-pentear-seda-300ml-colageno-vitamina-c-ff6396",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-598995",
-    "nome": "Creme P/Pentear Seda 300ml Colágeno + Vitamina C"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10666",
-    "nome": "Creme Pentear Seda 300ml Colageno+ Vitamina c"
-   }
-  ]
- },
- {
-  "produto": "creme-p-pentear-seda-300ml-liso-perfeito-afe1aa",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-598991",
-    "nome": "Creme P/Pentear Seda 300ml Liso Perfeito"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-13900",
-    "nome": "Creme Pentear Seda 300ml Liso Perfeito"
    }
   ]
  },
@@ -10320,6 +10320,81 @@
   ]
  },
  {
+  "produto": "shampoo-tresemme-blindagem-antiumidade-frasco-400ml-f5973d",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891150100336",
+    "nome": "Shampoo Tresemmé Blindagem Antiumidade Frasco 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571639",
+    "nome": "Shampoo Tresemme 400ml Blindagem Antiumidade"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-tresemme-reconstrucao-e-forca-400ml-93c9a6",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891150018785",
+    "nome": "Condicionador Tresemmé Reconstrução e Força  400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594129",
+    "nome": "Condicionador Tresemmé 400ml Reconstrução e Força"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-tresemme-brilho-lamelar-frasco-400ml-4e8937",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891150091115",
+    "nome": "Condicionador Tresemmé Brilho Lamelar Frasco 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571136",
+    "nome": "Condicionador TRESemmé 400ml Brilho Lamelar"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-tresemme-brilho-lamelar-frasco-400ml-744d59",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891150091214",
+    "nome": "Shampoo Tresemmé Brilho Lamelar Frasco 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571138",
+    "nome": "Shampoo Tresemme 400ml Brilho Lamelar"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-tresemme-hidratacao-profunda-frasco-400ml-6321d9",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891150018754",
+    "nome": "Condicionador Tresemmé Hidratação Profunda Frasco 400ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594128",
+    "nome": "Condicionador Tresemmé 400ml Hidratação Profunda"
+   }
+  ]
+ },
+ {
   "produto": "creme-dental-colgate-luminous-white-glow-mint-70g-5d9cfc",
   "itens": [
    {
@@ -10391,21 +10466,6 @@
     "mercado": "irani",
     "ean": "mf-irani-570605",
     "nome": "Hidratante Paixão 200ml Framboesa Negra"
-   }
-  ]
- },
- {
-  "produto": "creme-de-barbear-bozzano-pele-sensivel-65g-11280e",
-  "itens": [
-   {
-    "mercado": "muffato",
-    "ean": "7891350011623",
-    "nome": "Creme de Barbear Bozzano Pele Sensível 65g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593922",
-    "nome": "Creme de Barbear Bozzano 65g Pele Sensível"
    }
   ]
  },
@@ -10545,77 +10605,82 @@
   ]
  },
  {
-  "produto": "shampoo-tresemme-blindagem-antiumidade-frasco-400ml-f5973d",
+  "produto": "creme-para-pentear-seda-toque-de-seda-frasco-300ml-b0939c",
   "itens": [
    {
     "mercado": "muffato",
-    "ean": "7891150100336",
-    "nome": "Shampoo Tresemmé Blindagem Antiumidade Frasco 400ml"
+    "ean": "7891150101593",
+    "nome": "Creme para Pentear Seda Toque de Seda Frasco 300ml"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-571639",
-    "nome": "Shampoo Tresemme 400ml Blindagem Antiumidade"
+    "ean": "mf-irani-599003",
+    "nome": "Creme P/Pentear Seda 300ml Toque de Seda"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-61",
+    "nome": "Creme Pentear Seda 300ml Toque De Seda"
    }
   ]
  },
  {
-  "produto": "condicionador-tresemme-reconstrucao-e-forca-400ml-93c9a6",
+  "produto": "condicionador-seda-300ml-luminous-uv-6c33a1",
   "itens": [
    {
-    "mercado": "muffato",
-    "ean": "7891150018785",
-    "nome": "Condicionador Tresemmé Reconstrução e Força  400ml"
+    "mercado": "irani",
+    "ean": "mf-irani-571486",
+    "nome": "Condicionador Seda 300ml Luminous Uv"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-594129",
-    "nome": "Condicionador Tresemmé 400ml Reconstrução e Força"
+    "mercado": "riviera",
+    "ean": "mf-riviera-11007",
+    "nome": "Condicionador Seda Uv 300ml Luminous Uv"
    }
   ]
  },
  {
-  "produto": "condicionador-tresemme-brilho-lamelar-frasco-400ml-4e8937",
+  "produto": "shampoo-seda-300ml-toque-de-seda-b242de",
   "itens": [
    {
-    "mercado": "festval",
-    "ean": "7891150091115",
-    "nome": "Condicionador Tresemmé Brilho Lamelar Frasco 400ml"
+    "mercado": "irani",
+    "ean": "mf-irani-571673",
+    "nome": "Shampoo Seda 300ml Toque De Seda"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-571136",
-    "nome": "Condicionador TRESemmé 400ml Brilho Lamelar"
+    "mercado": "riviera",
+    "ean": "mf-riviera-762",
+    "nome": "Shampoo Seda 300ml Toque De Seda"
    }
   ]
  },
  {
-  "produto": "shampoo-tresemme-brilho-lamelar-frasco-400ml-744d59",
+  "produto": "creme-p-pentear-seda-300ml-colageno-vitamina-c-ff6396",
   "itens": [
    {
-    "mercado": "festval",
-    "ean": "7891150091214",
-    "nome": "Shampoo Tresemmé Brilho Lamelar Frasco 400ml"
+    "mercado": "irani",
+    "ean": "mf-irani-598995",
+    "nome": "Creme P/Pentear Seda 300ml Colágeno + Vitamina C"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-571138",
-    "nome": "Shampoo Tresemme 400ml Brilho Lamelar"
+    "mercado": "riviera",
+    "ean": "mf-riviera-10666",
+    "nome": "Creme Pentear Seda 300ml Colageno+ Vitamina c"
    }
   ]
  },
  {
-  "produto": "condicionador-tresemme-hidratacao-profunda-frasco-400ml-6321d9",
+  "produto": "creme-p-pentear-seda-300ml-liso-perfeito-afe1aa",
   "itens": [
    {
-    "mercado": "festval",
-    "ean": "7891150018754",
-    "nome": "Condicionador Tresemmé Hidratação Profunda Frasco 400ml"
+    "mercado": "irani",
+    "ean": "mf-irani-598991",
+    "nome": "Creme P/Pentear Seda 300ml Liso Perfeito"
    },
    {
-    "mercado": "irani",
-    "ean": "mf-irani-594128",
-    "nome": "Condicionador Tresemmé 400ml Hidratação Profunda"
+    "mercado": "riviera",
+    "ean": "mf-riviera-13900",
+    "nome": "Creme Pentear Seda 300ml Liso Perfeito"
    }
   ]
  },
@@ -10885,6 +10950,21 @@
   ]
  },
  {
+  "produto": "creme-de-barbear-bozzano-pele-sensivel-65g-11280e",
+  "itens": [
+   {
+    "mercado": "muffato",
+    "ean": "7891350011623",
+    "nome": "Creme de Barbear Bozzano Pele Sensível 65g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-593922",
+    "nome": "Creme de Barbear Bozzano 65g Pele Sensível"
+   }
+  ]
+ },
+ {
   "produto": "shampoo-dove-intense-repair-175ml-4588c0",
   "itens": [
    {
@@ -11130,21 +11210,6 @@
   ]
  },
  {
-  "produto": "creme-dental-sensodyne-sensibilidade-gengivas-100g-195c6f",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896015591786",
-    "nome": "Creme Dental Sensodyne Sensibilidade & Gengivas 100g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-593468",
-    "nome": "Creme Dental Sensodyne 100g Sensibilidade e Gengivas"
-   }
-  ]
- },
- {
   "produto": "creme-dental-sensibilidade-esmalte-sensodyne-menta-100g-071fef",
   "itens": [
    {
@@ -11156,6 +11221,21 @@
     "mercado": "irani",
     "ean": "mf-irani-593519",
     "nome": "Creme Dental Sensodyne 100g Menta Sensibilidade e Esmalte"
+   }
+  ]
+ },
+ {
+  "produto": "creme-dental-sensodyne-sensibilidade-gengivas-100g-195c6f",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896015591786",
+    "nome": "Creme Dental Sensodyne Sensibilidade & Gengivas 100g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-593468",
+    "nome": "Creme Dental Sensodyne 100g Sensibilidade e Gengivas"
    }
   ]
  },
@@ -11360,21 +11440,6 @@
   ]
  },
  {
-  "produto": "margarina-original-com-sal-becel-pote-500g-c46c5b",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891700205986",
-    "nome": "Margarina Original com Sal Becel Pote 500g"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18618",
-    "nome": "Margarina Becel 500g C/ Sal"
-   }
-  ]
- },
- {
   "produto": "margarina-becel-com-sal-250g-de0c82",
   "itens": [
    {
@@ -11386,6 +11451,21 @@
     "mercado": "atacadao",
     "ean": "7891515555245",
     "nome": "Margarina Becel Original com Sal 250g"
+   }
+  ]
+ },
+ {
+  "produto": "margarina-original-com-sal-becel-pote-500g-c46c5b",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891700205986",
+    "nome": "Margarina Original com Sal Becel Pote 500g"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18618",
+    "nome": "Margarina Becel 500g C/ Sal"
    }
   ]
  },
@@ -11431,6 +11511,21 @@
     "mercado": "atacadao",
     "ean": "7891200012572",
     "nome": "Cola Instantânea Super Bonder Power Flex 2g"
+   }
+  ]
+ },
+ {
+  "produto": "pimentao-misto-bertolin-500g-bb5442",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898342580297",
+    "nome": "Pimentão Misto Bertolin 500g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-569995",
+    "nome": "Pimentão Misto Bertolin 500g"
    }
   ]
  },
@@ -11525,6 +11620,21 @@
   ]
  },
  {
+  "produto": "cerveja-classica-long-neck-quilmes-340ml-3adc13",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7792798007547",
+    "nome": "Cerveja Clássica Long Neck Quilmes 340ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602482",
+    "nome": "Cerveja Quilmes 340ml Long Neck Unidade"
+   }
+  ]
+ },
+ {
   "produto": "cerveja-budweiser-sleek-350ml-765e24",
   "itens": [
    {
@@ -11551,51 +11661,6 @@
     "mercado": "irani",
     "ean": "mf-irani-570432",
     "nome": "Espumante Mia 750ml Moscato Pink"
-   }
-  ]
- },
- {
-  "produto": "cerveja-classica-long-neck-quilmes-340ml-3adc13",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7792798007547",
-    "nome": "Cerveja Clássica Long Neck Quilmes 340ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602482",
-    "nome": "Cerveja Quilmes 340ml Long Neck Unidade"
-   }
-  ]
- },
- {
-  "produto": "vinho-merlot-gran-reserva-chileno-santa-ema-750ml-4ca139",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319009012",
-    "nome": "Vinho Merlot Gran Reserva Chileno Santa Ema 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602490",
-    "nome": "Vinho Chileno Santa Ema Gran Reserva 750ml Merlot"
-   }
-  ]
- },
- {
-  "produto": "vinho-chileno-santa-ema-select-terroir-reserva-carmenere-750-ce92f9",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7804319009241",
-    "nome": "Vinho Chileno Santa Ema Select Terroir Reserva Carménère 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602486",
-    "nome": "Vinho Chileno Santa Ema 750ml Select Reserva Carmenere"
    }
   ]
  },
@@ -11630,6 +11695,51 @@
   ]
  },
  {
+  "produto": "vinho-merlot-gran-reserva-chileno-santa-ema-750ml-4ca139",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7804319009012",
+    "nome": "Vinho Merlot Gran Reserva Chileno Santa Ema 750ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602490",
+    "nome": "Vinho Chileno Santa Ema Gran Reserva 750ml Merlot"
+   }
+  ]
+ },
+ {
+  "produto": "vinho-chileno-santa-ema-select-terroir-reserva-carmenere-750-ce92f9",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7804319009241",
+    "nome": "Vinho Chileno Santa Ema Select Terroir Reserva Carménère 750ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602486",
+    "nome": "Vinho Chileno Santa Ema 750ml Select Reserva Carmenere"
+   }
+  ]
+ },
+ {
+  "produto": "vinho-country-wine-bordo-suave-750ml-21f8a8",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7891141029493",
+    "nome": "Vinho Country Wine Bordô Suave 750ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570142",
+    "nome": "Vinho Nac Country Wine 750ml. Bordo Suave"
+   }
+  ]
+ },
+ {
   "produto": "vodka-smirnoff-998ml-3afbc6",
   "itens": [
    {
@@ -11646,21 +11756,6 @@
     "mercado": "puppo",
     "ean": "mf-puppo-18918",
     "nome": "Vodka Smirnoff 998ml"
-   }
-  ]
- },
- {
-  "produto": "vinho-country-wine-bordo-suave-750ml-21f8a8",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891141029493",
-    "nome": "Vinho Country Wine Bordô Suave 750ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570142",
-    "nome": "Vinho Nac Country Wine 750ml. Bordo Suave"
    }
   ]
  },
@@ -12045,36 +12140,6 @@
   ]
  },
  {
-  "produto": "refrigerante-ginger-ale-schweppes-lata-220ml-b78f24",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900180022",
-    "nome": "Refrigerante Ginger Ale Schweppes Lata 220ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570479",
-    "nome": "Refrigerante Schweppes 220ml Ginger Ale"
-   }
-  ]
- },
- {
-  "produto": "agua-tonica-limao-com-toque-de-sal-schweppes-lata-220ml-e6c31c",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7894900184402",
-    "nome": "Água Tônica Limão com Toque de Sal Schweppes Lata 220ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-15224",
-    "nome": "Schweppes Tonica Limão Lt 220ml Toque De Sal"
-   }
-  ]
- },
- {
   "produto": "nectar-del-valle-pessego-290ml-e43f3c",
   "itens": [
    {
@@ -12101,6 +12166,36 @@
     "mercado": "irani",
     "ean": "mf-irani-570338",
     "nome": "Nectar Del Valle 290ml Lata Manga"
+   }
+  ]
+ },
+ {
+  "produto": "refrigerante-ginger-ale-schweppes-lata-220ml-b78f24",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7894900180022",
+    "nome": "Refrigerante Ginger Ale Schweppes Lata 220ml"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570479",
+    "nome": "Refrigerante Schweppes 220ml Ginger Ale"
+   }
+  ]
+ },
+ {
+  "produto": "agua-tonica-limao-com-toque-de-sal-schweppes-lata-220ml-e6c31c",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7894900184402",
+    "nome": "Água Tônica Limão com Toque de Sal Schweppes Lata 220ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-15224",
+    "nome": "Schweppes Tonica Limão Lt 220ml Toque De Sal"
    }
   ]
  },
@@ -12185,21 +12280,6 @@
   ]
  },
  {
-  "produto": "cafe-soluvel-liofilizado-intense-l-or-vidro-130g-e4141a",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896089089950",
-    "nome": "Café Solúvel Liofilizado Intense L'or Vidro 130g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-587006",
-    "nome": "Cafe L'or Soluvel 130g Vidro Intense"
-   }
-  ]
- },
- {
   "produto": "doce-de-leite-ilolay-400g-56f9db",
   "itens": [
    {
@@ -12255,6 +12335,21 @@
   ]
  },
  {
+  "produto": "cafe-soluvel-liofilizado-intense-l-or-vidro-130g-e4141a",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896089089950",
+    "nome": "Café Solúvel Liofilizado Intense L'or Vidro 130g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-587006",
+    "nome": "Cafe L'or Soluvel 130g Vidro Intense"
+   }
+  ]
+ },
+ {
   "produto": "bacon-fatiado-resfriado-frimesa-400g-ae631b",
   "itens": [
    {
@@ -12281,21 +12376,6 @@
     "mercado": "puppo",
     "ean": "mf-puppo-18551",
     "nome": "Doce Leite Frimesa 400g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "steak-de-frango-sadia-100g-044b1f",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-591773",
-    "nome": "Steak de Frango Sadia 100g"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19074",
-    "nome": "Steak Sadia 100g Frango"
    }
   ]
  },
@@ -12346,21 +12426,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569437",
     "nome": "Biscoito Belvita 75g Leite e Aveia"
-   }
-  ]
- },
- {
-  "produto": "chocolate-garoto-talento-branco-com-doce-de-leite-85g-2e4338",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891008121629",
-    "nome": "Chocolate Garoto Talento Branco com Doce de Leite 85g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570465",
-    "nome": "Chocolate Talento 85g Branco Doce De Leite"
    }
   ]
  },
@@ -12425,21 +12490,6 @@
   ]
  },
  {
-  "produto": "chocolate-nestle-charge-recheado-90g-tablete-087d70",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7891000442265",
-    "nome": "Chocolate Nestlé Charge Recheado 90g Tablete"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-127",
-    "nome": "Chocolate Nestle 90g Charge Recheado"
-   }
-  ]
- },
- {
   "produto": "chocolate-nestle-prestigio-recheado-90g-tablete-91c563",
   "itens": [
    {
@@ -12451,6 +12501,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-383",
     "nome": "Chocolate Prestigio Recheado 90g Prestigio"
+   }
+  ]
+ },
+ {
+  "produto": "chocolate-nestle-charge-recheado-90g-tablete-087d70",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891000442265",
+    "nome": "Chocolate Nestlé Charge Recheado 90g Tablete"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-127",
+    "nome": "Chocolate Nestle 90g Charge Recheado"
    }
   ]
  },
@@ -12481,21 +12546,6 @@
     "mercado": "irani",
     "ean": "mf-irani-600847",
     "nome": "Chocolate Barra Nestlé 90g Recheado Chokito"
-   }
-  ]
- },
- {
-  "produto": "chocolate-nestle-prestigio-maxi-90g-c0643d",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7891000370087",
-    "nome": "Chocolate Nestlé Prestígio Maxi 90g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-570868",
-    "nome": "Chocolate Barra Nestlé 90g Maxi Prestigio"
    }
   ]
  },
@@ -12560,6 +12610,21 @@
   ]
  },
  {
+  "produto": "chocolate-garoto-talento-branco-com-doce-de-leite-85g-2e4338",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7891008121629",
+    "nome": "Chocolate Garoto Talento Branco com Doce de Leite 85g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570465",
+    "nome": "Chocolate Talento 85g Branco Doce De Leite"
+   }
+  ]
+ },
+ {
   "produto": "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c",
   "itens": [
    {
@@ -12571,71 +12636,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-7792",
     "nome": "Molho Tomate Fugini Tradicional 300g Sache"
-   }
-  ]
- },
- {
-  "produto": "barra-de-proteina-trufa-de-chocolate-bold-60g-49fdb9",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898755180091",
-    "nome": "Barra de Proteína Trufa de Chocolate BOLD 60g"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7898755180084",
-    "nome": "Barra de Proteína Bold Trufa de Chocolate 60g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-588397",
-    "nome": "Barra Proteina Bold 60g Trufa de Chocolate"
-   }
-  ]
- },
- {
-  "produto": "barra-de-proteina-brigadeiro-bold-crunch-pacote-60g-76955b",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898755180947",
-    "nome": "Barra de Proteína Brigadeiro Bold Crunch Pacote 60g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602927",
-    "nome": "Barra de Proteína Bold 60g Crunch Brigadeiro"
-   }
-  ]
- },
- {
-  "produto": "barra-de-proteina-bold-cookies-cream-60g-ed4c6c",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7898755180060",
-    "nome": "Barra de Proteína Bold Cookies Cream 60g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-588395",
-    "nome": "Barra Proteina Bold 60g Cookies & Cream"
-   }
-  ]
- },
- {
-  "produto": "barra-de-proteina-bold-doce-de-leite-60g-fea255",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7898755181166",
-    "nome": "Barra de Proteína Bold Doce de Leite 60g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-602923",
-    "nome": "Barra de Proteína Bold 60g Doce de Leite"
    }
   ]
  },
@@ -12681,31 +12681,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-15487",
     "nome": "Chocolate Snickers 40g Maracuja"
-   }
-  ]
- },
- {
-  "produto": "batata-palha-tradicional-huber-120g-3e7319",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896252207594",
-    "nome": "Batata Palha Tradicional Huber 120g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568865",
-    "nome": "Batata Palha 120g Huber"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-14050",
-    "nome": "Batata Palha Huber 120g Tradicional"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19260",
-    "nome": "Batata Palha Huber 120g Tradicional"
    }
   ]
  },
@@ -12785,6 +12760,71 @@
   ]
  },
  {
+  "produto": "barra-de-proteina-trufa-de-chocolate-bold-60g-49fdb9",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898755180091",
+    "nome": "Barra de Proteína Trufa de Chocolate BOLD 60g"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7898755180084",
+    "nome": "Barra de Proteína Bold Trufa de Chocolate 60g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-588397",
+    "nome": "Barra Proteina Bold 60g Trufa de Chocolate"
+   }
+  ]
+ },
+ {
+  "produto": "barra-de-proteina-brigadeiro-bold-crunch-pacote-60g-76955b",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898755180947",
+    "nome": "Barra de Proteína Brigadeiro Bold Crunch Pacote 60g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602927",
+    "nome": "Barra de Proteína Bold 60g Crunch Brigadeiro"
+   }
+  ]
+ },
+ {
+  "produto": "barra-de-proteina-bold-cookies-cream-60g-ed4c6c",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7898755180060",
+    "nome": "Barra de Proteína Bold Cookies Cream 60g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-588395",
+    "nome": "Barra Proteina Bold 60g Cookies & Cream"
+   }
+  ]
+ },
+ {
+  "produto": "barra-de-proteina-bold-doce-de-leite-60g-fea255",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7898755181166",
+    "nome": "Barra de Proteína Bold Doce de Leite 60g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-602923",
+    "nome": "Barra de Proteína Bold 60g Doce de Leite"
+   }
+  ]
+ },
+ {
   "produto": "chocolate-em-barra-garoto-80g-meio-amargo-892bf9",
   "itens": [
    {
@@ -12826,6 +12866,31 @@
     "mercado": "irani",
     "ean": "mf-irani-571528",
     "nome": "Doce Leite Borrazopolis 160g"
+   }
+  ]
+ },
+ {
+  "produto": "batata-palha-tradicional-huber-120g-3e7319",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7896252207594",
+    "nome": "Batata Palha Tradicional Huber 120g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568865",
+    "nome": "Batata Palha 120g Huber"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-14050",
+    "nome": "Batata Palha Huber 120g Tradicional"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-19260",
+    "nome": "Batata Palha Huber 120g Tradicional"
    }
   ]
  },
@@ -12916,36 +12981,6 @@
     "mercado": "riviera",
     "ean": "mf-riviera-5481",
     "nome": "Pe De Moça Da Nona 50g Unidade"
-   }
-  ]
- },
- {
-  "produto": "salgadinho-cegonha-queijo-170g-5108e3",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7896461300307",
-    "nome": "Salgadinho Cegonha Queijo 170g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569199",
-    "nome": "Salgadinho Cegonha 170g Queijo"
-   }
-  ]
- },
- {
-  "produto": "salgadinho-bacon-miliopa-170g-065a01",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898902207060",
-    "nome": "Salgadinho Bacon Miliopa 170g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568323",
-    "nome": "Salgadinho Miliopã 170g Bacon"
    }
   ]
  },
@@ -13290,36 +13325,6 @@
   ]
  },
  {
-  "produto": "shoyu-sakura-tradicional-150ml-d8472a",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568160",
-    "nome": "Shoyu Sakura Tradicional 150ml"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-12352",
-    "nome": "Shoyu Sakura Tradicional 150ml"
-   }
-  ]
- },
- {
-  "produto": "sal-marinho-integral-fino-de-mossoro-smart-1kg-a8252b",
-  "itens": [
-   {
-    "mercado": "festval",
-    "ean": "7898649351675",
-    "nome": "Sal Marinho Integral Fino de Mossoró Smart 1kg"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571092",
-    "nome": "Sal Marinho Smart 1kg Integral Fino"
-   }
-  ]
- },
- {
   "produto": "extrato-de-tomate-quero-320g-00fb5a",
   "itens": [
    {
@@ -13346,6 +13351,21 @@
     "mercado": "irani",
     "ean": "mf-irani-601344",
     "nome": "Macarrão Maggi 65g Italiano"
+   }
+  ]
+ },
+ {
+  "produto": "sal-marinho-integral-fino-de-mossoro-smart-1kg-a8252b",
+  "itens": [
+   {
+    "mercado": "festval",
+    "ean": "7898649351675",
+    "nome": "Sal Marinho Integral Fino de Mossoró Smart 1kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571092",
+    "nome": "Sal Marinho Smart 1kg Integral Fino"
    }
   ]
  },
@@ -13681,6 +13701,21 @@
     "mercado": "irani",
     "ean": "mf-irani-569123",
     "nome": "Farinha de Trigo Integral Renata 1kg"
+   }
+  ]
+ },
+ {
+  "produto": "shoyu-sakura-tradicional-150ml-d8472a",
+  "itens": [
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568160",
+    "nome": "Shoyu Sakura Tradicional 150ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-12352",
+    "nome": "Shoyu Sakura Tradicional 150ml"
    }
   ]
  },
@@ -14030,6 +14065,21 @@
   ]
  },
  {
+  "produto": "arroz-rampinelli-parboilizado-5kg-tipo-1-a49cce",
+  "itens": [
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10624",
+    "nome": "Arroz Rampinelli Parboilizado 5kg Tipo 1"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18566",
+    "nome": "Arroz Rampinelli 5kg Parboilizado Tipo 1"
+   }
+  ]
+ },
+ {
   "produto": "feijao-vermelho-caldo-bom-tipo-1-1kg-f7f168",
   "itens": [
    {
@@ -14280,21 +14330,6 @@
   ]
  },
  {
-  "produto": "biscoito-zeze-folhado-doce-300g-759da0",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896200031158",
-    "nome": "Biscoito Zezé Folhado Doce 300g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-599994",
-    "nome": "Biscoito Zeze Folhado Doce 300g"
-   }
-  ]
- },
- {
   "produto": "biscoito-amanteigado-isabela-sortidos-300g-8860c9",
   "itens": [
    {
@@ -14310,17 +14345,17 @@
   ]
  },
  {
-  "produto": "biscoito-maria-isabela-chocolate-350g-e2025a",
+  "produto": "biscoito-zeze-folhado-doce-300g-759da0",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7896022086893",
-    "nome": "Biscoito Maria Isabela Chocolate 350g"
+    "ean": "7896200031158",
+    "nome": "Biscoito Zezé Folhado Doce 300g"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-570614",
-    "nome": "Biscoito Isabela 350g Maria Chocolate"
+    "ean": "mf-irani-599994",
+    "nome": "Biscoito Zeze Folhado Doce 300g"
    }
   ]
  },
@@ -14341,6 +14376,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-3527",
     "nome": "Biscoito Isabela 350g Maria"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-maria-isabela-chocolate-350g-e2025a",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022086893",
+    "nome": "Biscoito Maria Isabela Chocolate 350g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-570614",
+    "nome": "Biscoito Isabela 350g Maria Chocolate"
    }
   ]
  },
@@ -14775,51 +14825,6 @@
   ]
  },
  {
-  "produto": "macarrao-de-semola-isabela-espaguete-400g-6d96d1",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896022087081",
-    "nome": "Macarrão de Sêmola Isabela Espaguete 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-2533",
-    "nome": "Macarrao Isabela Semola 400g Espaguete"
-   }
-  ]
- },
- {
-  "produto": "macarrao-de-semola-isabela-parafuso-400g-f0b574",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896022087135",
-    "nome": "Macarrão de Sêmola Isabela Parafuso 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-3040",
-    "nome": "Macarrao Isabela Semola 400g Parafuso"
-   }
-  ]
- },
- {
-  "produto": "macarrao-de-semola-isabela-penne-400g-96549d",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896022087142",
-    "nome": "Macarrão de Sêmola Isabela Penne 400g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-7035",
-    "nome": "Macarrao Isabela Semola 400g Penne"
-   }
-  ]
- },
- {
   "produto": "macarrao-de-semola-todeschini-parafuso-500g-86c5b0",
   "itens": [
    {
@@ -14896,6 +14901,51 @@
     "mercado": "irani",
     "ean": "mf-irani-591318",
     "nome": "Molho Tomate Bonare 1,7kg Sachet Pizza"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-de-semola-isabela-espaguete-400g-6d96d1",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022087081",
+    "nome": "Macarrão de Sêmola Isabela Espaguete 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-2533",
+    "nome": "Macarrao Isabela Semola 400g Espaguete"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-de-semola-isabela-parafuso-400g-f0b574",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022087135",
+    "nome": "Macarrão de Sêmola Isabela Parafuso 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-3040",
+    "nome": "Macarrao Isabela Semola 400g Parafuso"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-de-semola-isabela-penne-400g-96549d",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896022087142",
+    "nome": "Macarrão de Sêmola Isabela Penne 400g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-7035",
+    "nome": "Macarrao Isabela Semola 400g Penne"
    }
   ]
  },
@@ -15030,21 +15080,6 @@
   ]
  },
  {
-  "produto": "extrato-de-tomate-quero-300g-sache-f2bfae",
-  "itens": [
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-600471",
-    "nome": "Extrato de Tomate Quero 300g Sachê"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-19839",
-    "nome": "Extrato Tomate Quero 300g Sache"
-   }
-  ]
- },
- {
   "produto": "ketchup-heinz-tradicional-567g-3e089f",
   "itens": [
    {
@@ -15056,26 +15091,6 @@
     "mercado": "irani",
     "ean": "mf-irani-568892",
     "nome": "Ketchup Heinz Pet 567g"
-   }
-  ]
- },
- {
-  "produto": "maionese-quero-200g-c2a1a4",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896102509434",
-    "nome": "Maionese Quero 200g"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-9515",
-    "nome": "Maionese Quero 200g Sache"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18839",
-    "nome": "Maionese Quero 200g Sache"
    }
   ]
  },
@@ -15111,6 +15126,26 @@
     "mercado": "irani",
     "ean": "mf-irani-568218",
     "nome": "Ketchup Quero 400g Tradicional"
+   }
+  ]
+ },
+ {
+  "produto": "maionese-quero-200g-c2a1a4",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896102509434",
+    "nome": "Maionese Quero 200g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9515",
+    "nome": "Maionese Quero 200g Sache"
+   },
+   {
+    "mercado": "puppo",
+    "ean": "mf-puppo-18839",
+    "nome": "Maionese Quero 200g Sache"
    }
   ]
  },
@@ -15550,21 +15585,6 @@
   ]
  },
  {
-  "produto": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
-  "itens": [
-   {
-    "mercado": "atacadao",
-    "ean": "7896371000052",
-    "nome": "Água Mineral Crystal Sem gás 1,5L"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568980",
-    "nome": "Água Mineral Crystal Sem Gás 1.5L"
-   }
-  ]
- },
- {
   "produto": "agua-de-coco-ducoco-200ml-8a30fe",
   "itens": [
    {
@@ -15576,6 +15596,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-13634",
     "nome": "Agua Coco Ducoco 200ml"
+   }
+  ]
+ },
+ {
+  "produto": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7896371000052",
+    "nome": "Água Mineral Crystal Sem gás 1,5L"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-568980",
+    "nome": "Água Mineral Crystal Sem Gás 1.5L"
    }
   ]
  },
@@ -15685,17 +15720,17 @@
   ]
  },
  {
-  "produto": "refresco-em-po-frisco-salada-de-frutas-18g-a92767",
+  "produto": "refrigerante-pepsi-twist-2l-2ac08b",
   "itens": [
    {
     "mercado": "atacadao",
-    "ean": "7896045112418",
-    "nome": "Refresco em Pó Frisco Salada de Frutas 18g"
+    "ean": "7892840802714",
+    "nome": "Refrigerante Pepsi Twist 2L"
    },
    {
     "mercado": "irani",
-    "ean": "mf-irani-571119",
-    "nome": "Refresco Frisco 18g Salada De Frutas"
+    "ean": "mf-irani-568266",
+    "nome": "Refrigerante Pepsi 2l Twist"
    }
   ]
  },
@@ -16141,6 +16176,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-38",
     "nome": "Creme Condicionador Skala 1kg Potao Do Amor"
+   }
+  ]
+ },
+ {
+  "produto": "creme-de-tratamento-skala-coquetel-de-frutas-1kg-f944ee",
+  "itens": [
+   {
+    "mercado": "atacadao",
+    "ean": "7897042005024",
+    "nome": "Creme de Tratamento Skala Coquetel de frutas 1kg"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-594294",
+    "nome": "Creme Tratamento Skala 1kg Coquetel de Frutas"
    }
   ]
  },
@@ -18125,21 +18175,6 @@
   ]
  },
  {
-  "produto": "arroz-rampinelli-parboilizado-5kg-tipo-1-a49cce",
-  "itens": [
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-10624",
-    "nome": "Arroz Rampinelli Parboilizado 5kg Tipo 1"
-   },
-   {
-    "mercado": "puppo",
-    "ean": "mf-puppo-18566",
-    "nome": "Arroz Rampinelli 5kg Parboilizado Tipo 1"
-   }
-  ]
- },
- {
   "produto": "arroz-integral-itasa-1kg-9ea43b",
   "itens": [
    {
@@ -19505,16 +19540,6 @@
   ]
  },
  {
-  "produto": "papel-higienico-folha-dupla-neutro-neve-toque-da-seda-30m-le-9ae4e3",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Papel-Higienico-Folha-Dupla-Neutro-Neve-Toque-da-Seda-30m-Pacote-Leve-16-Pague-15-Unidades",
-    "nome": "Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30m Pacote Leve 16 Pague 15 Unidades"
-   }
-  ]
- },
- {
   "produto": "detergente-liquido-cristal-limpol-squeeze-500ml-7bbdf2",
   "itens": [
    {
@@ -19585,12 +19610,12 @@
   ]
  },
  {
-  "produto": "agua-sanitaria-ype-2-litros-2745bd",
+  "produto": "papel-higienico-folha-dupla-neutro-neve-toque-da-seda-30m-le-9ae4e3",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Agua-Sanitaria-Ype-Frasco-2l",
-    "nome": "Água Sanitária Ypê Frasco 2l"
+    "ean": "mft-Papel-Higienico-Folha-Dupla-Neutro-Neve-Toque-da-Seda-30m-Pacote-Leve-16-Pague-15-Unidades",
+    "nome": "Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30m Pacote Leve 16 Pague 15 Unidades"
    }
   ]
  },
@@ -19665,16 +19690,6 @@
   ]
  },
  {
-  "produto": "limpador-perfumado-ype-jardim-secreto-500ml-5c757c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Limpador-Perfumado-Jardim-Secreto-Ype-Perfumes-Frasco-500ml",
-    "nome": "Limpador Perfumado Jardim Secreto Ypê Perfumes Frasco 500ml"
-   }
-  ]
- },
- {
   "produto": "lava-roupas-liquido-omo-lavagem-perfeita-sache-900ml-refil-2e69b0",
   "itens": [
    {
@@ -19695,22 +19710,22 @@
   ]
  },
  {
-  "produto": "detergente-sanitario-pastilha-adesiva-lavanda-pato-3-unidade-79c1b4",
+  "produto": "limpador-perfumado-ype-jardim-secreto-500ml-5c757c",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Detergente-Sanitario-Pastilha-Adesiva-Lavanda-Pato-3-Unidades-Oferta-Especial",
-    "nome": "Detergente Sanitário Pastilha Adesiva Lavanda Pato 3 Unidades Oferta Especial"
+    "ean": "mft-Limpador-Perfumado-Jardim-Secreto-Ype-Perfumes-Frasco-500ml",
+    "nome": "Limpador Perfumado Jardim Secreto Ypê Perfumes Frasco 500ml"
    }
   ]
  },
  {
-  "produto": "desinfetante-liquido-lysoform-original-1l-f2ac93",
+  "produto": "agua-sanitaria-ype-2-litros-2745bd",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Desinfetante-Original-Lysoform-Frasco-1l",
-    "nome": "Desinfetante Original Lysoform Frasco 1l"
+    "ean": "mft-Agua-Sanitaria-Ype-Frasco-2l",
+    "nome": "Água Sanitária Ypê Frasco 2l"
    }
   ]
  },
@@ -19721,6 +19736,16 @@
     "mercado": "muffatao",
     "ean": "mft-Limpador-Desengordurante-Cozinha-Lavanda-Veja-Sache-400ml",
     "nome": "Limpador Desengordurante Cozinha Lavanda Veja Sachê 400ml"
+   }
+  ]
+ },
+ {
+  "produto": "detergente-sanitario-pastilha-adesiva-lavanda-pato-3-unidade-79c1b4",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Detergente-Sanitario-Pastilha-Adesiva-Lavanda-Pato-3-Unidades-Oferta-Especial",
+    "nome": "Detergente Sanitário Pastilha Adesiva Lavanda Pato 3 Unidades Oferta Especial"
    }
   ]
  },
@@ -19755,6 +19780,16 @@
   ]
  },
  {
+  "produto": "desinfetante-liquido-lysoform-original-1l-f2ac93",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Desinfetante-Original-Lysoform-Frasco-1l",
+    "nome": "Desinfetante Original Lysoform Frasco 1l"
+   }
+  ]
+ },
+ {
   "produto": "esponja-multiuso-esfrebom-leve-4-pague-3-unidades-28c757",
   "itens": [
    {
@@ -19771,16 +19806,6 @@
     "mercado": "muffatao",
     "ean": "mft-Limpador-para-Limpeza-Pesada-Original-Embalagem-Economica-Veja-1L",
     "nome": "Limpador para Limpeza Pesada Original Embalagem Econômica, Veja, 1L"
-   }
-  ]
- },
- {
-  "produto": "sabao-po-brilhante-1-6kg-caixa-limpeza-total-ced3a7",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sabao-Po-Brilhante-Cx-1-6KG-Limpeza-Total",
-    "nome": "Sabao Po Brilhante Cx 1,6KG Limpeza Total"
    }
   ]
  },
@@ -20025,36 +20050,6 @@
   ]
  },
  {
-  "produto": "iogurte-frimesa-natural-desnatado-165g-064b2a",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Iogurte-Frimesa-Natural-Desnatado-165g",
-    "nome": "Iogurte Frimesa Natural Desnatado 165g"
-   }
-  ]
- },
- {
-  "produto": "iogurte-frimesa-parcialmente-desnatado-de-mel-165g-1ff57d",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Iogurte-Parcialmente-Desnatado-Cremoso-Mel-Frimesa-Pote-165g",
-    "nome": "Iogurte Parcialmente Desnatado Cremoso Mel Frimesa Pote 165g"
-   }
-  ]
- },
- {
-  "produto": "manteiga-batavo-sem-sal-200g-90d9d4",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Manteiga-sem-Sal-Batavo-200g",
-    "nome": "Manteiga sem Sal Batavo 200g"
-   }
-  ]
- },
- {
   "produto": "margarina-qualy-cremosa-com-sal-500g-655688",
   "itens": [
    {
@@ -20121,6 +20116,26 @@
     "mercado": "muffatao",
     "ean": "mft-Iogurte-Grego-Calda-Frutas-Vermelhas-Vigor-Pote-90g",
     "nome": "Iogurte Grego Calda Frutas Vermelhas Vigor Pote 90g"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-frimesa-natural-desnatado-165g-064b2a",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Iogurte-Frimesa-Natural-Desnatado-165g",
+    "nome": "Iogurte Frimesa Natural Desnatado 165g"
+   }
+  ]
+ },
+ {
+  "produto": "iogurte-frimesa-parcialmente-desnatado-de-mel-165g-1ff57d",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Iogurte-Parcialmente-Desnatado-Cremoso-Mel-Frimesa-Pote-165g",
+    "nome": "Iogurte Parcialmente Desnatado Cremoso Mel Frimesa Pote 165g"
    }
   ]
  },
@@ -20195,32 +20210,22 @@
   ]
  },
  {
-  "produto": "presunto-cozido-fatiado-sadia-soltissimo-200g-d7fae5",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Presunto-cozido-fatiado-Sadia-Soltissimo-200g",
-    "nome": "Presunto cozido fatiado Sadia Soltíssimo 200g"
-   }
-  ]
- },
- {
-  "produto": "mortadela-sadia-defumada-soltissimo-fatiada-200g-4d0a95",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Mortadela-Defumada-Fatiada-Sadia-Soltissimo-200g",
-    "nome": "Mortadela Defumada Fatiada Sadia Soltíssimo 200g"
-   }
-  ]
- },
- {
   "produto": "leite-uht-frimesa-integral-1l-4f2dbb",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Leite-UHT-Integral-Frimesa-Caixa-com-Tampa-1l",
     "nome": "Leite UHT Integral Frimesa Caixa com Tampa 1l"
+   }
+  ]
+ },
+ {
+  "produto": "manteiga-batavo-sem-sal-200g-90d9d4",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Manteiga-sem-Sal-Batavo-200g",
+    "nome": "Manteiga sem Sal Batavo 200g"
    }
   ]
  },
@@ -20325,22 +20330,22 @@
   ]
  },
  {
-  "produto": "creme-quark-batavo-nuv-tradicional-100g-6f315c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-Quark-Tradicional-Batavo-Nuv-Pote-100g",
-    "nome": "Creme Quark Tradicional Batavo Nuv Pote 100g"
-   }
-  ]
- },
- {
   "produto": "iogurte-grego-batavo-morango-100g-b6bc0c",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Iogurte-Grego-Morango-Batavo-Pote-100g",
     "nome": "Iogurte Grego Morango Batavo Pote 100g"
+   }
+  ]
+ },
+ {
+  "produto": "creme-quark-batavo-nuv-tradicional-100g-6f315c",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Creme-Quark-Tradicional-Batavo-Nuv-Pote-100g",
+    "nome": "Creme Quark Tradicional Batavo Nuv Pote 100g"
    }
   ]
  },
@@ -20385,22 +20390,32 @@
   ]
  },
  {
+  "produto": "presunto-cozido-fatiado-sadia-soltissimo-200g-d7fae5",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Presunto-cozido-fatiado-Sadia-Soltissimo-200g",
+    "nome": "Presunto cozido fatiado Sadia Soltíssimo 200g"
+   }
+  ]
+ },
+ {
+  "produto": "mortadela-sadia-defumada-soltissimo-fatiada-200g-4d0a95",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Mortadela-Defumada-Fatiada-Sadia-Soltissimo-200g",
+    "nome": "Mortadela Defumada Fatiada Sadia Soltíssimo 200g"
+   }
+  ]
+ },
+ {
   "produto": "mortadela-tradicionalmente-defumada-perdigao-ouro-200g-3e9928",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Mortadela-Defumada-Perdigao-Ouro-200g",
     "nome": "Mortadela Defumada Perdigão Ouro 200g"
-   }
-  ]
- },
- {
-  "produto": "apresuntado-perdigao-fatiado-200g-58cdc8",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Apresuntado-Fatiado-Perdigao-200g",
-    "nome": "Apresuntado Fatiado Perdigão 200g"
    }
   ]
  },
@@ -20605,16 +20620,6 @@
   ]
  },
  {
-  "produto": "cafe-starbucks-frappuccino-mocha-280ml-50a69b",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cafe-STARBUCKS-Frappuccino-Mocha-280ml",
-    "nome": "Café STARBUCKS Frappuccino Mocha 280ml"
-   }
-  ]
- },
- {
   "produto": "iogurte-morango-com-confeitos-coloridos-vigor-mix-copo-140g-99bc92",
   "itens": [
    {
@@ -20681,6 +20686,16 @@
     "mercado": "muffatao",
     "ean": "mft-Bebida-Lactea-UHT-Cappuccino-Chocolate-3-Coracoes-Frasco-260ml",
     "nome": "Bebida Láctea UHT Cappuccino Chocolate 3 Corações Frasco 260ml"
+   }
+  ]
+ },
+ {
+  "produto": "nata-santa-clara-300g-a7943e",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Nata-Santa-Clara-300G",
+    "nome": "Nata Santa Clara 300G"
    }
   ]
  },
@@ -20775,6 +20790,16 @@
   ]
  },
  {
+  "produto": "cafe-starbucks-frappuccino-mocha-280ml-50a69b",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cafe-STARBUCKS-Frappuccino-Mocha-280ml",
+    "nome": "Café STARBUCKS Frappuccino Mocha 280ml"
+   }
+  ]
+ },
+ {
   "produto": "bebida-lactea-uht-chocolate-zero-lactose-parmalat-wheyfit-25-455b57",
   "itens": [
    {
@@ -20831,16 +20856,6 @@
     "mercado": "muffatao",
     "ean": "mft-Leite-Em-Po-Batavo-Integral-400G",
     "nome": "Leite Em Po Batavo Integral 400G"
-   }
-  ]
- },
- {
-  "produto": "margarina-becel-original-com-sal-500g-4e9c13",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Margarina-Original-com-Sal-Becel-Pote-500g",
-    "nome": "Margarina Original com Sal Becel Pote 500g"
    }
   ]
  },
@@ -20945,6 +20960,16 @@
   ]
  },
  {
+  "produto": "margarina-becel-original-com-sal-500g-4e9c13",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Margarina-Original-com-Sal-Becel-Pote-500g",
+    "nome": "Margarina Original com Sal Becel Pote 500g"
+   }
+  ]
+ },
+ {
   "produto": "margarina-manteiga-com-sal-claybom-pote-500g-a4ddd9",
   "itens": [
    {
@@ -20985,22 +21010,22 @@
   ]
  },
  {
-  "produto": "cream-cheese-tradicional-polenghi-150g-b0a80d",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cream-Cheese-Tradicional-Polenghi-Pote-150g",
-    "nome": "Cream Cheese Tradicional Polenghi Pote 150g"
-   }
-  ]
- },
- {
   "produto": "manteiga-e-margarina-com-sal-extra-cremosa-leco-pote-200g-7f06b7",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Manteiga-e-Margarina-com-Sal-Extra-Cremosa-Leco-Pote-200g",
     "nome": "Manteiga e Margarina com Sal Extra Cremosa Leco Pote 200g"
+   }
+  ]
+ },
+ {
+  "produto": "cream-cheese-tradicional-polenghi-150g-b0a80d",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cream-Cheese-Tradicional-Polenghi-Pote-150g",
+    "nome": "Cream Cheese Tradicional Polenghi Pote 150g"
    }
   ]
  },
@@ -21221,16 +21246,6 @@
     "mercado": "muffatao",
     "ean": "mft-Mistura-para-Bolo-Aerado-Chocolate-Fleischmann-Sache-390g",
     "nome": "Mistura para Bolo Aerado Chocolate Fleischmann Sachê 390g"
-   }
-  ]
- },
- {
-  "produto": "batata-frita-lisa-classica-lays-115g-87e16e",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Batata-Frita-Lisa-Classica-Lays-115G",
-    "nome": "Batata Frita Lisa Clássica Lays 115G"
    }
   ]
  },
@@ -21775,16 +21790,6 @@
   ]
  },
  {
-  "produto": "biscoito-isabela-coquetel-320g-68c7b3",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Biscoito-Isabela-Coquetel-Pacote-320g",
-    "nome": "Biscoito Isabela Coquetel Pacote 320g"
-   }
-  ]
- },
- {
   "produto": "biscoito-de-maizena-ninfa-370g-a69083",
   "itens": [
    {
@@ -21811,6 +21816,16 @@
     "mercado": "muffatao",
     "ean": "mft-Biscoito-NINFA-Agua-e-Sal-370g",
     "nome": "Biscoito NINFA Agua e Sal 370g"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-isabela-coquetel-320g-68c7b3",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Biscoito-Isabela-Coquetel-Pacote-320g",
+    "nome": "Biscoito Isabela Coquetel Pacote 320g"
    }
   ]
  },
@@ -22175,16 +22190,6 @@
   ]
  },
  {
-  "produto": "macarrao-c-ovos-renata-500g-espaguete-9-7a4d45",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Macarrao-de-Semola-com-Ovos-Espaguete-8-Renata-Pacote-500g",
-    "nome": "Macarrão de Sêmola com Ovos Espaguete 8 Renata Pacote 500g"
-   }
-  ]
- },
- {
   "produto": "macarrao-instantaneo-nissin-yakissoba-500g-0b7b57",
   "itens": [
    {
@@ -22295,16 +22300,6 @@
   ]
  },
  {
-  "produto": "farinha-de-mandioca-pinduca-biju-500g-0d6445",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Farinha-Mandioca-Pinduca-500G-Biju",
-    "nome": "Farinha Mandioca Pinduca 500G Biju"
-   }
-  ]
- },
- {
   "produto": "flocos-de-milho-pre-cozido-quaker-polentina-500g-12f5a2",
   "itens": [
    {
@@ -22321,6 +22316,16 @@
     "mercado": "muffatao",
     "ean": "mft-Flocos-de-Milho-Pre-Cozido-Quaker-Milharina-Pacote-500g",
     "nome": "Flocos de Milho Pré-Cozido Quaker Milharina Pacote 500g"
+   }
+  ]
+ },
+ {
+  "produto": "farinha-de-mandioca-pinduca-biju-500g-0d6445",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Farinha-Mandioca-Pinduca-500G-Biju",
+    "nome": "Farinha Mandioca Pinduca 500G Biju"
    }
   ]
  },
@@ -22525,16 +22530,6 @@
   ]
  },
  {
-  "produto": "cappuccino-soluvel-caramelo-l-or-premium-pacote-20-3g-750b99",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cappuccino-Soluvel-Caramelo-Lor-Premium-Pacote-20-3g",
-    "nome": "Cappuccino Solúvel Caramelo L'or Premium Pacote 20,3g"
-   }
-  ]
- },
- {
   "produto": "cappuccino-soluvel-baunilha-l-or-premium-pacote-20-3g-36b735",
   "itens": [
    {
@@ -22545,12 +22540,12 @@
   ]
  },
  {
-  "produto": "cafe-soluvel-liofilizado-intense-l-or-sache-40g-eca9e8",
+  "produto": "cappuccino-soluvel-caramelo-l-or-premium-pacote-20-3g-750b99",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Cafe-Soluvel-Liofilizado-Intense-Lor-Sache-40g",
-    "nome": "Café Solúvel Liofilizado Intense L'or Sachê 40g"
+    "ean": "mft-Cappuccino-Soluvel-Caramelo-Lor-Premium-Pacote-20-3g",
+    "nome": "Cappuccino Solúvel Caramelo L'or Premium Pacote 20,3g"
    }
   ]
  },
@@ -22561,6 +22556,16 @@
     "mercado": "muffatao",
     "ean": "mft-Cafe-Soluvel-Liofilizado-Classique-Lor-Sache-40g",
     "nome": "Café Solúvel Liofilizado Classique L'or Sachê 40g"
+   }
+  ]
+ },
+ {
+  "produto": "cafe-soluvel-liofilizado-intense-l-or-sache-40g-eca9e8",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cafe-Soluvel-Liofilizado-Intense-Lor-Sache-40g",
+    "nome": "Café Solúvel Liofilizado Intense L'or Sachê 40g"
    }
   ]
  },
@@ -22675,26 +22680,6 @@
   ]
  },
  {
-  "produto": "cafe-em-capsula-torrado-e-moido-espresso-chocolate-l-or-caix-373ee4",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cafe-em-Capsula-Torrado-e-Moido-Ristretto-Espresso-Lor-Caixa-52g-10-Unidades",
-    "nome": "Café em Cápsula Torrado e Moído Ristretto Espresso L'or Caixa 52g 10 Unidades"
-   }
-  ]
- },
- {
-  "produto": "cafe-em-capsula-torrado-e-moido-espresso-guatemala-l-or-orig-20b5f7",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cafe-em-Capsula-Torrado-e-Moido-Espresso-Guatemala-Lor-Origins-Collection-Caixa-10-Unidades",
-    "nome": "Café em Cápsula Torrado e Moído Espresso Guatemala L'or Origins Collection Caixa 10 Unidades"
-   }
-  ]
- },
- {
   "produto": "cafe-soluvel-liofilizado-sul-da-bahia-l-or-vidro-84g-2d459d",
   "itens": [
    {
@@ -22735,6 +22720,26 @@
   ]
  },
  {
+  "produto": "cafe-em-capsula-torrado-e-moido-espresso-chocolate-l-or-caix-373ee4",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cafe-em-Capsula-Torrado-e-Moido-Ristretto-Espresso-Lor-Caixa-52g-10-Unidades",
+    "nome": "Café em Cápsula Torrado e Moído Ristretto Espresso L'or Caixa 52g 10 Unidades"
+   }
+  ]
+ },
+ {
+  "produto": "cafe-em-capsula-torrado-e-moido-espresso-guatemala-l-or-orig-20b5f7",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cafe-em-Capsula-Torrado-e-Moido-Espresso-Guatemala-Lor-Origins-Collection-Caixa-10-Unidades",
+    "nome": "Café em Cápsula Torrado e Moído Espresso Guatemala L'or Origins Collection Caixa 10 Unidades"
+   }
+  ]
+ },
+ {
   "produto": "cafe-em-capsula-torrado-e-moido-espresso-extraforte-pilao-ca-1f5945",
   "itens": [
    {
@@ -22765,16 +22770,6 @@
   ]
  },
  {
-  "produto": "cafe-torrado-e-moido-a-vacuo-descafeinado-pilao-pacote-250g-74667f",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cafe-Torrado-e-Moido-a-Vacuo-Descafeinado-Pilao-Pacote-250g",
-    "nome": "Café Torrado e Moído a Vácuo Descafeinado Pilão Pacote 250g"
-   }
-  ]
- },
- {
   "produto": "cappuccino-soluvel-tradicional-melitta-lata-200g-46c758",
   "itens": [
    {
@@ -22801,6 +22796,16 @@
     "mercado": "muffatao",
     "ean": "mft-Cafe-com-Leite-Soluvel-Melitta-Lata-200g",
     "nome": "Café com Leite Solúvel Melitta Lata 200g"
+   }
+  ]
+ },
+ {
+  "produto": "cafe-torrado-e-moido-a-vacuo-descafeinado-pilao-pacote-250g-74667f",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cafe-Torrado-e-Moido-a-Vacuo-Descafeinado-Pilao-Pacote-250g",
+    "nome": "Café Torrado e Moído a Vácuo Descafeinado Pilão Pacote 250g"
    }
   ]
  },
@@ -22895,6 +22900,36 @@
   ]
  },
  {
+  "produto": "farinha-lactea-nestle-tradicional-210g-3020c7",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Farinha-Lactea-Original-Nestle-Sache-210g",
+    "nome": "Farinha Láctea Original Nestlé Sachê 210g"
+   }
+  ]
+ },
+ {
+  "produto": "farinha-lactea-nestle-tradicional-lata-360g-2c06ca",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Farinha-Lactea-Original-Nestle-Lata-360g",
+    "nome": "Farinha Láctea Original Nestlé Lata 360g"
+   }
+  ]
+ },
+ {
+  "produto": "leite-em-po-instantaneo-parmalat-max-zero-lactose-300g-e68611",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Leite-Po-Instantaneo-Zero-Lactose-Parmalat-Max-Pacote-300g",
+    "nome": "Leite Pó Instantâneo Zero Lactose Parmalat Max Pacote 300g"
+   }
+  ]
+ },
+ {
   "produto": "cereal-matinal-nescau-caixa-210g-12dad4",
   "itens": [
    {
@@ -22915,12 +22950,12 @@
   ]
  },
  {
-  "produto": "farinha-lactea-nestle-tradicional-210g-3020c7",
+  "produto": "creme-de-avela-nutella-140g-c-cacau-cf3f59",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Farinha-Lactea-Original-Nestle-Sache-210g",
-    "nome": "Farinha Láctea Original Nestlé Sachê 210g"
+    "ean": "mft-Creme-de-Avela-com-Cacau-Nutella-Pote-140g",
+    "nome": "Creme de Avelã com Cacau Nutella Pote 140g"
    }
   ]
  },
@@ -22951,36 +22986,6 @@
     "mercado": "muffatao",
     "ean": "mft-Geleia-Amora-Queensberry-Classic-Vidro-320g",
     "nome": "Geleia Amora Queensberry Classic Vidro 320g"
-   }
-  ]
- },
- {
-  "produto": "farinha-lactea-nestle-tradicional-lata-360g-2c06ca",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Farinha-Lactea-Original-Nestle-Lata-360g",
-    "nome": "Farinha Láctea Original Nestlé Lata 360g"
-   }
-  ]
- },
- {
-  "produto": "leite-em-po-instantaneo-parmalat-max-zero-lactose-300g-e68611",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Leite-Po-Instantaneo-Zero-Lactose-Parmalat-Max-Pacote-300g",
-    "nome": "Leite Pó Instantâneo Zero Lactose Parmalat Max Pacote 300g"
-   }
-  ]
- },
- {
-  "produto": "creme-de-avela-nutella-140g-c-cacau-cf3f59",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-de-Avela-com-Cacau-Nutella-Pote-140g",
-    "nome": "Creme de Avelã com Cacau Nutella Pote 140g"
    }
   ]
  },
@@ -23115,26 +23120,6 @@
   ]
  },
  {
-  "produto": "biscoito-de-arroz-camil-integral-chia-e-linhaca-150g-3d3bcc",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Biscoito-de-Arroz-Integral-Chia-e-Linhaca-Camil-Pouch-150g",
-    "nome": "Biscoito de Arroz Integral Chia e Linhaça Camil Pouch 150g"
-   }
-  ]
- },
- {
-  "produto": "biscoito-de-arroz-integral-com-pimenta-camil-150g-3d04dd",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Biscoito-de-Arroz-com-Pimenta-Integral-Camil-Pacote-150g",
-    "nome": "Biscoito de Arroz com Pimenta Integral Camil Pacote 150g"
-   }
-  ]
- },
- {
   "produto": "adocante-liquido-magro-100ml-50c0f4",
   "itens": [
    {
@@ -23181,6 +23166,26 @@
     "mercado": "muffatao",
     "ean": "mft-Oleo-de-Coco-Extra-Virgem-Copra-Vidro-200ml",
     "nome": "Óleo de Coco Extra Virgem Copra Vidro 200ml"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-de-arroz-camil-integral-chia-e-linhaca-150g-3d3bcc",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Biscoito-de-Arroz-Integral-Chia-e-Linhaca-Camil-Pouch-150g",
+    "nome": "Biscoito de Arroz Integral Chia e Linhaça Camil Pouch 150g"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-de-arroz-integral-com-pimenta-camil-150g-3d04dd",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Biscoito-de-Arroz-com-Pimenta-Integral-Camil-Pacote-150g",
+    "nome": "Biscoito de Arroz com Pimenta Integral Camil Pacote 150g"
    }
   ]
  },
@@ -23305,22 +23310,22 @@
   ]
  },
  {
-  "produto": "chocolate-garoto-talento-ao-leite-com-avelas-85g-dac611",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Chocolate-ao-Leite-com-Avelas-Garoto-Talento-Pacote-85g",
-    "nome": "Chocolate ao Leite com Avelãs Garoto Talento Pacote 85g"
-   }
-  ]
- },
- {
   "produto": "chocolate-garoto-talento-ao-leite-com-castanha-do-para-85g-202c40",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Chocolate-ao-Leite-com-Castanha-do-Para-Garoto-Talento-Pacote-85g",
     "nome": "Chocolate ao Leite com Castanha-do-Pará Garoto Talento Pacote 85g"
+   }
+  ]
+ },
+ {
+  "produto": "chocolate-garoto-talento-ao-leite-com-avelas-85g-dac611",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Chocolate-ao-Leite-com-Avelas-Garoto-Talento-Pacote-85g",
+    "nome": "Chocolate ao Leite com Avelãs Garoto Talento Pacote 85g"
    }
   ]
  },
@@ -23395,16 +23400,6 @@
   ]
  },
  {
-  "produto": "bala-halls-cereja-28g-a0f4b9",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Bala-Cereja-Halls-Pacote-28g",
-    "nome": "Bala Cereja Halls Pacote 28g"
-   }
-  ]
- },
- {
   "produto": "bala-halls-morango-28g-77891d",
   "itens": [
    {
@@ -23421,6 +23416,16 @@
     "mercado": "muffatao",
     "ean": "mft-Bala-Menta-Halls-Pacote-28g",
     "nome": "Bala Menta Halls Pacote 28g"
+   }
+  ]
+ },
+ {
+  "produto": "bala-halls-cereja-28g-a0f4b9",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Bala-Cereja-Halls-Pacote-28g",
+    "nome": "Bala Cereja Halls Pacote 28g"
    }
   ]
  },
@@ -23925,22 +23930,22 @@
   ]
  },
  {
-  "produto": "vinagre-de-maca-castelo-leve-vita-500ml-32fb97",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Vinagre-de-Maca-Castelo-Leve-Vita-Vidro-500ml",
-    "nome": "Vinagre de Maçã Castelo Leve Vita Vidro 500ml"
-   }
-  ]
- },
- {
   "produto": "molho-de-pimenta-com-azeite-original-gallo-vidro-50ml-ad9a9c",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Molho-de-Pimenta-com-Azeite-Original-Gallo-Vidro-50ml",
     "nome": "Molho de Pimenta com Azeite Original Gallo Vidro 50ml"
+   }
+  ]
+ },
+ {
+  "produto": "vinagre-de-maca-castelo-leve-vita-500ml-32fb97",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Vinagre-de-Maca-Castelo-Leve-Vita-Vidro-500ml",
+    "nome": "Vinagre de Maçã Castelo Leve Vita Vidro 500ml"
    }
   ]
  },
@@ -24041,16 +24046,6 @@
     "mercado": "muffatao",
     "ean": "mft-Pao-de-Forma-Original-Wickbold-Do-Forno-Pacote-500g",
     "nome": "Pão de Forma Original Wickbold Do Forno Pacote 500g"
-   }
-  ]
- },
- {
-  "produto": "pao-brioche-para-hamburguer-pullman-grand-burger-pacote-520g-8456aa",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pao-para-Hamburguer-Brioche-Pullman-Grand-Burger-Pacote-520g",
-    "nome": "Pão para Hambúrguer Brioche Pullman Grand Burger Pacote 520g"
    }
   ]
  },
@@ -24425,26 +24420,6 @@
   ]
  },
  {
-  "produto": "isotonico-powerade-uva-500ml-d93ad9",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Isotonico-POWERADE-Uva-500ml",
-    "nome": "Isotônico POWERADE Uva 500ml"
-   }
-  ]
- },
- {
-  "produto": "isotonico-powerade-laranja-500ml-41c94f",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Isotonico-Laranja-Powerade-Garrafa-500ml",
-    "nome": "Isotônico Laranja Powerade Garrafa 500ml"
-   }
-  ]
- },
- {
   "produto": "refrigerante-cafe-espresso-coca-cola-lata-220ml-69fdd5",
   "itens": [
    {
@@ -24471,6 +24446,26 @@
     "mercado": "muffatao",
     "ean": "mft-Agua-Mineral-Crystal-sem-Gas-5l",
     "nome": "Água Mineral Crystal sem Gás  5l"
+   }
+  ]
+ },
+ {
+  "produto": "isotonico-powerade-uva-500ml-d93ad9",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Isotonico-POWERADE-Uva-500ml",
+    "nome": "Isotônico POWERADE Uva 500ml"
+   }
+  ]
+ },
+ {
+  "produto": "isotonico-powerade-laranja-500ml-41c94f",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Isotonico-Laranja-Powerade-Garrafa-500ml",
+    "nome": "Isotônico Laranja Powerade Garrafa 500ml"
    }
   ]
  },
@@ -24545,6 +24540,16 @@
   ]
  },
  {
+  "produto": "nectar-del-valle-abacaxi-1l-a637fc",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Nectar-Abacaxi-Del-Valle-Caixa-1l",
+    "nome": "Néctar Abacaxi Del Valle Caixa 1l"
+   }
+  ]
+ },
+ {
   "produto": "nectar-manga-del-valle-1l-e03006",
   "itens": [
    {
@@ -24565,22 +24570,22 @@
   ]
  },
  {
-  "produto": "bebida-a-base-de-soja-abacaxi-ades-caixa-1l-d01ed6",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Bebida-a-Base-de-Soja-Abacaxi-Ades-Caixa-1l",
-    "nome": "Bebida à Base de Soja Abacaxi Ades Caixa 1l"
-   }
-  ]
- },
- {
   "produto": "espumante-aurora-moscatel-rose-750ml-d0ec77",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Espumante-Brasileiro-Rose-Aurora-Moscatel-Garrafa-750ml",
     "nome": "Espumante Brasileiro Rosé Aurora Moscatel Garrafa 750ml"
+   }
+  ]
+ },
+ {
+  "produto": "bebida-a-base-de-soja-abacaxi-ades-caixa-1l-d01ed6",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Bebida-a-Base-de-Soja-Abacaxi-Ades-Caixa-1l",
+    "nome": "Bebida à Base de Soja Abacaxi Ades Caixa 1l"
    }
   ]
  },
@@ -24655,16 +24660,6 @@
   ]
  },
  {
-  "produto": "cha-lipton-ice-tea-pessego-garrafa-1-5l-03c2bf",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cha-Lipton-Ice-Tea-Pessego-1-5L-Garrafa",
-    "nome": "Chá Lipton Ice Tea Pêssego 1,5L Garrafa"
-   }
-  ]
- },
- {
   "produto": "energetico-furioso-garrafa-2l-a176cd",
   "itens": [
    {
@@ -24705,22 +24700,12 @@
   ]
  },
  {
-  "produto": "cachaca-ouro-ypioca-garrafa-965ml-d35a90",
+  "produto": "refresco-adocado-uva-minions-vigor-vig-caixa-200ml-ea1676",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Cachaca-Ouro-Ypioca-Garrafa-965ml",
-    "nome": "Cachaça Ouro Ypióca Garrafa 965ml"
-   }
-  ]
- },
- {
-  "produto": "whisky-escoces-blended-black-label-johnnie-walker-garrafa-1l-fcfc5f",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Whisky-Escoces-Blended-Black-Label-Johnnie-Walker-Garrafa-1l",
-    "nome": "Whisky Escocês Blended Black Label Johnnie Walker Garrafa 1l"
+    "ean": "mft-Refresco-Adocado-Uva-Minions-Vigor-Vig-Caixa-200ml",
+    "nome": "Refresco Adoçado Uva Minions Vigor Vig Caixa 200ml"
    }
   ]
  },
@@ -24745,16 +24730,6 @@
   ]
  },
  {
-  "produto": "refresco-adocado-uva-minions-vigor-vig-caixa-200ml-ea1676",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Refresco-Adocado-Uva-Minions-Vigor-Vig-Caixa-200ml",
-    "nome": "Refresco Adoçado Uva Minions Vigor Vig Caixa 200ml"
-   }
-  ]
- },
- {
   "produto": "refresco-adocado-maca-minions-vigor-vig-caixa-200ml-9439b1",
   "itens": [
    {
@@ -24771,6 +24746,36 @@
     "mercado": "muffatao",
     "ean": "mft-Refresco-Adocado-Maracuja-Minions-Vigor-Vig-Caixa-200ml",
     "nome": "Refresco Adoçado Maracujá Minions Vigor Vig Caixa 200ml"
+   }
+  ]
+ },
+ {
+  "produto": "refresco-em-po-limao-frisco-pacote-18g-bbc2f0",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Refresco-em-Po-Frisco-18G-Baunilha-com-Limao",
+    "nome": "Refresco em Pó Frisco 18G Baunilha com Limão"
+   }
+  ]
+ },
+ {
+  "produto": "cachaca-ouro-ypioca-garrafa-965ml-d35a90",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cachaca-Ouro-Ypioca-Garrafa-965ml",
+    "nome": "Cachaça Ouro Ypióca Garrafa 965ml"
+   }
+  ]
+ },
+ {
+  "produto": "whisky-escoces-blended-black-label-johnnie-walker-garrafa-1l-fcfc5f",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Whisky-Escoces-Blended-Black-Label-Johnnie-Walker-Garrafa-1l",
+    "nome": "Whisky Escocês Blended Black Label Johnnie Walker Garrafa 1l"
    }
   ]
  },
@@ -24835,16 +24840,6 @@
   ]
  },
  {
-  "produto": "linguica-mista-cozida-e-defumada-fininha-sadia-215g-e39bfd",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Linguica-Mista-Cozida-e-Defumada-Fininha-Sadia-215g",
-    "nome": "Linguiça Mista Cozida e Defumada Fininha Sadia 215g"
-   }
-  ]
- },
- {
   "produto": "linguica-seara-fininha-defumada-215g-18b100",
   "itens": [
    {
@@ -24861,16 +24856,6 @@
     "mercado": "muffatao",
     "ean": "mft-Lasanha-Frango-Seara-Caixa-600g",
     "nome": "Lasanha Frango Seara Caixa 600g"
-   }
-  ]
- },
- {
-  "produto": "lasanha-de-calabresa-seara-600g-0771f6",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Lasanha-Calabresa-Seara-Caixa-600g",
-    "nome": "Lasanha Calabresa Seara Caixa 600g"
    }
   ]
  },
@@ -25035,16 +25020,6 @@
   ]
  },
  {
-  "produto": "polpa-de-fruta-polpanorte-abacaxi-100g-6ea6d8",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Polpa-de-Fruta-Abacaxi-Polpanorte-Pacote-100g",
-    "nome": "Polpa de Fruta Abacaxi Polpanorte Pacote 100g"
-   }
-  ]
- },
- {
   "produto": "polpa-de-fruta-polpanorte-uva-100g-aa9d77",
   "itens": [
    {
@@ -25071,36 +25046,6 @@
     "mercado": "muffatao",
     "ean": "mft-Fettuccine-ao-Molho-Bolonhesa-com-Queijo-Parmesao-Ralado-Perdigao-Meu-Menu-Pacote-300g",
     "nome": "Fettuccine ao Molho Bolonhesa com Queijo Parmesão Ralado Perdigão Meu Menu Pacote 300g"
-   }
-  ]
- },
- {
-  "produto": "pizza-seara-frango-com-catupiry-460g-d2c844",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pizza-Frango-com-Catupiry-Seara-Caixa-460g",
-    "nome": "Pizza Frango com Catupiry Seara Caixa 460g"
-   }
-  ]
- },
- {
-  "produto": "pizza-seara-quatro-queijos-460g-0d6d1c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pizza-Quatro-Queijos-Seara-Caixa-460g",
-    "nome": "Pizza Quatro Queijos Seara Caixa 460g"
-   }
-  ]
- },
- {
-  "produto": "pizza-seara-calabresa-460g-803744",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pizza-Calabresa-Seara-Caixa-460g",
-    "nome": "Pizza Calabresa Seara Caixa 460g"
    }
   ]
  },
@@ -25151,6 +25096,36 @@
     "mercado": "muffatao",
     "ean": "mft-Pizza-Brasileira-Perdigao-Caixa-460g",
     "nome": "Pizza Brasileira Perdigão Caixa 460g"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-seara-frango-com-catupiry-460g-d2c844",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Pizza-Frango-com-Catupiry-Seara-Caixa-460g",
+    "nome": "Pizza Frango com Catupiry Seara Caixa 460g"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-seara-quatro-queijos-460g-0d6d1c",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Pizza-Quatro-Queijos-Seara-Caixa-460g",
+    "nome": "Pizza Quatro Queijos Seara Caixa 460g"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-seara-calabresa-460g-803744",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Pizza-Calabresa-Seara-Caixa-460g",
+    "nome": "Pizza Calabresa Seara Caixa 460g"
    }
   ]
  },
@@ -25265,16 +25240,6 @@
   ]
  },
  {
-  "produto": "pizza-4-queijos-sadia-460g-1b3fcf",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pizza-4-Queijos-Sadia-Caixa-460g",
-    "nome": "Pizza 4 Queijos Sadia Caixa 460g"
-   }
-  ]
- },
- {
   "produto": "big-chicken-frango-tradicional-1kg-perdigao-04f339",
   "itens": [
    {
@@ -25291,6 +25256,16 @@
     "mercado": "muffatao",
     "ean": "mft-Empanado-de-Frango-Queijo-Perdigao-Big-Chicken-Pacote-1kg",
     "nome": "Empanado de Frango Queijo Perdigão Big Chicken Pacote 1kg"
+   }
+  ]
+ },
+ {
+  "produto": "pizza-4-queijos-sadia-460g-1b3fcf",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Pizza-4-Queijos-Sadia-Caixa-460g",
+    "nome": "Pizza 4 Queijos Sadia Caixa 460g"
    }
   ]
  },
@@ -25315,16 +25290,6 @@
   ]
  },
  {
-  "produto": "dove-kit-bond-intense-repair-shampoo-350ml-condicionador-150-e660d2",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Kit-Shampoo-350ml-e-Condicionador-150ml-Dove-Bond-Intense-Repair",
-    "nome": "Kit Shampoo 350ml e  Condicionador 150ml Dove Bond Intense Repair"
-   }
-  ]
- },
- {
   "produto": "sabonete-barra-hidratante-leite-nivea-flow-pack-85g-0cb03f",
   "itens": [
    {
@@ -25341,46 +25306,6 @@
     "mercado": "muffatao",
     "ean": "mft-Sabonete-Barra-Hidratante-Erva-Doce-Oleos-Nivea-Flow-Pack-85g",
     "nome": "Sabonete Barra Hidratante Erva-Doce & Óleos Nivea Flow Pack 85g"
-   }
-  ]
- },
- {
-  "produto": "shampoo-anticaspa-clear-men-controle-e-alivio-da-coceira-400-840b25",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Controle-e-Alivio-da-Coceira-Frasco-400ml",
-    "nome": "Shampoo Anticaspa Clear Men Controle e Alívio da Coceira Frasco 400ml"
-   }
-  ]
- },
- {
-  "produto": "shampoo-anticaspa-clear-women-hidratacao-intensa-400ml-3ad1f0",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Anticaspa-Clear-Hidratacao-Intensa-Frasco-400ml",
-    "nome": "Shampoo Anticaspa Clear Hidratação Intensa Frasco 400ml"
-   }
-  ]
- },
- {
-  "produto": "shampoo-anticaspa-clear-men-queda-control-400ml-5594a6",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Queda-Control-Frasco-400ml",
-    "nome": "Shampoo Anticaspa Clear Men Queda Control Frasco 400ml"
-   }
-  ]
- },
- {
-  "produto": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-31cab6",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Limpeza-Diaria-Frasco-400ml",
-    "nome": "Shampoo Anticaspa Clear Men Limpeza Diária Frasco 400ml"
    }
   ]
  },
@@ -25455,52 +25380,52 @@
   ]
  },
  {
+  "produto": "shampoo-anticaspa-clear-men-controle-e-alivio-da-coceira-400-840b25",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Controle-e-Alivio-da-Coceira-Frasco-400ml",
+    "nome": "Shampoo Anticaspa Clear Men Controle e Alívio da Coceira Frasco 400ml"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-anticaspa-clear-women-hidratacao-intensa-400ml-3ad1f0",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Anticaspa-Clear-Hidratacao-Intensa-Frasco-400ml",
+    "nome": "Shampoo Anticaspa Clear Hidratação Intensa Frasco 400ml"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-anticaspa-clear-men-queda-control-400ml-5594a6",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Queda-Control-Frasco-400ml",
+    "nome": "Shampoo Anticaspa Clear Men Queda Control Frasco 400ml"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-anticaspa-clear-men-limpeza-diaria-2-em-1-400ml-31cab6",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Anticaspa-Clear-Men-Limpeza-Diaria-Frasco-400ml",
+    "nome": "Shampoo Anticaspa Clear Men Limpeza Diária Frasco 400ml"
+   }
+  ]
+ },
+ {
   "produto": "creme-dental-closeup-menta-americana-tripla-protecao-70g-fe07d8",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Creme-Dental-Menta-Americana-Closeup-Tripla-Protecao-Caixa-70g",
     "nome": "Creme Dental Menta Americana Closeup Tripla Proteção Caixa 70g"
-   }
-  ]
- },
- {
-  "produto": "sabonete-barra-vegetal-odor-de-rosas-phebo-envoltorio-90g-11fd38",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sabonete-Barra-Vegetal-Odor-de-Rosas-Phebo-Envoltorio-90g",
-    "nome": "Sabonete Barra Vegetal Odor de Rosas Phebo Envoltório 90g"
-   }
-  ]
- },
- {
-  "produto": "sabonete-barra-vegetal-lima-da-persia-phebo-envoltorio-90g-225419",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sabonete-Barra-Vegetal-Lima-da-Persia-Phebo-Envoltorio-90g",
-    "nome": "Sabonete Barra Vegetal Lima da Pérsia Phebo Envoltório 90g"
-   }
-  ]
- },
- {
-  "produto": "sabonete-barra-vegetal-raiz-do-oriente-phebo-envoltorio-90g-2a8b89",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sabonete-Barra-Vegetal-Raiz-do-Oriente-Phebo-Envoltorio-90g",
-    "nome": "Sabonete Barra Vegetal Raiz do Oriente Phebo Envoltório 90g"
-   }
-  ]
- },
- {
-  "produto": "sabonete-barra-frescor-da-manha-phebo-envoltorio-90g-3b80ea",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sabonete-Barra-Vegetal-Frescor-da-Manha-Phebo-Envoltorio-90g",
-    "nome": "Sabonete Barra Vegetal Frescor da Manhã Phebo Envoltório 90g"
    }
   ]
  },
@@ -25545,12 +25470,42 @@
   ]
  },
  {
-  "produto": "condicionador-l-oreal-paris-elseve-glycolic-gloss-frasco-400-3fdc5d",
+  "produto": "sabonete-barra-vegetal-odor-de-rosas-phebo-envoltorio-90g-11fd38",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Condicionador-Sela-Gloss-LOreal-Paris-Elseve-Glycolic-Gloss-400Ml",
-    "nome": "Condicionador Sela Gloss L'Oréal Paris Elseve Glycolic Gloss, 400Ml"
+    "ean": "mft-Sabonete-Barra-Vegetal-Odor-de-Rosas-Phebo-Envoltorio-90g",
+    "nome": "Sabonete Barra Vegetal Odor de Rosas Phebo Envoltório 90g"
+   }
+  ]
+ },
+ {
+  "produto": "sabonete-barra-vegetal-lima-da-persia-phebo-envoltorio-90g-225419",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Sabonete-Barra-Vegetal-Lima-da-Persia-Phebo-Envoltorio-90g",
+    "nome": "Sabonete Barra Vegetal Lima da Pérsia Phebo Envoltório 90g"
+   }
+  ]
+ },
+ {
+  "produto": "sabonete-barra-vegetal-raiz-do-oriente-phebo-envoltorio-90g-2a8b89",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Sabonete-Barra-Vegetal-Raiz-do-Oriente-Phebo-Envoltorio-90g",
+    "nome": "Sabonete Barra Vegetal Raiz do Oriente Phebo Envoltório 90g"
+   }
+  ]
+ },
+ {
+  "produto": "sabonete-barra-frescor-da-manha-phebo-envoltorio-90g-3b80ea",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Sabonete-Barra-Vegetal-Frescor-da-Manha-Phebo-Envoltorio-90g",
+    "nome": "Sabonete Barra Vegetal Frescor da Manhã Phebo Envoltório 90g"
    }
   ]
  },
@@ -25591,6 +25546,16 @@
     "mercado": "muffatao",
     "ean": "mft-Sabonete-Barra-Hidratacao-Refrescante-Melancia-e-Lichia-Palmolive-Naturals-Envoltorio-85g",
     "nome": "Sabonete Barra Hidratação Refrescante Melancia e Lichia Palmolive Naturals Envoltório 85g"
+   }
+  ]
+ },
+ {
+  "produto": "dove-kit-bond-intense-repair-shampoo-350ml-condicionador-150-e660d2",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Kit-Shampoo-350ml-e-Condicionador-150ml-Dove-Bond-Intense-Repair",
+    "nome": "Kit Shampoo 350ml e  Condicionador 150ml Dove Bond Intense Repair"
    }
   ]
  },
@@ -25651,6 +25616,16 @@
     "mercado": "muffatao",
     "ean": "mft-Sabonete-Barra-Vegetal-Tradicional-Granado-Glicerina-Caixa-90g",
     "nome": "Sabonete Barra Vegetal Tradicional Granado Glicerina Caixa 90g"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-l-oreal-paris-elseve-glycolic-gloss-frasco-400-3fdc5d",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Condicionador-Sela-Gloss-LOreal-Paris-Elseve-Glycolic-Gloss-400Ml",
+    "nome": "Condicionador Sela Gloss L'Oréal Paris Elseve Glycolic Gloss, 400Ml"
    }
   ]
  },
@@ -25775,16 +25750,6 @@
   ]
  },
  {
-  "produto": "creme-para-pentear-seda-cachos-definidos-300ml-d9c7d0",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-para-Pentear-Seda-Cocriacoes-Cachos-Definidos-Frasco-300ml",
-    "nome": "Creme para Pentear Seda Cocriações Cachos Definidos Frasco 300ml"
-   }
-  ]
- },
- {
   "produto": "creme-para-pentear-seda-pretos-luminosos-300ml-33723e",
   "itens": [
    {
@@ -25805,52 +25770,12 @@
   ]
  },
  {
-  "produto": "shampoo-tresemme-reconstrucao-e-forca-650ml-f81872",
+  "produto": "creme-para-pentear-seda-cachos-definidos-300ml-d9c7d0",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Shampoo-Tresemme-Reconstrucao-e-Forca-Frasco-650ml",
-    "nome": "Shampoo Tresemmé Reconstrução e Força Frasco 650ml"
-   }
-  ]
- },
- {
-  "produto": "shampoo-tresemme-hidratacao-profunda-650ml-707241",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Tresemme-Hidratacao-Profunda-Frasco-650ml",
-    "nome": "Shampoo Tresemmé Hidratação Profunda Frasco 650ml"
-   }
-  ]
- },
- {
-  "produto": "creme-leave-in-dove-bond-intense-repair-50-ml-f623dc",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-Leave-In-Dove-50Ml-Bond-Intense-Repair",
-    "nome": "Creme Leave In Dove 50Ml Bond Intense Repair"
-   }
-  ]
- },
- {
-  "produto": "antitranspirante-roll-on-sem-perfume-dove-men-care-50ml-a5eb27",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Antitranspirante-Roll-On-sem-Perfume-Dove-Men-Care-50ml",
-    "nome": "Antitranspirante Roll-On sem Perfume Dove Men+Care 50ml"
-   }
-  ]
- },
- {
-  "produto": "antitranspirante-roll-on-invisible-dry-dove-men-care-50ml-332609",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Antitranspirante-Roll-On-Invisible-Dry-Dove-Men-Care-50ml",
-    "nome": "Antitranspirante Roll-On Invisible Dry Dove Men+Care 50ml"
+    "ean": "mft-Creme-para-Pentear-Seda-Cocriacoes-Cachos-Definidos-Frasco-300ml",
+    "nome": "Creme para Pentear Seda Cocriações Cachos Definidos Frasco 300ml"
    }
   ]
  },
@@ -25875,16 +25800,6 @@
   ]
  },
  {
-  "produto": "desodorante-aerossol-adidas-pro-invisible-feminino-150ml-e47954",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Desodorante-Aerossol-Antitranspirante-Adidas-Feminino-Pro-Invisible-150ml",
-    "nome": "Desodorante Aerossol Antitranspirante Adidas Feminino Pro Invisible 150ml"
-   }
-  ]
- },
- {
   "produto": "antitranspirante-rexona-men-v8-150-ml-eb41fc",
   "itens": [
    {
@@ -25901,6 +25816,26 @@
     "mercado": "muffatao",
     "ean": "mft-Antitranspirante-Aerossol-sem-Perfume-Rexona-150ml",
     "nome": "Antitranspirante Aerossol sem Perfume Rexona 150ml"
+   }
+  ]
+ },
+ {
+  "produto": "antitranspirante-roll-on-sem-perfume-dove-men-care-50ml-a5eb27",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Antitranspirante-Roll-On-sem-Perfume-Dove-Men-Care-50ml",
+    "nome": "Antitranspirante Roll-On sem Perfume Dove Men+Care 50ml"
+   }
+  ]
+ },
+ {
+  "produto": "creme-leave-in-dove-bond-intense-repair-50-ml-f623dc",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Creme-Leave-In-Dove-50Ml-Bond-Intense-Repair",
+    "nome": "Creme Leave In Dove 50Ml Bond Intense Repair"
    }
   ]
  },
@@ -25955,6 +25890,26 @@
   ]
  },
  {
+  "produto": "shampoo-tresemme-reconstrucao-e-forca-650ml-f81872",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Tresemme-Reconstrucao-e-Forca-Frasco-650ml",
+    "nome": "Shampoo Tresemmé Reconstrução e Força Frasco 650ml"
+   }
+  ]
+ },
+ {
+  "produto": "shampoo-tresemme-hidratacao-profunda-650ml-707241",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Tresemme-Hidratacao-Profunda-Frasco-650ml",
+    "nome": "Shampoo Tresemmé Hidratação Profunda Frasco 650ml"
+   }
+  ]
+ },
+ {
   "produto": "enxaguante-bucal-zero-alcool-menta-suave-listerine-cool-mint-4c6f3e",
   "itens": [
    {
@@ -26005,32 +25960,22 @@
   ]
  },
  {
-  "produto": "condicionador-monange-detox-terapia-frasco-325ml-c0f529",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Condicionador-Monange-Detox-Terapia-Frasco-325ml",
-    "nome": "Condicionador Monange Detox Terapia Frasco 325ml"
-   }
-  ]
- },
- {
-  "produto": "shampoo-monange-cachos-que-tal-325ml-9c997c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Shampoo-Monange-Cachos-que-Tal-Frasco-325ml",
-    "nome": "Shampoo Monange Cachos que Tal? Frasco 325ml"
-   }
-  ]
- },
- {
   "produto": "condicionador-monange-restaura-que-eu-gosto-325ml-6cc61a",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Condicionador-Monange-Restaura-Que-Eu-Gosto-325Ml",
     "nome": "Condicionador Monange Restaura Que Eu Gosto 325Ml"
+   }
+  ]
+ },
+ {
+  "produto": "condicionador-monange-detox-terapia-frasco-325ml-c0f529",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Condicionador-Monange-Detox-Terapia-Frasco-325ml",
+    "nome": "Condicionador Monange Detox Terapia Frasco 325ml"
    }
   ]
  },
@@ -26045,12 +25990,32 @@
   ]
  },
  {
+  "produto": "desodorante-aerossol-adidas-pro-invisible-feminino-150ml-e47954",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Desodorante-Aerossol-Antitranspirante-Adidas-Feminino-Pro-Invisible-150ml",
+    "nome": "Desodorante Aerossol Antitranspirante Adidas Feminino Pro Invisible 150ml"
+   }
+  ]
+ },
+ {
   "produto": "creme-de-tratamento-skala-bomba-de-vitaminas-1kg-1ea5b9",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Creme-de-Tratamento-Skala-Expert-Bomba-de-Vitaminas-Pote-1000g",
     "nome": "Creme de Tratamento Skala Expert Bomba de Vitaminas Pote 1000g"
+   }
+  ]
+ },
+ {
+  "produto": "creme-de-tratamento-skala-coquetel-de-frutas-1kg-f944ee",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Creme-de-Tratamento-Skala-Coquetel-de-Frutas-Pote-1000g",
+    "nome": "Creme de Tratamento Skala Coquetel de Frutas Pote 1000g"
    }
   ]
  },
@@ -26375,22 +26340,22 @@
   ]
  },
  {
-  "produto": "biscoito-recheio-goiaba-bauducco-recheadinho-pacote-112g-742217",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Biscoito-Recheio-Goiaba-Bauducco-Recheadinho-Pacote-112g",
-    "nome": "Biscoito Recheio Goiaba Bauducco Recheadinho Pacote 112g"
-   }
-  ]
- },
- {
   "produto": "cocada-branca-cremosa-sococo-pote-335g-686b9b",
   "itens": [
    {
     "mercado": "muffatao",
     "ean": "mft-Cocada-Branca-Cremosa-Sococo-Pote-335g",
     "nome": "Cocada Branca Cremosa Sococo Pote 335g"
+   }
+  ]
+ },
+ {
+  "produto": "biscoito-recheio-goiaba-bauducco-recheadinho-pacote-112g-742217",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Biscoito-Recheio-Goiaba-Bauducco-Recheadinho-Pacote-112g",
+    "nome": "Biscoito Recheio Goiaba Bauducco Recheadinho Pacote 112g"
    }
   ]
  },
@@ -26435,16 +26400,6 @@
   ]
  },
  {
-  "produto": "maionese-hellmann-s-250g-d89a2e",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Maionese-Hellmanns-Pote-250g",
-    "nome": "Maionese Hellmann's Pote 250g"
-   }
-  ]
- },
- {
   "produto": "polpa-de-tomate-cebola-e-manjericao-vidro-paganini-690g-603c9c",
   "itens": [
    {
@@ -26461,6 +26416,16 @@
     "mercado": "muffatao",
     "ean": "mft-Fuba-de-Milho-Pre-Cozido-Sinha-Pacote-1kg",
     "nome": "Fubá de Milho Pré-Cozido Sinhá Pacote 1kg"
+   }
+  ]
+ },
+ {
+  "produto": "maionese-hellmann-s-250g-d89a2e",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Maionese-Hellmanns-Pote-250g",
+    "nome": "Maionese Hellmann's Pote 250g"
    }
   ]
  },
@@ -26501,16 +26466,6 @@
     "mercado": "muffatao",
     "ean": "mft-Margarina-com-Sal-Cremosy-Pote-500g",
     "nome": "Margarina com Sal Cremosy Pote 500g"
-   }
-  ]
- },
- {
-  "produto": "bebida-lactea-lider-com-aveia-1l-2ef6f6",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Bebida-Lactea-UHT-Aveia-Lider-Caixa-1l",
-    "nome": "Bebida Láctea UHT Aveia Lider Caixa 1l"
    }
   ]
  },
@@ -26715,16 +26670,6 @@
   ]
  },
  {
-  "produto": "cerveja-amstel-lt-269ml-puro-malte-da63fe",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cerveja-Lager-Puro-Malte-Amstel-Lata-269ml",
-    "nome": "Cerveja Lager Puro Malte Amstel Lata 269ml"
-   }
-  ]
- },
- {
   "produto": "refrigerante-laranja-fanta-garrafa-200ml-f0bad6",
   "itens": [
    {
@@ -26755,12 +26700,12 @@
   ]
  },
  {
-  "produto": "suco-tampico-frutas-citricas-2l-947e10",
+  "produto": "cerveja-amstel-lt-269ml-puro-malte-da63fe",
   "itens": [
    {
     "mercado": "muffatao",
-    "ean": "mft-Suco-Tampico-Frutas-Citricas-2L",
-    "nome": "Suco Tampico Frutas Cítricas 2L"
+    "ean": "mft-Cerveja-Lager-Puro-Malte-Amstel-Lata-269ml",
+    "nome": "Cerveja Lager Puro Malte Amstel Lata 269ml"
    }
   ]
  },
@@ -26771,6 +26716,16 @@
     "mercado": "muffatao",
     "ean": "mft-Refrigerante-Uva-Sukita-Garrafa-2l",
     "nome": "Refrigerante Uva Sukita Garrafa 2l"
+   }
+  ]
+ },
+ {
+  "produto": "suco-tampico-frutas-citricas-2l-947e10",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Suco-Tampico-Frutas-Citricas-2L",
+    "nome": "Suco Tampico Frutas Cítricas 2L"
    }
   ]
  },
@@ -27045,16 +27000,6 @@
   ]
  },
  {
-  "produto": "salsicha-hot-dog-aurora-resfriada-500g-c8f39b",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Salsicha-Aurora-500G-Hot-Dog",
-    "nome": "Salsicha Aurora 500G Hot Dog"
-   }
-  ]
- },
- {
   "produto": "doce-de-leite-mu-mu-350g-cee5de",
   "itens": [
    {
@@ -27135,16 +27080,6 @@
   ]
  },
  {
-  "produto": "refresco-em-po-frisco-salada-de-frutas-18g-a92767",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Refresco-em-Po-Salada-de-Frutas-Frisco-Pacote-18G",
-    "nome": "Refresco em Pó Salada de Frutas Frisco Pacote 18G"
-   }
-  ]
- },
- {
   "produto": "leite-em-po-piracanjuba-integral-400g-99c918",
   "itens": [
    {
@@ -27191,16 +27126,6 @@
     "mercado": "muffatao",
     "ean": "mft-Molho-Pimenta-Zaeli-150Ml-Picante",
     "nome": "Molho Pimenta Zaeli 150Ml Picante"
-   }
-  ]
- },
- {
-  "produto": "suco-garoto-laranja-1-5l-0d166c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Suco-Garoto-1-5L-Laranja-Pet",
-    "nome": "Suco Garoto 1,5L Laranja Pet"
    }
   ]
  },
@@ -27510,21 +27435,6 @@
   ]
  },
  {
-  "produto": "macarrao-vitao-integral-tornilho-500g-332153",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Macarrao-de-Trigo-Integral-Tornilho-Vitao-Pacote-500g",
-    "nome": "Macarrão de Trigo Integral Tornilho Vitao Pacote 500g"
-   },
-   {
-    "mercado": "muffato",
-    "ean": "7896063223011",
-    "nome": "Macarrão Vitao Integral Tornilho 500g"
-   }
-  ]
- },
- {
   "produto": "adocante-adocyl-200ml-sacarina-0ca56f",
   "itens": [
    {
@@ -27701,21 +27611,6 @@
     "mercado": "muffato",
     "ean": "7897123881035",
     "nome": "Água Mineral Prata Sem Gás 300ml"
-   }
-  ]
- },
- {
-  "produto": "agua-tonica-intense-zero-acucar-antarctica-lata-350ml-a22272",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Agua-Tonica-Zero-Acucar-Antarctica-Lata-350ml",
-    "nome": "Água Tônica Zero Açúcar Antarctica Lata 350ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891991307406",
-    "nome": "Água Tônica Intense Zero Açúcar Antarctica Lata 350ml"
    }
   ]
  },
@@ -28425,6 +28320,21 @@
   ]
  },
  {
+  "produto": "antitranspirante-roll-on-invisible-dry-dove-men-care-50ml-332609",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Antitranspirante-Roll-On-Invisible-Dry-Dove-Men-Care-50ml",
+    "nome": "Antitranspirante Roll-On Invisible Dry Dove Men+Care 50ml"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "78933354",
+    "nome": "Antitranspirante Roll-On Invisible Dry Dove Men+Care 50ml"
+   }
+  ]
+ },
+ {
   "produto": "antitranspirante-roll-on-roma-e-verbena-dove-go-fresh-50ml-831b58",
   "itens": [
    {
@@ -28481,6 +28391,51 @@
     "mercado": "muffato",
     "ean": "7702018983872",
     "nome": "Aparelho Descartável para Barbear Gillette Prestobarba3 Fresh 2 Unidades"
+   }
+  ]
+ },
+ {
+  "produto": "apresuntado-perdigao-fatiado-200g-58cdc8",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Apresuntado-Fatiado-Perdigao-200g",
+    "nome": "Apresuntado Fatiado Perdigão 200g"
+   },
+   {
+    "mercado": "atacadao",
+    "ean": "7891515435134",
+    "nome": "Apresuntado Perdigão Fatiado 200g"
+   }
+  ]
+ },
+ {
+  "produto": "mortadela-perdigao-200g-fatiada-bd884b",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Mortadela-Fatiada-Perdigao-200g",
+    "nome": "Mortadela Fatiada Perdigão 200g"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-567596",
+    "nome": "Mortadela Perdigão 200g Fatiada"
+   }
+  ]
+ },
+ {
+  "produto": "mortadela-com-azeitona-perdigao-ouro-200g-014851",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Mortadela-com-Azeitona-Perdigao-Ouro-200g",
+    "nome": "Mortadela com Azeitona Perdigão Ouro 200g"
+   },
+   {
+    "mercado": "festval",
+    "ean": "7891515539153",
+    "nome": "Mortadela com Azeitona Perdigão Ouro 200g"
    }
   ]
  },
@@ -29255,6 +29210,36 @@
   ]
  },
  {
+  "produto": "bebida-lactea-lider-com-aveia-1l-2ef6f6",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Bebida-Lactea-UHT-Aveia-Lider-Caixa-1l",
+    "nome": "Bebida Láctea UHT Aveia Lider Caixa 1l"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "7896569403306",
+    "nome": "Bebida Láctea Lider com Aveia 1L"
+   }
+  ]
+ },
+ {
+  "produto": "bebida-lactea-lider-vita-1l-mamao-maca-e-banana-777dee",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Bebida-Lactea-UHT-Mamao-Maca-e-Banana-Lider-Vita-Caixa-1l",
+    "nome": "Bebida Láctea UHT Mamão, Maçã e Banana Lider Vita Caixa 1l"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-1450",
+    "nome": "Bebida Lactea Lider Vita 1l Mamao, Maça e Banana"
+   }
+  ]
+ },
+ {
   "produto": "bebida-lactea-uht-cafe-com-leite-pingado-3-coracoes-frasco-2-ed427a",
   "itens": [
    {
@@ -29311,21 +29296,6 @@
     "mercado": "festval",
     "ean": "7896275960926",
     "nome": "Leite Zero Lactose UHT Semidesnatado Frimesa 1L"
-   }
-  ]
- },
- {
-  "produto": "bebida-lactea-lider-vita-1l-mamao-maca-e-banana-777dee",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Bebida-Lactea-UHT-Mamao-Maca-e-Banana-Lider-Vita-Caixa-1l",
-    "nome": "Bebida Láctea UHT Mamão, Maçã e Banana Lider Vita Caixa 1l"
-   },
-   {
-    "mercado": "riviera",
-    "ean": "mf-riviera-1450",
-    "nome": "Bebida Lactea Lider Vita 1l Mamao, Maça e Banana"
    }
   ]
  },
@@ -31085,21 +31055,6 @@
   ]
  },
  {
-  "produto": "cerveja-lager-puro-malte-sem-gluten-amstel-ultra-long-neck-2-4ef918",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Cerveja-Lager-Puro-Malte-sem-Gluten-Amstel-Ultra-Garrafa-275ml",
-    "nome": "Cerveja Lager Puro Malte sem Glúten Amstel Ultra Garrafa 275ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896045506446",
-    "nome": "Cerveja Lager Puro Malte sem Glúten Amstel Ultra Long Neck 275ml"
-   }
-  ]
- },
- {
   "produto": "cerveja-moinho-real-350ml-puro-malte-lag-376256",
   "itens": [
    {
@@ -31156,6 +31111,21 @@
     "mercado": "riviera",
     "ean": "mf-riviera-879",
     "nome": "Cerveja Skol Litrinho 300ml Pilsen"
+   }
+  ]
+ },
+ {
+  "produto": "cha-lipton-ice-tea-pessego-garrafa-1-5l-03c2bf",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Cha-Lipton-Ice-Tea-Pessego-1-5L-Garrafa",
+    "nome": "Chá Lipton Ice Tea Pêssego 1,5L Garrafa"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "7891042000195",
+    "nome": "Chá Lipton Ice Tea Pêssego Garrafa 1,5L"
    }
   ]
  },
@@ -31715,6 +31685,21 @@
   ]
  },
  {
+  "produto": "shampoo-monange-325ml-cachos-que-tal-461674",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Shampoo-Monange-Cachos-que-Tal-Frasco-325ml",
+    "nome": "Shampoo Monange Cachos que Tal? Frasco 325ml"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-9863",
+    "nome": "Shampoo Monange 325ml Cachos Que Tal"
+   }
+  ]
+ },
+ {
   "produto": "shampoo-monange-325ml-hidrata-com-poder-af2c20",
   "itens": [
    {
@@ -31940,21 +31925,6 @@
   ]
  },
  {
-  "produto": "creme-de-balsamico-tradicional-castelo-230ml-05f9bb",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-Balsamico-Tradicional-Castelo-Frasco-230ml",
-    "nome": "Creme Balsâmico Tradicional Castelo Frasco 230ml"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7896048284433",
-    "nome": "Creme de Balsâmico Tradicional Castelo 230ml"
-   }
-  ]
- },
- {
   "produto": "creme-tratamento-skala-1kg-uva-408d62",
   "itens": [
    {
@@ -31981,21 +31951,6 @@
     "mercado": "irani",
     "ean": "mf-irani-594295",
     "nome": "Creme Tratamento Skala 1kg Ceramidas G3"
-   }
-  ]
- },
- {
-  "produto": "creme-tratamento-skala-1kg-coquetel-de-frutas-63029f",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Creme-de-Tratamento-Skala-Coquetel-de-Frutas-Pote-1000g",
-    "nome": "Creme de Tratamento Skala Coquetel de Frutas Pote 1000g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-594294",
-    "nome": "Creme Tratamento Skala 1kg Coquetel de Frutas"
    }
   ]
  },
@@ -33265,21 +33220,6 @@
   ]
  },
  {
-  "produto": "file-de-atum-em-pedacos-em-azeite-de-oliva-gomes-da-costa-ca-796a93",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-File-de-Atum-em-Pedacos-em-Azeite-de-Oliva-Gomes-da-Costa-Caixa-84g",
-    "nome": "Filé de Atum em Pedaços em Azeite de Oliva Gomes da Costa Caixa 84g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891167022058",
-    "nome": "Filé de Atum em Pedaços em Azeite de Oliva Gomes da Costa Caixa 84g"
-   }
-  ]
- },
- {
   "produto": "file-de-tilapia-empanado-tradicional-congelado-copacol-400g-03e3b5",
   "itens": [
    {
@@ -33820,6 +33760,21 @@
   ]
  },
  {
+  "produto": "iogurte-batavo-bob-esponja-morango-com-cereais-120g-f32a4e",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Iogurte-Morango-com-Cereais-Bob-Esponja-Batavo-Copo-120g",
+    "nome": "Iogurte Morango com Cereais Bob Esponja Batavo Copo 120g"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "7891097104534",
+    "nome": "Iogurte Batavo Bob Esponja Morango com Cereais 120g"
+   }
+  ]
+ },
+ {
   "produto": "iogurte-morango-com-cereais-cobertos-de-chocolate-vigor-mix--177db6",
   "itens": [
    {
@@ -33831,21 +33786,6 @@
     "mercado": "muffato",
     "ean": "7896625210855",
     "nome": "Iogurte Morango com Cereais Cobertos de Chocolate Vigor Mix Copo 140g"
-   }
-  ]
- },
- {
-  "produto": "isotonico-powerade-500ml-mix-frutas-b6ceb3",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Isotonico-Mix-de-Frutas-Powerade-Pro-Garrafa-500ml",
-    "nome": "Isotônico Mix de Frutas Powerade Pro Garrafa 500ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568833",
-    "nome": "Isotônico Powerade 500ml Mix Frutas"
    }
   ]
  },
@@ -33910,7 +33850,7 @@
   ]
  },
  {
-  "produto": "refrigerante-zero-acucar-coca-cola-2l-f9e8a5",
+  "produto": "refrigerante-zero-acucar-pet-retornavel-coca-cola-2l-ea048b",
   "itens": [
    {
     "mercado": "muffatao",
@@ -33919,8 +33859,8 @@
    },
    {
     "mercado": "festval",
-    "ean": "7894900701562",
-    "nome": "Refrigerante Zero Açúcar Coca-Cola 2L"
+    "ean": "7894900704211",
+    "nome": "Refrigerante Zero Açúcar Pet Retornável Coca-Cola 2L"
    }
   ]
  },
@@ -34536,6 +34476,21 @@
     "mercado": "irani",
     "ean": "mf-irani-568038",
     "nome": "Macarrão C/Ovos Renata 500g Concha"
+   }
+  ]
+ },
+ {
+  "produto": "macarrao-renata-c-ovos-500g-espaguete-8-9bf3fe",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Macarrao-de-Semola-com-Ovos-Espaguete-8-Renata-Pacote-500g",
+    "nome": "Macarrão de Sêmola com Ovos Espaguete 8 Renata Pacote 500g"
+   },
+   {
+    "mercado": "riviera",
+    "ean": "mf-riviera-10064",
+    "nome": "Macarrao Renata C/Ovos 500g Espaguete 8"
    }
   ]
  },
@@ -35365,36 +35320,6 @@
   ]
  },
  {
-  "produto": "mortadela-perdigao-200g-fatiada-bd884b",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Mortadela-Fatiada-Perdigao-200g",
-    "nome": "Mortadela Fatiada Perdigão 200g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-567596",
-    "nome": "Mortadela Perdigão 200g Fatiada"
-   }
-  ]
- },
- {
-  "produto": "mortadela-com-azeitona-perdigao-ouro-200g-014851",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Mortadela-com-Azeitona-Perdigao-Ouro-200g",
-    "nome": "Mortadela com Azeitona Perdigão Ouro 200g"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891515539153",
-    "nome": "Mortadela com Azeitona Perdigão Ouro 200g"
-   }
-  ]
- },
- {
   "produto": "pudim-lowcucar-zero-coco-25g-6c65e4",
   "itens": [
    {
@@ -35410,21 +35335,6 @@
   ]
  },
  {
-  "produto": "nata-santa-clara-300g-a7943e",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Nata-Santa-Clara-300G",
-    "nome": "Nata Santa Clara 300G"
-   },
-   {
-    "mercado": "muffato",
-    "ean": "7896504305061",
-    "nome": "Nata Santa Clara 300g"
-   }
-  ]
- },
- {
   "produto": "nata-tirol-pote-300g-fab58e",
   "itens": [
    {
@@ -35436,36 +35346,6 @@
     "mercado": "muffato",
     "ean": "7896256600094",
     "nome": "Nata Tirol Pote 300g"
-   }
-  ]
- },
- {
-  "produto": "nectar-del-valle-1l-abacaxi-770aa1",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Nectar-Abacaxi-Del-Valle-Caixa-1l",
-    "nome": "Néctar Abacaxi Del Valle Caixa 1l"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568279",
-    "nome": "Nectar Del Valle 1l Abacaxi"
-   }
-  ]
- },
- {
-  "produto": "nectar-del-valle-1l-maracuja-8d8390",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Nectar-Maracuja-Del-Valle-Caixa-1l",
-    "nome": "Néctar Maracujá Del Valle Caixa 1l"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568560",
-    "nome": "Néctar Del Valle 1l Maracujá"
    }
   ]
  },
@@ -35710,21 +35590,6 @@
   ]
  },
  {
-  "produto": "pao-visconti-400g-integral-9f91a2",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Pao-Visconti-400G-Integral",
-    "nome": "Pão Visconti 400G Integral"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-569732",
-    "nome": "Pão Visconti 400g Integral"
-   }
-  ]
- },
- {
   "produto": "pao-de-forma-multigraos-bauducco-390g-d8229c",
   "itens": [
    {
@@ -35781,6 +35646,21 @@
     "mercado": "festval",
     "ean": "7896283006043",
     "nome": "Pão Multigrãos Sem Glúten Jasmine 350g"
+   }
+  ]
+ },
+ {
+  "produto": "pao-brioche-para-hamburguer-pullman-grand-burger-pacote-520g-8456aa",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Pao-para-Hamburguer-Brioche-Pullman-Grand-Burger-Pacote-520g",
+    "nome": "Pão para Hambúrguer Brioche Pullman Grand Burger Pacote 520g"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "7896002304184",
+    "nome": "Pão Brioche para Hambúrguer Pullman Grand Burger Pacote 520g"
    }
   ]
  },
@@ -35891,6 +35771,21 @@
     "mercado": "atacadao",
     "ean": "7894904326068",
     "nome": "Pizza Seara Mussarela 440g"
+   }
+  ]
+ },
+ {
+  "produto": "polpa-de-fruta-polpanorte-abacaxi-100g-6ea6d8",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Polpa-de-Fruta-Abacaxi-Polpanorte-Pacote-100g",
+    "nome": "Polpa de Fruta Abacaxi Polpanorte Pacote 100g"
+   },
+   {
+    "mercado": "muffato",
+    "ean": "7898181470032",
+    "nome": "Polpa de Fruta Polpanorte Abacaxi 100g"
    }
   ]
  },
@@ -36065,26 +35960,6 @@
   ]
  },
  {
-  "produto": "refresco-em-po-frisco-limao-18g-bbc2f0",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Refresco-em-Po-Frisco-18G-Baunilha-com-Limao",
-    "nome": "Refresco em Pó Frisco 18G Baunilha com Limão"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7896045112128",
-    "nome": "Refresco em Pó Frisco Limão 18g"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-571125",
-    "nome": "Refresco Frisco 18g Baunilha Com Limão"
-   }
-  ]
- },
- {
   "produto": "refresco-em-po-frisco-maracuja-18g-a13daa",
   "itens": [
    {
@@ -36111,6 +35986,21 @@
     "mercado": "atacadao",
     "ean": "7896045112142",
     "nome": "Refresco em Pó Frisco Morango 18g"
+   }
+  ]
+ },
+ {
+  "produto": "refresco-frisco-18g-salada-de-frutas-1e41dc",
+  "itens": [
+   {
+    "mercado": "muffatao",
+    "ean": "mft-Refresco-em-Po-Salada-de-Frutas-Frisco-Pacote-18G",
+    "nome": "Refresco em Pó Salada de Frutas Frisco Pacote 18G"
+   },
+   {
+    "mercado": "irani",
+    "ean": "mf-irani-571119",
+    "nome": "Refresco Frisco 18g Salada De Frutas"
    }
   ]
  },
@@ -36280,21 +36170,6 @@
   ]
  },
  {
-  "produto": "refrigerante-guarana-antarctica-600ml-pet-419343",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Refrigerante-Guarana-Antarctica-Garrafa-600ml",
-    "nome": "Refrigerante Guaraná Antarctica Garrafa 600ml"
-   },
-   {
-    "mercado": "irani",
-    "ean": "mf-irani-568071",
-    "nome": "Refrigerante Guaraná Antarctica 600ml Pet"
-   }
-  ]
- },
- {
   "produto": "refrigerante-guarana-antarctica-350ml-4e42bc",
   "itens": [
    {
@@ -36426,21 +36301,6 @@
     "mercado": "irani",
     "ean": "mf-irani-569951",
     "nome": "Requeijão Cremoso Tirol 400g Tradicional"
-   }
-  ]
- },
- {
-  "produto": "requeijao-tirol-cremoso-com-queijo-bisnaga-400g-b446f5",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Requeijao-Cremoso-com-Queijo-Tirol-Profissional-Bisnaga-400g",
-    "nome": "Requeijão Cremoso com Queijo Tirol Profissional Bisnaga 400g"
-   },
-   {
-    "mercado": "muffato",
-    "ean": "7896294900262",
-    "nome": "Requeijão Tirol Cremoso com Queijo Bisnaga 400g"
    }
   ]
  },
@@ -37136,36 +36996,6 @@
     "mercado": "atacadao",
     "ean": "7899975802794",
     "nome": "Sorvete Nobrelli Duo Baunilha e Morango 1,3L"
-   }
-  ]
- },
- {
-  "produto": "sorvete-nobrelli-duo-nata-e-chocolate-1-3l-14f70c",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sorvete-Nata-e-Chocolate-Nobrelli-Duo-Pote-1-3l",
-    "nome": "Sorvete Nata e Chocolate Nobrelli Duo Pote 1,3l"
-   },
-   {
-    "mercado": "atacadao",
-    "ean": "7899975802787",
-    "nome": "Sorvete Nobrelli Duo Nata e Chocolate 1,3L"
-   }
-  ]
- },
- {
-  "produto": "sorvete-chocolate-kibon-cremosissimo-pote-1-5l-fa7f23",
-  "itens": [
-   {
-    "mercado": "muffatao",
-    "ean": "mft-Sorvete-Chocolate-Kibon-Cremosissimo-Pote-1-5l",
-    "nome": "Sorvete Chocolate Kibon Cremosíssimo Pote 1,5l"
-   },
-   {
-    "mercado": "festval",
-    "ean": "7891150077263",
-    "nome": "Sorvete Chocolate Kibon Cremosíssimo Pote 1,5L"
    }
   ]
  },
