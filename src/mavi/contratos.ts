@@ -1,0 +1,432 @@
+import { z } from 'zod'
+
+// Contratos da Mavi (Fase 0). O cliente guarda o estado estruturado, mas nunca
+// é fonte de preço: toda resposta recalcula produto, oferta e total no servidor.
+
+export const MAVI_LIMITES = {
+  mensagemCaracteres: 1000,
+  itensPorMensagem: 30,
+  linhasNaLista: 60,
+  quantidadePorComando: 99,
+  opcoesPorItem: 5,
+} as const
+
+export type IdLinha = string
+
+export type UnidadeCompra =
+  'un' | 'kg' | 'g' | 'l' | 'ml' | 'duzia' | 'bandeja' | 'pacote' | 'fardo' | 'caixa'
+
+export interface TamanhoEmbalagem {
+  valor: number
+  unidade: 'g' | 'kg' | 'ml' | 'l' | 'un'
+}
+
+export interface ItemPedido {
+  linhaId: IdLinha
+  textoOriginal: string
+  termo: string
+  quantidadeCompra: number
+  unidadeCompra: UnidadeCompra
+  marca: string | null
+  tamanhoEmbalagem: TamanhoEmbalagem | null
+  restricoes: string[]
+  origem: 'regra' | 'llm' | 'manual' | 'clique'
+}
+
+export interface OpcaoItem {
+  produtoId: string
+  rotulo: string
+  marca: string
+  tamanhoRotulo: string
+  menorPrecoCentavos: number | null
+  mercadoMenorPreco: string | null
+  fonteMenorPreco: string | null
+  coletadoEm: string | null
+  motivo: 'padrao_barato' | 'marca_pedida' | 'tamanho_pedido' | 'alternativa'
+}
+
+export type EstadoItemMavi =
+  | { tipo: 'resolvido'; produtoId: string; generico: boolean; padraoEscolhido: boolean }
+  | { tipo: 'ambiguo'; opcoes: OpcaoItem[] }
+  | {
+      tipo: 'nao_encontrado'
+      motivo: 'sem_candidato' | 'marca_ausente' | 'sem_estoque' | 'saiu_da_base'
+      opcoes: OpcaoItem[]
+    }
+  | { tipo: 'por_kg'; corteId: string | null; rotulo: string }
+
+export interface LinhaMavi {
+  pedido: ItemPedido
+  estado: EstadoItemMavi
+}
+
+export interface EstadoMavi {
+  versao: 1
+  revisao: number
+  versaoBase: string | null
+  linhas: LinhaMavi[]
+  preferencias: { mercadosClube: string[] }
+  atualizadoEm: string
+}
+
+export type OperacaoEditarLista =
+  | { tipo: 'remover'; linhaId: IdLinha }
+  | { tipo: 'trocar'; linhaId: IdLinha; produtoId: string }
+  | { tipo: 'mudar_quantidade'; linhaId: IdLinha; quantidade: number }
+  | { tipo: 'limpar' }
+
+export interface PedidoConversa {
+  versao: 1
+  idMensagem: string
+  sessaoId: string
+  acao: 'mensagem' | 'recalcular' | 'escolher_opcao' | 'editar_lista'
+  mensagem: string | null
+  estado: EstadoMavi
+  escolha?: { linhaId: IdLinha; produtoId: string }
+  operacao?: OperacaoEditarLista
+}
+
+export interface OfertaCard {
+  produtoId: string
+  produtoNome: string
+  marca: string
+  tamanhoRotulo: string
+  mercadoId: string
+  mercadoNome: string
+  precoCentavos: number
+  precoClubeCentavos: number | null
+  clubeNome: string | null
+  fonte: string
+  fonteUrl: string | null
+  coletadoEm: string
+  coletaAntiga: boolean
+  disponivel: boolean
+}
+
+export interface ProdutoCard {
+  produtoId: string
+  nome: string
+  marca: string
+  tamanhoRotulo: string
+  generico: boolean
+}
+
+export interface LinhaCard {
+  linhaId: IdLinha
+  textoOriginal: string
+  rotulo: string
+  quantidadeCompra: number
+  unidadeCompra: UnidadeCompra
+  estado: EstadoItemMavi['tipo']
+  produtoId: string | null
+  padraoEscolhido: boolean
+  opcoes: OpcaoItem[]
+  menorOferta: OfertaCard | null
+  ofertasPorKg: OfertaPorKgCard[]
+  entraNoTotal: boolean
+  motivoForaDoTotal: string | null
+}
+
+export interface OfertaPorKgCard {
+  mercadoId: string
+  mercadoNome: string
+  precoKgCentavos: number
+  subtotalCentavos: number
+  fonte: string
+  fonteUrl: string | null
+  coletadoEm: string
+  coletaAntiga: boolean
+}
+
+export interface TotalMercadoCard {
+  mercadoId: string
+  mercadoNome: string
+  totalCentavos: number
+  itensComPreco: number
+  totalItens: number
+  completo: boolean
+  faltantes: { linhaId: IdLinha; rotulo: string }[]
+  dataMaisAntiga: string | null
+  coletaAntiga: boolean
+  usaClube: boolean
+}
+
+export interface DivisaoCard {
+  compras: {
+    mercadoId: string
+    mercadoNome: string
+    totalCentavos: number
+    linhas: { linhaId: IdLinha; produtoId: string; quantidade: number; precoCentavos: number }[]
+  }[]
+  totalCentavos: number
+  mercadoUnicoId: string
+  mercadoUnicoNome: string
+  mercadoUnicoTotalCentavos: number
+  economiaCentavos: number
+  economiaPct: number
+  dataMaisAntiga: string | null
+}
+
+export interface DiferencaCard {
+  produtoId: string
+  nome: string
+  marca: string
+  tamanhoRotulo: string
+  menor: OfertaCard
+  maior: OfertaCard
+  diferencaCentavos: number
+}
+
+export type CardMavi =
+  | { tipo: 'lista'; linhas: LinhaCard[] }
+  | { tipo: 'opcoes_item'; linhaId: IdLinha; opcoes: OpcaoItem[] }
+  | { tipo: 'produto'; produto: ProdutoCard; ofertas: OfertaCard[] }
+  | {
+      tipo: 'totais'
+      completos: TotalMercadoCard[]
+      incompletos: TotalMercadoCard[]
+      divisao: DivisaoCard | null
+    }
+  | { tipo: 'maiores_diferencas'; itens: DiferencaCard[] }
+  | { tipo: 'faq'; perguntaId: FaqId; texto: string; links: { rotulo: string; href: string }[] }
+  | { tipo: 'modo_manual'; motivo: 'quota' | 'provedor' | 'desligado' | 'erro_recuperavel' }
+
+export type ExpressaoMavi =
+  'lista-montada' | 'pensando' | 'qual-voce-quer' | 'achou-economia' | 'lista-vazia' | 'modo-manual'
+
+export interface RespostaConversa {
+  versao: 1
+  idMensagem: string
+  estado: EstadoMavi
+  texto: string
+  cards: CardMavi[]
+  modo: 'deterministico' | 'llm' | 'manual'
+  expressao: ExpressaoMavi
+  versaoBase: string
+  avisos: string[]
+}
+
+export type AcaoParser =
+  | 'montar_lista'
+  | 'adicionar'
+  | 'remover'
+  | 'trocar'
+  | 'mudar_quantidade'
+  | 'buscar_produto'
+  | 'comparar_produto'
+  | 'comparar_total'
+  | 'maiores_diferencas'
+  | 'faq'
+  | 'fora_escopo'
+  | 'nao_entendi'
+
+export interface ItemParser {
+  termo: string
+  textoOriginal?: string
+  quantidadeCompra: number
+  unidadeCompra: UnidadeCompra
+  marca: string | null
+  tamanhoEmbalagem: TamanhoEmbalagem | null
+  restricoes: string[]
+  confianca: number
+}
+
+export interface SaidaParser {
+  acao: AcaoParser
+  itens: ItemParser[]
+  alvoLinhaId: IdLinha | null
+  alvoTermo: string | null
+  novaQuantidade: number | null
+  faqId: FaqId | null
+  confianca: number
+  cobertura: number
+}
+
+export const FAQ_IDS = [
+  'como_funciona',
+  'fonte_precos',
+  'data_coleta',
+  'mercados',
+  'clube',
+  'entrega',
+  'privacidade',
+  'cadastro',
+] as const
+export type FaqId = (typeof FAQ_IDS)[number]
+
+const unidadeCompraSchema = z.enum([
+  'un',
+  'kg',
+  'g',
+  'l',
+  'ml',
+  'duzia',
+  'bandeja',
+  'pacote',
+  'fardo',
+  'caixa',
+])
+
+const tamanhoSchema = z
+  .object({
+    valor: z.number().positive().max(100000),
+    unidade: z.enum(['g', 'kg', 'ml', 'l', 'un']),
+  })
+  .strict()
+
+const itemPedidoSchema = z
+  .object({
+    linhaId: z.string().min(1).max(80),
+    textoOriginal: z.string().max(200),
+    termo: z.string().min(1).max(120),
+    quantidadeCompra: z.number().positive().max(999),
+    unidadeCompra: unidadeCompraSchema,
+    marca: z.string().max(80).nullable(),
+    tamanhoEmbalagem: tamanhoSchema.nullable(),
+    restricoes: z.array(z.string().max(40)).max(12),
+    origem: z.enum(['regra', 'llm', 'manual', 'clique']),
+  })
+  .strict()
+
+const opcaoItemSchema = z
+  .object({
+    produtoId: z.string().min(1).max(240),
+    rotulo: z.string().max(240),
+    marca: z.string().max(120),
+    tamanhoRotulo: z.string().max(40),
+    menorPrecoCentavos: z.number().int().nonnegative().nullable(),
+    mercadoMenorPreco: z.string().max(120).nullable(),
+    fonteMenorPreco: z.string().max(160).nullable(),
+    coletadoEm: z.string().max(40).nullable(),
+    motivo: z.enum(['padrao_barato', 'marca_pedida', 'tamanho_pedido', 'alternativa']),
+  })
+  .strict()
+
+const estadoItemSchema = z.discriminatedUnion('tipo', [
+  z
+    .object({
+      tipo: z.literal('resolvido'),
+      produtoId: z.string().min(1).max(240),
+      generico: z.boolean(),
+      padraoEscolhido: z.boolean(),
+    })
+    .strict(),
+  z.object({ tipo: z.literal('ambiguo'), opcoes: z.array(opcaoItemSchema).max(5) }).strict(),
+  z
+    .object({
+      tipo: z.literal('nao_encontrado'),
+      motivo: z.enum(['sem_candidato', 'marca_ausente', 'sem_estoque', 'saiu_da_base']),
+      opcoes: z.array(opcaoItemSchema).max(5),
+    })
+    .strict(),
+  z
+    .object({
+      tipo: z.literal('por_kg'),
+      corteId: z.string().max(160).nullable(),
+      rotulo: z.string().max(160),
+    })
+    .strict(),
+])
+
+export const estadoMaviSchema = z
+  .object({
+    versao: z.literal(1),
+    revisao: z.number().int().nonnegative(),
+    versaoBase: z.string().max(160).nullable(),
+    linhas: z
+      .array(z.object({ pedido: itemPedidoSchema, estado: estadoItemSchema }).strict())
+      .max(MAVI_LIMITES.linhasNaLista),
+    preferencias: z.object({ mercadosClube: z.array(z.string().max(80)).max(20) }).strict(),
+    atualizadoEm: z.string().max(40),
+  })
+  .strict()
+
+const operacaoSchema = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('remover'), linhaId: z.string().min(1).max(80) }).strict(),
+  z
+    .object({
+      tipo: z.literal('trocar'),
+      linhaId: z.string().min(1).max(80),
+      produtoId: z.string().min(1).max(240),
+    })
+    .strict(),
+  z
+    .object({
+      tipo: z.literal('mudar_quantidade'),
+      linhaId: z.string().min(1).max(80),
+      quantidade: z.number().positive().max(999),
+    })
+    .strict(),
+  z.object({ tipo: z.literal('limpar') }).strict(),
+])
+
+export const pedidoConversaSchema = z
+  .object({
+    versao: z.literal(1),
+    idMensagem: z.string().min(1).max(120),
+    sessaoId: z.string().min(1).max(120),
+    acao: z.enum(['mensagem', 'recalcular', 'escolher_opcao', 'editar_lista']),
+    mensagem: z.string().max(MAVI_LIMITES.mensagemCaracteres).nullable(),
+    estado: estadoMaviSchema,
+    escolha: z
+      .object({
+        linhaId: z.string().min(1).max(80),
+        produtoId: z.string().min(1).max(240),
+      })
+      .strict()
+      .optional(),
+    operacao: operacaoSchema.optional(),
+  })
+  .strict()
+
+export const saidaParserSchema = z
+  .object({
+    acao: z.enum([
+      'montar_lista',
+      'adicionar',
+      'remover',
+      'trocar',
+      'mudar_quantidade',
+      'buscar_produto',
+      'comparar_produto',
+      'comparar_total',
+      'maiores_diferencas',
+      'faq',
+      'fora_escopo',
+      'nao_entendi',
+    ]),
+    itens: z
+      .array(
+        z
+          .object({
+            termo: z.string().min(1).max(120),
+            textoOriginal: z.string().max(200).optional(),
+            quantidadeCompra: z.number().positive().max(MAVI_LIMITES.quantidadePorComando),
+            unidadeCompra: unidadeCompraSchema,
+            marca: z.string().max(80).nullable(),
+            tamanhoEmbalagem: tamanhoSchema.nullable(),
+            restricoes: z.array(z.string().max(40)).max(12),
+            confianca: z.number().min(0).max(1),
+          })
+          .strict(),
+      )
+      .max(MAVI_LIMITES.itensPorMensagem),
+    alvoLinhaId: z.string().max(80).nullable(),
+    alvoTermo: z.string().max(120).nullable(),
+    novaQuantidade: z.number().positive().max(999).nullable(),
+    faqId: z.enum(FAQ_IDS).nullable(),
+    confianca: z.number().min(0).max(1),
+    cobertura: z.number().min(0).max(1),
+  })
+  .strict()
+
+export function estadoVazio(agora = new Date()): EstadoMavi {
+  return {
+    versao: 1,
+    revisao: 0,
+    versaoBase: null,
+    linhas: [],
+    preferencias: { mercadosClube: [] },
+    atualizadoEm: agora.toISOString(),
+  }
+}
