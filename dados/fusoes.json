@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-28T20:26:09.890Z",
+ "geradoEm": "2026-12-29T17:35:17.830Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -329,34 +329,6 @@
    "revisar": []
   },
   {
-   "vencedor": "presunto-cru-espanhol-ceratti-fatiado-100g-61ca64",
-   "perdedores": [
-    {
-     "id": "presunto-cru-ceratti-100g-espanhol-fatiado-4ce177",
-     "ean": "mf-irani-569561"
-    }
-   ],
-   "mercadosAntes": {
-    "presunto-cru-espanhol-ceratti-fatiado-100g-61ca64": [
-     "muffato",
-     "festval"
-    ],
-    "presunto-cru-ceratti-100g-espanhol-fatiado-4ce177": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "margarina-becel-original-com-sal-500g-4e9c13",
    "perdedores": [
     {
@@ -415,6 +387,34 @@
    "revisar": []
   },
   {
+   "vencedor": "presunto-cru-espanhol-ceratti-fatiado-100g-61ca64",
+   "perdedores": [
+    {
+     "id": "presunto-cru-ceratti-100g-espanhol-fatiado-4ce177",
+     "ean": "mf-irani-569561"
+    }
+   ],
+   "mercadosAntes": {
+    "presunto-cru-espanhol-ceratti-fatiado-100g-61ca64": [
+     "muffato",
+     "festval"
+    ],
+    "presunto-cru-ceratti-100g-espanhol-fatiado-4ce177": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "petit-suisse-carolina-morango-320g-04ce3c",
    "perdedores": [
     {
@@ -441,65 +441,6 @@
    "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": []
-  },
-  {
-   "vencedor": "mortadela-copacol-com-toucinho-1kg-66b50c",
-   "perdedores": [
-    {
-     "id": "mortadela-copacol-sem-toucinho-1kg-e8fd87",
-     "ean": "7891527044874"
-    }
-   ],
-   "mercadosAntes": {
-    "mortadela-copacol-sem-toucinho-1kg-e8fd87": [
-     "muffato",
-     "atacadao"
-    ],
-    "mortadela-copacol-com-toucinho-1kg-66b50c": [
-     "muffato",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "creme-de-leite-nestle-300g-fca62e",
-   "perdedores": [
-    {
-     "id": "creme-de-leite-nestle-original-300g-1406da",
-     "ean": "7891528019031"
-    }
-   ],
-   "mercadosAntes": {
-    "creme-de-leite-nestle-300g-fca62e": [
-     "muffato",
-     "atacadao"
-    ],
-    "creme-de-leite-nestle-original-300g-1406da": [
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
   },
   {
    "vencedor": "gelatina-dr-oetker-uva-20g-41bb34",
@@ -764,34 +705,6 @@
    "revisar": []
   },
   {
-   "vencedor": "biscoito-isabela-cream-cracker-350g-ac7f1d",
-   "perdedores": [
-    {
-     "id": "biscoito-isabela-350g-cream-cracker-228cb3",
-     "ean": "mf-irani-570617"
-    }
-   ],
-   "mercadosAntes": {
-    "biscoito-isabela-cream-cracker-350g-ac7f1d": [
-     "muffato",
-     "atacadao"
-    ],
-    "biscoito-isabela-350g-cream-cracker-228cb3": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "biscoito-isabela-agua-e-sal-350g-4a43b6",
    "perdedores": [
     {
@@ -820,6 +733,34 @@
    "revisar": []
   },
   {
+   "vencedor": "biscoito-isabela-cream-cracker-350g-ac7f1d",
+   "perdedores": [
+    {
+     "id": "biscoito-isabela-350g-cream-cracker-228cb3",
+     "ean": "mf-irani-570617"
+    }
+   ],
+   "mercadosAntes": {
+    "biscoito-isabela-cream-cracker-350g-ac7f1d": [
+     "muffato",
+     "atacadao"
+    ],
+    "biscoito-isabela-350g-cream-cracker-228cb3": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "biscoito-isabela-leite-350g-7788d0",
    "perdedores": [
     {
@@ -833,6 +774,34 @@
      "atacadao"
     ],
     "biscoito-isabela-350g-leite-3bb181": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "biscoito-isabela-maria-350g-5e0227",
+   "perdedores": [
+    {
+     "id": "biscoito-isabela-350g-maria-a09c39",
+     "ean": "mf-irani-570613"
+    }
+   ],
+   "mercadosAntes": {
+    "biscoito-isabela-maria-350g-5e0227": [
+     "muffato",
+     "atacadao"
+    ],
+    "biscoito-isabela-350g-maria-a09c39": [
      "irani",
      "riviera"
     ]
@@ -1372,6 +1341,43 @@
    "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": []
+  },
+  {
+   "vencedor": "amido-de-milho-maizena-200g-5c5498",
+   "perdedores": [
+    {
+     "id": "amido-de-milho-maizena-tradicional-200g-9d647f",
+     "ean": "7894000010014"
+    }
+   ],
+   "mercadosAntes": {
+    "amido-de-milho-maizena-tradicional-200g-9d647f": [
+     "muffato",
+     "atacadao"
+    ],
+    "amido-de-milho-maizena-200g-5c5498": [
+     "muffato",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [
+    {
+     "mercado": "muffato",
+     "valores": [
+      5.1,
+      6.2
+     ]
+    }
+   ],
+   "revisar": [
+    "ean-ean"
+   ]
   },
   {
    "vencedor": "amido-de-milho-apti-500g-8429bf",
@@ -2177,7 +2183,7 @@
     {
      "mercado": "festval",
      "valores": [
-      7.19,
+      5.99,
       7.29
      ]
     }
@@ -2886,38 +2892,6 @@
    "revisar": []
   },
   {
-   "vencedor": "chocolate-snickers-dark-42g-540cdf",
-   "perdedores": [
-    {
-     "id": "chocolate-snickers-dark-42g-e80754",
-     "ean": "7896423439014"
-    }
-   ],
-   "mercadosAntes": {
-    "chocolate-snickers-dark-42g-e80754": [
-     "festval",
-     "atacadao"
-    ],
-    "chocolate-snickers-dark-42g-540cdf": [
-     "muffato",
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "amido-de-milho-maizena-tradicional-500g-df3086",
    "perdedores": [
     {
@@ -3026,8 +3000,8 @@
     {
      "mercado": "atacadao",
      "valores": [
-      27.14,
-      32.9
+      23.09,
+      27.99
      ]
     }
    ],
