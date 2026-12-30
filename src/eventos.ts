@@ -13,6 +13,10 @@ export const NOMES_EVENTOS = [
   'backup_lista_gerado',
   'backup_lista_previa_aberta',
   'backup_lista_importada',
+  'mavi_aberta',
+  'mavi_mensagem_enviada',
+  'mavi_lista_montada',
+  'mavi_opcao_escolhida',
 ] as const
 
 export type NomeEvento = (typeof NOMES_EVENTOS)[number]

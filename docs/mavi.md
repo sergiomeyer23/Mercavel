@@ -3,9 +3,9 @@
 A Mavi monta a lista por conversa e compara o total da cesta por mercado.
 Preço sempre aparece com mercado, fonte e data de coleta.
 
-## Estado atual: Fases 0 e 1 determinísticas
+## Estado atual: Fases 0, 1 e 2 determinísticas
 
-Implementado nesta fase:
+Implementado:
 
 - contratos TypeScript e schemas Zod em `src/mavi/contratos.ts`;
 - adapter da base JSON versionada com índices em memória em `src/mavi/base.ts`
@@ -17,11 +17,15 @@ Implementado nesta fase:
 - ferramentas internas de busca, item, total, divisão em até dois mercados,
   maiores diferenças e FAQ em `src/mavi/ferramentas.ts`;
 - orquestrador e templates em `src/mavi/conversa.ts`;
-- endpoint `POST /api/mavi/conversa` e status `GET /api/mavi/conversa`.
+- endpoint `POST /api/mavi/conversa` e status `GET /api/mavi/conversa`;
+- interface da Fase 2: entrada da Mavi na home, página `/mavi`, painel de
+  conversa mobile-first, lista visível e editável fora do chat, expressões
+  oficiais reagindo ao estado, persistência local do estado estruturado e
+  espelho dos itens resolvidos na cesta de comparação sem apagar itens
+  montados na mão.
 
 Ainda não implementado:
 
-- interface da Mavi na home e painel com lista editável (Fase 2);
 - parser LLM, quota, Redis e fallback de provedor (Fase 3);
 - página “Por dentro do Mercavel” e eval ao vivo (Fase 4).
 

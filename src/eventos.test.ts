@@ -7,7 +7,7 @@ describe('registrarEvento', () => {
     vi.unstubAllGlobals()
   })
 
-  it('exporta os eventos mínimos esperados (home + backup sem conteúdo)', () => {
+  it('exporta os eventos mínimos esperados (home + backup + Mavi sem conteúdo)', () => {
     expect(NOMES_EVENTOS).toEqual([
       'busca_feita',
       'atalho_tocado',
@@ -18,6 +18,10 @@ describe('registrarEvento', () => {
       'backup_lista_gerado',
       'backup_lista_previa_aberta',
       'backup_lista_importada',
+      'mavi_aberta',
+      'mavi_mensagem_enviada',
+      'mavi_lista_montada',
+      'mavi_opcao_escolhida',
     ])
   })
 
