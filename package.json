@@ -14,6 +14,9 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
     "varrer": "node scripts/varrer-catalogo.mjs",
     "montar": "node scripts/montar-base.mjs",
     "indice-busca": "node scripts/montar-indice-busca.mjs",
@@ -45,6 +48,8 @@
     "eslint-config-next": "^16.5.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^17.13.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",
     "prettier": "^3.9.10",
@@ -52,5 +57,14 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.1",
     "vitest": "^2.1.9"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ]
   }
 }
