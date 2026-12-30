@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { estadoVazio } from './contratos'
 import type { EstadoMavi, LinhaMavi } from './contratos'
-import { formatarCentavos, itensParaCesta, lerEstadoGuardado, sincronizarCesta } from './cliente'
+import {
+  formatarCentavos,
+  itensParaCesta,
+  itensParaListaCompras,
+  lerEstadoGuardado,
+  sincronizarCesta,
+} from './cliente'
+import type { LinhaCard } from './contratos'
 
 function linha(parcial: Partial<LinhaMavi['pedido']>, estado: LinhaMavi['estado']): LinhaMavi {
   return {
@@ -58,6 +65,26 @@ describe('cliente da Mavi (Fase 2)', () => {
       linha({ linhaId: 'd' }, { tipo: 'ambiguo', opcoes: [] }),
     ])
     expect(itensParaCesta(estado)).toEqual([{ productId: 'leite-1', qtd: 3 }])
+  })
+
+  it('lista de compras da Mavi vai sem preço, com nome limpo e unidade', () => {
+    const linhaCard = {
+      linhaId: 'a',
+      rotulo: 'Arroz branco 5 kg (mais barato de cada mercado)',
+      quantidadeCompra: 2,
+      unidadeCompra: 'un',
+      produtoId: 'tipo~arroz-branco~5000g',
+    } as LinhaCard
+    const itens = itensParaListaCompras([linhaCard])
+    expect(itens).toHaveLength(1)
+    expect(itens[0]).toMatchObject({
+      id: 'mavi-a',
+      nome: 'Arroz branco 5 kg',
+      quantidade: 2,
+      unidade: 'un',
+      precoGondola: null,
+      produtoId: 'tipo~arroz-branco~5000g',
+    })
   })
 
   it('sincronizar preserva item manual e troca o espelho da Mavi', () => {

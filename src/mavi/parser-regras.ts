@@ -118,6 +118,47 @@ function conversaDaMensagem(texto: string): string | null {
     return 'elogio'
   }
   if (/^(ok|beleza|entendi|certo|pode deixar|sim|nao|aham|uhum)$/.test(limpo)) return 'confirmacao'
+
+  // Interação mais ampla: a pessoa conversa, a Mavi responde como gente e
+  // traz de volta para a lista sem transformar papo em produto.
+  const nome = limpo.match(/^meu nome e ([a-z]+)$/)
+  if (nome) return `nome:${nome[1]}`
+  if (/\b(o que tem|o que esta|quantos itens|como esta) (na |a )?minha lista\b/.test(limpo))
+    return 'minha_lista'
+  if (/^(limpa|apaga|esvazia|zera)( a| minha)? lista$/.test(limpo) || /^apaga tudo$/.test(limpo)) {
+    return 'limpar_lista'
+  }
+  if (/\b(conta|me conta) (uma )?piada\b/.test(limpo)) return 'piada'
+  if (
+    /\b(qual sua idade|quantos anos voce tem|onde voce mora|voce gosta de mim|voce e inteligente)\b/.test(
+      limpo,
+    )
+  ) {
+    return 'sobre_mavi'
+  }
+  if (/^(kkk+|haha+|rsrs+|que legal|muito legal|engracado)$/.test(limpo)) return 'risada'
+  const temProduto = TERMOS_CONHECIDOS.some((termo) => new RegExp(`\\b${termo}\\b`).test(limpo))
+  if (!temProduto) {
+    if (/\b(estou|to|tou) (bem|otimo|otima|feliz|animado|animada)\b/.test(limpo)) return 'sentimento_bem'
+    if (
+      /\b(estou|to|tou) (mal|cansado|cansada|triste|estressado|estressada|com pressa|correndo)\b/.test(limpo)
+    ) {
+      return 'sentimento_mal'
+    }
+    if (/\b(estou|to|tou) com fome\b/.test(limpo)) return 'fome'
+    if (/\b(quero|preciso|vou) economizar\b/.test(limpo) || /\b(economizar|economia)\b/.test(limpo)) {
+      return 'economizar'
+    }
+    if (/\b(ta|esta|ficou) (muito )?caro\b/.test(limpo) || /^caro$/.test(limpo)) return 'caro'
+    if (/\b(nao sei|sei la|to em duvida|estou em duvida)\b/.test(limpo)) return 'nao_sei'
+    if (/\b(o que voce sugere|me sugere|me indica|me ajuda a escolher|o que compro)\b/.test(limpo)) {
+      return 'sugestao'
+    }
+    if (/\b(nao gostei|ficou ruim|ta ruim|esta ruim|nao esta legal|nao ficou bom)\b/.test(limpo)) {
+      return 'reclamacao'
+    }
+    if (/\b(adiciona|coloca|poe) (isso|esse|essa|ai)\b/.test(limpo)) return 'adiciona_isso'
+  }
   return null
 }
 
@@ -287,6 +328,10 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
     /\b(comparar|compara|total|qual mercado|onde sai mais barato|fecha a conta)\b/.test(texto) &&
     !/[;,]/.test(mensagem)
   ) {
+    // "comparar minha lista" é a lista inteira, não um produto chamado lista
+    if (/\b(minha lista|a lista|lista|cesta|total)\b/.test(texto)) {
+      return saida({ acao: 'comparar_total', confianca: 0.94, cobertura: 1 })
+    }
     const item = parseItem(texto.replace(/\b(comparar|compara|preco do|preco da|quanto custa)\b/g, ' '))
     if (/\b(total|lista|cesta|qual mercado|onde sai mais barato)\b/.test(texto) && !item?.termo) {
       return saida({ acao: 'comparar_total', confianca: 0.9, cobertura: 1 })

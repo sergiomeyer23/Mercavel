@@ -110,13 +110,42 @@ export function atualizarListaNoStore(mudar: (atual: ItemListaGenerica[]) => Ite
   notificar()
 }
 
+export const ID_LISTA_MAVI = 'lista-mavi'
+
+// A Mavi monta a lista de compras do cliente: os itens dela vivem numa lista
+// própria da gôndola ("Lista da Mavi"), sem preço, para a pessoa abrir em
+// /lista, marcar o que pegou e comparar quando quiser. Não troca a lista
+// ativa sozinha nem apaga as outras listas; preserva "pego" e preço de
+// gôndola já marcados no mercado para o mesmo item.
+export function sincronizarListaMaviNoStore(itensNovos: ItemListaGenerica[]): boolean {
+  const atual = obterEstadoCliente()
+  const agora = new Date().toISOString()
+  const existente = atual.listas.find((l) => l.id === ID_LISTA_MAVI)
+  if (!existente && atual.listas.length >= LIMITES_COMPRA.maxListas) return false
+  const anteriores = new Map((existente?.itens ?? []).map((item) => [item.id, item]))
+  const itens = itensNovos.slice(0, LIMITES_COMPRA.maxItens).map((item) => {
+    const anterior = anteriores.get(item.id)
+    return anterior
+      ? { ...item, pego: anterior.pego, precoGondola: anterior.precoGondola, modoPreco: anterior.modoPreco }
+      : item
+  })
+  const listaMavi: ListaSalva = existente
+    ? { ...existente, nome: 'Lista da Mavi', itens, atualizadaEm: agora }
+    : { id: ID_LISTA_MAVI, nome: 'Lista da Mavi', criadaEm: agora, atualizadaEm: agora, itens }
+  const proximasListas = existente
+    ? atual.listas.map((l) => (l.id === ID_LISTA_MAVI ? listaMavi : l))
+    : [...atual.listas, listaMavi]
+  salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximasListas })
+  cache = montarEstado(proximasListas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
+  notificar()
+  return true
+}
+
 export function selecionarListaNoStore(listaId: string) {
   const atual = obterEstadoCliente()
   if (!atual.listas.some((l) => l.id === listaId)) return
   const agora = new Date().toISOString()
-  const proximasListas = atual.listas.map((l) =>
-    l.id === listaId ? { ...l, atualizadaEm: agora } : l,
-  )
+  const proximasListas = atual.listas.map((l) => (l.id === listaId ? { ...l, atualizadaEm: agora } : l))
   salvarColecaoListas({ listaAtivaId: listaId, listas: proximasListas })
   cache = montarEstado(proximasListas, listaId, atual.historico, atual.qtdPendentes)
   notificar()
@@ -181,9 +210,7 @@ export function renomearListaNoStore(listaId: string, novoNomeBruto: string) {
   const nome = novoNomeBruto.trim().slice(0, LIMITES_COMPRA.maxNomeLista)
   if (!nome) return
   const agora = new Date().toISOString()
-  const proximas = atual.listas.map((l) =>
-    l.id === listaId ? { ...l, nome, atualizadaEm: agora } : l,
-  )
+  const proximas = atual.listas.map((l) => (l.id === listaId ? { ...l, nome, atualizadaEm: agora } : l))
   salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximas })
   cache = montarEstado(proximas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
   notificar()

@@ -19,10 +19,14 @@ Implementado:
 - orquestrador e templates em `src/mavi/conversa.ts`;
 - endpoint `POST /api/mavi/conversa` e status `GET /api/mavi/conversa`;
 - interface da Fase 2: entrada da Mavi na home, página `/mavi`, painel de
-  conversa mobile-first, lista visível e editável fora do chat, expressões
-  oficiais reagindo ao estado, persistência local do estado estruturado e
-  espelho dos itens resolvidos na cesta de comparação sem apagar itens
-  montados na mão.
+  conversa mobile-first, lista de compras visível e editável fora do chat
+  **sem preço**, expressões oficiais reagindo ao estado, persistência local
+  do estado estruturado, vínculo com a lista de compras do cliente no
+  Mercavel ("Lista da Mavi" na gôndola) e espelho dos itens resolvidos na
+  cesta de comparação sem apagar itens montados na mão. A comparação de
+  preços só aparece quando a pessoa toca em **Comparar preços** (ou pede na
+  conversa): aí a Mavi busca os produtos da lista nos mercados e mostra o
+  menor preço de cada item e o total por mercado.
 
 Ainda não implementado:
 
@@ -41,9 +45,11 @@ Ainda não implementado:
 - Preço de clube não entra no total padrão.
 - Item por kg fica fora do total de pacotes nesta fase, rotulado no card.
 - Sem conta: o cliente guarda o estado estruturado e o servidor recalcula tudo.
-- Conversa comum (“oi”, “fala comigo”, “obrigado”, “quem é você?”) responde
-  como conversa e não vira item da lista; saudação na frente de uma lista
-  continua sendo lista. Item ambíguo ou não encontrado impede total completo.
+- Conversa comum (“oi”, “fala comigo”, “obrigado”, “quem é você?”, nome,
+  sentimento, fome, “quero economizar”, “tá caro”, piada, “o que tem na
+  minha lista?”, “limpa a lista”) responde como conversa e não vira item da
+  lista; saudação na frente de uma lista continua sendo lista. Item ambíguo
+  ou não encontrado impede total completo.
 
 ## Endpoint
 

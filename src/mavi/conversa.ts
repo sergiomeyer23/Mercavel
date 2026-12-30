@@ -146,6 +146,24 @@ function finalizar(
   }
 }
 
+// Montar a lista e comparar são dois momentos: primeiro a lista de compras,
+// sem preço; a comparação só aparece quando a pessoa toca em Comparar
+// preços (recalcular) ou pede a comparação na conversa.
+function textoDaLista(estado: EstadoMavi, prefixo = 'Pronto, montei sua lista de compras.'): string {
+  const itens = estado.linhas.length
+  if (itens === 0) {
+    return 'Sua lista está vazia. Me diga os produtos, por exemplo: arroz 5kg, feijão carioca, 2 leites e café 500g.'
+  }
+  const pendentes = estado.linhas.filter(
+    (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+  ).length
+  const pendente =
+    pendentes > 0
+      ? ` ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha na lista.`
+      : ''
+  return `${prefixo} Ela está com ${itens} ${itens === 1 ? 'item' : 'itens'}, guardada na sua lista de compras.${pendente} Quer acrescentar mais alguma coisa ou tocar em Comparar preços para ver o menor preço em cada mercado?`
+}
+
 function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): string {
   const totais = compararTotal(base, estado, agora)
   const melhor = totais.completos[0]
@@ -153,16 +171,16 @@ function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): string {
     const divisao = totais.divisao
       ? ` Dividindo em dois mercados, sai por ${brl(totais.divisao.totalCentavos)} e economiza ${brl(totais.divisao.economiaCentavos)}.`
       : ''
-    return `Montei sua lista. O menor total completo é ${brl(melhor.totalCentavos)} no ${melhor.mercadoNome}, com coleta mais antiga de ${dataCurta(melhor.dataMaisAntiga)}.${divisao} Confira os itens e toque para trocar o que quiser.`
+    return `Comparei sua lista. O menor total completo é ${brl(melhor.totalCentavos)} no ${melhor.mercadoNome}, com coleta mais antiga de ${dataCurta(melhor.dataMaisAntiga)}.${divisao} Confira os itens e toque para trocar o que quiser.`
   }
   if (totais.incompletos.length > 0) {
     const pendentes = estado.linhas.filter(
       (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
     ).length
     if (pendentes > 0) {
-      return `Montei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
+      return `Comparei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
     }
-    return 'Montei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
+    return 'Comparei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
   }
   if (estado.linhas.length > 0) {
     return 'Guardei os itens na lista, mas ainda não há total para comparar. Confira as opções e complete o que faltar.'
@@ -174,8 +192,8 @@ function textoConversa(tipo: string | null, estado: EstadoMavi): { texto: string
   const itens = estado.linhas.length
   const lista =
     itens > 0
-      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou comparar o total?`
-      : 'Me manda os produtos do jeito que você fala, tipo “arroz 5kg, 2 leites e café 500g”, que eu monto e comparo nos mercados de Cascavel.'
+      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou tocar em Comparar preços?`
+      : 'Me manda os produtos do jeito que você fala, tipo “arroz 5kg, 2 leites e café 500g”, que eu monto sua lista de compras. Depois você toca em Comparar preços e eu busco cada item nos mercados de Cascavel.'
   switch (tipo) {
     case 'saudacao':
       return { texto: `Oi! Que bom te ver por aqui. ${lista}`, expressao: 'lista-montada' }
@@ -185,8 +203,8 @@ function textoConversa(tipo: string | null, estado: EstadoMavi): { texto: string
       return {
         texto:
           itens > 0
-            ? 'Imagina! Sua lista continua guardada aqui. Se quiser, eu comparo o total ou acrescento mais itens.'
-            : 'Imagina! Quando quiser, me manda sua lista que eu comparo os preços para você.',
+            ? 'Imagina! Sua lista continua guardada aqui. Quando quiser, toca em Comparar preços ou me manda mais itens.'
+            : 'Imagina! Quando quiser, me manda os produtos que eu monto sua lista.',
         expressao: 'lista-montada',
       }
     case 'tchau':
@@ -194,19 +212,19 @@ function textoConversa(tipo: string | null, estado: EstadoMavi): { texto: string
         texto:
           itens > 0
             ? 'Tchau! Sua lista fica guardada aqui para quando você voltar. Boa compra!'
-            : 'Tchau! Quando for ao mercado, passa aqui que eu comparo sua lista antes.',
+            : 'Tchau! Quando for ao mercado, passa aqui que a gente monta a lista antes.',
         expressao: 'lista-montada',
       }
     case 'quem_e_voce':
       return {
         texto:
-          'Eu sou a Mavi, a assistente de compras do Mercavel. Você me diz o que precisa comprar, eu monto a lista e mostro em qual mercado de Cascavel ela sai mais barata, com fonte e data de cada preço.',
+          'Eu sou a Mavi, a assistente de compras do Mercavel. Você conversa comigo, eu monto sua lista de compras e, quando você toca em Comparar preços, busco os itens nos mercados de Cascavel e mostro onde sai mais barato, com fonte e data de cada preço.',
         expressao: 'qual-voce-quer',
       }
     case 'ajuda':
       return {
         texto:
-          'Você pode me mandar uma lista (“arroz 5kg, feijão, 2 leites”), pedir um produto (“fralda M”), perguntar as maiores diferenças de hoje ou pedir para comparar o total. Também dá para corrigir falando “tira o café” ou tocando na lista.',
+          'Você pode conversar comigo e me mandar os produtos (“arroz 5kg, feijão, 2 leites”) que eu monto sua lista de compras, sem preço. Dá para corrigir falando “tira o café”, perguntar “o que tem na minha lista?” e, quando estiver pronta, tocar em Comparar preços.',
         expressao: 'qual-voce-quer',
       }
     case 'elogio':
@@ -215,11 +233,94 @@ function textoConversa(tipo: string | null, estado: EstadoMavi): { texto: string
       return {
         texto:
           itens > 0
-            ? 'Beleza. Quer que eu compare o total da lista ou vai acrescentar mais alguma coisa?'
+            ? 'Beleza. Vai acrescentar mais alguma coisa ou já toca em Comparar preços?'
             : 'Beleza. Me manda os produtos quando estiver pronto.',
         expressao: 'lista-montada',
       }
+    case 'minha_lista': {
+      if (itens === 0)
+        return {
+          texto: 'Sua lista está vazia por enquanto. Me manda os produtos que eu começo a montar.',
+          expressao: 'lista-vazia',
+        }
+      const nomes = estado.linhas.map((l) => l.pedido.termo).join(', ')
+      return {
+        texto: `Na sua lista tem ${itens} ${itens === 1 ? 'item' : 'itens'}: ${nomes}. Quer acrescentar, tirar alguma coisa ou tocar em Comparar preços?`,
+        expressao: 'lista-montada',
+      }
+    }
+    case 'sentimento_bem':
+      return { texto: `Que bom! Dia bom combina com compra esperta. ${lista}`, expressao: 'achou-economia' }
+    case 'sentimento_mal':
+      return {
+        texto: `Poxa, sinto muito. Deixa a lista comigo que eu facilito: você só me diz os produtos e eu organizo tudo. ${lista}`,
+        expressao: 'lista-montada',
+      }
+    case 'fome':
+      return {
+        texto:
+          'Fome é um ótimo motivo para montar a lista antes de ir ao mercado, senão a gente compra com o estômago. O que você está pensando em comer?',
+        expressao: 'qual-voce-quer',
+      }
+    case 'economizar':
+      return {
+        texto:
+          itens > 0
+            ? 'É para isso que eu estou aqui. Sua lista já está montada: toca em Comparar preços que eu mostro o mercado mais barato e, se valer a pena, a divisão em dois mercados.'
+            : 'É para isso que eu estou aqui. Me manda sua lista primeiro, sem preço, e depois a gente compara mercado por mercado para você não pagar mais caro à toa.',
+        expressao: 'achou-economia',
+      }
+    case 'caro':
+      return {
+        texto:
+          itens > 0
+            ? 'Está caro mesmo, por isso comparar ajuda. Toca em Comparar preços que eu vejo onde sua lista sai mais barata.'
+            : 'Está caro mesmo. Me manda o que você precisa comprar que eu monto a lista e depois a gente compara onde sai mais barato.',
+        expressao: 'pensando',
+      }
+    case 'nao_sei':
+      return {
+        texto:
+          'Sem problema, a gente descobre junto. É compra da semana, do mês ou só faltou alguma coisa em casa? Me diz o que acabou que eu começo a lista.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'sugestao':
+      return {
+        texto:
+          'Posso sugerir pelo básico que costuma faltar: arroz, feijão, leite, café, ovos e papel higiênico. Quer que eu comece a lista com algum desses ou prefere me dizer o que acabou aí?',
+        expressao: 'qual-voce-quer',
+      }
+    case 'reclamacao':
+      return {
+        texto:
+          'Você tem razão de reclamar, me desculpa. Me conta o que ficou ruim que eu corrijo agora: foi a lista, algum item errado ou a comparação?',
+        expressao: 'pensando',
+      }
+    case 'risada':
+      return { texto: `Adoro quando a compra começa leve assim. ${lista}`, expressao: 'achou-economia' }
+    case 'piada':
+      return {
+        texto:
+          'Por que o arroz foi ao mercado sozinho? Porque ele queria sair do pacote e conhecer preços novos. Tá, eu sou melhor comparando lista do que contando piada. Bora montar a sua?',
+        expressao: 'achou-economia',
+      }
+    case 'sobre_mavi':
+      return {
+        texto:
+          'Eu moro aqui no Mercavel, em Cascavel, e minha idade é a da sua próxima lista: novinha. Meu trabalho é conversar com você, montar sua lista de compras e comparar os preços quando você pedir.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'adiciona_isso':
+      return {
+        texto: 'Adiciono sim, só me diz o nome do produto para eu não colocar a coisa errada na sua lista.',
+        expressao: 'qual-voce-quer',
+      }
     default:
+      if (tipo?.startsWith('nome:')) {
+        const nome = tipo.slice(5)
+        const bonito = nome.charAt(0).toUpperCase() + nome.slice(1)
+        return { texto: `Prazer, ${bonito}! Eu sou a Mavi. ${lista}`, expressao: 'lista-montada' }
+      }
       return { texto: `Estou aqui, pode falar comigo. ${lista}`, expressao: 'lista-montada' }
   }
 }
@@ -263,12 +364,28 @@ export function processarConversa(
       linhaId: pedido.escolha.linhaId,
       produtoId: pedido.escolha.produtoId,
     })
-    return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+    return finalizar(
+      base,
+      pedido,
+      estado,
+      textoDaLista(estado, 'Pronto, ajustei sua lista.'),
+      [],
+      'deterministico',
+      agora,
+    )
   }
 
   if (pedido.acao === 'editar_lista' && pedido.operacao) {
     const estado = aplicarOperacao(base, estadoRevalidado, pedido.operacao)
-    return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+    return finalizar(
+      base,
+      pedido,
+      estado,
+      textoDaLista(estado, 'Pronto, ajustei sua lista.'),
+      [],
+      'deterministico',
+      agora,
+    )
   }
 
   const mensagem = pedido.mensagem?.trim() ?? ''
@@ -277,7 +394,7 @@ export function processarConversa(
       base,
       pedido,
       estadoRevalidado,
-      textoDoTotal(base, estadoRevalidado, agora),
+      textoDaLista(estadoRevalidado, 'Sua lista continua aqui.'),
       [],
       'deterministico',
       agora,
@@ -288,6 +405,20 @@ export function processarConversa(
 
   switch (parser.acao) {
     case 'conversa': {
+      if (parser.alvoTermo === 'limpar_lista') {
+        const estado = { ...estadoRevalidado, linhas: [] }
+        return finalizar(
+          base,
+          pedido,
+          estado,
+          'Pronto, limpei sua lista de compras. Me manda os produtos quando quiser começar outra.',
+          [],
+          'deterministico',
+          agora,
+          [],
+          'lista-vazia',
+        )
+      }
       const conversa = textoConversa(parser.alvoTermo, estadoRevalidado)
       return finalizar(
         base,
@@ -393,7 +524,15 @@ export function processarConversa(
         tipo: 'remover',
         linhaId: alvos[0].pedido.linhaId,
       })
-      return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+      return finalizar(
+        base,
+        pedido,
+        estado,
+        textoDaLista(estado, 'Pronto, ajustei sua lista.'),
+        [],
+        'deterministico',
+        agora,
+      )
     }
     case 'mudar_quantidade': {
       const alvos = linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
@@ -414,7 +553,15 @@ export function processarConversa(
         linhaId: alvos[0].pedido.linhaId,
         quantidade: parser.novaQuantidade,
       })
-      return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+      return finalizar(
+        base,
+        pedido,
+        estado,
+        textoDaLista(estado, 'Pronto, ajustei sua lista.'),
+        [],
+        'deterministico',
+        agora,
+      )
     }
     case 'trocar': {
       const alvos = linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
@@ -442,19 +589,27 @@ export function processarConversa(
           linha.pedido.linhaId === alvo.pedido.linhaId ? novaLinha : linha,
         ),
       }
-      return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+      return finalizar(
+        base,
+        pedido,
+        estado,
+        textoDaLista(estado, 'Pronto, ajustei sua lista.'),
+        [],
+        'deterministico',
+        agora,
+      )
     }
     case 'montar_lista':
     case 'adicionar': {
       const estado = adicionarItens(base, estadoRevalidado, parser.itens, pedido.idMensagem, mensagem)
-      return finalizar(base, pedido, estado, textoDoTotal(base, estado, agora), [], 'deterministico', agora)
+      return finalizar(base, pedido, estado, textoDaLista(estado), [], 'deterministico', agora)
     }
     case 'fora_escopo':
       return finalizar(
         base,
         pedido,
         estadoRevalidado,
-        'Isso eu não sei fazer. Eu monto sua lista, comparo preços entre mercados de Cascavel e mostro as maiores diferenças. Tenta assim: arroz 5kg, 2 leites e café 500g.',
+        'Essa parte eu não sei, mas conversar comigo você pode. Meu forte é montar sua lista de compras e, quando você tocar em Comparar preços, buscar cada item nos mercados de Cascavel. O que você precisa comprar?',
         [],
         'deterministico',
         agora,
@@ -467,7 +622,7 @@ export function processarConversa(
           base,
           pedido,
           estado,
-          'Montei o que consegui entender. Confira a lista e toque em um item para trocar ou completar.',
+          'Entendi uma parte e já coloquei na sua lista. Confira os itens e me diz o que faltou que eu completo.',
           [],
           'deterministico',
           agora,
@@ -478,7 +633,7 @@ export function processarConversa(
         base,
         pedido,
         estadoRevalidado,
-        'Hmm, não entendi essa parte. Eu monto lista e comparo preços entre mercados de Cascavel. Tenta assim: arroz 5kg, feijão carioca, 2 leites e café 500g.',
+        'Hmm, não entendi essa parte, mas estou aqui. Você quer montar uma lista, acrescentar um produto ou comparar os preços da lista que já tem?',
         [],
         'deterministico',
         agora,
@@ -491,7 +646,7 @@ export function processarConversa(
     base,
     pedido,
     estadoRevalidado,
-    'Hmm, não entendi essa parte. Eu monto lista e comparo preços entre mercados de Cascavel.',
+    'Hmm, não entendi essa parte, mas estou aqui. Você quer montar uma lista ou comparar os preços da que já tem?',
     [],
     'deterministico',
     agora,

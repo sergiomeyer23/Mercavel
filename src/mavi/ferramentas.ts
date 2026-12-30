@@ -417,8 +417,8 @@ export function faqDoSite(
     case 'como_funciona':
       return {
         texto:
-          'Você monta a lista, eu comparo o total da cesta por mercado e mostro preço com mercado, fonte e data de coleta.',
-        links: [{ rotulo: 'Montar minha lista', href: '/lista?aba=comparar' }],
+          'Primeiro a gente monta sua lista de compras conversando, sem preço. Quando ela estiver pronta, você toca em Comparar preços e eu busco os produtos dela nos mercados de Cascavel, mostrando o menor preço e o total por mercado, com fonte e data de coleta.',
+        links: [{ rotulo: 'Minha lista de compras', href: '/lista' }],
       }
     case 'fonte_precos':
       return {

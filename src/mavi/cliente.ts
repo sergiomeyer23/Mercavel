@@ -1,5 +1,6 @@
 import type { ItemCesta } from '../context/BasketContext'
-import type { EstadoMavi, ExpressaoMavi } from './contratos'
+import type { ItemListaGenerica, SetorMercadoId, UnidadeItem } from '../gondola/tipos'
+import type { EstadoMavi, ExpressaoMavi, LinhaCard } from './contratos'
 
 // Ajudantes só do cliente (Fase 2). Nada aqui calcula preço: formata o que o
 // servidor respondeu, guarda o estado estruturado e espelha na cesta os itens
@@ -95,4 +96,53 @@ export function sincronizarCesta(
   const idsNovos = new Set(espelhoNovo.map((i) => i.productId))
   const manuais = cestaAtual.filter((i) => !idsAnteriores.has(i.productId) && !idsNovos.has(i.productId))
   return [...manuais, ...espelhoNovo]
+}
+
+// A lista que a Mavi monta é a lista de compras do cliente no Mercavel
+// (gôndola), sem preço: nome, quantidade, unidade e produto resolvido.
+// Preço só entra depois, na comparação pedida pela pessoa.
+const UNIDADE_LISTA: Record<string, UnidadeItem> = {
+  un: 'un',
+  kg: 'kg',
+  l: 'L',
+  duzia: 'dz',
+  fardo: 'fardo',
+  caixa: 'cx',
+  pacote: 'pct',
+  bandeja: 'un',
+}
+
+function setorDoNome(nome: string): SetorMercadoId {
+  const texto = nome
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+  if (/\b(picanha|carne|frango|peixe|linguica|presunto|queijo|mussarela)\b/.test(texto)) return 'acougue'
+  if (/\b(banana|tomate|cebola|batata|alface|maca|laranja|limao|cenoura)\b/.test(texto)) return 'hortifruti'
+  if (/\b(pao|bolo|biscoito|bolacha)\b/.test(texto)) return 'padaria'
+  if (/\b(leite|iogurte|manteiga|requeijao|creme de leite)\b/.test(texto)) return 'frios'
+  if (/\b(cerveja|refrigerante|suco|agua|vinho|energetico)\b/.test(texto)) return 'bebidas'
+  if (/\b(detergente|sabao|amaciante|desinfetante|agua sanitaria|esponja)\b/.test(texto)) return 'limpeza'
+  if (/\b(shampoo|sabonete|fralda|papel higienico|creme dental|desodorante)\b/.test(texto)) return 'higiene'
+  if (/\b(racao|pet)\b/.test(texto)) return 'pet'
+  return 'mercearia'
+}
+
+export function itensParaListaCompras(linhas: LinhaCard[]): ItemListaGenerica[] {
+  return linhas.map((linha) => {
+    const nome = linha.rotulo
+      .replace(/\s*\((mais barato de cada mercado|o mais barato[^)]*)\)\s*/i, ' ')
+      .trim()
+    return {
+      id: `mavi-${linha.linhaId}`.slice(0, 80),
+      nome: nome.slice(0, 120),
+      quantidade: Math.min(Math.max(linha.quantidadeCompra, 0.01), 999),
+      unidade: UNIDADE_LISTA[linha.unidadeCompra] ?? 'un',
+      setor: setorDoNome(nome),
+      pego: false,
+      precoGondola: null,
+      modoPreco: 'unitario',
+      ...(linha.produtoId ? { produtoId: linha.produtoId.slice(0, 120) } : {}),
+    }
+  })
 }

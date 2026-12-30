@@ -8,6 +8,7 @@ import type { FormEvent, KeyboardEvent } from 'react'
 import { useCesta } from '../../context/BasketContext'
 import type { ItemCesta } from '../../context/BasketContext'
 import { registrarEvento } from '../../eventos'
+import { ID_LISTA_MAVI, selecionarListaNoStore, sincronizarListaMaviNoStore } from '../../gondola/store'
 import {
   CHAVE_ESPELHO_MAVI,
   CHAVE_ESTADO_MAVI,
@@ -16,6 +17,7 @@ import {
   formatarCentavos,
   formatarDataColeta,
   itensParaCesta,
+  itensParaListaCompras,
   lerEstadoGuardado,
   rotuloQuantidade,
   sincronizarCesta,
@@ -48,12 +50,13 @@ interface MensagemChat {
 const SUGESTOES = [
   'arroz 5kg, feijão carioca 1kg, 2 leites, café 500g',
   'fralda',
-  'quais as maiores diferenças hoje?',
+  'o que tem na minha lista?',
+  'comparar minha lista',
   'como funciona?',
 ]
 
 const SAUDACAO =
-  'Oi! Eu sou a Mavi. Me manda sua lista do jeito que você fala — tipo “arroz 5kg, 2 leites e café 500g” — que eu monto e comparo o total nos mercados de Cascavel.'
+  'Oi! Eu sou a Mavi. Me manda os produtos do jeito que você fala — tipo “arroz 5kg, 2 leites e café 500g” — que eu monto sua lista de compras. Quando ela estiver pronta, você toca em Comparar preços e eu busco cada item nos mercados de Cascavel.'
 
 function novoId(): string {
   return typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -102,7 +105,8 @@ export function MaviEntradaHome() {
             Bora montar sua lista?
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base">
-            A Mavi monta sua lista pela conversa e compara os preços. É grátis e sem cadastro.
+            A Mavi monta sua lista de compras pela conversa. Depois você compara os preços nos mercados. É
+            grátis e sem cadastro.
           </p>
           <button
             type="button"
@@ -190,49 +194,67 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
   const [modo, setModo] = useState<RespostaConversa['modo']>('deterministico')
   const [carregando, setCarregando] = useState(false)
   const [aba, setAba] = useState<'conversa' | 'lista'>('conversa')
+  const [comparacaoVisivel, setComparacaoVisivel] = useState(false)
   const [texto, setTexto] = useState('')
   const sessaoRef = useRef<string>('sessao-local')
   const espelhoRef = useRef<ItemCesta[]>([])
+  const assinaturaListaRef = useRef('')
   const campoRef = useRef<HTMLTextAreaElement>(null)
   const fimChatRef = useRef<HTMLDivElement>(null)
   const iniciouRef = useRef(false)
 
-  const aplicarResposta = useCallback((resposta: RespostaConversa, silencioso = false) => {
-    setEstado(resposta.estado)
-    setExpressao(resposta.expressao)
-    setModo(resposta.modo)
-    try {
-      localStorage.setItem(CHAVE_ESTADO_MAVI, JSON.stringify(resposta.estado))
-    } catch {
-      // sem armazenamento, a lista continua na sessão
-    }
+  const aplicarResposta = useCallback(
+    (resposta: RespostaConversa, opcoes: { silencioso?: boolean; mostrarComparacao?: boolean } = {}) => {
+      setEstado(resposta.estado)
+      setExpressao(resposta.expressao)
+      setModo(resposta.modo)
+      try {
+        localStorage.setItem(CHAVE_ESTADO_MAVI, JSON.stringify(resposta.estado))
+      } catch {
+        // sem armazenamento, a lista continua na sessão
+      }
 
-    const lista = resposta.cards.find((c): c is CardLista => c.tipo === 'lista')
-    if (lista) setCardLista(lista)
-    const totais = resposta.cards.find((c): c is CardTotais => c.tipo === 'totais')
-    if (totais) setCardTotais(totais)
-    else if (resposta.estado.linhas.length === 0) setCardTotais(null)
-    setCardsExtras(resposta.cards.filter((c) => c.tipo !== 'lista' && c.tipo !== 'totais'))
+      const lista = resposta.cards.find((c): c is CardLista => c.tipo === 'lista')
+      if (lista) setCardLista(lista)
+      const totais = resposta.cards.find((c): c is CardTotais => c.tipo === 'totais')
+      if (totais) setCardTotais(totais)
+      else if (resposta.estado.linhas.length === 0) setCardTotais(null)
+      setCardsExtras(resposta.cards.filter((c) => c.tipo !== 'lista' && c.tipo !== 'totais'))
 
-    const espelhoNovo = itensParaCesta(resposta.estado)
-    const cestaNova = sincronizarCesta(cestaRef.current.itens, espelhoRef.current, espelhoNovo)
-    espelhoRef.current = espelhoNovo
-    try {
-      localStorage.setItem(CHAVE_ESPELHO_MAVI, JSON.stringify(espelhoNovo))
-    } catch {
-      // idem
-    }
-    cestaRef.current.substituir(cestaNova)
+      // Lista primeiro, comparação depois: preço só aparece no clique em
+      // Comparar preços (ou pedido explícito). Mudou a lista, a comparação
+      // antiga sai de cena até comparar de novo.
+      const assinatura = JSON.stringify(
+        resposta.estado.linhas.map((l) => [l.pedido.linhaId, l.pedido.quantidadeCompra, l.estado]),
+      )
+      if (opcoes.mostrarComparacao) setComparacaoVisivel(true)
+      else if (assinatura !== assinaturaListaRef.current) setComparacaoVisivel(false)
+      assinaturaListaRef.current = assinatura
 
-    if (!silencioso && resposta.texto) {
-      setMensagens((atual) => [...atual, { id: novoId(), autor: 'mavi', texto: resposta.texto }])
-    }
-  }, [])
+      // A lista da Mavi é a lista de compras do cliente no Mercavel.
+      sincronizarListaMaviNoStore(lista ? itensParaListaCompras(lista.linhas) : [])
+
+      const espelhoNovo = itensParaCesta(resposta.estado)
+      const cestaNova = sincronizarCesta(cestaRef.current.itens, espelhoRef.current, espelhoNovo)
+      espelhoRef.current = espelhoNovo
+      try {
+        localStorage.setItem(CHAVE_ESPELHO_MAVI, JSON.stringify(espelhoNovo))
+      } catch {
+        // idem
+      }
+      cestaRef.current.substituir(cestaNova)
+
+      if (!opcoes.silencioso && resposta.texto) {
+        setMensagens((atual) => [...atual, { id: novoId(), autor: 'mavi', texto: resposta.texto }])
+      }
+    },
+    [],
+  )
 
   const enviarPedido = useCallback(
     async (
       pedido: Omit<PedidoConversa, 'versao' | 'idMensagem' | 'sessaoId'>,
-      opcoes: { silencioso?: boolean } = {},
+      opcoes: { silencioso?: boolean; mostrarComparacao?: boolean } = {},
     ) => {
       setCarregando(true)
       const controle = new AbortController()
@@ -251,7 +273,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
         })
         if (!respostaHttp.ok) throw new Error(`http_${respostaHttp.status}`)
         const resposta = (await respostaHttp.json()) as RespostaConversa
-        aplicarResposta(resposta, opcoes.silencioso)
+        aplicarResposta(resposta, opcoes)
         return resposta
       } catch {
         setExpressao('modo-manual')
@@ -294,7 +316,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
             {
               id: 'retorno',
               autor: 'mavi',
-              texto: `Oi de novo! Sua lista com ${guardado.linhas.length} ${guardado.linhas.length === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou comparar o total?`,
+              texto: `Oi de novo! Sua lista de compras com ${guardado.linhas.length} ${guardado.linhas.length === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou tocar em Comparar preços?`,
             },
           ])
           void enviarPedido({ acao: 'recalcular', mensagem: null, estado: guardado }, { silencioso: true })
@@ -320,7 +342,16 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
       caracteres: mensagem.length,
       itensNaLista: estado.linhas.length,
     })
-    const resposta = await enviarPedido({ acao: 'mensagem', mensagem, estado })
+    const pediuComparacao =
+      estado.linhas.length > 0 &&
+      /\b(comparar|compara|total|mais barato|onde sai|menor preco|menores precos)\b/i.test(
+        mensagem.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+      )
+    const resposta = await enviarPedido(
+      { acao: 'mensagem', mensagem, estado },
+      { mostrarComparacao: pediuComparacao },
+    )
+    if (resposta && pediuComparacao) setAba('lista')
     if (resposta && resposta.estado.linhas.length > 0) {
       registrarEvento('mavi_lista_montada', { itens: resposta.estado.linhas.length, modo: resposta.modo })
     }
@@ -336,6 +367,15 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
       e.preventDefault()
       void enviarMensagem(texto)
     }
+  }
+
+  function compararPrecos() {
+    if (carregando || estado.linhas.length === 0) return
+    setAba('lista')
+    void enviarPedido(
+      { acao: 'recalcular', mensagem: null, estado },
+      { silencioso: true, mostrarComparacao: true },
+    )
   }
 
   function escolherOpcao(linhaId: string, produtoId: string) {
@@ -368,7 +408,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
           <h2 className="text-lg font-extrabold leading-tight text-tinta-900 sm:text-xl">Mavi</h2>
           <p className="truncate text-sm text-slate-600">
             {carregando
-              ? 'Conferindo os preços…'
+              ? 'A Mavi está pensando…'
               : modo === 'manual'
                 ? 'Modo manual'
                 : 'Assistente de compras'}
@@ -415,7 +455,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
                   role="status"
                   className="mr-auto rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600"
                 >
-                  A Mavi está conferindo…
+                  A Mavi está pensando…
                 </p>
               )}
               <div ref={fimChatRef} />
@@ -474,7 +514,9 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
           <ListaDaMavi
             cardLista={cardLista}
             cardTotais={cardTotais}
+            comparacaoVisivel={comparacaoVisivel}
             carregando={carregando}
+            aoComparar={compararPrecos}
             aoEscolher={escolherOpcao}
             aoEditar={editar}
           />
@@ -506,28 +548,44 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
   )
 }
 
+function rotuloLimpo(rotulo: string): string {
+  return rotulo.replace(/\s*\((mais barato de cada mercado|o mais barato[^)]*)\)\s*/i, ' ').trim()
+}
+
 function ListaDaMavi({
   cardLista,
   cardTotais,
+  comparacaoVisivel,
   carregando,
+  aoComparar,
   aoEscolher,
   aoEditar,
 }: {
   cardLista: CardLista | null
   cardTotais: CardTotais | null
+  comparacaoVisivel: boolean
   carregando: boolean
+  aoComparar: () => void
   aoEscolher: (linhaId: string, produtoId: string) => void
   aoEditar: (operacao: OperacaoEditarLista) => void
 }) {
   const linhas = cardLista?.linhas ?? []
   const temResolvido = linhas.some((linha) => linha.entraNoTotal)
+  const pendentes = linhas.filter((l) => l.estado === 'ambiguo' || l.estado === 'nao_encontrado').length
 
   return (
     <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-extrabold text-tinta-900">
-          Minha lista{linhas.length > 0 ? ` (${linhas.length})` : ''}
-        </h3>
+        <div>
+          <h3 className="text-base font-extrabold text-tinta-900">
+            Minha lista de compras{linhas.length > 0 ? ` (${linhas.length})` : ''}
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-600">
+            {comparacaoVisivel
+              ? 'Comparação dos produtos desta lista nos mercados.'
+              : 'Sem preço por enquanto: monte a lista e compare quando estiver pronta.'}
+          </p>
+        </div>
         {linhas.length > 0 && (
           <button
             type="button"
@@ -551,8 +609,8 @@ function ListaDaMavi({
             unoptimized
           />
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Sua lista está vazia. Manda os produtos na conversa que a Mavi monta aqui, fora do chat, para você
-            conferir e corrigir.
+            Sua lista de compras está vazia. Manda os produtos na conversa que a Mavi monta aqui, sem preço,
+            para você conferir e corrigir. Depois é só tocar em Comparar preços.
           </p>
         </div>
       ) : (
@@ -569,93 +627,153 @@ function ListaDaMavi({
         </ul>
       )}
 
-      {cardTotais && (cardTotais.completos.length > 0 || cardTotais.incompletos.length > 0) && (
-        <section aria-label="Total da lista por mercado" className="mt-5 border-t border-slate-200 pt-4">
-          <h4 className="text-sm font-extrabold uppercase tracking-wide text-slate-600">Total por mercado</h4>
+      {linhas.length > 0 && (
+        <button
+          type="button"
+          disabled={carregando || !temResolvido}
+          onClick={aoComparar}
+          className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-marca-500 px-5 py-3 text-base font-extrabold text-tinta-900 shadow-sm hover:bg-marca-400 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {comparacaoVisivel ? 'Comparar de novo' : 'Comparar preços nos mercados'}
+        </button>
+      )}
+      {linhas.length > 0 && pendentes > 0 && !comparacaoVisivel && (
+        <p className="mt-2 text-center text-xs text-slate-600">
+          {pendentes} {pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha; a
+          comparação entra como parcial até resolver.
+        </p>
+      )}
 
-          {cardTotais.divisao && (
-            <div className="mt-3 rounded-2xl border border-marca-200 bg-marca-50 p-4">
-              <p className="text-sm font-bold text-marca-900">
-                Dividindo em dois mercados você economiza{' '}
-                {formatarCentavos(cardTotais.divisao.economiaCentavos)} (
-                {cardTotais.divisao.economiaPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%)
-              </p>
-              <ul className="mt-2 text-sm text-slate-700">
-                {cardTotais.divisao.compras.map((compra) => (
-                  <li key={compra.mercadoId} className="flex justify-between gap-3 py-0.5">
-                    <span>{compra.mercadoNome}</span>
-                    <strong>{formatarCentavos(compra.totalCentavos)}</strong>
+      {comparacaoVisivel &&
+        cardTotais &&
+        (cardTotais.completos.length > 0 || cardTotais.incompletos.length > 0) && (
+          <section aria-label="Comparação de preços da lista" className="mt-5 border-t border-slate-200 pt-4">
+            <h4 className="text-sm font-extrabold uppercase tracking-wide text-slate-600">
+              Menor preço de cada item
+            </h4>
+            <ul className="mt-3 flex flex-col gap-2">
+              {linhas
+                .filter((linha) => linha.menorOferta || linha.ofertasPorKg.length > 0)
+                .map((linha) => (
+                  <li key={linha.linhaId} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+                    <p className="text-sm font-bold leading-snug text-tinta-900">
+                      {rotuloLimpo(linha.rotulo)} ·{' '}
+                      {rotuloQuantidade(linha.quantidadeCompra, linha.unidadeCompra)}
+                    </p>
+                    {linha.menorOferta && (
+                      <>
+                        <p className="mt-1 text-sm text-slate-700">
+                          <strong className="text-tinta-900">
+                            {formatarCentavos(linha.menorOferta.precoCentavos)}
+                          </strong>{' '}
+                          no {linha.menorOferta.mercadoNome}
+                        </p>
+                        <FonteDoPreco oferta={linha.menorOferta} />
+                      </>
+                    )}
+                    {linha.ofertasPorKg.slice(0, 1).map((oferta) => (
+                      <p key={oferta.mercadoId} className="mt-1 text-sm text-slate-700">
+                        <strong className="text-tinta-900">
+                          {formatarCentavos(oferta.subtotalCentavos)}
+                        </strong>{' '}
+                        no {oferta.mercadoNome} ({formatarCentavos(oferta.precoKgCentavos)}/kg)
+                        <span className="block text-xs text-slate-600">
+                          Fonte: {oferta.fonte} · coletado em {formatarDataColeta(oferta.coletadoEm)}
+                        </span>
+                      </p>
+                    ))}
                   </li>
                 ))}
-              </ul>
-              <p className="mt-2 text-xs text-slate-600">
-                Contra {formatarCentavos(cardTotais.divisao.mercadoUnicoTotalCentavos)} no{' '}
-                {cardTotais.divisao.mercadoUnicoNome}. Coleta mais antiga:{' '}
-                {formatarDataColeta(cardTotais.divisao.dataMaisAntiga)}.
-              </p>
-            </div>
-          )}
-
-          {cardTotais.completos.length > 0 && (
-            <ul className="mt-3 flex flex-col gap-2">
-              {cardTotais.completos.map((total, indice) => (
-                <li
-                  key={total.mercadoId}
-                  className={`rounded-2xl border p-3.5 ${indice === 0 ? 'border-marca-500 bg-marca-50' : 'border-slate-200 bg-white'}`}
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-bold text-tinta-900">
-                      {indice === 0 ? 'Mais barato: ' : ''}
-                      {total.mercadoNome}
-                    </span>
-                    <strong className="text-lg text-tinta-900">
-                      {formatarCentavos(total.totalCentavos)}
-                    </strong>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-600">
-                    Lista completa · coleta mais antiga em {formatarDataColeta(total.dataMaisAntiga)}
-                    {total.coletaAntiga ? ' (coleta antiga)' : ''}
-                    {total.usaClube ? ' · com preço de clube' : ''}
-                  </p>
-                </li>
-              ))}
             </ul>
-          )}
 
-          {cardTotais.incompletos.length > 0 && (
-            <>
-              <p className="mt-4 text-xs font-bold uppercase tracking-wide text-slate-500">
-                Falta item nestes mercados
-              </p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {cardTotais.incompletos.map((total) => (
+            <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-slate-600">
+              Total da lista por mercado
+            </h4>
+
+            {cardTotais.divisao && (
+              <div className="mt-3 rounded-2xl border border-marca-200 bg-marca-50 p-4">
+                <p className="text-sm font-bold text-marca-900">
+                  Dividindo em dois mercados você economiza{' '}
+                  {formatarCentavos(cardTotais.divisao.economiaCentavos)} (
+                  {cardTotais.divisao.economiaPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%)
+                </p>
+                <ul className="mt-2 text-sm text-slate-700">
+                  {cardTotais.divisao.compras.map((compra) => (
+                    <li key={compra.mercadoId} className="flex justify-between gap-3 py-0.5">
+                      <span>{compra.mercadoNome}</span>
+                      <strong>{formatarCentavos(compra.totalCentavos)}</strong>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-slate-600">
+                  Contra {formatarCentavos(cardTotais.divisao.mercadoUnicoTotalCentavos)} no{' '}
+                  {cardTotais.divisao.mercadoUnicoNome}. Coleta mais antiga:{' '}
+                  {formatarDataColeta(cardTotais.divisao.dataMaisAntiga)}.
+                </p>
+              </div>
+            )}
+
+            {cardTotais.completos.length > 0 && (
+              <ul className="mt-3 flex flex-col gap-2">
+                {cardTotais.completos.map((total, indice) => (
                   <li
                     key={total.mercadoId}
-                    className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3.5"
+                    className={`rounded-2xl border p-3.5 ${indice === 0 ? 'border-marca-500 bg-marca-50' : 'border-slate-200 bg-white'}`}
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-semibold text-slate-700">{total.mercadoNome}</span>
-                      <strong className="text-slate-700">{formatarCentavos(total.totalCentavos)}</strong>
+                      <span className="font-bold text-tinta-900">
+                        {indice === 0 ? 'Mais barato: ' : ''}
+                        {total.mercadoNome}
+                      </span>
+                      <strong className="text-lg text-tinta-900">
+                        {formatarCentavos(total.totalCentavos)}
+                      </strong>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {total.itensComPreco} de {total.totalItens} itens · faltando:{' '}
-                      {total.faltantes.map((f) => f.rotulo).join(', ')} · coleta mais antiga em{' '}
-                      {formatarDataColeta(total.dataMaisAntiga)}
+                    <p className="mt-1 text-xs text-slate-600">
+                      Lista completa · coleta mais antiga em {formatarDataColeta(total.dataMaisAntiga)}
+                      {total.coletaAntiga ? ' (coleta antiga)' : ''}
+                      {total.usaClube ? ' · com preço de clube' : ''}
                     </p>
                   </li>
                 ))}
               </ul>
-            </>
-          )}
-        </section>
-      )}
+            )}
 
-      {temResolvido && (
+            {cardTotais.incompletos.length > 0 && (
+              <>
+                <p className="mt-4 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  Falta item nestes mercados
+                </p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {cardTotais.incompletos.map((total) => (
+                    <li
+                      key={total.mercadoId}
+                      className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3.5"
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="font-semibold text-slate-700">{total.mercadoNome}</span>
+                        <strong className="text-slate-700">{formatarCentavos(total.totalCentavos)}</strong>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        {total.itensComPreco} de {total.totalItens} itens · faltando:{' '}
+                        {total.faltantes.map((f) => f.rotulo).join(', ')} · coleta mais antiga em{' '}
+                        {formatarDataColeta(total.dataMaisAntiga)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        )}
+
+      {linhas.length > 0 && (
         <Link
-          href="/lista?aba=comparar"
-          className="mt-5 flex min-h-[52px] items-center justify-center rounded-2xl bg-tinta-900 px-5 py-3 text-center text-sm font-bold text-white hover:bg-slate-800"
+          href="/lista"
+          onClick={() => selecionarListaNoStore(ID_LISTA_MAVI)}
+          className="mt-4 flex min-h-[52px] items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 py-3 text-center text-sm font-bold text-tinta-900 hover:bg-slate-50"
         >
-          Ver comparação completa
+          Abrir minha lista de compras no Mercavel
         </Link>
       )}
     </div>
@@ -683,14 +801,14 @@ function LinhaDaLista({
         : linha.estado === 'por_kg'
           ? 'Por kg, fora do total de pacotes'
           : linha.padraoEscolhido
-            ? 'Mais barato que achei — dá para trocar'
+            ? 'Escolha automática — dá para trocar'
             : null
 
   return (
     <li className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-bold leading-snug text-tinta-900">{linha.rotulo}</p>
+          <p className="font-bold leading-snug text-tinta-900">{rotuloLimpo(linha.rotulo)}</p>
           {rotuloEstado && <p className="mt-0.5 text-xs font-semibold text-marca-700">{rotuloEstado}</p>}
           {linha.motivoForaDoTotal && linha.estado === 'resolvido' && (
             <p className="mt-0.5 text-xs text-slate-600">{linha.motivoForaDoTotal}</p>
@@ -748,33 +866,7 @@ function LinhaDaLista({
             +
           </button>
         </div>
-
-        {linha.menorOferta && (
-          <div className="text-right">
-            <p className="text-base font-extrabold text-tinta-900">
-              {formatarCentavos(linha.menorOferta.precoCentavos)}
-            </p>
-            <p className="text-xs text-slate-600">{linha.menorOferta.mercadoNome}</p>
-          </div>
-        )}
       </div>
-
-      {linha.menorOferta && <FonteDoPreco oferta={linha.menorOferta} />}
-
-      {linha.ofertasPorKg.length > 0 && (
-        <ul className="mt-2 flex flex-col gap-1.5">
-          {linha.ofertasPorKg.slice(0, 3).map((oferta) => (
-            <li key={oferta.mercadoId} className="rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
-              <span className="font-bold text-tinta-900">{formatarCentavos(oferta.subtotalCentavos)}</span> no{' '}
-              {oferta.mercadoNome} ({formatarCentavos(oferta.precoKgCentavos)}/kg)
-              <span className="block text-xs text-slate-600">
-                Fonte: {oferta.fonte} · coletado em {formatarDataColeta(oferta.coletadoEm)}
-                {oferta.coletaAntiga ? ' (coleta antiga)' : ''}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
 
       {opcoes.length > 0 && (
         <div className="mt-3 flex flex-col gap-2">
@@ -787,14 +879,6 @@ function LinhaDaLista({
               className="min-h-[52px] rounded-xl border border-marca-200 bg-marca-50 px-3.5 py-2.5 text-left hover:border-marca-500 disabled:opacity-50"
             >
               <span className="block text-sm font-bold leading-snug text-tinta-900">{opcao.rotulo}</span>
-              {opcao.menorPrecoCentavos !== null && (
-                <span className="mt-0.5 block text-xs text-slate-700">
-                  {formatarCentavos(opcao.menorPrecoCentavos)}
-                  {opcao.mercadoMenorPreco ? ` no ${opcao.mercadoMenorPreco}` : ''}
-                  {opcao.fonteMenorPreco ? ` · ${opcao.fonteMenorPreco}` : ''}
-                  {opcao.coletadoEm ? ` · coletado em ${formatarDataColeta(opcao.coletadoEm)}` : ''}
-                </span>
-              )}
             </button>
           ))}
         </div>
@@ -853,13 +937,6 @@ function CardExtra({
               className="min-h-[52px] rounded-xl border border-marca-200 bg-white px-3.5 py-2.5 text-left hover:border-marca-500"
             >
               <span className="block text-sm font-bold leading-snug text-tinta-900">{opcao.rotulo}</span>
-              {opcao.menorPrecoCentavos !== null && (
-                <span className="mt-0.5 block text-xs text-slate-700">
-                  {formatarCentavos(opcao.menorPrecoCentavos)}
-                  {opcao.mercadoMenorPreco ? ` no ${opcao.mercadoMenorPreco}` : ''}
-                  {opcao.coletadoEm ? ` · coletado em ${formatarDataColeta(opcao.coletadoEm)}` : ''}
-                </span>
-              )}
             </button>
           ))}
         </div>

@@ -123,7 +123,12 @@ describe('conversa e total', () => {
     expect(totais.completos[0].mercadoId).toBe('barato')
     expect(totais.incompletos.some((t) => t.mercadoId === 'parcial')).toBe(true)
     expect(totais.completos.find((t) => t.mercadoId === 'completo')?.dataMaisAntiga).toContain('2026-12-20')
-    expect(resposta.texto).toContain('coleta mais antiga')
+    // primeiro a lista, sem preço; comparação só quando a pessoa pede
+    expect(resposta.texto).not.toContain('R$')
+    expect(resposta.texto).toContain('Comparar preços')
+    const comparacao = conversar('comparar minha lista', resposta.estado, 'msg-2')
+    expect(comparacao.texto).toContain('Comparei sua lista')
+    expect(comparacao.texto).toContain('coleta mais antiga')
   })
 
   it('todo preço em card carrega mercado, fonte e data', () => {
@@ -169,7 +174,7 @@ describe('conversa e total', () => {
 
   it('fora de escopo recusa curto com exemplos', () => {
     const resposta = conversar('qual a previsão do tempo?')
-    expect(resposta.texto).toContain('Isso eu não sei fazer')
+    expect(resposta.texto).toContain('conversar comigo você pode')
     expect(resposta.avisos).toContain('fora_escopo')
   })
 
@@ -219,7 +224,39 @@ describe('conversa natural', () => {
     if (totais?.tipo !== 'totais') throw new Error('sem card de totais')
     expect(totais.completos).toHaveLength(0)
     expect(totais.incompletos[0].faltantes.length).toBeGreaterThan(0)
-    expect(resposta.texto).toContain('total ainda é parcial')
+    expect(resposta.texto).toContain('precisa da sua escolha')
+    const comparacao = conversar('comparar minha lista', resposta.estado, 'msg-2')
+    expect(comparacao.texto).toContain('total ainda é parcial')
+  })
+})
+
+describe('interação ampla', () => {
+  it('responde papo comum sem virar produto', () => {
+    const casos: [string, string][] = [
+      ['meu nome é Sérgio', 'Prazer, Sergio'],
+      ['estou cansado', 'sinto muito'],
+      ['estou com fome', 'Fome é um ótimo motivo'],
+      ['quero economizar', 'É para isso que eu estou aqui'],
+      ['tá caro', 'Está caro mesmo'],
+      ['não sei', 'a gente descobre junto'],
+      ['o que você sugere?', 'básico que costuma faltar'],
+      ['conta uma piada', 'Por que o arroz'],
+      ['kkkk', 'compra começa leve'],
+    ]
+    for (const [mensagem, trecho] of casos) {
+      const resposta = conversar(mensagem)
+      expect(resposta.texto).toContain(trecho)
+      expect(resposta.estado.linhas).toHaveLength(0)
+    }
+  })
+
+  it('pergunta pela lista e limpa falando', () => {
+    const comLista = conversar('arroz 5kg, leite')
+    const pergunta = conversar('o que tem na minha lista?', comLista.estado, 'msg-2')
+    expect(pergunta.texto).toContain('Na sua lista tem 2 itens')
+    const limpa = conversar('limpa a lista', comLista.estado, 'msg-3')
+    expect(limpa.estado.linhas).toHaveLength(0)
+    expect(limpa.texto).toContain('limpei sua lista')
   })
 })
 
