@@ -185,6 +185,44 @@ describe('conversa e total', () => {
   })
 })
 
+describe('conversa natural', () => {
+  it('saudação e papo comum não viram produto nem repetem o total', () => {
+    const comLista = conversar('leite')
+    for (const mensagem of ['Oi mavi', 'Fala comigo', 'tudo bem?', 'obrigado', 'quem é você?']) {
+      const resposta = conversar(mensagem, comLista.estado, `msg-${mensagem}`)
+      expect(resposta.estado.linhas).toHaveLength(1)
+      expect(resposta.texto).not.toContain('Montei sua lista')
+      expect(resposta.modo).toBe('deterministico')
+    }
+    expect(conversar('Oi mavi').texto).toContain('Oi! Que bom te ver por aqui')
+    expect(conversar('Fala comigo').texto).toContain('Estou aqui, pode falar comigo')
+    expect(conversar('Oi mavi').estado.linhas).toHaveLength(0)
+  })
+
+  it('saudação na frente de lista continua sendo lista', () => {
+    const resposta = conversar('Oi Mavi, arroz 5kg e 2 leites')
+    expect(resposta.estado.linhas).toHaveLength(2)
+    expect(resposta.estado.linhas.map((l) => l.pedido.termo)).toEqual(['arroz', 'leites'])
+  })
+
+  it('frase comum sem produto não polui a lista', () => {
+    const resposta = conversar('meu carro quebrou ontem de manhã')
+    expect(resposta.estado.linhas).toHaveLength(0)
+    expect(resposta.texto).toContain('não entendi')
+    expect(resposta.modo).toBe('deterministico')
+  })
+
+  it('item pendente impede total completo', () => {
+    const resposta = conversar('produto que nao existe xyz, arroz 5kg')
+    const totais = resposta.cards.find((c) => c.tipo === 'totais')
+    expect(totais?.tipo).toBe('totais')
+    if (totais?.tipo !== 'totais') throw new Error('sem card de totais')
+    expect(totais.completos).toHaveLength(0)
+    expect(totais.incompletos[0].faltantes.length).toBeGreaterThan(0)
+    expect(resposta.texto).toContain('total ainda é parcial')
+  })
+})
+
 describe('ferramentas', () => {
   it('divisão só recomenda com pelo menos 10% e R$ 20', () => {
     const estado = conversar('arroz 5kg, feijão carioca 1kg, café 500g, leite').estado

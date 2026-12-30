@@ -245,6 +245,12 @@ export function compararTotal(
   agora = new Date(),
 ): { completos: TotalMercadoCard[]; incompletos: TotalMercadoCard[]; divisao: DivisaoCard | null } {
   const resolvidas = estado.linhas.filter((l) => l.estado.tipo === 'resolvido')
+  // Item ambíguo ou não encontrado impede chamar qualquer total de completo:
+  // ele entra como faltante em todos os mercados. Por kg fica fora do total
+  // de pacotes por regra, rotulado no card da linha.
+  const pendentes = estado.linhas.filter(
+    (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+  )
   if (resolvidas.length === 0) return { completos: [], incompletos: [], divisao: null }
   const mercadosClube = new Set(estado.preferencias.mercadosClube)
   const itens = resolvidas.map((linha) => ({
@@ -286,9 +292,15 @@ export function compararTotal(
       mercadoNome: nomeMercado(base, total.marketId),
       totalCentavos,
       itensComPreco: total.comPreco,
-      totalItens: total.totalProdutos,
-      completo: total.completo,
-      faltantes,
+      totalItens: total.totalProdutos + pendentes.length,
+      completo: total.completo && pendentes.length === 0,
+      faltantes: [
+        ...faltantes,
+        ...pendentes.map((linha) => ({
+          linhaId: linha.pedido.linhaId,
+          rotulo: linhaCard(base, linha, agora).rotulo,
+        })),
+      ],
       dataMaisAntiga,
       coletaAntiga: dataMaisAntiga ? coletaAntiga(dataMaisAntiga, agora) : false,
       usaClube,

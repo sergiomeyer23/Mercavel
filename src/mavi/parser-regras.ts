@@ -85,6 +85,42 @@ function faqDaMensagem(texto: string): FaqId | null {
   return null
 }
 
+// Conversa comum não é produto. Sem esta camada, "oi mavi" e "fala comigo"
+// viravam itens não encontrados na lista e a resposta repetia o total.
+function conversaDaMensagem(texto: string): string | null {
+  const limpo = texto
+    .replace(/\bmavi\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (/^(oi|ola|opa|eai|hey|salve|alo|bom dia|boa tarde|boa noite)( tudo bem| tudo certo)?$/.test(limpo)) {
+    return 'saudacao'
+  }
+  if (/^(tudo bem|tudo certo|como voce esta|como vai|como esta|beleza)$/.test(limpo)) return 'como_esta'
+  if (/^(obrigado|obrigada|brigado|brigada|valeu|muito obrigado|muito obrigada)$/.test(limpo))
+    return 'obrigado'
+  if (/^(tchau|ate mais|ate logo|fui|falou)$/.test(limpo)) return 'tchau'
+  if (
+    /^(quem e voce|qual seu nome|como voce se chama|voce e um robo|voce e uma ia|voce e real)$/.test(limpo)
+  ) {
+    return 'quem_e_voce'
+  }
+  if (/^(ajuda|me ajuda|socorro|o que posso pedir|como te uso|como uso voce)$/.test(limpo)) return 'ajuda'
+  if (
+    /^(fala comigo|conversa comigo|me conta|estou aqui|voce esta ai|ta ai|cade voce|teste|testando|oi de novo)$/.test(
+      limpo,
+    )
+  ) {
+    return 'conversa'
+  }
+  if (
+    /^(voce e linda|voce e legal|voce e fofa|gostei|parabens|muito bom|muito boa|adorei|show)$/.test(limpo)
+  ) {
+    return 'elogio'
+  }
+  if (/^(ok|beleza|entendi|certo|pode deixar|sim|nao|aham|uhum)$/.test(limpo)) return 'confirmacao'
+  return null
+}
+
 function limparTermo(termo: string): string {
   return termo
     .replace(
@@ -225,6 +261,21 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
   const texto = normalizarTexto(mensagem)
   if (!texto) return saida({ confianca: 0, cobertura: 0 })
 
+  const conversa = conversaDaMensagem(texto)
+  if (conversa) return saida({ acao: 'conversa', alvoTermo: conversa, confianca: 0.97, cobertura: 1 })
+
+  // "Oi Mavi, arroz 5kg e leite" é lista com saudação na frente, não um item "oi".
+  const comSaudacao = mensagem.match(
+    /^\s*(oi|olá|ola|opa|eai|bom dia|boa tarde|boa noite|mavi)\b[\s,!:-]*(?:mavi\b[\s,!:-]*)?(.+)$/i,
+  )
+  if (
+    comSaudacao &&
+    comSaudacao[2].trim().length >= 3 &&
+    !conversaDaMensagem(normalizarTexto(comSaudacao[2]))
+  ) {
+    return parsearMensagemRegras(comSaudacao[2])
+  }
+
   const faqId = faqDaMensagem(texto)
   if (faqId) return saida({ acao: 'faq', faqId, confianca: 0.95, cobertura: 1 })
 
@@ -320,6 +371,19 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
       cobertura: conhecidos.length > 0 ? 0.45 : 0.1,
     })
   }
+
+  // Frase comum longa sem produto conhecido não entra na lista como item
+  // fantasma. Produto desconhecido curto ("quinoa") continua pendente visível.
+  const temProdutoConhecido = TERMOS_CONHECIDOS.some((termo) => new RegExp(`\\b${termo}\\b`).test(texto))
+  const pareceFraseComum =
+    segmentos.length === 1 &&
+    texto.split(' ').length > 3 &&
+    !temProdutoConhecido &&
+    itens.every((item) => !item.tamanhoEmbalagem && !item.marca && item.restricoes.length === 0) &&
+    /\b(eu|voce|meu|minha|isso|esta|estou|quero|vou|foi|era|muito|porque|quando|onde|como|qual|quem)\b/.test(
+      texto,
+    )
+  if (pareceFraseComum) return saida({ acao: 'nao_entendi', confianca: 0.35, cobertura: 0 })
 
   if (itens.length === 0) return saida({ acao: 'nao_entendi', confianca: 0.3, cobertura: 0 })
   const cobertura = Math.min(1, itens.length / Math.max(segmentos.length, 1))

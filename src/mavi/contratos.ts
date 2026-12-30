@@ -218,6 +218,7 @@ export type AcaoParser =
   | 'maiores_diferencas'
   | 'faq'
   | 'fora_escopo'
+  | 'conversa'
   | 'nao_entendi'
 
 export interface ItemParser {
@@ -393,6 +394,7 @@ export const saidaParserSchema = z
       'maiores_diferencas',
       'faq',
       'fora_escopo',
+      'conversa',
       'nao_entendi',
     ]),
     itens: z

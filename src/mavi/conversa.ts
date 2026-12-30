@@ -101,6 +101,7 @@ function finalizar(
   modo: RespostaConversa['modo'],
   agora: Date,
   avisosExtras: string[] = [],
+  expressaoPreferida?: ExpressaoMavi,
 ): RespostaConversa {
   const estadoFinal: EstadoMavi = {
     ...estado,
@@ -126,9 +127,9 @@ function finalizar(
   if (linhas.some((l) => l.menorOferta?.coletaAntiga)) avisos.add('coleta_antiga')
   if (linhas.some((l) => l.estado === 'por_kg')) avisos.add('item_por_kg_fora_do_total')
 
-  let expressao: ExpressaoMavi = 'lista-montada'
+  let expressao: ExpressaoMavi = expressaoPreferida ?? 'lista-montada'
   if (modo === 'manual') expressao = 'modo-manual'
-  else if (linhas.length === 0) expressao = 'lista-vazia'
+  else if (linhas.length === 0 && !expressaoPreferida) expressao = 'lista-vazia'
   else if (linhas.some((l) => l.estado === 'ambiguo')) expressao = 'qual-voce-quer'
   else if (totais.divisao) expressao = 'achou-economia'
 
@@ -155,12 +156,72 @@ function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): string {
     return `Montei sua lista. O menor total completo é ${brl(melhor.totalCentavos)} no ${melhor.mercadoNome}, com coleta mais antiga de ${dataCurta(melhor.dataMaisAntiga)}.${divisao} Confira os itens e toque para trocar o que quiser.`
   }
   if (totais.incompletos.length > 0) {
+    const pendentes = estado.linhas.filter(
+      (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+    ).length
+    if (pendentes > 0) {
+      return `Montei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
+    }
     return 'Montei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
   }
   if (estado.linhas.length > 0) {
     return 'Guardei os itens na lista, mas ainda não há total para comparar. Confira as opções e complete o que faltar.'
   }
   return 'Sua lista está vazia. Me diga os produtos, por exemplo: arroz 5kg, feijão carioca, 2 leites e café 500g.'
+}
+
+function textoConversa(tipo: string | null, estado: EstadoMavi): { texto: string; expressao: ExpressaoMavi } {
+  const itens = estado.linhas.length
+  const lista =
+    itens > 0
+      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou comparar o total?`
+      : 'Me manda os produtos do jeito que você fala, tipo “arroz 5kg, 2 leites e café 500g”, que eu monto e comparo nos mercados de Cascavel.'
+  switch (tipo) {
+    case 'saudacao':
+      return { texto: `Oi! Que bom te ver por aqui. ${lista}`, expressao: 'lista-montada' }
+    case 'como_esta':
+      return { texto: `Estou bem, pronta para economizar com você. ${lista}`, expressao: 'lista-montada' }
+    case 'obrigado':
+      return {
+        texto:
+          itens > 0
+            ? 'Imagina! Sua lista continua guardada aqui. Se quiser, eu comparo o total ou acrescento mais itens.'
+            : 'Imagina! Quando quiser, me manda sua lista que eu comparo os preços para você.',
+        expressao: 'lista-montada',
+      }
+    case 'tchau':
+      return {
+        texto:
+          itens > 0
+            ? 'Tchau! Sua lista fica guardada aqui para quando você voltar. Boa compra!'
+            : 'Tchau! Quando for ao mercado, passa aqui que eu comparo sua lista antes.',
+        expressao: 'lista-montada',
+      }
+    case 'quem_e_voce':
+      return {
+        texto:
+          'Eu sou a Mavi, a assistente de compras do Mercavel. Você me diz o que precisa comprar, eu monto a lista e mostro em qual mercado de Cascavel ela sai mais barata, com fonte e data de cada preço.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'ajuda':
+      return {
+        texto:
+          'Você pode me mandar uma lista (“arroz 5kg, feijão, 2 leites”), pedir um produto (“fralda M”), perguntar as maiores diferenças de hoje ou pedir para comparar o total. Também dá para corrigir falando “tira o café” ou tocando na lista.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'elogio':
+      return { texto: `Obrigada! Fico feliz. ${lista}`, expressao: 'achou-economia' }
+    case 'confirmacao':
+      return {
+        texto:
+          itens > 0
+            ? 'Beleza. Quer que eu compare o total da lista ou vai acrescentar mais alguma coisa?'
+            : 'Beleza. Me manda os produtos quando estiver pronto.',
+        expressao: 'lista-montada',
+      }
+    default:
+      return { texto: `Estou aqui, pode falar comigo. ${lista}`, expressao: 'lista-montada' }
+  }
 }
 
 export function processarConversa(
@@ -226,6 +287,20 @@ export function processarConversa(
   const parser = parsearMensagemRegras(mensagem)
 
   switch (parser.acao) {
+    case 'conversa': {
+      const conversa = textoConversa(parser.alvoTermo, estadoRevalidado)
+      return finalizar(
+        base,
+        pedido,
+        estadoRevalidado,
+        conversa.texto,
+        [],
+        'deterministico',
+        agora,
+        [],
+        conversa.expressao,
+      )
+    }
     case 'faq': {
       const faq = faqDoSite(base, parser.faqId ?? 'como_funciona')
       return finalizar(
@@ -393,8 +468,8 @@ export function processarConversa(
           pedido,
           estado,
           'Montei o que consegui entender. Confira a lista e toque em um item para trocar ou completar.',
-          [{ tipo: 'modo_manual', motivo: 'erro_recuperavel' }],
-          'manual',
+          [],
+          'deterministico',
           agora,
           ['entendimento_parcial'],
         )
@@ -403,9 +478,9 @@ export function processarConversa(
         base,
         pedido,
         estadoRevalidado,
-        'Não entendi esse pedido. Eu monto lista e comparo preços. Tenta assim: arroz 5kg, feijão carioca, 2 leites e café 500g.',
-        [{ tipo: 'modo_manual', motivo: 'erro_recuperavel' }],
-        'manual',
+        'Hmm, não entendi essa parte. Eu monto lista e comparo preços entre mercados de Cascavel. Tenta assim: arroz 5kg, feijão carioca, 2 leites e café 500g.',
+        [],
+        'deterministico',
         agora,
         ['nao_entendi'],
       )
@@ -416,9 +491,9 @@ export function processarConversa(
     base,
     pedido,
     estadoRevalidado,
-    'Não entendi esse pedido. Eu monto lista e comparo preços entre mercados de Cascavel.',
-    [{ tipo: 'modo_manual', motivo: 'erro_recuperavel' }],
-    'manual',
+    'Hmm, não entendi essa parte. Eu monto lista e comparo preços entre mercados de Cascavel.',
+    [],
+    'deterministico',
     agora,
     ['nao_entendi'],
   )

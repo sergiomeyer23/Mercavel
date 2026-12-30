@@ -41,6 +41,9 @@ Ainda não implementado:
 - Preço de clube não entra no total padrão.
 - Item por kg fica fora do total de pacotes nesta fase, rotulado no card.
 - Sem conta: o cliente guarda o estado estruturado e o servidor recalcula tudo.
+- Conversa comum (“oi”, “fala comigo”, “obrigado”, “quem é você?”) responde
+  como conversa e não vira item da lista; saudação na frente de uma lista
+  continua sendo lista. Item ambíguo ou não encontrado impede total completo.
 
 ## Endpoint
 

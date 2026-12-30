@@ -158,14 +158,14 @@ function MaviDialogo({ aoFechar }: { aoFechar: () => void }) {
 
 export function MaviPagina() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
+    <main className="mx-auto flex min-h-screen w-full min-w-0 max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
       <Link
         href="/"
         className="mb-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-marca-700"
       >
         ← Voltar para o Mercavel
       </Link>
-      <div className="flex min-h-[calc(100dvh-7rem)] flex-1 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f5f8f7] shadow-sm">
+      <div className="flex min-h-[calc(100dvh-7rem)] min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f5f8f7] shadow-sm">
         <PainelMavi />
       </div>
     </main>
@@ -294,7 +294,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
             {
               id: 'retorno',
               autor: 'mavi',
-              texto: `Oi de novo! Sua lista com ${guardado.linhas.length} ${guardado.linhas.length === 1 ? 'item' : 'itens'} ficou guardada. Vou conferir os preços de hoje.`,
+              texto: `Oi de novo! Sua lista com ${guardado.linhas.length} ${guardado.linhas.length === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou comparar o total?`,
             },
           ])
           void enviarPedido({ acao: 'recalcular', mensagem: null, estado: guardado }, { silencioso: true })
@@ -386,12 +386,12 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
         )}
       </header>
 
-      <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid min-h-0 min-w-0 flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
         <section
           aria-label="Conversa com a Mavi"
-          className={`${aba === 'conversa' ? 'flex' : 'hidden'} min-h-0 flex-col lg:flex`}
+          className={`${aba === 'conversa' ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col lg:flex`}
         >
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
             <div className="mx-auto flex max-w-2xl flex-col gap-3">
               {mensagens.map((mensagem) => (
                 <div
@@ -424,7 +424,10 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
 
           <div className="border-t border-slate-200 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
             <div className="mx-auto max-w-2xl">
-              <div className="mb-2 flex gap-2 overflow-x-auto pb-1" aria-label="Sugestões para a Mavi">
+              <div
+                className="mb-2 flex max-w-full gap-2 overflow-x-auto pb-1"
+                aria-label="Sugestões para a Mavi"
+              >
                 {SUGESTOES.map((sugestao) => (
                   <button
                     key={sugestao}
@@ -466,7 +469,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
 
         <aside
           aria-label="Sua lista montada pela Mavi"
-          className={`${aba === 'lista' ? 'flex' : 'hidden'} min-h-0 flex-col border-slate-200 bg-white lg:flex lg:border-l`}
+          className={`${aba === 'lista' ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col border-slate-200 bg-white lg:flex lg:border-l`}
         >
           <ListaDaMavi
             cardLista={cardLista}
@@ -520,7 +523,7 @@ function ListaDaMavi({
   const temResolvido = linhas.some((linha) => linha.entraNoTotal)
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-base font-extrabold text-tinta-900">
           Minha lista{linhas.length > 0 ? ` (${linhas.length})` : ''}
