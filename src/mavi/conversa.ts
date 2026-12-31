@@ -299,8 +299,7 @@ function responderNaoEntendi(
   }
   const { base, pedido } = contexto
   const adicao = adicionarItens(base, estado, parser.itens, pedido.idMensagem, mensagem)
-  const parcial =
-    'Entendi uma parte e já coloquei na sua lista. Confira os itens e me diz o que faltou que eu completo.'
+  const parcial = 'Entendi uma parte e coloquei na lista. Me diz o que faltou que eu completo.'
   const texto =
     adicao.entraram > 0
       ? [

@@ -27,7 +27,7 @@ async function caixa(alvo: Locator): Promise<{ x: number; y: number; width: numb
 async function pedirArroz(page: Page): Promise<void> {
   await campoMavi(page).fill('arroz 5kg')
   await dialogoMavi(page).getByRole('button', { name: 'Enviar' }).click()
-  await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+  await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
 }
 
 // Por CSS, e não por papel: no celular a conversa fica escondida enquanto a aba da lista está aberta.
@@ -44,7 +44,7 @@ async function abrirListaComLeite(page: Page): Promise<void> {
   await dialogoMavi(page).getByRole('button', { name: 'Enviar' }).click()
   await dialogoMavi(page).getByRole('button', { name: 'Minha lista (1)' }).click()
   await expect(
-    dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras (1)', exact: true }),
+    dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras', exact: true }),
   ).toBeVisible()
 }
 
@@ -133,7 +133,7 @@ test.describe('celular', () => {
 
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page).getByText('arroz 5kg', { exact: true }).first()).toBeVisible()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
   test('link do painel fecha o diálogo e a conversa sobrevive à navegação', async ({ page }) => {
@@ -141,13 +141,15 @@ test.describe('celular', () => {
     await botaoFlutuante(page).click()
     await pedirArroz(page)
     await dialogoMavi(page).getByRole('button', { name: 'Minha lista (1)' }).click()
-    await dialogoMavi(page).getByRole('link', { name: 'Abrir minha lista de compras no Mercavel' }).click()
+    await dialogoMavi(page)
+      .getByRole('link', { name: /Montar a lista/ })
+      .click()
 
     await expect(page).toHaveURL(/\/lista$/)
     await expect(dialogoMavi(page)).toBeHidden()
     await botaoFlutuante(page).click()
     await dialogoMavi(page).getByRole('button', { name: 'Conversa', exact: true }).click()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
   test('a conversa continua depois de ir a outra página por link interno e voltar', async ({ page }) => {
@@ -165,7 +167,7 @@ test.describe('celular', () => {
 
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page).getByText('arroz 5kg', { exact: true }).first()).toBeVisible()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
   test('passar por /mavi com o painel fechado não apaga a conversa', async ({ page }) => {
@@ -181,7 +183,7 @@ test.describe('celular', () => {
     await expect(dialogoMavi(page)).toBeHidden()
 
     await botaoFlutuante(page).click()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
   test('com o painel aberto, /mavi só o esconde e sair de lá o traz de volta', async ({ page }) => {
@@ -199,7 +201,7 @@ test.describe('celular', () => {
 
     await avancarParaHome(page)
     await expect(dialogoMavi(page)).toBeVisible()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
     expect(await travaDeRolagem(page)).toBe('hidden')
   })
 
@@ -219,7 +221,7 @@ test.describe('celular', () => {
     await avancarParaHome(page)
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page).getByRole('button', { name: 'Minha lista (2)' })).toBeVisible()
-    await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
   test('remover o último item em rajada esvazia o painel e não escreve no chat', async ({ page }) => {

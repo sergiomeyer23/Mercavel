@@ -20,10 +20,10 @@ test('Mavi monta a lista sem preço e só compara no clique', async ({ page }) =
     .fill('arroz 5kg, feijão carioca 1kg, 2 leites, café 500g')
   await dialogo.getByRole('button', { name: 'Enviar' }).click()
 
-  await expect(dialogo.getByText(/montei sua lista de compras/)).toBeVisible()
+  await expect(dialogo.getByText(/(entrou|entraram|na lista)/)).toBeVisible()
   await dialogo.getByRole('button', { name: 'Minha lista (4)' }).click()
 
-  await expect(dialogo.getByRole('heading', { name: 'Minha lista de compras (4)' })).toBeVisible()
+  await expect(dialogo.getByRole('heading', { name: 'Minha lista de compras', exact: true })).toBeVisible()
   await expect(dialogo.getByText(/Sem preço por enquanto/)).toBeVisible()
   await expect(dialogo.getByText('Total da lista por mercado')).toHaveCount(0)
   await expect(dialogo.getByText(/R\$/)).toHaveCount(0)
@@ -47,7 +47,7 @@ test('Mavi monta a lista sem preço e só compara no clique', async ({ page }) =
   await expect(dialogo.getByText(/Mais barato:/)).toBeVisible()
   await expect(dialogo.getByText(/Fonte:/).first()).toBeVisible()
   await expect(dialogo.getByText(/coletado em/).first()).toBeVisible()
-  await expect(dialogo.getByRole('link', { name: 'Abrir minha lista de compras no Mercavel' })).toBeVisible()
+  await expect(dialogo.getByRole('link', { name: /Montar a lista/ })).toBeVisible()
 
   const cesta = await page.evaluate(() => JSON.parse(localStorage.getItem('cesta') ?? '[]') as unknown[])
   expect(cesta.length).toBeGreaterThan(0)

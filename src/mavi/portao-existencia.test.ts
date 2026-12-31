@@ -4,6 +4,7 @@ import { baseMaviNoServidor } from './base-servidor'
 import { estadoVazio, type EstadoMavi, type LinhaMavi, type PedidoConversa } from './contratos'
 import { classificarIntencao } from './classificador-intencao'
 import { processarConversa } from './conversa'
+import { tiposDisponiveis } from './tipos-disponiveis'
 
 const base = baseMaviNoServidor()
 const agora = new Date('2026-12-31T12:00:00.000Z')
@@ -138,7 +139,8 @@ describe('o que não é produto de supermercado não entra na lista', () => {
     const resposta = conversar('arroz 5kg e pneu')
     expect(termosDe(resposta.estado)).toEqual(['arroz'])
     expect(resposta.itensNaoEncontrados).toEqual([{ termo: 'pneu', alternativas: [] }])
-    expect(resposta.texto).toContain('montei sua lista')
+    // Texto novo (humanizer, 31/12): confirmação curta do que entrou, sem o parágrafo antigo.
+    expect(resposta.texto).toContain('Arroz entrou')
     expect(resposta.texto).toContain('pneu')
   })
 
@@ -166,7 +168,8 @@ describe('o que não é produto de supermercado não entra na lista', () => {
     const resposta = conversar('vou fazer uma festa com banana')
     expect(resposta.estado.linhas.map((linha) => linha.estado.tipo)).toEqual(['sem_preco'])
     expect(resposta.itensNaoEncontrados).toEqual([])
-    expect(resposta.texto).toContain('já coloquei')
+    // Texto novo (humanizer, 31/12): "Entendi uma parte e coloquei na lista."
+    expect(resposta.texto).toContain('coloquei na lista')
     expect(resposta.texto).toContain('sem preço nos mercados que acompanho')
   })
 
@@ -228,12 +231,16 @@ describe('genérico que existe entra e explica os tipos', () => {
   })
 
   it.each(['leite', 'queijo', 'arroz', 'café', 'feijão', 'iogurte', '2 leites'])(
-    'a troca sugerida no texto para "%s" funciona',
+    'a troca pelo outro tipo de "%s" funciona',
     (mensagem) => {
       const inicial = conversar(mensagem)
-      const sugestao = inicial.texto.match(/“(troca .+?)”/)?.[1]
-      expect(sugestao).toBeTruthy()
-      const trocado = conversar(sugestao ?? '', inicial.estado, 'm2')
+      // Texto novo (humanizer, 31/12): a linha de tipos não traz mais o exemplo
+      // “troca … por …” entre aspas; a troca é montada com os tipos da linha.
+      const tipos = tiposDisponiveis(base, inicial.estado.linhas[0])
+      expect(tipos).not.toBeNull()
+      const outroTipo = tipos?.tipos[1]?.split('/')[0] ?? ''
+      const sugestao = `troca ${tipos?.pedido} por ${tipos?.nome} ${outroTipo}`
+      const trocado = conversar(sugestao, inicial.estado, 'm2')
       expect(trocado.itensNaoEncontrados).toEqual([])
       expect(trocado.estado.linhas).toHaveLength(1)
       expect(trocado.estado.linhas[0].estado).not.toEqual(inicial.estado.linhas[0].estado)

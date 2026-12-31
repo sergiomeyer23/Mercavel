@@ -53,7 +53,8 @@ describe('produto real sem casado no catálogo entra sem preço', () => {
     const resposta = conversar(mensagem)
     expect(resposta.estado.linhas.map(resumo)).toEqual([`sem_preco ${nome} 1un`])
     expect(resposta.itensNaoEncontrados).toEqual([])
-    expect(resposta.texto).toContain('montei sua lista')
+    // Texto novo (humanizer, 31/12): quem confirma a entrada é a frase do sem preço.
+    expect(resposta.texto).toContain('está na lista')
     expect(resposta.texto).toContain(SEM_PRECO)
     expect(resposta.texto).not.toContain('R$')
     expect(resposta.texto).not.toContain('Não encontrei')
@@ -78,11 +79,14 @@ describe('produto real sem casado no catálogo entra sem preço', () => {
     expect(conversar('banana').texto).not.toContain('Comparar preços')
   })
 
-  it('explica os tipos conhecidos, e a troca sugerida funciona', () => {
+  it('explica os tipos conhecidos em uma linha, e a troca pelo tipo funciona', () => {
     const inicial = conversar('banana')
     for (const tipo of ['nanica/caturra', 'prata', 'da terra']) expect(inicial.texto).toContain(tipo)
-    const sugestao = inicial.texto.match(/“(troca .+?)”/)?.[1] ?? ''
-    expect(linhasDe(sugestao, inicial.estado)).toEqual(['sem_preco Banana prata 1un'])
+    // Texto novo (humanizer, 31/12): a linha de tipos não traz mais o exemplo
+    // “troca … por …”; a troca continua funcionando dita do jeito comum.
+    expect(linhasDe('troca a banana por banana prata', inicial.estado)).toEqual([
+      'sem_preco Banana prata 1un',
+    ])
     expect(conversar('banana caturra').texto).not.toContain('Tipos mais comuns')
   })
 

@@ -33,6 +33,7 @@ import type {
 } from '../../mavi/contratos'
 import { lerOuCriarSessao } from '../../mavi/sessao-anonima'
 import { EVENTO_ABRIR_MAVI } from './evento-widget'
+import { separarNomeMedida } from './rotulo-item-lista'
 import { criarTravaDeRajada } from './trava-de-rajada'
 
 // Fase 2: a Mavi visível. Entrada na home, painel de conversa e lista
@@ -122,14 +123,17 @@ export function MaviEntradaHome() {
 
 export function MaviPagina() {
   return (
-    <main className="mx-auto flex min-h-screen w-full min-w-0 max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
+    <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
       <Link
         href="/"
         className="mb-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-marca-700"
       >
         ← Voltar para o Mercavel
       </Link>
-      <div className="flex min-h-[calc(100dvh-7rem)] min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f5f8f7] shadow-sm">
+      {/* 10rem é o chrome medido acima do painel nesta rota (cabeçalho do site,
+          respiros e o link de voltar): sem descontar, o painel passava da dobra
+          e o campo de mensagem sumia da tela, principalmente no celular. */}
+      <div className="flex h-[calc(100dvh-10rem)] min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f5f8f7] shadow-sm">
         <PainelMavi />
       </div>
     </main>
@@ -405,7 +409,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
 
   return (
     <>
-      <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-5">
+      <header className="flex shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4 py-2 sm:px-5">
         <Image
           src={IMAGEM_EXPRESSAO[expressaoAtual]}
           alt=""
@@ -437,7 +441,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
         )}
       </header>
 
-      <div className="grid min-h-0 min-w-0 flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid min-h-0 min-w-0 flex-1 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section
           aria-label="Conversa com a Mavi"
           className={`${aba === 'conversa' ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col lg:flex`}
@@ -449,8 +453,8 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
                   key={mensagem.id}
                   className={
                     mensagem.autor === 'pessoa'
-                      ? 'ml-auto max-w-[88%] rounded-3xl rounded-br-md bg-marca-500 px-4 py-3 text-[15px] font-medium leading-relaxed text-tinta-900 shadow-sm'
-                      : 'mr-auto max-w-[92%] rounded-3xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 text-[15px] leading-relaxed text-slate-800 shadow-sm'
+                      ? 'ml-auto max-w-[75%] rounded-3xl rounded-br-md bg-marca-500 px-4 py-3 text-[15px] font-medium leading-relaxed text-tinta-900 shadow-sm'
+                      : 'mr-auto max-w-[75%] rounded-3xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 text-[15px] leading-relaxed text-slate-800 shadow-sm'
                   }
                 >
                   {mensagem.texto}
@@ -473,7 +477,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
+          <div className="sticky bottom-0 z-10 shrink-0 border-t border-slate-200 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
             <div className="mx-auto max-w-2xl">
               <div
                 className="mb-2 flex max-w-full gap-2 overflow-x-auto pb-1"
@@ -536,7 +540,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
 
       <nav
         aria-label="Alternar entre conversa e lista"
-        className="grid grid-cols-2 border-t border-slate-200 bg-white lg:hidden"
+        className="grid shrink-0 grid-cols-2 border-t border-slate-200 bg-white lg:hidden"
       >
         <button
           type="button"
@@ -585,16 +589,12 @@ function ListaDaMavi({
   const pendentes = linhas.filter((l) => l.estado === 'ambiguo' || l.estado === 'nao_encontrado').length
 
   return (
-    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 px-3 py-2">
         <div>
-          <h3 className="text-base font-extrabold text-tinta-900">
-            Minha lista de compras{linhas.length > 0 ? ` (${linhas.length})` : ''}
-          </h3>
-          <p className="mt-0.5 text-xs text-slate-600">
-            {comparacaoVisivel
-              ? 'Comparação dos produtos desta lista nos mercados.'
-              : 'Sem preço por enquanto: monte a lista e compare quando estiver pronta.'}
+          <h3 className="text-[15px] font-extrabold leading-tight text-tinta-900">Minha lista de compras</h3>
+          <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+            {linhas.length === 1 ? '1 item' : `${linhas.length} itens`}
           </p>
         </div>
         {linhas.length > 0 && (
@@ -602,191 +602,214 @@ function ListaDaMavi({
             type="button"
             disabled={carregando}
             onClick={() => aoEditar({ tipo: 'limpar' })}
-            className="min-h-[44px] rounded-lg px-2 text-sm font-semibold text-slate-600 hover:text-red-700 disabled:opacity-50"
+            className="min-h-[36px] shrink-0 rounded-lg px-2 text-sm font-semibold text-slate-600 hover:text-red-700 disabled:opacity-50"
           >
             Limpar
           </button>
         )}
       </div>
 
-      {linhas.length === 0 ? (
-        <div className="mt-6 text-center">
-          <Image
-            src="/mavi/lista-vazia.svg"
-            alt=""
-            width={420}
-            height={379}
-            className="mx-auto h-36 w-36 object-contain"
-            unoptimized
-          />
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Sua lista de compras está vazia. Manda os produtos na conversa que a Mavi monta aqui, sem preço,
-            para você conferir e corrigir. Depois é só tocar em Comparar preços.
+      <div data-testid="itens-da-lista-mavi" className="min-h-0 min-w-0 flex-1 overflow-y-auto px-3 pb-3">
+        {linhas.length > 0 && (
+          <p className="border-b border-slate-100 py-1.5 text-[11px] leading-snug text-slate-500">
+            {comparacaoVisivel
+              ? 'Comparação dos produtos desta lista nos mercados.'
+              : 'Sem preço por enquanto: monte a lista e compare quando estiver pronta.'}
           </p>
-        </div>
-      ) : (
-        <ul className="mt-3 flex flex-col gap-3">
-          {linhas.map((linha) => (
-            <LinhaDaLista
-              key={linha.linhaId}
-              linha={linha}
-              carregando={carregando}
-              aoEscolher={aoEscolher}
-              aoEditar={aoEditar}
-            />
-          ))}
-        </ul>
-      )}
-
-      {linhas.length > 0 && (
-        <button
-          type="button"
-          disabled={carregando || !temResolvido}
-          onClick={aoComparar}
-          className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-marca-500 px-5 py-3 text-base font-extrabold text-tinta-900 shadow-sm hover:bg-marca-400 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {comparacaoVisivel ? 'Comparar de novo' : 'Comparar preços nos mercados'}
-        </button>
-      )}
-      {linhas.length > 0 && pendentes > 0 && !comparacaoVisivel && (
-        <p className="mt-2 text-center text-xs text-slate-600">
-          {pendentes} {pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha; a
-          comparação entra como parcial até resolver.
-        </p>
-      )}
-
-      {comparacaoVisivel &&
-        cardTotais &&
-        (cardTotais.completos.length > 0 || cardTotais.incompletos.length > 0) && (
-          <section aria-label="Comparação de preços da lista" className="mt-5 border-t border-slate-200 pt-4">
-            <h4 className="text-sm font-extrabold uppercase tracking-wide text-slate-600">
-              Menor preço de cada item
-            </h4>
-            <ul className="mt-3 flex flex-col gap-2">
-              {linhas
-                .filter((linha) => linha.menorOferta || linha.ofertasPorKg.length > 0)
-                .map((linha) => (
-                  <li key={linha.linhaId} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-                    <p className="text-sm font-bold leading-snug text-tinta-900">
-                      {rotuloLimpo(linha.rotulo)} ·{' '}
-                      {rotuloQuantidade(linha.quantidadeCompra, linha.unidadeCompra)}
-                    </p>
-                    {linha.menorOferta && (
-                      <>
-                        <p className="mt-1 text-sm text-slate-700">
-                          <strong className="text-tinta-900">
-                            {formatarCentavos(linha.menorOferta.precoCentavos)}
-                          </strong>{' '}
-                          no {linha.menorOferta.mercadoNome}
-                        </p>
-                        <FonteDoPreco oferta={linha.menorOferta} />
-                      </>
-                    )}
-                    {linha.ofertasPorKg.slice(0, 1).map((oferta) => (
-                      <p key={oferta.mercadoId} className="mt-1 text-sm text-slate-700">
-                        <strong className="text-tinta-900">
-                          {formatarCentavos(oferta.subtotalCentavos)}
-                        </strong>{' '}
-                        no {oferta.mercadoNome} ({formatarCentavos(oferta.precoKgCentavos)}/kg)
-                        <span className="block text-xs text-slate-600">
-                          Fonte: {oferta.fonte} · coletado em {formatarDataColeta(oferta.coletadoEm)}
-                        </span>
-                      </p>
-                    ))}
-                  </li>
-                ))}
-            </ul>
-
-            <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-slate-600">
-              Total da lista por mercado
-            </h4>
-
-            {cardTotais.divisao && (
-              <div className="mt-3 rounded-2xl border border-marca-200 bg-marca-50 p-4">
-                <p className="text-sm font-bold text-marca-900">
-                  Dividindo em dois mercados você economiza{' '}
-                  {formatarCentavos(cardTotais.divisao.economiaCentavos)} (
-                  {cardTotais.divisao.economiaPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%)
-                </p>
-                <ul className="mt-2 text-sm text-slate-700">
-                  {cardTotais.divisao.compras.map((compra) => (
-                    <li key={compra.mercadoId} className="flex justify-between gap-3 py-0.5">
-                      <span>{compra.mercadoNome}</span>
-                      <strong>{formatarCentavos(compra.totalCentavos)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2 text-xs text-slate-600">
-                  Contra {formatarCentavos(cardTotais.divisao.mercadoUnicoTotalCentavos)} no{' '}
-                  {cardTotais.divisao.mercadoUnicoNome}. Coleta mais antiga:{' '}
-                  {formatarDataColeta(cardTotais.divisao.dataMaisAntiga)}.
-                </p>
-              </div>
-            )}
-
-            {cardTotais.completos.length > 0 && (
-              <ul className="mt-3 flex flex-col gap-2">
-                {cardTotais.completos.map((total, indice) => (
-                  <li
-                    key={total.mercadoId}
-                    className={`rounded-2xl border p-3.5 ${indice === 0 ? 'border-marca-500 bg-marca-50' : 'border-slate-200 bg-white'}`}
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-bold text-tinta-900">
-                        {indice === 0 ? 'Mais barato: ' : ''}
-                        {total.mercadoNome}
-                      </span>
-                      <strong className="text-lg text-tinta-900">
-                        {formatarCentavos(total.totalCentavos)}
-                      </strong>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-600">
-                      Lista completa · coleta mais antiga em {formatarDataColeta(total.dataMaisAntiga)}
-                      {total.coletaAntiga ? ' (coleta antiga)' : ''}
-                      {total.usaClube ? ' · com preço de clube' : ''}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {cardTotais.incompletos.length > 0 && (
-              <>
-                <p className="mt-4 text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Falta item nestes mercados
-                </p>
-                <ul className="mt-2 flex flex-col gap-2">
-                  {cardTotais.incompletos.map((total) => (
-                    <li
-                      key={total.mercadoId}
-                      className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3.5"
-                    >
-                      <div className="flex items-baseline justify-between gap-3">
-                        <span className="font-semibold text-slate-700">{total.mercadoNome}</span>
-                        <strong className="text-slate-700">{formatarCentavos(total.totalCentavos)}</strong>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                        {total.itensComPreco} de {total.totalItens} itens · faltando:{' '}
-                        {total.faltantes.map((f) => f.rotulo).join(', ')} · coleta mais antiga em{' '}
-                        {formatarDataColeta(total.dataMaisAntiga)}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
         )}
 
-      {linhas.length > 0 && (
-        <Link
-          href="/lista"
-          onClick={() => selecionarListaNoStore(ID_LISTA_MAVI)}
-          className="mt-4 flex min-h-[52px] items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 py-3 text-center text-sm font-bold text-tinta-900 hover:bg-slate-50"
-        >
-          Abrir minha lista de compras no Mercavel
-        </Link>
-      )}
+        {linhas.length === 0 ? (
+          <div className="mt-6 px-1 text-center">
+            <Image
+              src="/mavi/lista-vazia.svg"
+              alt=""
+              width={420}
+              height={379}
+              className="mx-auto h-28 w-28 object-contain"
+              unoptimized
+            />
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              Sua lista de compras está vazia. Manda os produtos na conversa que a Mavi monta aqui, sem preço,
+              para você conferir e corrigir. Depois é só tocar em Comparar preços.
+            </p>
+          </div>
+        ) : (
+          <ul className="flex flex-col">
+            {linhas.map((linha) => (
+              <LinhaDaLista
+                key={linha.linhaId}
+                linha={linha}
+                carregando={carregando}
+                aoEscolher={aoEscolher}
+                aoEditar={aoEditar}
+              />
+            ))}
+          </ul>
+        )}
+
+        {linhas.length > 0 && (
+          <button
+            type="button"
+            disabled={carregando || !temResolvido}
+            onClick={aoComparar}
+            className="mt-3 flex min-h-[46px] w-full items-center justify-center rounded-xl bg-marca-500 px-5 py-3 text-[15px] font-extrabold text-tinta-900 shadow-sm hover:bg-marca-400 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {comparacaoVisivel ? 'Comparar de novo' : 'Comparar preços nos mercados'}
+          </button>
+        )}
+        {linhas.length > 0 && pendentes > 0 && !comparacaoVisivel && (
+          <p className="mt-2 text-center text-xs text-slate-600">
+            {pendentes} {pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha; a
+            comparação entra como parcial até resolver.
+          </p>
+        )}
+
+        {comparacaoVisivel &&
+          cardTotais &&
+          (cardTotais.completos.length > 0 || cardTotais.incompletos.length > 0) && (
+            <section
+              aria-label="Comparação de preços da lista"
+              className="mt-4 border-t border-slate-200 pt-4"
+            >
+              <h4 className="text-sm font-extrabold uppercase tracking-wide text-slate-600">
+                Menor preço de cada item
+              </h4>
+              <ul className="mt-3 flex flex-col gap-2">
+                {linhas
+                  .filter((linha) => linha.menorOferta || linha.ofertasPorKg.length > 0)
+                  .map((linha) => (
+                    <li key={linha.linhaId} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+                      <p className="text-sm font-bold leading-snug text-tinta-900">
+                        {rotuloLimpo(linha.rotulo)} ·{' '}
+                        {rotuloQuantidade(linha.quantidadeCompra, linha.unidadeCompra)}
+                      </p>
+                      {linha.menorOferta && (
+                        <>
+                          <p className="mt-1 text-sm text-slate-700">
+                            <strong className="text-tinta-900">
+                              {formatarCentavos(linha.menorOferta.precoCentavos)}
+                            </strong>{' '}
+                            no {linha.menorOferta.mercadoNome}
+                          </p>
+                          <FonteDoPreco oferta={linha.menorOferta} />
+                        </>
+                      )}
+                      {linha.ofertasPorKg.slice(0, 1).map((oferta) => (
+                        <p key={oferta.mercadoId} className="mt-1 text-sm text-slate-700">
+                          <strong className="text-tinta-900">
+                            {formatarCentavos(oferta.subtotalCentavos)}
+                          </strong>{' '}
+                          no {oferta.mercadoNome} ({formatarCentavos(oferta.precoKgCentavos)}/kg)
+                          <span className="block text-xs text-slate-600">
+                            Fonte: {oferta.fonte} · coletado em {formatarDataColeta(oferta.coletadoEm)}
+                          </span>
+                        </p>
+                      ))}
+                    </li>
+                  ))}
+              </ul>
+
+              <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-slate-600">
+                Total da lista por mercado
+              </h4>
+
+              {cardTotais.divisao && (
+                <div className="mt-3 rounded-2xl border border-marca-200 bg-marca-50 p-4">
+                  <p className="text-sm font-bold text-marca-900">
+                    Dividindo em dois mercados você economiza{' '}
+                    {formatarCentavos(cardTotais.divisao.economiaCentavos)} (
+                    {cardTotais.divisao.economiaPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%)
+                  </p>
+                  <ul className="mt-2 text-sm text-slate-700">
+                    {cardTotais.divisao.compras.map((compra) => (
+                      <li key={compra.mercadoId} className="flex justify-between gap-3 py-0.5">
+                        <span>{compra.mercadoNome}</span>
+                        <strong>{formatarCentavos(compra.totalCentavos)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-slate-600">
+                    Contra {formatarCentavos(cardTotais.divisao.mercadoUnicoTotalCentavos)} no{' '}
+                    {cardTotais.divisao.mercadoUnicoNome}. Coleta mais antiga:{' '}
+                    {formatarDataColeta(cardTotais.divisao.dataMaisAntiga)}.
+                  </p>
+                </div>
+              )}
+
+              {cardTotais.completos.length > 0 && (
+                <ul className="mt-3 flex flex-col gap-2">
+                  {cardTotais.completos.map((total, indice) => (
+                    <li
+                      key={total.mercadoId}
+                      className={`rounded-2xl border p-3.5 ${indice === 0 ? 'border-marca-500 bg-marca-50' : 'border-slate-200 bg-white'}`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="font-bold text-tinta-900">
+                          {indice === 0 ? 'Mais barato: ' : ''}
+                          {total.mercadoNome}
+                        </span>
+                        <strong className="text-lg text-tinta-900">
+                          {formatarCentavos(total.totalCentavos)}
+                        </strong>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600">
+                        Lista completa · coleta mais antiga em {formatarDataColeta(total.dataMaisAntiga)}
+                        {total.coletaAntiga ? ' (coleta antiga)' : ''}
+                        {total.usaClube ? ' · com preço de clube' : ''}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {cardTotais.incompletos.length > 0 && (
+                <>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Falta item nestes mercados
+                  </p>
+                  <ul className="mt-2 flex flex-col gap-2">
+                    {cardTotais.incompletos.map((total) => (
+                      <li
+                        key={total.mercadoId}
+                        className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3.5"
+                      >
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="font-semibold text-slate-700">{total.mercadoNome}</span>
+                          <strong className="text-slate-700">{formatarCentavos(total.totalCentavos)}</strong>
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          {total.itensComPreco} de {total.totalItens} itens · faltando:{' '}
+                          {total.faltantes.map((f) => f.rotulo).join(', ')} · coleta mais antiga em{' '}
+                          {formatarDataColeta(total.dataMaisAntiga)}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          )}
+      </div>
+
+      <div className="shrink-0 border-t border-slate-200 bg-white px-3 py-2">
+        {linhas.length > 0 ? (
+          <Link
+            href="/lista"
+            onClick={() => selecionarListaNoStore(ID_LISTA_MAVI)}
+            className="flex h-11 w-full items-center justify-center rounded-[10px] bg-marca-700 px-4 text-center text-[15px] font-semibold text-white hover:bg-marca-800"
+          >
+            Montar a lista →
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="flex h-11 w-full items-center justify-center rounded-[10px] bg-marca-700 px-4 text-center text-[15px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Montar a lista →
+          </button>
+        )}
+      </div>
     </div>
   )
 }
@@ -813,34 +836,18 @@ function LinhaDaLista({
           ? 'Por kg, fora do total de pacotes'
           : linha.estado === 'sem_preco'
             ? linha.motivoForaDoTotal
-            : linha.padraoEscolhido
-              ? 'Escolha automática — dá para trocar'
-              : null
+            : null
+  const { nome, medida } = separarNomeMedida(rotuloLimpo(linha.rotulo))
 
   return (
-    <li className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="font-bold leading-snug text-tinta-900">{rotuloLimpo(linha.rotulo)}</p>
-          {rotuloEstado && <p className="mt-0.5 text-xs font-semibold text-marca-700">{rotuloEstado}</p>}
-          {linha.motivoForaDoTotal && linha.estado === 'resolvido' && (
-            <p className="mt-0.5 text-xs text-slate-600">{linha.motivoForaDoTotal}</p>
-          )}
+    <li className="border-b border-slate-100 last:border-b-0">
+      <div className="flex h-[39px] items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-baseline gap-1.5" title={rotuloLimpo(linha.rotulo)}>
+          <span className="truncate text-sm font-semibold text-tinta-900">{nome}</span>
+          {medida && <span className="shrink-0 text-xs text-slate-500">· {medida}</span>}
         </div>
-        <button
-          type="button"
-          disabled={carregando}
-          onClick={() => aoEditar({ tipo: 'remover', linhaId: linha.linhaId })}
-          aria-label={`Remover ${linha.rotulo} da lista`}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
-        >
-          ×
-        </button>
-      </div>
-
-      <div className="mt-2 flex items-center justify-between gap-3">
         <div
-          className="inline-flex items-center rounded-full border border-slate-200"
+          className="inline-flex h-[26px] shrink-0 items-center rounded-full border border-slate-200"
           aria-label="Quantidade"
         >
           <button
@@ -856,11 +863,11 @@ function LinhaDaLista({
                   })
             }
             aria-label={`Diminuir quantidade de ${linha.rotulo}`}
-            className="flex h-11 w-11 items-center justify-center rounded-l-full text-lg font-bold text-tinta-900 hover:bg-slate-50 disabled:opacity-50"
+            className="flex h-[26px] w-[24px] items-center justify-center rounded-l-full text-base font-bold text-tinta-900 hover:bg-slate-50 disabled:opacity-50"
           >
             −
           </button>
-          <span className="min-w-14 text-center text-sm font-bold text-tinta-900">
+          <span className="min-w-[52px] text-center text-xs font-bold text-tinta-900">
             {rotuloQuantidade(linha.quantidadeCompra, linha.unidadeCompra)}
           </span>
           <button
@@ -874,26 +881,60 @@ function LinhaDaLista({
               })
             }
             aria-label={`Aumentar quantidade de ${linha.rotulo}`}
-            className="flex h-11 w-11 items-center justify-center rounded-r-full text-lg font-bold text-tinta-900 hover:bg-slate-50 disabled:opacity-50"
+            className="flex h-[26px] w-[24px] items-center justify-center rounded-r-full text-base font-bold text-tinta-900 hover:bg-slate-50 disabled:opacity-50"
           >
             +
           </button>
         </div>
+        <button
+          type="button"
+          disabled={carregando}
+          onClick={() => aoEditar({ tipo: 'remover', linhaId: linha.linhaId })}
+          aria-label={`Remover ${linha.rotulo} da lista`}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+        </button>
       </div>
 
-      {opcoes.length > 0 && (
-        <div className="mt-3 flex flex-col gap-2">
-          {opcoes.map((opcao) => (
-            <button
-              key={opcao.produtoId}
-              type="button"
-              disabled={carregando}
-              onClick={() => aoEscolher(linha.linhaId, opcao.produtoId)}
-              className="min-h-[52px] rounded-xl border border-marca-200 bg-marca-50 px-3.5 py-2.5 text-left hover:border-marca-500 disabled:opacity-50"
-            >
-              <span className="block text-sm font-bold leading-snug text-tinta-900">{opcao.rotulo}</span>
-            </button>
-          ))}
+      {(rotuloEstado || opcoes.length > 0) && (
+        <div className="pb-2 pl-0.5 pr-1">
+          {rotuloEstado && (
+            <p className="text-[11px] font-semibold leading-snug text-marca-700">{rotuloEstado}</p>
+          )}
+          {opcoes.length > 0 && (
+            <div className="mt-1.5 flex flex-col gap-1.5">
+              {opcoes.map((opcao) => (
+                <button
+                  key={opcao.produtoId}
+                  type="button"
+                  disabled={carregando}
+                  onClick={() => aoEscolher(linha.linhaId, opcao.produtoId)}
+                  className="min-h-[38px] rounded-lg border border-marca-200 bg-marca-50 px-2.5 py-1.5 text-left hover:border-marca-500 disabled:opacity-50"
+                >
+                  <span className="block text-[13px] font-semibold leading-snug text-tinta-900">
+                    {opcao.rotulo}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </li>

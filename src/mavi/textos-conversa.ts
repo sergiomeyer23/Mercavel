@@ -2,7 +2,7 @@ import type { BaseMavi } from './base'
 import type { EstadoMavi, ExpressaoMavi, ItemNaoEncontrado, LinhaMavi } from './contratos'
 import { compararTotal } from './ferramentas'
 import type { AdicaoDeItens } from './portao-existencia'
-import { rotuloCanonico } from './produtos-canonicos'
+import { acharCanonico, rotuloCanonico } from './produtos-canonicos'
 import { juntar, textoDosSemPreco, textoDoTotalSemPreco } from './textos-sem-preco'
 import { tiposDisponiveis, type TiposDoGenerico } from './tipos-disponiveis'
 
@@ -20,10 +20,10 @@ const semPrecoNaLista = ({ linhas }: EstadoMavi): string[] =>
 
 // Montar a lista e comparar são dois momentos: primeiro a lista de compras,
 // sem preço; a comparação só aparece quando a pessoa toca em Comparar
-// preços (recalcular) ou pede a comparação na conversa.
-export function textoDaLista(estado: EstadoMavi, prefixo = 'Pronto, montei sua lista de compras.'): string {
-  const itens = estado.linhas.length
-  if (itens === 0) {
+// preços (recalcular) ou pede a comparação na conversa. Ajuste na lista se
+// confirma em uma frase curta: a contagem só entra quando ajuda (pendência).
+export function textoDaLista(estado: EstadoMavi, prefixo = 'Sua lista continua aqui.'): string {
+  if (estado.linhas.length === 0) {
     return 'Sua lista está vazia. Me diga os produtos, por exemplo: arroz 5kg, feijão carioca, 2 leites e café 500g.'
   }
   const pendentes = estado.linhas.filter(
@@ -33,12 +33,7 @@ export function textoDaLista(estado: EstadoMavi, prefixo = 'Pronto, montei sua l
     pendentes > 0
       ? ` ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha na lista.`
       : ''
-  // Sem nenhum item com preço o botão de comparar fica desligado: não se convida a tocar nele.
-  const comparar =
-    semPrecoNaLista(estado).length < itens
-      ? ' ou tocar em Comparar preços para ver o menor preço em cada mercado'
-      : ''
-  return `${prefixo} Ela está com ${itens} ${itens === 1 ? 'item' : 'itens'}, guardada na sua lista de compras.${pendente} Quer acrescentar mais alguma coisa${comparar}?`
+  return `${prefixo}${pendente}`
 }
 
 /** Sem preço de propósito: este texto sai junto com a lista, antes da comparação. */
@@ -59,40 +54,90 @@ export function textoDosNaoEncontrados(itens: ItemNaoEncontrado[]): string {
   return `Não encontrei ${nomes} no Mercavel, por isso ${entrou}.${parecidos.join('')}${convite}`
 }
 
-/** Só para linhas criadas nesta mensagem, senão a explicação se repete a cada resposta. */
+/**
+ * Só para linhas criadas nesta mensagem, senão a explicação se repete a cada
+ * resposta. Uma linha curta: o tipo que entrou e os outros que dá para pedir.
+ * No catálogo, o primeiro tipo é o que entrou como padrão; no dataset, os
+ * tipos são os comuns do produto, sem prometer que o Mercavel tem.
+ */
 export function textoDosTipos(base: BaseMavi, novas: LinhaMavi[]): string {
   const genericos = novas
     .map((linha) => tiposDisponiveis(base, linha))
     .filter((tipos): tipos is TiposDoGenerico => tipos !== null)
-  // O exemplo sai do catálogo quando dá: ali a troca já vem com preço.
   const primeiro = genericos.find(({ origem }) => origem === 'catalogo') ?? genericos[0]
-  if (!primeiro) return ''
-  const listar = (origem: TiposDoGenerico['origem']): string =>
-    genericos
-      .filter((generico) => generico.origem === origem)
-      .map(({ nome, tipos }) => `${nome}: ${juntar(tipos, 'ou')}`)
-      .join('; ')
-  const doCatalogo = listar('catalogo')
-  const doDataset = listar('dataset')
-  const exemplo = `“troca ${primeiro.pedido} por ${primeiro.nome} ${primeiro.tipos[1].split('/')[0]}”`
-  return [
-    doCatalogo && `Escolhi uma opção padrão para o que veio sem detalhe. No Mercavel tem ${doCatalogo}.`,
-    doDataset && `Tipos mais comuns de ${doDataset}.`,
-    `Se quiser um tipo específico, me diga, por exemplo ${exemplo}; se não, pode deixar assim.`,
+  if (!primeiro || primeiro.tipos.length < 2) return ''
+  const [escolhido, ...outros] = primeiro.tipos
+  if (primeiro.origem === 'catalogo') {
+    return `Peguei o ${escolhido}, que é o padrão. Tem ${juntar(outros, 'e')} também, se quiser trocar.`
+  }
+  return `De ${primeiro.nome} tem ${juntar(primeiro.tipos, 'e')}; se quiser um tipo específico, é só dizer.`
+}
+
+/**
+ * Nome para a confirmação, com acento: o termo do pedido é normalizado
+ * ("cafe", "feijao carioca"); o dataset canônico guarda a grafia certa.
+ */
+const nomeDaLinha = (linha: LinhaMavi): string => {
+  if (linha.estado.tipo === 'sem_preco') return rotuloCanonico(linha.estado)
+  const canonico = acharCanonico(linha.pedido.termo, linha.pedido.textoOriginal)
+  if (!canonico) return linha.pedido.termo
+  return canonico.variante ? `${canonico.produto.nome} ${canonico.variante}` : canonico.produto.nome
+}
+
+const capitalizar = (texto: string): string => texto.charAt(0).toUpperCase() + texto.slice(1)
+
+/**
+ * Confirmação curta do que entrou, com a fórmula rodando pelo total da lista:
+ * mensagens seguidas não repetem a mesma frase. Rotação determinística, sem
+ * modelo: o índice é o número de itens da lista depois da adição.
+ */
+function confirmacaoDeAdicao(novas: LinhaMavi[], totalDeItens: number): string {
+  const nomes = novas.map(nomeDaLinha)
+  const juntos = juntar(nomes, 'e')
+  const minusculo = juntos.charAt(0).toLowerCase() + juntos.slice(1)
+  const modelos = [
+    `${capitalizar(juntos)} na lista.`,
+    nomes.length > 1 ? `${capitalizar(juntos)} entraram.` : `${capitalizar(juntos)} entrou.`,
+    `Coloquei ${minusculo} na lista.`,
   ]
-    .filter(Boolean)
-    .join(' ')
+  return modelos[totalDeItens % modelos.length]
 }
 
 export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): string {
   const { estado, novas, entraram, rejeitados, semPreco } = adicao
   const naoEncontrados = textoDosNaoEncontrados(rejeitados)
-  if (entraram > 0) {
-    const partes = [textoDaLista(estado), textoDosSemPreco(semPreco), textoDosTipos(base, novas)]
-    return [...partes, naoEncontrados].filter(Boolean).join(' ')
+  if (entraram === 0) {
+    if (naoEncontrados && estado.linhas.length === 0) return naoEncontrados
+    return [naoEncontrados, textoDaLista(estado)].filter(Boolean).join(' ')
   }
-  if (naoEncontrados && estado.linhas.length === 0) return naoEncontrados
-  return [naoEncontrados, textoDaLista(estado, 'Sua lista continua aqui.')].filter(Boolean).join(' ')
+  const partes: string[] = []
+  // Item sem preço já se confirma no texto dele (textoDosSemPreco); repetir o
+  // nome na confirmação curta só duplicaria a frase.
+  const confirmaveis = novas.filter((linha) => linha.estado.tipo !== 'sem_preco')
+  if (confirmaveis.length > 0) partes.push(confirmacaoDeAdicao(confirmaveis, estado.linhas.length))
+  else if (novas.length === 0) partes.push('Atualizei a quantidade na lista.')
+  const dosSemPreco = textoDosSemPreco(semPreco)
+  if (dosSemPreco) partes.push(dosSemPreco)
+  const dosTipos = textoDosTipos(base, novas)
+  if (dosTipos) partes.push(dosTipos)
+  const pendentes = estado.linhas.filter(
+    (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+  ).length
+  if (pendentes > 0) {
+    partes.push(
+      `${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha na lista.`,
+    )
+  } else if (
+    // Convite a comparar com parcimônia: só na mensagem em que a lista ganha
+    // corpo (cruza para 3 itens) e só se algo dela tem preço.
+    estado.linhas.length - novas.length < 3 &&
+    estado.linhas.length >= 3 &&
+    semPrecoNaLista(estado).length < estado.linhas.length
+  ) {
+    partes.push('Quando quiser, toca em Comparar preços que eu mostro onde sai mais barato.')
+  }
+  if (naoEncontrados) partes.push(naoEncontrados)
+  return partes.join(' ')
 }
 
 export function textoDosRetirados(termos: string[]): string {
@@ -135,7 +180,7 @@ export function textoConversa(
   const itens = estado.linhas.length
   const lista =
     itens > 0
-      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou tocar em Comparar preços?`
+      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui.`
       : 'Me manda os produtos do jeito que você fala, tipo “arroz 5kg, 2 leites e café 500g”, que eu monto sua lista de compras. Depois você toca em Comparar preços e eu busco cada item nos mercados de Cascavel.'
   switch (tipo) {
     case 'saudacao':
@@ -201,7 +246,7 @@ export function textoConversa(
         .map((l) => (l.estado.tipo === 'sem_preco' ? rotuloCanonico(l.estado) : l.pedido.termo))
         .join(', ')
       return {
-        texto: `Na sua lista tem ${itens} ${itens === 1 ? 'item' : 'itens'}: ${nomes}. Quer acrescentar, tirar alguma coisa ou tocar em Comparar preços?`,
+        texto: `Na sua lista tem ${itens} ${itens === 1 ? 'item' : 'itens'}: ${nomes}. Quer acrescentar ou tirar alguma coisa?`,
         expressao: 'lista-montada',
       }
     }
