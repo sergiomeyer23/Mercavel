@@ -23,6 +23,7 @@ const HORTIFRUTI: Troca[] = [
 const LATICINIOS: Troca[] = [
   [/\b(mucarela|mussarella|muzarela|mozarela)\b/g, 'mussarela'],
   [/\bmortandela\b/g, 'mortadela'],
+  [/^queijo branco$/g, 'queijo minas'],
   [/\bleite moca\b/g, 'leite condensado moca'],
   [/\b(iorgute|yogurte|iogute)s?\b/g, 'iogurte'],
 ]

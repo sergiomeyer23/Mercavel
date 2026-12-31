@@ -3,16 +3,18 @@ import type {
   CardMavi,
   EstadoMavi,
   ExpressaoMavi,
-  ItemNaoEncontrado,
+  ItemBarrado,
   PedidoConversa,
   RespostaConversa,
 } from './contratos'
 import { compararTotal, linhaCard } from './ferramentas'
+import type { RastroConversa } from './rastro-conversa'
 
 export interface ContextoConversa {
   base: BaseMavi
   pedido: PedidoConversa
   agora: Date
+  rastro?: RastroConversa
 }
 
 export interface ComplementoResposta {
@@ -20,11 +22,11 @@ export interface ComplementoResposta {
   modo?: RespostaConversa['modo']
   avisos?: string[]
   expressao?: ExpressaoMavi
-  itensNaoEncontrados?: ItemNaoEncontrado[]
+  itensNaoEncontrados?: ItemBarrado[]
 }
 
 export function montarResposta(
-  { base, pedido, agora }: ContextoConversa,
+  { base, pedido, agora, rastro }: ContextoConversa,
   estado: EstadoMavi,
   texto: string,
   complemento: ComplementoResposta = {},
@@ -51,6 +53,7 @@ export function montarResposta(
   const avisos = new Set(complemento.avisos)
   if (linhas.some((l) => l.padraoEscolhido)) avisos.add('padrao_barato_visivel')
   if (linhas.some((l) => l.estado === 'ambiguo' || l.estado === 'nao_encontrado')) avisos.add('item_pendente')
+  if (linhas.some((l) => l.estado === 'sem_preco')) avisos.add('item_sem_preco')
   if (linhas.some((l) => l.menorOferta?.coletaAntiga)) avisos.add('coleta_antiga')
   if (linhas.some((l) => l.estado === 'por_kg')) avisos.add('item_por_kg_fora_do_total')
 
@@ -60,11 +63,14 @@ export function montarResposta(
   else if (linhas.some((l) => l.estado === 'ambiguo')) expressao = 'qual-voce-quer'
   else if (totais.divisao) expressao = 'achou-economia'
 
+  const barrados = complemento.itensNaoEncontrados ?? []
+  if (rastro) rastro.barrados = barrados
+
   return {
     versao: 1,
     idMensagem: pedido.idMensagem,
     estado: estadoFinal,
-    itensNaoEncontrados: complemento.itensNaoEncontrados ?? [],
+    itensNaoEncontrados: barrados.map(({ termo, alternativas }) => ({ termo, alternativas })),
     texto,
     cards,
     modo,

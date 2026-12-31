@@ -8,9 +8,7 @@ import {
   normalizarTexto,
   ofertasDoProduto,
   produtoDaBase,
-  tokensDe,
   type BaseMavi,
-  type CorteBase,
 } from './base'
 import type {
   DiferencaCard,
@@ -27,8 +25,9 @@ import type {
   ProdutoCard,
   TotalMercadoCard,
 } from './contratos'
+import { corteDoPedido } from './corte-do-pedido'
 import { opcaoDoProduto, resolverItemMatching } from './matching'
-import { aplicarSinonimos } from './vocabulario'
+import { rotuloCanonico, SEM_PRECO_NOS_MERCADOS } from './produtos-canonicos'
 
 // Ferramentas internas determinísticas. Nenhuma recebe texto livre do LLM e
 // nenhuma devolve preço sem mercado, fonte e data de coleta.
@@ -68,51 +67,7 @@ export function produtoCard(base: BaseMavi, produtoId: string): ProdutoCard | nu
   }
 }
 
-const ANIMAIS_DE_CORTE: [RegExp, string][] = [
-  [/\b(porco|suin[oa]s?)\b/, 'Porco'],
-  [/\b(frango|galinha)\b/, 'Frango'],
-  [/\b(boi|bovin[oa]s?|gado)\b/, 'Boi'],
-]
-
-function corteDoPedido(base: BaseMavi, pedido: ItemPedido): CorteBase | null {
-  const termo = aplicarSinonimos(pedido.termo)
-  // "costela de porco" não pode cair na costela de boi só porque ela vem antes.
-  const animal = ANIMAIS_DE_CORTE.find(([padrao]) => padrao.test(termo))?.[1]
-  const cortes = base.cortes.filter((corte) => !animal || corte.animal === animal)
-  const direto = cortes.find((corte) => {
-    const nome = normalizarTexto(`${corte.animal} ${corte.corte}`)
-    const soCorte = normalizarTexto(corte.corte)
-    return termo === soCorte || termo === nome || nome.includes(termo) || termo.includes(soCorte)
-  })
-  if (pedido.unidadeCompra !== 'kg' && pedido.unidadeCompra !== 'g') {
-    // Sem peso, só o nome inequívoco do corte vira item por kg: "costela de
-    // porco", "pernil", "picanha". Termo genérico ("frango", "carne") não é
-    // corte e segue para o matching comum.
-    if (!direto) return null
-    const soCorte = normalizarTexto(direto.corte)
-    const nome = normalizarTexto(`${direto.animal} ${direto.corte}`)
-    // "carne moída" é nome de preparo genérico, não corte de balcão: sem peso
-    // e sem animal nomeado, não vira item por kg.
-    const inequivoco =
-      termo === nome ||
-      (animal !== undefined && termo.startsWith(`${soCorte} `)) ||
-      (!termo.includes(' ') && termo === soCorte)
-    return inequivoco ? direto : null
-  }
-  if (direto) return direto
-
-  // "peito de frango" e "filé de frango": mesmas palavras em outra ordem.
-  const palavras = tokensDe(termo).filter(
-    (p) => p !== 'de' && p !== 'da' && p !== normalizarTexto(animal ?? ''),
-  )
-  if (!animal || palavras.length === 0) return null
-  const comTodas = cortes.filter((corte) => {
-    const doCorte = tokensDe(corte.corte)
-    return palavras.every((palavra) => doCorte.includes(palavra))
-  })
-  return comTodas.find((corte) => tokensDe(corte.corte)[0] === palavras[0]) ?? comTodas[0] ?? null
-}
-
+/** Só o catálogo. Quem decide se um item entra na lista usa resolverPedido (resolucao-canonica.ts). */
 export function resolverItem(base: BaseMavi, pedido: ItemPedido): LinhaMavi {
   const corte = corteDoPedido(base, pedido)
   if (corte) {
@@ -139,32 +94,6 @@ export function resolverItem(base: BaseMavi, pedido: ItemPedido): LinhaMavi {
   }
   const resultado = resolverItemMatching(base, pedido)
   return { pedido, estado: resultado.estado }
-}
-
-export function revalidarEstado(base: BaseMavi, estado: EstadoMavi): EstadoMavi {
-  const linhas = estado.linhas.map((linha) => {
-    if (linha.estado.tipo === 'resolvido') {
-      const produto = produtoDaBase(base, linha.estado.produtoId)
-      const ofertas = ofertasDoProduto(base, linha.estado.produtoId)
-      if (produto && ofertas.length > 0) return linha
-      const resolvido = resolverItem(base, linha.pedido)
-      if (resolvido.estado.tipo === 'resolvido') return resolvido
-      return {
-        pedido: linha.pedido,
-        estado: {
-          tipo: 'nao_encontrado',
-          motivo: 'saiu_da_base',
-          opcoes:
-            resolvido.estado.tipo === 'ambiguo' || resolvido.estado.tipo === 'nao_encontrado'
-              ? resolvido.estado.opcoes
-              : [],
-        } satisfies EstadoItemMavi,
-      }
-    }
-    if (linha.estado.tipo === 'por_kg') return resolverItem(base, linha.pedido)
-    return resolverItem(base, linha.pedido)
-  })
-  return { ...estado, linhas, versaoBase: base.versao }
 }
 
 export function aplicarOperacao(
@@ -220,6 +149,13 @@ function ofertasPorKg(base: BaseMavi, linha: LinhaMavi, agora: Date): OfertaPorK
     .sort((a, b) => a.precoKgCentavos - b.precoKgCentavos)
 }
 
+/** Como a pessoa vê o item: produto casado, corte, canônico ou o que ela escreveu. */
+function rotuloDaLinha({ pedido, estado }: LinhaMavi, nomeDoProduto: string | undefined): string {
+  if (nomeDoProduto) return nomeDoProduto
+  if (estado.tipo === 'por_kg') return estado.rotulo
+  return estado.tipo === 'sem_preco' ? rotuloCanonico(estado) : pedido.termo
+}
+
 export function linhaCard(base: BaseMavi, linha: LinhaMavi, agora = new Date()): LinhaCard {
   const produtoId = linha.estado.tipo === 'resolvido' ? linha.estado.produtoId : null
   const produto = produtoId ? produtoCard(base, produtoId) : null
@@ -242,7 +178,7 @@ export function linhaCard(base: BaseMavi, linha: LinhaMavi, agora = new Date()):
   return {
     linhaId: linha.pedido.linhaId,
     textoOriginal: linha.pedido.textoOriginal,
-    rotulo: produto?.nome ?? (linha.estado.tipo === 'por_kg' ? linha.estado.rotulo : linha.pedido.termo),
+    rotulo: rotuloDaLinha(linha, produto?.nome),
     quantidadeCompra: linha.pedido.quantidadeCompra,
     unidadeCompra: linha.pedido.unidadeCompra,
     estado: linha.estado.tipo,
@@ -259,7 +195,10 @@ export function linhaCard(base: BaseMavi, linha: LinhaMavi, agora = new Date()):
           ? 'Escolha uma opção para entrar no total.'
           : linha.estado.tipo === 'nao_encontrado'
             ? 'Item não encontrado na base atual.'
-            : null,
+            : linha.estado.tipo === 'sem_preco'
+              ? `${SEM_PRECO_NOS_MERCADOS}.`
+              : null,
+    ...(linha.estado.tipo === 'sem_preco' ? { categoria: linha.estado.categoria } : {}),
   }
 }
 
@@ -292,11 +231,11 @@ export function compararTotal(
   agora = new Date(),
 ): { completos: TotalMercadoCard[]; incompletos: TotalMercadoCard[]; divisao: DivisaoCard | null } {
   const resolvidas = estado.linhas.filter((l) => l.estado.tipo === 'resolvido')
-  // Item ambíguo ou não encontrado impede chamar qualquer total de completo:
-  // ele entra como faltante em todos os mercados. Por kg fica fora do total
-  // de pacotes por regra, rotulado no card da linha.
-  const pendentes = estado.linhas.filter(
-    (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+  // Item ambíguo, não encontrado ou sem preço impede chamar qualquer total de
+  // completo: ele entra como faltante em todos os mercados. Por kg fica fora do
+  // total de pacotes por regra, rotulado no card da linha.
+  const pendentes = estado.linhas.filter(({ estado: { tipo } }) =>
+    ['ambiguo', 'nao_encontrado', 'sem_preco'].includes(tipo),
   )
   if (resolvidas.length === 0) return { completos: [], incompletos: [], divisao: null }
   const mercadosClube = new Set(estado.preferencias.mercadosClube)

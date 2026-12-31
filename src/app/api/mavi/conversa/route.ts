@@ -1,8 +1,12 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { baseMaviNoServidor } from '../../../../mavi/base-servidor'
 import { pedidoConversaSchema } from '../../../../mavi/contratos'
+import type { PedidoConversa, RespostaConversa } from '../../../../mavi/contratos'
 import { processarConversa } from '../../../../mavi/conversa'
+import { gravarRegistro, relatarFalhaDoRegistro } from '../../../../mavi/gravacao-conversa'
+import { criarRastro, type RastroConversa } from '../../../../mavi/rastro-conversa'
+import { montarRegistro } from '../../../../mavi/registro-conversa'
 
 // Endpoint determinístico da Mavi (Fases 0 e 1). Sem LLM nesta fase: router de
 // regras, matching e total rodam no servidor sobre a base JSON versionada.
@@ -16,6 +20,18 @@ const SEM_CACHE = { 'Cache-Control': 'no-store' }
 
 function maviAtiva(): boolean {
   return process.env.MAVI_ATIVA !== '0'
+}
+
+// `after` roda depois que a resposta saiu: a pessoa não espera o Supabase, e a
+// Vercel mantém a função viva até a gravação acabar (uma promessa solta seria
+// cortada junto com a função). O teto de tempo está em gravacao-conversa.ts.
+function agendarRegistro(pedido: PedidoConversa, resposta: RespostaConversa, rastro: RastroConversa): void {
+  try {
+    const registro = montarRegistro(pedido, resposta, rastro)
+    if (registro) after(() => gravarRegistro(registro))
+  } catch (erro) {
+    relatarFalhaDoRegistro(erro)
+  }
 }
 
 export async function GET() {
@@ -60,7 +76,9 @@ export async function POST(requisicao: NextRequest) {
   }
 
   try {
-    const resposta = processarConversa(baseMaviNoServidor(), pedido.data, { ativa: maviAtiva() })
+    const rastro = criarRastro()
+    const resposta = processarConversa(baseMaviNoServidor(), pedido.data, { ativa: maviAtiva(), rastro })
+    agendarRegistro(pedido.data, resposta, rastro)
     return NextResponse.json(resposta, { headers: SEM_CACHE })
   } catch {
     return NextResponse.json({ erro: 'base_indisponivel' }, { status: 503, headers: SEM_CACHE })

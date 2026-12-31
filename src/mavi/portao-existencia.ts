@@ -3,16 +3,20 @@ import { normalizarTexto, type BaseMavi } from './base'
 import { classificarIntencao } from './classificador-intencao'
 import {
   MAVI_LIMITES,
+  type EstadoItemMavi,
   type EstadoMavi,
-  type ItemNaoEncontrado,
+  type ItemBarrado,
   type ItemParser,
   type ItemPedido,
   type LinhaMavi,
 } from './contratos'
-import { resolverItem } from './ferramentas'
+import { rotuloCanonico } from './produtos-canonicos'
+import { resolverPedido } from './resolucao-canonica'
 
-// Portão de existência: só entra na lista o que casa com produto, família ou
-// corte real do Mercavel. O que não casa volta como rejeitado, fora das linhas.
+// Portão de existência, com três desfechos:
+// 1. casou no catálogo (produto, família ou corte): entra casado;
+// 2. é produto de supermercado, mas a coleta não tem: entra como 'sem_preco';
+// 3. não é produto em nenhum dos dois: volta como rejeitado, fora das linhas.
 
 /** Teto do termo no schema do estado (contratos.ts); acima dele a próxima mensagem seria recusada. */
 const TERMO_MAXIMO = 120
@@ -23,7 +27,9 @@ export interface AdicaoDeItens {
   novas: LinhaMavi[]
   /** Itens que entraram, como linha nova ou somando em uma que já existia. */
   entraram: number
-  rejeitados: ItemNaoEncontrado[]
+  rejeitados: ItemBarrado[]
+  /** Nomes do que entrou sem preço nesta mensagem, inclusive somando em linha que já existia. */
+  semPreco: string[]
 }
 
 export function pedidoDoItem(item: ItemParser, linhaId: string, textoOriginal: string): ItemPedido {
@@ -41,24 +47,27 @@ export function pedidoDoItem(item: ItemParser, linhaId: string, textoOriginal: s
 }
 
 /** O item rejeitado da linha, ou null quando ela pode entrar na lista. */
-export function rejeicaoDaLinha({ pedido, estado }: LinhaMavi): ItemNaoEncontrado | null {
+export function rejeicaoDaLinha({ pedido, estado }: LinhaMavi): ItemBarrado | null {
   if (estado.tipo !== 'nao_encontrado') return null
   return {
     termo: pedido.termo,
+    motivo: estado.motivo,
     // "Iogurtes 170 g (mais barato de cada mercado)" é agrupamento, não produto:
     // oferecido para "banana", prometeria o que ele não garante.
     alternativas: estado.opcoes.filter((opcao) => !lerGenerico(opcao.produtoId)).map((opcao) => opcao.rotulo),
   }
 }
 
+function mesmoItem(a: EstadoItemMavi, b: EstadoItemMavi): boolean {
+  if (a.tipo === 'resolvido' && b.tipo === 'resolvido') return a.produtoId === b.produtoId
+  if (a.tipo === 'sem_preco' && b.tipo === 'sem_preco') return a.nome === b.nome && a.variante === b.variante
+  return false
+}
+
 function somarNaExistente(linhas: LinhaMavi[], nova: LinhaMavi): boolean {
   const { estado, pedido } = nova
-  if (estado.tipo !== 'resolvido') return false
   const existente = linhas.find(
-    (linha) =>
-      linha.estado.tipo === 'resolvido' &&
-      linha.estado.produtoId === estado.produtoId &&
-      linha.pedido.unidadeCompra === pedido.unidadeCompra,
+    (linha) => mesmoItem(linha.estado, estado) && linha.pedido.unidadeCompra === pedido.unidadeCompra,
   )
   if (!existente) return false
   existente.pedido = {
@@ -75,7 +84,8 @@ const idDaLinha = (idMensagem: string, indice: number): string =>
 function passarPeloPortao(estado: EstadoMavi, candidatas: LinhaMavi[]): AdicaoDeItens {
   const linhas = [...estado.linhas]
   const novas: LinhaMavi[] = []
-  const rejeitados: ItemNaoEncontrado[] = []
+  const rejeitados: ItemBarrado[] = []
+  const semPreco = new Set<string>()
   let entraram = 0
   for (const candidata of candidatas) {
     const rejeitado = rejeicaoDaLinha(candidata)
@@ -83,16 +93,15 @@ function passarPeloPortao(estado: EstadoMavi, candidatas: LinhaMavi[]): AdicaoDe
       rejeitados.push(rejeitado)
       continue
     }
-    if (somarNaExistente(linhas, candidata)) {
-      entraram += 1
-      continue
+    if (!somarNaExistente(linhas, candidata)) {
+      if (linhas.length >= MAVI_LIMITES.linhasNaLista) continue
+      linhas.push(candidata)
+      novas.push(candidata)
     }
-    if (linhas.length >= MAVI_LIMITES.linhasNaLista) continue
-    linhas.push(candidata)
-    novas.push(candidata)
     entraram += 1
+    if (candidata.estado.tipo === 'sem_preco') semPreco.add(rotuloCanonico(candidata.estado))
   }
-  return { estado: { ...estado, linhas }, novas, entraram, rejeitados }
+  return { estado: { ...estado, linhas }, novas, entraram, rejeitados, semPreco: [...semPreco] }
 }
 
 export function adicionarItens(
@@ -106,7 +115,7 @@ export function adicionarItens(
     // "arroz e quem te criou": o papo no meio da lista não é produto procurado.
     .filter((item) => classificarIntencao(item.textoOriginal ?? item.termo).intencao !== 'papo')
     .map((item, indice) =>
-      resolverItem(base, pedidoDoItem(item, idDaLinha(idMensagem, indice), textoOriginal)),
+      resolverPedido(base, pedidoDoItem(item, idDaLinha(idMensagem, indice), textoOriginal)),
     )
   return passarPeloPortao(estado, candidatas)
 }

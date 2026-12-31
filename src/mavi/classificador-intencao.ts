@@ -12,7 +12,8 @@ import { normalizarTexto } from './base'
 // parser de regras, que já lê pergunta, comando e produto; repetir aqui as regras
 // dele criaria duas fontes para a mesma decisão.
 
-export type IntencaoMavi = 'papo' | 'pergunta' | 'pedido_produto' | 'comando_lista' | 'indefinido'
+export const INTENCOES_MAVI = ['papo', 'pergunta', 'pedido_produto', 'comando_lista', 'indefinido'] as const
+export type IntencaoMavi = (typeof INTENCOES_MAVI)[number]
 
 export interface ClassificacaoIntencao {
   intencao: IntencaoMavi

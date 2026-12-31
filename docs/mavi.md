@@ -79,6 +79,10 @@ A resposta traz `estado` canônico, `texto` por template, `cards`, `modo`,
 `expressao` da Mavi, `versaoBase` e `avisos` em códigos fechados.
 
 Ações aceitas: `mensagem`, `recalcular`, `escolher_opcao` e `editar_lista`.
+`sessaoId` é opcional.
+
+Cada mensagem é registrada no Supabase para treino futuro: ver
+[`src/mavi/REGISTRO-CONVERSAS.md`](../src/mavi/REGISTRO-CONVERSAS.md).
 
 ## Kill switch
 

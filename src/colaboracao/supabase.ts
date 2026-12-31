@@ -20,6 +20,17 @@ export function clienteSupabase(): SupabaseClient | null {
   return cliente
 }
 
+/**
+ * Cliente para rotas do servidor: mesmas variáveis públicas, sem guardar nem renovar sessão.
+ * Entra sempre como `anon`, então só faz o que o RLS libera para qualquer visitante.
+ */
+export function criarClienteDoServidor(): SupabaseClient | null {
+  if (!supabaseAtivo()) return null
+  return createClient(URL_DO_PROJETO as string, CHAVE_PUBLICAVEL as string, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
+}
+
 let sessaoEmAndamento: Promise<string> | null = null
 
 /**

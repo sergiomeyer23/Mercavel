@@ -534,3 +534,58 @@ create or replace view v_divergencias_mercados as
   order by c.fechada_em desc, abs(i.divergencia_valor) desc;
 
 revoke all on v_divergencias_mercados from anon, authenticated;
+
+-- ============================================================================
+-- 9. Conversas da Mavi: matéria-prima para treinar as próximas versões
+--    AINDA NÃO APLICADA no projeto (escrita em 2026-12-31). Depois de rodar no
+--    SQL Editor, troca esta linha pela data em que foi aplicada.
+--    COMO RODAR: cola só esta seção no SQL Editor e clica em Run (idempotente).
+--
+--    Uma linha por MENSAGEM do usuário: a frase, o que o motor entendeu e o que
+--    ele fez. Guia dos campos e exportação: src/mavi/REGISTRO-CONVERSAS.md.
+--
+--    Privacidade: `anon` e `authenticated` podem APENAS inserir. NÃO existe
+--    política nem permissão de SELECT, UPDATE ou DELETE, e isso é de propósito:
+--    só o Sérgio lê, pelo Dashboard / SQL Editor (papel postgres). Não cria
+--    política de leitura aqui. Nunca guarda nome, e-mail, IP nem navegador.
+--
+--    A chave publishable é pública: quem quiser consegue inserir linha falsa
+--    direto pela API. Por isso os checks de tamanho e formato, e por isso o
+--    dataset precisa de revisão humana antes de treinar.
+-- ============================================================================
+create table if not exists mavi_conversas (
+  id            uuid primary key default gen_random_uuid(),
+  criado_em     timestamptz not null default now(),
+  -- UUID aleatório do navegador; null = o cliente não mandou
+  sessao_id     text check (sessao_id is null or sessao_id ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'),
+  mensagem      text not null check (char_length(mensagem) between 1 and 1000),
+  intencao      text not null
+                check (intencao in ('papo', 'pergunta', 'pedido_produto', 'comando_lista', 'indefinido')),
+  interpretacao jsonb not null
+                check (jsonb_typeof(interpretacao) = 'object' and char_length(interpretacao::text) <= 100000),
+  desfecho      jsonb not null
+                check (jsonb_typeof(desfecho) = 'object' and char_length(desfecho::text) <= 200000),
+  versao_motor  text not null check (char_length(versao_motor) between 1 and 80),
+  versao_base   text not null check (char_length(versao_base) between 1 and 160)
+);
+
+create index if not exists mavi_conversas_criado_em on mavi_conversas (criado_em desc);
+
+alter table mavi_conversas enable row level security;
+
+revoke all on mavi_conversas from anon, authenticated;
+-- sem `id` e `criado_em`: quem insere não escolhe a data nem o identificador
+grant insert (sessao_id, mensagem, intencao, interpretacao, desfecho, versao_motor, versao_base)
+  on mavi_conversas to anon, authenticated;
+
+-- `with check (true)`: formato e tamanho já são barrados pelos checks da tabela
+drop policy if exists "anon insere conversa da mavi" on mavi_conversas;
+create policy "anon insere conversa da mavi" on mavi_conversas
+  for insert to anon, authenticated
+  with check (true);
+
+-- VERIFICAÇÃO (roda depois, no SQL Editor):
+-- -- tem que listar 1 política, com cmd = INSERT:
+-- select policyname, cmd from pg_policies where tablename = 'mavi_conversas';
+-- -- tem que dar false (visitante não lê):
+-- select has_table_privilege('anon', 'mavi_conversas', 'select');

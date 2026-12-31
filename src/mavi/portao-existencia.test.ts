@@ -119,8 +119,8 @@ describe('papo não vira item', () => {
   })
 })
 
-describe('produto que não existe no Mercavel não entra na lista', () => {
-  it.each(['banana nanica', 'banana prata', 'ração de unicórnio', 'chocolate de dubai', 'pneu', 'furadeira'])(
+describe('o que não é produto de supermercado não entra na lista', () => {
+  it.each(['banana de unicórnio', 'ração de unicórnio', 'chocolate de dubai', 'pneu', 'furadeira'])(
     '%s',
     (mensagem) => {
       const nome = normalizarTexto(mensagem)
@@ -162,11 +162,12 @@ describe('produto que não existe no Mercavel não entra na lista', () => {
     expect(resposta.itensNaoEncontrados.map((item) => item.termo)).toEqual(['pneu'])
   })
 
-  it('prosa só com produto inexistente não diz que colocou na lista', () => {
+  it('prosa com fresco fora do catálogo põe o item e avisa que falta o preço', () => {
     const resposta = conversar('vou fazer uma festa com banana')
-    expect(resposta.estado.linhas).toHaveLength(0)
-    expect(resposta.itensNaoEncontrados.map((item) => item.termo)).toEqual(['banana'])
-    expect(resposta.texto).not.toContain('já coloquei')
+    expect(resposta.estado.linhas.map((linha) => linha.estado.tipo)).toEqual(['sem_preco'])
+    expect(resposta.itensNaoEncontrados).toEqual([])
+    expect(resposta.texto).toContain('já coloquei')
+    expect(resposta.texto).toContain('sem preço nos mercados que acompanho')
   })
 
   it('família real sem escolha feita continua entrando como ambígua', () => {
@@ -176,15 +177,16 @@ describe('produto que não existe no Mercavel não entra na lista', () => {
   })
 })
 
-describe('banana: fresco que não existe na base', () => {
-  const resposta = conversar('banana')
+describe('item barrado que tem parecido na base', () => {
+  // Marca pedida e ausente: o genérico não atende, então o canônico não entra no lugar.
+  const resposta = conversar('banana da marca inexistente')
 
   it('fica fora da lista e oferece produtos reais, sem preço', () => {
     expect(resposta.estado.linhas).toHaveLength(0)
-    const [banana] = resposta.itensNaoEncontrados
-    expect(banana.alternativas.length).toBeGreaterThan(0)
+    const [barrado] = resposta.itensNaoEncontrados
+    expect(barrado.alternativas.length).toBeGreaterThan(0)
     const nomesReais = new Set(base.produtos.map((produto) => produto.name))
-    for (const alternativa of banana.alternativas) {
+    for (const alternativa of barrado.alternativas) {
       expect(nomesReais.has(alternativa)).toBe(true)
       expect(normalizarTexto(alternativa)).toContain('banana')
       expect(resposta.texto).toContain(alternativa)

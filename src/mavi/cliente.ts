@@ -1,6 +1,6 @@
 import type { ItemCesta } from '../context/BasketContext'
 import type { ItemListaGenerica, SetorMercadoId, UnidadeItem } from '../gondola/tipos'
-import type { EstadoMavi, ExpressaoMavi, LinhaCard } from './contratos'
+import type { CategoriaCanonica, EstadoMavi, ExpressaoMavi, LinhaCard } from './contratos'
 
 // Ajudantes só do cliente (Fase 2). Nada aqui calcula preço: formata o que o
 // servidor respondeu, guarda o estado estruturado e espelha na cesta os itens
@@ -128,6 +128,21 @@ function setorDoNome(nome: string): SetorMercadoId {
   return 'mercearia'
 }
 
+const SETOR_DA_CATEGORIA: Record<CategoriaCanonica, SetorMercadoId> = {
+  hortifruti: 'hortifruti',
+  acougue: 'acougue',
+  peixaria: 'acougue',
+  frios: 'frios',
+  mercearia: 'mercearia',
+  padaria: 'padaria',
+  congelados: 'mercearia',
+  bebidas: 'bebidas',
+  limpeza: 'limpeza',
+  higiene: 'higiene',
+  pet: 'pet',
+  utilidades: 'geral',
+}
+
 export function itensParaListaCompras(linhas: LinhaCard[]): ItemListaGenerica[] {
   return linhas.map((linha) => {
     const nome = linha.rotulo
@@ -138,7 +153,7 @@ export function itensParaListaCompras(linhas: LinhaCard[]): ItemListaGenerica[] 
       nome: nome.slice(0, 120),
       quantidade: Math.min(Math.max(linha.quantidadeCompra, 0.01), 999),
       unidade: UNIDADE_LISTA[linha.unidadeCompra] ?? 'un',
-      setor: setorDoNome(nome),
+      setor: linha.categoria ? SETOR_DA_CATEGORIA[linha.categoria] : setorDoNome(nome),
       pego: false,
       precoGondola: null,
       modoPreco: 'unitario',

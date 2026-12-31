@@ -54,6 +54,24 @@ export type EstadoItemMavi =
       opcoes: OpcaoItem[]
     }
   | { tipo: 'por_kg'; corteId: string | null; rotulo: string }
+  /** Produto real (produtos-canonicos.ts) que a coleta não tem: fica na lista, fora do total. */
+  | { tipo: 'sem_preco'; nome: string; variante: string | null; categoria: CategoriaCanonica }
+
+export const CATEGORIAS_CANONICAS = [
+  'hortifruti',
+  'acougue',
+  'peixaria',
+  'frios',
+  'mercearia',
+  'padaria',
+  'congelados',
+  'bebidas',
+  'limpeza',
+  'higiene',
+  'pet',
+  'utilidades',
+] as const
+export type CategoriaCanonica = (typeof CATEGORIAS_CANONICAS)[number]
 
 export interface LinhaMavi {
   pedido: ItemPedido
@@ -78,7 +96,8 @@ export type OperacaoEditarLista =
 export interface PedidoConversa {
   versao: 1
   idMensagem: string
-  sessaoId: string
+  /** UUID aleatório do navegador (sessao-anonima.ts); ausente não impede a conversa. */
+  sessaoId?: string
   acao: 'mensagem' | 'recalcular' | 'escolher_opcao' | 'editar_lista'
   mensagem: string | null
   estado: EstadoMavi
@@ -125,6 +144,8 @@ export interface LinhaCard {
   ofertasPorKg: OfertaPorKgCard[]
   entraNoTotal: boolean
   motivoForaDoTotal: string | null
+  /** Só no item sem preço, que não tem produto do catálogo de onde tirar o setor. */
+  categoria?: CategoriaCanonica
 }
 
 export interface OfertaPorKgCard {
@@ -198,6 +219,11 @@ export type ExpressaoMavi =
 export interface ItemNaoEncontrado {
   termo: string
   alternativas: string[]
+}
+
+/** O mesmo item com o motivo do portão: uso interno do servidor, não sai na resposta. */
+export interface ItemBarrado extends ItemNaoEncontrado {
+  motivo: Extract<EstadoItemMavi, { tipo: 'nao_encontrado' }>['motivo']
 }
 
 export interface RespostaConversa {
@@ -317,6 +343,14 @@ const opcaoItemSchema = z
 const estadoItemSchema = z.discriminatedUnion('tipo', [
   z
     .object({
+      tipo: z.literal('sem_preco'),
+      nome: z.string().min(1).max(80),
+      variante: z.string().max(80).nullable(),
+      categoria: z.enum(CATEGORIAS_CANONICAS),
+    })
+    .strict(),
+  z
+    .object({
       tipo: z.literal('resolvido'),
       produtoId: z.string().min(1).max(240),
       generico: z.boolean(),
@@ -376,7 +410,7 @@ export const pedidoConversaSchema = z
   .object({
     versao: z.literal(1),
     idMensagem: z.string().min(1).max(120),
-    sessaoId: z.string().min(1).max(120),
+    sessaoId: z.string().min(1).max(120).optional(),
     acao: z.enum(['mensagem', 'recalcular', 'escolher_opcao', 'editar_lista']),
     mensagem: z.string().max(MAVI_LIMITES.mensagemCaracteres).nullable(),
     estado: estadoMaviSchema,

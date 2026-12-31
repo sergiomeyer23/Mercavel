@@ -3,9 +3,10 @@ import type { Tipo } from '../taxonomia'
 import { lerAtributos } from './atributos'
 import { normalizarTexto, tokensDe, type BaseMavi, type ProdutoIndexado } from './base'
 import { singularizar } from './busca-grupos'
-import type { LinhaMavi } from './contratos'
+import type { ItemPedido, LinhaMavi } from './contratos'
 import { parsearItem } from './item-parser'
 import { resolverItemMatching } from './matching'
+import { acharCanonico } from './produtos-canonicos'
 import { aplicarSinonimos } from './vocabulario'
 
 // Pedido genérico ("leite") entra com escolha automática; aqui saem os tipos que
@@ -21,6 +22,8 @@ const PALAVRA_MINIMA = 4
 const PALAVRAS_DE_LIGACAO = new Set(['para', 'parcialmente', 'sabor', 'tipo'])
 
 export interface TiposDoGenerico {
+  /** 'dataset' são os tipos comuns do produto, sem promessa de que o Mercavel tenha. */
+  origem: 'catalogo' | 'dataset'
   /** Como a pessoa pediu: é por este nome que ela troca o item. */
   pedido: string
   nome: string
@@ -101,10 +104,23 @@ function pedidoResolve(base: BaseMavi, pedido: string): boolean {
   return item !== null && resolverItemMatching(base, item).estado.tipo === 'resolvido'
 }
 
+/** Tipos do catálogo; sem eles, os do dataset canônico. */
 export function tiposDisponiveis(base: BaseMavi, { pedido, estado }: LinhaMavi): TiposDoGenerico | null {
-  if (estado.tipo !== 'resolvido' || !estado.padraoEscolhido) return null
   if (pedido.marca || pedido.restricoes.length > 0) return null
-  const escolhido = tipoDoProduto(base, estado.produtoId)
+  if (estado.tipo === 'sem_preco') return tiposDoDataset(pedido)
+  if (estado.tipo !== 'resolvido' || !estado.padraoEscolhido) return null
+  return tiposDoCatalogo(base, pedido, estado.produtoId) ?? tiposDoDataset(pedido)
+}
+
+function tiposDoDataset({ termo, textoOriginal }: ItemPedido): TiposDoGenerico | null {
+  const canonico = acharCanonico(termo, textoOriginal)
+  if (!canonico || canonico.variante || canonico.produto.tipos.length < 2) return null
+  const nome = canonico.produto.nome.toLowerCase()
+  return { origem: 'dataset', pedido: nome, nome, tipos: canonico.produto.tipos.slice(0, MAXIMO_DE_TIPOS) }
+}
+
+function tiposDoCatalogo(base: BaseMavi, pedido: ItemPedido, produtoId: string): TiposDoGenerico | null {
+  const escolhido = tipoDoProduto(base, produtoId)
   const palavras = palavrasDe(aplicarSinonimos(pedido.termo))
   if (!escolhido || palavras.length === 0) return null
 
@@ -118,5 +134,6 @@ export function tiposDisponiveis(base: BaseMavi, { pedido, estado }: LinhaMavi):
     .slice(0, MAXIMO_DE_TIPOS)
   if (tipos.length < 2) return null
 
-  return { pedido: normalizarTexto(nome) === pedido.termo ? nome : pedido.termo, nome, tipos }
+  const comoPediu = normalizarTexto(nome) === pedido.termo ? nome : pedido.termo
+  return { origem: 'catalogo', pedido: comoPediu, nome, tipos }
 }

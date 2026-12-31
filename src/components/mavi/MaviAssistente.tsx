@@ -12,7 +12,6 @@ import { ID_LISTA_MAVI, selecionarListaNoStore, sincronizarListaMaviNoStore } fr
 import {
   CHAVE_ESPELHO_MAVI,
   CHAVE_ESTADO_MAVI,
-  CHAVE_SESSAO_MAVI,
   IMAGEM_EXPRESSAO,
   formatarCentavos,
   formatarDataColeta,
@@ -33,6 +32,7 @@ import type {
   PedidoConversa,
   RespostaConversa,
 } from '../../mavi/contratos'
+import { lerOuCriarSessao } from '../../mavi/sessao-anonima'
 
 // Fase 2: a Mavi visível. Entrada na home, painel de conversa e lista
 // editável fora do chat. O cliente só guarda estado e desenha cards; quem
@@ -196,7 +196,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
   const [aba, setAba] = useState<'conversa' | 'lista'>('conversa')
   const [comparacaoVisivel, setComparacaoVisivel] = useState(false)
   const [texto, setTexto] = useState('')
-  const sessaoRef = useRef<string>('sessao-local')
+  const sessaoRef = useRef<string | undefined>(undefined)
   const espelhoRef = useRef<ItemCesta[]>([])
   const assinaturaListaRef = useRef('')
   const campoRef = useRef<HTMLTextAreaElement>(null)
@@ -305,8 +305,7 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
     // localStorage é sistema externo: lê depois da hidratação, sem divergir do servidor
     queueMicrotask(() => {
       try {
-        sessaoRef.current = localStorage.getItem(CHAVE_SESSAO_MAVI) ?? novoId()
-        localStorage.setItem(CHAVE_SESSAO_MAVI, sessaoRef.current)
+        sessaoRef.current = lerOuCriarSessao(localStorage)
         espelhoRef.current = lerEspelho()
         const guardado = lerEstadoGuardado(localStorage.getItem(CHAVE_ESTADO_MAVI))
         if (guardado && guardado.linhas.length > 0) {
@@ -800,9 +799,11 @@ function LinhaDaLista({
         ? 'Não achei esse'
         : linha.estado === 'por_kg'
           ? 'Por kg, fora do total de pacotes'
-          : linha.padraoEscolhido
-            ? 'Escolha automática — dá para trocar'
-            : null
+          : linha.estado === 'sem_preco'
+            ? linha.motivoForaDoTotal
+            : linha.padraoEscolhido
+              ? 'Escolha automática — dá para trocar'
+              : null
 
   return (
     <li className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">

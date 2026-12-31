@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import { baseMaviNoServidor } from '../base-servidor'
 import { estadoVazio, type LinhaMavi } from '../contratos'
 import { processarConversa } from '../conversa'
+import { rotuloCanonico } from '../produtos-canonicos'
 
 const agora = new Date('2026-12-31T12:00:00.000Z')
 
@@ -70,11 +71,25 @@ function descreverLinha({ pedido, estado }: LinhaMavi): string {
   const quantidade = `x${pedido.quantidadeCompra}${pedido.unidadeCompra}`
   if (estado.tipo === 'resolvido') return `${estado.produtoId} ${quantidade}`
   if (estado.tipo === 'por_kg') return `por_kg ${estado.corteId} ${quantidade}`
+  if (estado.tipo === 'sem_preco') return `sem preço: ${rotuloCanonico(estado)} ${quantidade}`
   return estado.tipo
 }
 
-function responder(mensagem: string): string {
-  const resposta = processarConversa(
+// Os comportamentos pedidos pelo Sérgio em 31/12/2026, para ler o texto inteiro.
+const COMPORTAMENTOS_ALVO = [
+  'banana',
+  'banana caturra',
+  'maçã',
+  'alho',
+  'banana, maçã e arroz',
+  'quem te criou',
+  'iogurte',
+  'banana e pneu',
+  'quanto custa a banana?',
+]
+
+const conversar = (mensagem: string) =>
+  processarConversa(
     baseMaviNoServidor(),
     {
       versao: 1,
@@ -86,9 +101,20 @@ function responder(mensagem: string): string {
     },
     { agora },
   )
+
+function responder(mensagem: string): string {
+  const resposta = conversar(mensagem)
   const rejeitados = resposta.itensNaoEncontrados.map(({ termo }) => `fora da lista: ${termo}`)
   return [...resposta.estado.linhas.map(descreverLinha), ...rejeitados].join(' | ') || '(nenhuma linha)'
 }
+
+it('imprime o texto real dos comportamentos-alvo', () => {
+  const respostas = COMPORTAMENTOS_ALVO.map(
+    (frase) => `"${frase}" [${responder(frase)}]\n   ${conversar(frase).texto}`,
+  )
+  console.log(['== comportamentos-alvo', ...respostas].join('\n'))
+  expect(respostas).toHaveLength(COMPORTAMENTOS_ALVO.length)
+})
 
 it.each([
   ['limitações conhecidas', LIMITACOES_CONHECIDAS],

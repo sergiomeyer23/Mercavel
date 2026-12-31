@@ -2,6 +2,8 @@ import type { BaseMavi } from './base'
 import type { EstadoMavi, ExpressaoMavi, ItemNaoEncontrado, LinhaMavi } from './contratos'
 import { compararTotal } from './ferramentas'
 import type { AdicaoDeItens } from './portao-existencia'
+import { rotuloCanonico } from './produtos-canonicos'
+import { juntar, textoDosSemPreco, textoDoTotalSemPreco } from './textos-sem-preco'
 import { tiposDisponiveis, type TiposDoGenerico } from './tipos-disponiveis'
 
 // Texto final é template com números vindos dos cards; nenhum modelo escreve
@@ -13,8 +15,8 @@ export const brl = (centavos: number): string =>
 export const dataCurta = (iso: string | null): string =>
   iso ? iso.slice(0, 10).split('-').reverse().join('/') : 'data não informada'
 
-const juntar = (partes: string[], ultimo: string): string =>
-  partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} ${ultimo} ${partes.at(-1)}`
+const semPrecoNaLista = ({ linhas }: EstadoMavi): string[] =>
+  linhas.flatMap(({ estado }) => (estado.tipo === 'sem_preco' ? [rotuloCanonico(estado)] : []))
 
 // Montar a lista e comparar são dois momentos: primeiro a lista de compras,
 // sem preço; a comparação só aparece quando a pessoa toca em Comparar
@@ -31,7 +33,12 @@ export function textoDaLista(estado: EstadoMavi, prefixo = 'Pronto, montei sua l
     pendentes > 0
       ? ` ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha na lista.`
       : ''
-  return `${prefixo} Ela está com ${itens} ${itens === 1 ? 'item' : 'itens'}, guardada na sua lista de compras.${pendente} Quer acrescentar mais alguma coisa ou tocar em Comparar preços para ver o menor preço em cada mercado?`
+  // Sem nenhum item com preço o botão de comparar fica desligado: não se convida a tocar nele.
+  const comparar =
+    semPrecoNaLista(estado).length < itens
+      ? ' ou tocar em Comparar preços para ver o menor preço em cada mercado'
+      : ''
+  return `${prefixo} Ela está com ${itens} ${itens === 1 ? 'item' : 'itens'}, guardada na sua lista de compras.${pendente} Quer acrescentar mais alguma coisa${comparar}?`
 }
 
 /** Sem preço de propósito: este texto sai junto com a lista, antes da comparação. */
@@ -57,18 +64,32 @@ export function textoDosTipos(base: BaseMavi, novas: LinhaMavi[]): string {
   const genericos = novas
     .map((linha) => tiposDisponiveis(base, linha))
     .filter((tipos): tipos is TiposDoGenerico => tipos !== null)
-  const [primeiro] = genericos
+  // O exemplo sai do catálogo quando dá: ali a troca já vem com preço.
+  const primeiro = genericos.find(({ origem }) => origem === 'catalogo') ?? genericos[0]
   if (!primeiro) return ''
-  const existentes = genericos.map(({ nome, tipos }) => `${nome}: ${juntar(tipos, 'ou')}`).join('; ')
-  const exemplo = `“troca ${primeiro.pedido} por ${primeiro.nome} ${primeiro.tipos[1]}”`
-  return `Escolhi uma opção padrão para o que veio sem detalhe. No Mercavel tem ${existentes}. Se quiser um tipo específico, me diga, por exemplo ${exemplo}; se não, pode deixar assim.`
+  const listar = (origem: TiposDoGenerico['origem']): string =>
+    genericos
+      .filter((generico) => generico.origem === origem)
+      .map(({ nome, tipos }) => `${nome}: ${juntar(tipos, 'ou')}`)
+      .join('; ')
+  const doCatalogo = listar('catalogo')
+  const doDataset = listar('dataset')
+  const exemplo = `“troca ${primeiro.pedido} por ${primeiro.nome} ${primeiro.tipos[1].split('/')[0]}”`
+  return [
+    doCatalogo && `Escolhi uma opção padrão para o que veio sem detalhe. No Mercavel tem ${doCatalogo}.`,
+    doDataset && `Tipos mais comuns de ${doDataset}.`,
+    `Se quiser um tipo específico, me diga, por exemplo ${exemplo}; se não, pode deixar assim.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }
 
 export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): string {
-  const { estado, novas, entraram, rejeitados } = adicao
+  const { estado, novas, entraram, rejeitados, semPreco } = adicao
   const naoEncontrados = textoDosNaoEncontrados(rejeitados)
   if (entraram > 0) {
-    return [textoDaLista(estado), textoDosTipos(base, novas), naoEncontrados].filter(Boolean).join(' ')
+    const partes = [textoDaLista(estado), textoDosSemPreco(semPreco), textoDosTipos(base, novas)]
+    return [...partes, naoEncontrados].filter(Boolean).join(' ')
   }
   if (naoEncontrados && estado.linhas.length === 0) return naoEncontrados
   return [naoEncontrados, textoDaLista(estado, 'Sua lista continua aqui.')].filter(Boolean).join(' ')
@@ -80,6 +101,7 @@ export function textoDosRetirados(termos: string[]): string {
 
 export function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): string {
   const totais = compararTotal(base, estado, agora)
+  const semPreco = semPrecoNaLista(estado)
   const melhor = totais.completos[0]
   if (melhor) {
     const divisao = totais.divisao
@@ -94,7 +116,11 @@ export function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): s
     if (pendentes > 0) {
       return `Comparei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
     }
+    if (semPreco.length > 0) return textoDoTotalSemPreco(semPreco)
     return 'Comparei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
+  }
+  if (semPreco.length > 0 && semPreco.length === estado.linhas.length) {
+    return `Não há o que comparar por enquanto. ${textoDosSemPreco(semPreco)}`
   }
   if (estado.linhas.length > 0) {
     return 'Guardei os itens na lista, mas ainda não há total para comparar. Confira as opções e complete o que faltar.'
@@ -171,7 +197,9 @@ export function textoConversa(
           texto: 'Sua lista está vazia por enquanto. Me manda os produtos que eu começo a montar.',
           expressao: 'lista-vazia',
         }
-      const nomes = estado.linhas.map((l) => l.pedido.termo).join(', ')
+      const nomes = estado.linhas
+        .map((l) => (l.estado.tipo === 'sem_preco' ? rotuloCanonico(l.estado) : l.pedido.termo))
+        .join(', ')
       return {
         texto: `Na sua lista tem ${itens} ${itens === 1 ? 'item' : 'itens'}: ${nomes}. Quer acrescentar, tirar alguma coisa ou tocar em Comparar preços?`,
         expressao: 'lista-montada',
