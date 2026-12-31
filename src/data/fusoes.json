@@ -115,7 +115,12 @@
   "chocolate-snickers-dark-42g-e80754": "chocolate-snickers-dark-42g-540cdf",
   "erva-mate-tertulia-chimarrao-a-vacuo-1kg-c37030": "erva-mate-tertulia-chimarrao-a-vacuo-1kg-04328e",
   "detergente-liquido-ype-500ml-clear-care-45ea21": "detergente-ype-clear-care-500ml-1bb915",
-  "amido-de-milho-maizena-tradicional-200g-9d647f": "amido-de-milho-maizena-200g-5c5498"
+  "amido-de-milho-maizena-tradicional-200g-9d647f": "amido-de-milho-maizena-200g-5c5498",
+  "cafe-3-coracoes-gourmet-250g-cerrado-mineiro-c1003f": "cafe-gourmet-100-arabica-cerrado-mineiro-3-coracoes-250g-32b2af",
+  "mostarda-heinz-255g-pet-ce3a4b": "mostarda-heinz-tradicional-255g-b65600",
+  "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
+  "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
+  "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
@@ -159,6 +164,9 @@
   "7891991295093": "cerveja-antarctica-original-pilsen-lata-269ml-630b75",
   "7896423439014": "chocolate-snickers-dark-42g-540cdf",
   "7896394600079": "erva-mate-tertulia-chimarrao-a-vacuo-1kg-04328e",
-  "7894000010014": "amido-de-milho-maizena-200g-5c5498"
+  "7894000010014": "amido-de-milho-maizena-200g-5c5498",
+  "7896002302197": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
+  "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
+  "7894900321753": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315"
  }
 }

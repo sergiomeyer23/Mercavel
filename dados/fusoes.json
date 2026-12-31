@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-29T17:35:17.830Z",
+ "geradoEm": "2026-12-30T17:21:34.173Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -887,7 +887,8 @@
    "mercadosAntes": {
     "torrada-bauducco-tradicional-142g-dec208": [
      "muffato",
-     "festval"
+     "festval",
+     "atacadao"
     ],
     "torrada-bauducco-142g-tradicional-c1b836": [
      "irani",
@@ -898,6 +899,7 @@
    "mercadosDepois": [
     "muffato",
     "festval",
+    "atacadao",
     "irani",
     "riviera",
     "puppo"
@@ -1041,7 +1043,8 @@
    "mercadosAntes": {
     "wafer-bauducco-morango-140g-16bbf9": [
      "muffato",
-     "festval"
+     "festval",
+     "atacadao"
     ],
     "wafer-bauducco-140g-morango-987b21": [
      "irani",
@@ -1052,6 +1055,7 @@
    "mercadosDepois": [
     "muffato",
     "festval",
+    "atacadao",
     "irani",
     "riviera",
     "puppo"
@@ -1380,6 +1384,34 @@
    ]
   },
   {
+   "vencedor": "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8",
+   "perdedores": [
+    {
+     "id": "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e",
+     "ean": "mf-irani-568073"
+    }
+   ],
+   "mercadosAntes": {
+    "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8": [
+     "muffato",
+     "atacadao"
+    ],
+    "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "amido-de-milho-apti-500g-8429bf",
    "perdedores": [
     {
@@ -1415,34 +1447,6 @@
    "revisar": [
     "ean-ean"
    ]
-  },
-  {
-   "vencedor": "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8",
-   "perdedores": [
-    {
-     "id": "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e",
-     "ean": "mf-irani-568073"
-    }
-   ],
-   "mercadosAntes": {
-    "farofa-de-mandioca-zaeli-tradicional-500g-9af5b8": [
-     "muffato",
-     "atacadao"
-    ],
-    "farofa-de-mandioca-zaeli-500g-tradicional-89cd0e": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
   },
   {
    "vencedor": "feijao-carioca-itasa-tipo-1-1kg-b7b799",
@@ -1624,6 +1628,34 @@
    ]
   },
   {
+   "vencedor": "cafe-gourmet-100-arabica-cerrado-mineiro-3-coracoes-250g-32b2af",
+   "perdedores": [
+    {
+     "id": "cafe-3-coracoes-gourmet-250g-cerrado-mineiro-c1003f",
+     "ean": "mf-irani-570129"
+    }
+   ],
+   "mercadosAntes": {
+    "cafe-gourmet-100-arabica-cerrado-mineiro-3-coracoes-250g-32b2af": [
+     "festval",
+     "atacadao"
+    ],
+    "cafe-3-coracoes-gourmet-250g-cerrado-mineiro-c1003f": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "festval",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "leite-em-po-aurora-integral-400g-587835",
    "perdedores": [
     {
@@ -1778,6 +1810,66 @@
    "revisar": []
   },
   {
+   "vencedor": "bala-de-gelatina-fini-dentaduras-90g-36d7b0",
+   "perdedores": [
+    {
+     "id": "bala-gelatina-dentaduras-fini-90g-06e4ea",
+     "ean": "8410525122903"
+    }
+   ],
+   "mercadosAntes": {
+    "bala-de-gelatina-fini-dentaduras-90g-36d7b0": [
+     "muffato",
+     "atacadao"
+    ],
+    "bala-gelatina-dentaduras-fini-90g-06e4ea": [
+     "festval",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "bala-de-gelatina-fini-beijos-90g-055901",
+   "perdedores": [
+    {
+     "id": "bala-gelatina-beijos-de-morango-fini-90g-553ba7",
+     "ean": "8410525116704"
+    }
+   ],
+   "mercadosAntes": {
+    "bala-de-gelatina-fini-beijos-90g-055901": [
+     "muffato",
+     "atacadao"
+    ],
+    "bala-gelatina-beijos-de-morango-fini-90g-553ba7": [
+     "festval",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
    "vencedor": "chocolate-charge-40g-7bcdf5",
    "perdedores": [
     {
@@ -1868,34 +1960,6 @@
    ]
   },
   {
-   "vencedor": "ketchup-heinz-tradicional-397g-e8c65f",
-   "perdedores": [
-    {
-     "id": "ketchup-heinz-pet-397g-209119",
-     "ean": "mf-irani-568742"
-    }
-   ],
-   "mercadosAntes": {
-    "ketchup-heinz-tradicional-397g-e8c65f": [
-     "muffato",
-     "festval"
-    ],
-    "ketchup-heinz-pet-397g-209119": [
-     "irani",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "molho-de-tomate-fugini-tradicional-300g-4e58c5",
    "perdedores": [
     {
@@ -1918,6 +1982,34 @@
     "festval",
     "irani",
     "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "ketchup-heinz-tradicional-397g-e8c65f",
+   "perdedores": [
+    {
+     "id": "ketchup-heinz-pet-397g-209119",
+     "ean": "mf-irani-568742"
+    }
+   ],
+   "mercadosAntes": {
+    "ketchup-heinz-tradicional-397g-e8c65f": [
+     "muffato",
+     "festval"
+    ],
+    "ketchup-heinz-pet-397g-209119": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani",
+    "puppo"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
@@ -1974,6 +2066,36 @@
     "festval",
     "irani",
     "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "mostarda-heinz-tradicional-255g-b65600",
+   "perdedores": [
+    {
+     "id": "mostarda-heinz-255g-pet-ce3a4b",
+     "ean": "mf-irani-568795"
+    }
+   ],
+   "mercadosAntes": {
+    "mostarda-heinz-tradicional-255g-b65600": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "mostarda-heinz-255g-pet-ce3a4b": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
+    "puppo"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
@@ -2066,6 +2188,73 @@
    "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": []
+  },
+  {
+   "vencedor": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
+   "perdedores": [
+    {
+     "id": "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5",
+     "ean": "7896002302197"
+    }
+   ],
+   "mercadosAntes": {
+    "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": [
+     "muffato",
+     "festval"
+    ],
+    "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1": [
+     "festval",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [
+    {
+     "mercado": "festval",
+     "valores": [
+      16.9,
+      16.99
+     ]
+    }
+   ],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
+   "perdedores": [
+    {
+     "id": "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9",
+     "ean": "7896002310345"
+    }
+   ],
+   "mercadosAntes": {
+    "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": [
+     "muffato",
+     "atacadao"
+    ],
+    "pao-na-chapa-pullman-artesano-pacote-500g-105861": [
+     "festval",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
   },
   {
    "vencedor": "chocottone-bauducco-gotas-e-pedacos-450g-7a764c",
@@ -2550,6 +2739,35 @@
    "revisar": []
   },
   {
+   "vencedor": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315",
+   "perdedores": [
+    {
+     "id": "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236",
+     "ean": "7894900321753"
+    }
+   ],
+   "mercadosAntes": {
+    "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236": [
+     "muffato",
+     "festval"
+    ],
+    "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315": [
+     "muffato",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
    "vencedor": "refrigerante-fanta-laranja-600ml-0ea307",
    "perdedores": [
     {
@@ -3018,13 +3236,13 @@
     }
    ],
    "mercadosAntes": {
-    "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b": [
-     "muffato",
-     "atacadao"
-    ],
     "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-3b81a1": [
      "muffato",
      "festval",
+     "atacadao"
+    ],
+    "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b": [
+     "muffato",
      "atacadao"
     ]
    },
