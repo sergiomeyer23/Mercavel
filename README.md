@@ -1,5 +1,11 @@
 # Mercavel
 
+**No ar: [mercavel.com.br](https://mercavel.com.br)** — comparador de preços de supermercados, combustível e farmácia em Cascavel/PR, com coleta diária automatizada.
+
+**Mavi** é a assistente de IA do Mercavel: a pessoa monta a lista de compras conversando, e ela compara os preços entre os mercados. A qualidade dela é medida com o método de *Evals for AI Engineers* (Shankar & Husain): golden set de frases reais, juízes determinísticos e de LLM, e regressão a cada mudança. O Mercavel é meu laboratório de engenharia de IA aplicada: pipelines de dados, agentes e avaliação contínua rodando em produção.
+
+---
+
 Site pra comparar preços em Cascavel/PR: supermercados (Mercavel), combustível (Bombavel) e farmácia
 (Medivel). A ideia é pesquisar um produto e ver quanto cada mercado cobra, olhar a média por categoria
 e montar uma lista pra ver onde a compra fica mais barata.
