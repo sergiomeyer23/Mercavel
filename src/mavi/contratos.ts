@@ -238,7 +238,11 @@ export interface SaidaParser {
   alvoLinhaId: IdLinha | null
   alvoTermo: string | null
   novaQuantidade: number | null
+  /** Unidade pedida junto da nova quantidade ("muda pra 3 kg"); null mantém a da linha. */
+  novaUnidade?: UnidadeCompra | null
   faqId: FaqId | null
+  /** Itens que a pessoa disse não querer; a conversa avisa em vez de ignorar. */
+  termosNegados?: string[]
   confianca: number
   cobertura: number
 }
@@ -416,7 +420,9 @@ export const saidaParserSchema = z
     alvoLinhaId: z.string().max(80).nullable(),
     alvoTermo: z.string().max(120).nullable(),
     novaQuantidade: z.number().positive().max(999).nullable(),
+    novaUnidade: unidadeCompraSchema.nullable().optional(),
     faqId: z.enum(FAQ_IDS).nullable(),
+    termosNegados: z.array(z.string().max(120)).max(MAVI_LIMITES.itensPorMensagem).optional(),
     confianca: z.number().min(0).max(1),
     cobertura: z.number().min(0).max(1),
   })

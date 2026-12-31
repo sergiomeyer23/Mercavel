@@ -92,6 +92,32 @@ function linhasDoAlvo(estado: EstadoMavi, alvoTermo: string | null): LinhaMavi[]
   })
 }
 
+// "arroz, não quero café": o café sai da lista se estava nela, e a resposta diz
+// o que ficou de fora. Alvo que casa com mais de uma linha não é removido no chute.
+function retirarNegados(
+  base: BaseMavi,
+  estado: EstadoMavi,
+  termos: string[],
+): { estado: EstadoMavi; aviso: string } {
+  const duvidosos: string[] = []
+  let atual = estado
+  for (const termo of termos) {
+    const alvos = linhasDoAlvo(atual, termo)
+    if (alvos.length > 1) duvidosos.push(termo)
+    if (alvos.length === 1) {
+      atual = aplicarOperacao(base, atual, { tipo: 'remover', linhaId: alvos[0].pedido.linhaId })
+    }
+  }
+  const fora = termos.filter((termo) => !duvidosos.includes(termo))
+  const avisos = [
+    fora.length > 0 ? ` Deixei de fora: ${fora.join(', ')}.` : '',
+    duvidosos.length > 0
+      ? ` Achei mais de um item parecido com ${duvidosos.join(', ')}: toque no item certo para tirar.`
+      : '',
+  ]
+  return { estado: atual, aviso: avisos.join('') }
+}
+
 function finalizar(
   base: BaseMavi,
   pedido: PedidoConversa,
@@ -475,6 +501,15 @@ export function processarConversa(
       const item = parser.itens[0]
       if (!item) break
       const linha = resolverItem(base, pedidoDoItem(item, `${pedido.idMensagem}-busca`, mensagem))
+      if (linha.estado.tipo === 'por_kg') {
+        // Pergunta de preço de corte não entra na lista: responde o quilo com
+        // mercado, fonte e data, como manda a regra de preço.
+        const menor = linhaCard(base, linha, agora).ofertasPorKg[0]
+        const texto = menor
+          ? `O quilo de ${linha.estado.rotulo} está a partir de ${brl(menor.precoKgCentavos)} no ${menor.mercadoNome}, fonte ${menor.fonte}, coleta de ${dataCurta(menor.coletadoEm)}.`
+          : 'Achei o corte, mas sem oferta por quilo na base atual.'
+        return finalizar(base, pedido, estadoRevalidado, texto, [], 'deterministico', agora)
+      }
       if (linha.estado.tipo === 'resolvido') {
         const comparado = produtoComparado(base, linha.estado.produtoId, agora)
         const menor = comparado?.ofertas[0]
@@ -505,6 +540,11 @@ export function processarConversa(
       )
     }
     case 'remover': {
+      if (parser.termosNegados && parser.termosNegados.length > 1) {
+        const { estado, aviso } = retirarNegados(base, estadoRevalidado, parser.termosNegados)
+        const texto = textoDaLista(estado, 'Pronto, ajustei sua lista.') + aviso
+        return finalizar(base, pedido, estado, texto, [], 'deterministico', agora)
+      }
       const alvos = linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
       if (alvos.length !== 1) {
         return finalizar(
@@ -535,7 +575,14 @@ export function processarConversa(
       )
     }
     case 'mudar_quantidade': {
-      const alvos = linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
+      // Sem alvo nomeado ("muda pra 3 kg"), a edição é na última linha, que é
+      // o item em contexto na conversa.
+      const ultima = estadoRevalidado.linhas.at(-1)
+      const alvos = parser.alvoTermo
+        ? linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
+        : ultima
+          ? [ultima]
+          : []
       if (alvos.length !== 1 || !parser.novaQuantidade) {
         return finalizar(
           base,
@@ -548,11 +595,18 @@ export function processarConversa(
           ['quantidade_ambigua'],
         )
       }
-      const estado = aplicarOperacao(base, estadoRevalidado, {
-        tipo: 'mudar_quantidade',
-        linhaId: alvos[0].pedido.linhaId,
-        quantidade: parser.novaQuantidade,
-      })
+      const alvo = alvos[0]
+      const novoPedido = {
+        ...alvo.pedido,
+        quantidadeCompra: parser.novaQuantidade,
+        ...(parser.novaUnidade ? { unidadeCompra: parser.novaUnidade } : {}),
+      }
+      const estado = {
+        ...estadoRevalidado,
+        linhas: estadoRevalidado.linhas.map((linha) =>
+          linha.pedido.linhaId === alvo.pedido.linhaId ? resolverItem(base, novoPedido) : linha,
+        ),
+      }
       return finalizar(
         base,
         pedido,
@@ -564,7 +618,13 @@ export function processarConversa(
       )
     }
     case 'trocar': {
-      const alvos = linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
+      // "troca por pernil" sem nomear o antigo: a linha em contexto é a última.
+      const ultima = estadoRevalidado.linhas.at(-1)
+      const alvos = parser.alvoTermo
+        ? linhasDoAlvo(estadoRevalidado, parser.alvoTermo)
+        : ultima
+          ? [ultima]
+          : []
       const item = parser.itens[0]
       if (alvos.length !== 1 || !item) {
         return finalizar(
@@ -601,8 +661,10 @@ export function processarConversa(
     }
     case 'montar_lista':
     case 'adicionar': {
-      const estado = adicionarItens(base, estadoRevalidado, parser.itens, pedido.idMensagem, mensagem)
-      return finalizar(base, pedido, estado, textoDaLista(estado), [], 'deterministico', agora)
+      const semNegados = retirarNegados(base, estadoRevalidado, parser.termosNegados ?? [])
+      const estado = adicionarItens(base, semNegados.estado, parser.itens, pedido.idMensagem, mensagem)
+      const texto = textoDaLista(estado) + semNegados.aviso
+      return finalizar(base, pedido, estado, texto, [], 'deterministico', agora)
     }
     case 'fora_escopo':
       return finalizar(
