@@ -26,6 +26,8 @@ const SINONIMOS: [RegExp, string][] = [
   [/\bdetegente\b/g, 'detergente'],
   [/\barros\b/g, 'arroz'],
   [/\bfejao\b/g, 'feijao'],
+  [/\bfrgo\b/g, 'frango'],
+  [/\bcachorros?\b/g, 'caes'],
 ]
 
 const RESTRICOES_CONHECIDAS = new Set([
@@ -39,6 +41,8 @@ const RESTRICOES_CONHECIDAS = new Set([
   'nao_parboilizado',
   'sem_acucar',
   'sem_alcool',
+  'caipira',
+  'fatiado',
   'cao',
   'gato',
   'fralda_p',
@@ -103,6 +107,9 @@ function corrigirPalavra(base: BaseMavi, palavra: string): string {
   let melhorDistancia = limite + 1
   for (const token of base.idsPorToken.keys()) {
     if (Math.abs(token.length - palavra.length) > limite) continue
+    // Correção que troca o começo da palavra troca o produto: "frgo" virava
+    // "figo" (distância 1) e entrava figo em calda no lugar do frango.
+    if (palavra.length >= 4 && token.slice(0, 2) !== palavra.slice(0, 2)) continue
     const d = distancia(palavra, token)
     if (d < melhorDistancia) {
       melhor = token
@@ -111,6 +118,26 @@ function corrigirPalavra(base: BaseMavi, palavra: string): string {
     }
   }
   return melhor ?? palavra
+}
+
+// A base mistura formatos de tamanho ("10kg" no pedido, "10100g" no produto).
+// Comparar a string crua fazia o filtro falhar e o item cair noutro produto.
+function mesmoTamanho(a: string | null, b: string): boolean {
+  if (!a) return false
+  if (a === b) return true
+  const parse = (t: string) => {
+    const m = t.match(/^(\d+(?:[.,]\d+)?)(kg|g|l|ml|un)$/)
+    if (!m) return null
+    const familia = m[2] === 'kg' || m[2] === 'g' ? 'peso' : m[2] === 'l' || m[2] === 'ml' ? 'volume' : 'un'
+    const base = m[2] === 'kg' || m[2] === 'l' ? Number(m[1].replace(',', '.')) * 1000 : Number(m[1].replace(',', '.'))
+    return { familia, base }
+  }
+  const pa = parse(a)
+  const pb = parse(b)
+  if (!pa || !pb || pa.familia !== pb.familia || pa.familia === 'un' || pa.base === 0 || pb.base === 0) {
+    return false
+  }
+  return Math.abs(pa.base - pb.base) / Math.max(pa.base, pb.base) <= 0.1
 }
 
 function tamanhoPedido(item: ItemMatching): string | null {
@@ -148,6 +175,10 @@ function nomeCasaRestricao(indexado: ProdutoIndexado, restricao: string): boolea
       return /\b(sem|zero) acucar\b/.test(nome)
     case 'sem_alcool':
       return /\b(sem|zero) alcool\b/.test(nome)
+    case 'caipira':
+      return /\bcaipira\b/.test(nome)
+    case 'fatiado':
+      return /\bfatiado\b/.test(nome)
     case 'cao':
       return /\b(caes|cao|cachorros?)\b/.test(nome)
     case 'gato':
@@ -171,6 +202,8 @@ function restricoesDoTermo(termo: string, atuais: string[]): string[] {
   if (/\bsoluvel\b/.test(texto)) achadas.add('soluvel')
   if (/\b(sem|zero) acucar\b/.test(texto)) achadas.add('sem_acucar')
   if (/\b(sem|zero) alcool\b/.test(texto)) achadas.add('sem_alcool')
+  if (/\bcaipira\b/.test(texto)) achadas.add('caipira')
+  if (/\bfatiado\b/.test(texto)) achadas.add('fatiado')
   if (/\bracao\b/.test(texto) && /\b(caes|cao|cachorros?)\b/.test(texto)) achadas.add('cao')
   if (/\bracao\b/.test(texto) && /\bgatos?\b/.test(texto)) achadas.add('gato')
   if (/\bfraldas?\b/.test(texto)) {
@@ -185,9 +218,15 @@ function detectarMarca(base: BaseMavi, termo: string, marcaPedida: string | null
   const texto = ` ${normalizarTexto(termo)} `
   for (const marca of marcasDaBase(base)) {
     if (texto.includes(` ${marca.normalizada} `)) {
+      const semMarca = texto.replace(` ${marca.normalizada} `, ' ').trim()
+      // Quando a marca é o nome inteiro do produto ("coca cola", "nescau"),
+      // tirar a marca apaga o termo e a busca morre: a marca fica no termo.
+      if (semMarca.replace(/\b(de|da|do|das|dos)\b/g, '').trim().length < 2) {
+        return { marca: null, termoSemMarca: termo }
+      }
       return {
         marca: marca.original,
-        termoSemMarca: texto.replace(` ${marca.normalizada} `, ' ').trim(),
+        termoSemMarca: semMarca,
       }
     }
   }
@@ -281,8 +320,10 @@ function opcoesAlternativas(
   return opcoes
 }
 
+const PALAVRAS_VAZIAS = ['de', 'da', 'do', 'das', 'dos', 'para', 'com', 'pra', 'pro', 'tamanho']
+
 function gruposParaTermo(base: BaseMavi, termo: string, produtos: Product[]): GrupoDeTipo[] {
-  const palavras = tokensDe(termo).filter((p) => !['de', 'da', 'do', 'das', 'dos', 'para', 'com'].includes(p))
+  const palavras = tokensDe(termo).filter((p) => !PALAVRAS_VAZIAS.includes(p))
   if (palavras.length === 0) return []
   let grupos = buscarNaLista(palavras, produtos)
   if (grupos.length === 0) {
@@ -349,13 +390,49 @@ export function resolverItemMatching(base: BaseMavi, item: ItemMatching): Result
   const { marca, termoSemMarca } = detectarMarca(base, termoComSinonimo, item.marca)
   const tamanho = tamanhoPedido(item)
 
-  const filtrados = base.indexados.filter((indexado) => {
-    if (marca && indexado.marcaNormalizada !== normalizarTexto(marca)) return false
-    if (tamanho && indexado.tamanho !== tamanho) return false
-    return restricoesValidas.every((r) => nomeCasaRestricao(indexado, r))
-  })
-  const produtosFiltrados = filtrados.map((i) => i.produto)
-  const grupos = gruposParaTermo(base, termoSemMarca, produtosFiltrados)
+  const filtrar = (incluirTamanho: boolean) =>
+    base.indexados.filter((indexado) => {
+      if (marca && indexado.marcaNormalizada !== normalizarTexto(marca)) return false
+      if (incluirTamanho && tamanho && !mesmoTamanho(indexado.tamanho, tamanho)) return false
+      return restricoesValidas.every((r) => nomeCasaRestricao(indexado, r))
+    })
+
+  // Termo de uma palavra só que só aparece como sabor/ingrediente no nome de
+  // outro produto não é aquele produto: "banana" resolvia para iogurte de
+  // banana e "quinoa" para pão com quinoa, sem avisar. A guarda vale nas duas
+  // tentativas (com e sem tamanho): "600g de presunto" só casava a lasanha
+  // de 600g no filtro com tamanho, e a resposta certa estava na sem tamanho.
+  const palavrasDoTermo = tokensDe(termoSemMarca).filter((p) => !PALAVRAS_VAZIAS.includes(p))
+  const aplicarGuarda = (candidatos: GrupoDeTipo[]): GrupoDeTipo[] => {
+    if (candidatos.length === 0 || palavrasDoTermo.length !== 1) return candidatos
+    const token = palavrasDoTermo[0]
+    const variantes = [...new Set([token, token.replace(/s$/, '')])].filter((v) => v.length >= 2)
+    return candidatos.filter((grupo) =>
+      variantes.some(
+        (v) =>
+          normalizarTexto(grupo.tipo.nome).includes(v) ||
+          grupo.produtos.some((p) => normalizarTexto(p.name).startsWith(v)),
+      ),
+    )
+  }
+
+  let gruposBrutos = gruposParaTermo(base, termoSemMarca, filtrar(true).map((i) => i.produto))
+  let grupos = aplicarGuarda(gruposBrutos)
+  if (grupos.length === 0 && tamanho) {
+    // A base não tem o tamanho pedido (não existe ovo de 12un, leite de 2l):
+    // tenta de novo sem o tamanho em vez de desistir do item.
+    gruposBrutos = gruposParaTermo(base, termoSemMarca, filtrar(false).map((i) => i.produto))
+    grupos = aplicarGuarda(gruposBrutos)
+  }
+  if (grupos.length === 0 && gruposBrutos.length > 0 && palavrasDoTermo.length === 1) {
+    const opcoes = opcoesAlternativas(base, gruposBrutos, null)
+    return {
+      estado: { tipo: 'nao_encontrado', motivo: 'sem_candidato', opcoes },
+      opcoes,
+      marcaDetectada: marca,
+      restricoesIgnoradas,
+    }
+  }
 
   const ambiguas = ambiguidadeEssencial(base, { ...item, termo: termoComSinonimo }, restricoesValidas, grupos)
   if (ambiguas) {
@@ -384,7 +461,14 @@ export function resolverItemMatching(base: BaseMavi, item: ItemMatching): Result
 
   const grupo = grupos[0]
   const atributoNaoCodificado = restricoesValidas.some(
-    (r) => r.startsWith('fralda_') || r === 'cao' || r === 'gato' || r === 'sem_acucar' || r === 'sem_alcool',
+    (r) =>
+      r.startsWith('fralda_') ||
+      r === 'cao' ||
+      r === 'gato' ||
+      r === 'sem_acucar' ||
+      r === 'sem_alcool' ||
+      r === 'caipira' ||
+      r === 'fatiado',
   )
 
   if (!marca && grupo.tipo.generico && !atributoNaoCodificado) {

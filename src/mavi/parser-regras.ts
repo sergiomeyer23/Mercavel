@@ -164,6 +164,7 @@ function conversaDaMensagem(texto: string): string | null {
 
 function limparTermo(termo: string): string {
   return termo
+    .replace(/^(de|da|do|das|dos)\s+/, '')
     .replace(
       /\b(por favor|pra mim|para mim|quero|preciso de|preciso|pega|coloca|adiciona|compra|comprar)\b/g,
       ' ',
@@ -184,6 +185,8 @@ function restricoesDoSegmento(texto: string): string[] {
   } else if (/\bparboilizado\b/.test(texto)) restricoes.add('parboilizado')
   if (/\b(sem|zero) acucar\b/.test(texto)) restricoes.add('sem_acucar')
   if (/\b(sem|zero) alcool\b/.test(texto)) restricoes.add('sem_alcool')
+  if (/\bcaipira\b/.test(texto)) restricoes.add('caipira')
+  if (/\bfatiado\b/.test(texto)) restricoes.add('fatiado')
   return [...restricoes]
 }
 
@@ -198,10 +201,85 @@ function parseItem(segmentoOriginal: string): ItemParser | null {
   let tamanhoEmbalagem: ItemParser['tamanhoEmbalagem'] = null
   let marca: string | null = null
 
-  const marcaExplicita = texto.match(/\bda marca\s+([a-z0-9 ]+)$/)
+  // Verbo e cortesia no começo não são produto. Sem tirar antes, a quantidade
+  // se perdia: "preciso de 2 leites" virava o termo "2 leites" com qtd 1.
+  let mudou = true
+  while (mudou) {
+    const antes = texto
+    texto = texto
+      .replace(
+        /^(por favor|pra mim|para mim|quero|preciso de|preciso|pega|pegar|coloca|adiciona|compra|comprar|o|a|os|as)\s+/,
+        '',
+      )
+      .trim()
+    mudou = texto !== antes
+  }
+
+  // "da marca pilão 500g": o tamanho no fim não faz parte do nome da marca.
+  const marcaExplicita = texto.match(
+    /\bda marca\s+([a-z0-9 ]+?)(?:\s+(\d+(?:[.,]\d+)?)\s*(kg|g|ml|litros?|l|un))?\s*$/,
+  )
   if (marcaExplicita) {
     marca = marcaExplicita[1].trim()
+    if (marcaExplicita[2]) {
+      tamanhoEmbalagem = {
+        valor: Number(marcaExplicita[2].replace(',', '.')),
+        unidade: (marcaExplicita[3].startsWith('litro') ? 'l' : marcaExplicita[3]) as NonNullable<
+          ItemParser['tamanhoEmbalagem']
+        >['unidade'],
+      }
+    }
     texto = texto.replace(marcaExplicita[0], ' ').trim()
+  }
+
+  // Volume total no começo ("2 litros de leite", "500 ml de suco") é tamanho
+  // de embalagem, não termo: sem isso o termo virava "litros de leite".
+  const volume = texto.match(/^(\d+(?:[.,]\d+)?)\s*(litros?|l|ml)\s+(?:de\s+)?(.+)$/)
+  if (volume) {
+    tamanhoEmbalagem = {
+      valor: Number(volume[1].replace(',', '.')),
+      unidade: volume[2] === 'ml' ? 'ml' : 'l',
+    }
+    texto = volume[3]
+  }
+
+  // "meio quilo de queijo", "meia dúzia de ovos", "dúzia de ovos"
+  const meioQuilo = texto.match(/^meio\s+(quilo|kg)\s+(?:de\s+)?(.+)$/)
+  const meiaDuzia = texto.match(/^meia\s+duzia\s+(?:de\s+)?(.+)$/)
+  const duziaSolta = texto.match(/^duzias?\s+(?:de\s+)?(.+)$/)
+  if (meioQuilo) {
+    quantidadeCompra = 0.5
+    unidadeCompra = 'kg'
+    texto = meioQuilo[2]
+  } else if (meiaDuzia) {
+    quantidadeCompra = 0.5
+    unidadeCompra = 'duzia'
+    texto = meiaDuzia[1]
+  } else if (duziaSolta) {
+    quantidadeCompra = 1
+    unidadeCompra = 'duzia'
+    texto = duziaSolta[1]
+  }
+
+  // "3x leite": quantidade multiplicada no começo
+  const vezes = texto.match(/^(\d+)\s*x\s+(.+)$/)
+  if (vezes) {
+    quantidadeCompra = Number(vezes[1])
+    texto = vezes[2]
+  }
+
+  // Coletivo sem número: "fardo de cerveja", "caixa de leite"
+  const coletivo = texto.match(/^(bandejas?|fardos?|caixas?|pacotes?)\s+(?:de\s+)?(.+)$/)
+  if (coletivo) {
+    quantidadeCompra = 1
+    unidadeCompra = coletivo[1].startsWith('bandeja')
+      ? 'bandeja'
+      : coletivo[1].startsWith('fardo')
+        ? 'fardo'
+        : coletivo[1].startsWith('caixa')
+          ? 'caixa'
+          : 'pacote'
+    texto = coletivo[2]
   }
 
   // peso/volume comprado: "1,5 kg de picanha", "2 l de leite"
@@ -209,9 +287,18 @@ function parseItem(segmentoOriginal: string): ItemParser | null {
   const ehCarneOuPeso =
     peso && /\b(picanha|carne|frango|banana|tomate|cebola|batata|queijo|presunto)\b/.test(peso[3])
   if (peso && ehCarneOuPeso) {
-    quantidadeCompra = Number(peso[1].replace(',', '.'))
-    unidadeCompra = peso[2] as UnidadeCompra
-    texto = peso[3]
+    const ehCorte = /\b(picanha|carne|frango)\b/.test(peso[3])
+    const valorPeso = Number(peso[1].replace(',', '.'))
+    if (!ehCorte && peso[2] === 'g' && valorPeso < 1000 && !tamanhoEmbalagem) {
+      // "500g de queijo" é embalagem de 500 g, não quantidade 500: sem isso o
+      // total multiplicava o preço do pacote pela gramatura.
+      tamanhoEmbalagem = { valor: valorPeso, unidade: 'g' }
+      texto = peso[3]
+    } else {
+      quantidadeCompra = valorPeso
+      unidadeCompra = peso[2] as UnidadeCompra
+      texto = peso[3]
+    }
   } else {
     // quantidade no começo: "2 leites", "duas cervejas", "3 pacotes de café"
     const inicio = texto.match(
@@ -234,12 +321,14 @@ function parseItem(segmentoOriginal: string): ItemParser | null {
     }
   }
 
-  // tamanho da embalagem: "arroz 5kg", "café 500 g", "ovos 30un"
-  const tamanho = texto.match(/(?<![\w,.])(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|un)\b/)
-  if (tamanho && unidadeCompra !== 'kg') {
+  // tamanho da embalagem: "arroz 5kg", "café 500 g", "ovos 30un", "refri 2 litros"
+  const tamanho = texto.match(/(?<![\w,.])(\d+(?:[.,]\d+)?)\s*(kg|g|ml|litros?|l|un)\b/)
+  if (tamanho && unidadeCompra !== 'kg' && !tamanhoEmbalagem) {
     tamanhoEmbalagem = {
       valor: Number(tamanho[1].replace(',', '.')),
-      unidade: tamanho[2] as NonNullable<ItemParser['tamanhoEmbalagem']>['unidade'],
+      unidade: (tamanho[2].startsWith('litro') ? 'l' : tamanho[2]) as NonNullable<
+        ItemParser['tamanhoEmbalagem']
+      >['unidade'],
     }
     texto = texto.replace(tamanho[0], ' ')
   }
@@ -253,10 +342,18 @@ function parseItem(segmentoOriginal: string): ItemParser | null {
 
   const termo = limparTermo(texto)
   if (!termo || termo.length < 2) return null
+  // O teto de 99 é para item contável. Peso e volume têm outra escala:
+  // aplicar 99 em grama transformava "600g de presunto" em 99 g.
+  const teto =
+    unidadeCompra === 'g' || unidadeCompra === 'ml'
+      ? 100_000
+      : unidadeCompra === 'kg' || unidadeCompra === 'l'
+        ? 1_000
+        : 99
   return {
     termo,
     textoOriginal: segmentoOriginal.trim(),
-    quantidadeCompra: Math.min(Math.max(quantidadeCompra, 0.01), 99),
+    quantidadeCompra: Math.min(Math.max(quantidadeCompra, 0.01), teto),
     unidadeCompra,
     marca,
     tamanhoEmbalagem,
@@ -325,14 +422,21 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
   }
 
   if (
-    /\b(comparar|compara|total|qual mercado|onde sai mais barato|fecha a conta)\b/.test(texto) &&
+    /\b(comparar|compara|total|qual mercado|onde sai mais barato|fecha a conta|preco|quanto custa)\b/.test(
+      texto,
+    ) &&
     !/[;,]/.test(mensagem)
   ) {
     // "comparar minha lista" é a lista inteira, não um produto chamado lista
     if (/\b(minha lista|a lista|lista|cesta|total)\b/.test(texto)) {
       return saida({ acao: 'comparar_total', confianca: 0.94, cobertura: 1 })
     }
-    const item = parseItem(texto.replace(/\b(comparar|compara|preco do|preco da|quanto custa)\b/g, ' '))
+    const item = parseItem(
+      texto.replace(
+        /\b(qual o|qual a|qual e|me diz|me fala|comparar|compara|preco do|preco da|preco de|quanto custa)\b/g,
+        ' ',
+      ),
+    )
     if (/\b(total|lista|cesta|qual mercado|onde sai mais barato)\b/.test(texto) && !item?.termo) {
       return saida({ acao: 'comparar_total', confianca: 0.9, cobertura: 1 })
     }
@@ -342,7 +446,9 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
     return saida({ acao: 'comparar_total', confianca: 0.88, cobertura: 1 })
   }
 
-  const remover = texto.match(/^(tira|remove|retira|exclui|apaga)\s+(o|a|os|as)?\s*(.+)$/)
+  const remover = texto.match(
+    /^(?:pode\s+|por favor[,\s]+|da pra\s+)?(tira|tirar|remove|remover|retira|retirar|exclui|excluir|apaga|apagar)\s+(o|a|os|as)?\s*(.+)$/,
+  )
   if (remover) {
     const alvo = limparTermo(remover[3])
     if (['aquele', 'aquela', 'isso', 'esse', 'essa', 'o outro', 'a outra'].includes(alvo)) {
@@ -377,6 +483,31 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
   const trocar = texto.match(/^troca\s+(o|a)?\s*(.+?)\s+(pelo|pela|por)\s+(.+)$/)
   if (trocar) {
     const item = parseItem(trocar[4])
+    // "troca o leite por integral": o destino é um atributo do item atual,
+    // não um produto chamado "integral" (que resolvia para iogurte).
+    if (item) {
+      const ATRIBUTOS_TROCA = new Set([
+        'integral',
+        'desnatado',
+        'semidesnatado',
+        'semi',
+        'soluvel',
+        'parboilizado',
+        'light',
+        'diet',
+        'zero',
+        'sem',
+        'lactose',
+        'acucar',
+        'alcool',
+        'caipira',
+        'organico',
+        'em',
+        'po',
+      ])
+      const resto = item.termo.split(' ').filter((palavra) => !ATRIBUTOS_TROCA.has(palavra))
+      if (resto.length === 0) item.termo = `${limparTermo(trocar[2])} ${item.termo}`
+    }
     return saida({
       acao: 'trocar',
       alvoTermo: limparTermo(trocar[2]),
