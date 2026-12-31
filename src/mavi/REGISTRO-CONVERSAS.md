@@ -64,6 +64,11 @@ para separar os registros antigos dos novos.
 
 - Clique em opção, edição direta na lista e recálculo: só mensagem de texto.
 - Nada enquanto `MAVI_ATIVA=0`.
+- Rajada: mesma sessão e mesma mensagem (sem contar espaços extras) em menos de
+  10 segundos viram uma linha só; fora da janela, grava normal. Mensagens sem
+  `sessao_id` contam como uma sessão só. É o melhor esforço por instância da
+  Vercel: instância nova não conhece o que a anterior viu. A regra está em
+  `dedupe-registro.ts`.
 - IP, navegador, nome ou e-mail. A pessoa ainda pode digitar um dado pessoal na
   mensagem, e o texto é guardado como veio: revise antes de usar no treino.
 

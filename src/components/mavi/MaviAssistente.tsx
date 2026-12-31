@@ -33,6 +33,7 @@ import type {
 } from '../../mavi/contratos'
 import { lerOuCriarSessao } from '../../mavi/sessao-anonima'
 import { EVENTO_ABRIR_MAVI } from './evento-widget'
+import { criarTravaDeRajada } from './trava-de-rajada'
 
 // Fase 2: a Mavi visível. Entrada na home, painel de conversa e lista
 // editável fora do chat. O cliente só guarda estado e desenha cards; quem
@@ -40,6 +41,8 @@ import { EVENTO_ABRIR_MAVI } from './evento-widget'
 
 type CardLista = Extract<CardMavi, { tipo: 'lista' }>
 type CardTotais = Extract<CardMavi, { tipo: 'totais' }>
+type EscolhaDeOpcao = NonNullable<PedidoConversa['escolha']>
+type AcaoNaLista = OperacaoEditarLista | ({ tipo: 'escolher_opcao' } & EscolhaDeOpcao)
 
 interface MensagemChat {
   id: string
@@ -164,6 +167,8 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
   const campoRef = useRef<HTMLTextAreaElement>(null)
   const fimChatRef = useRef<HTMLDivElement>(null)
   const iniciouRef = useRef(false)
+  const travaAcaoRef = useRef(criarTravaDeRajada())
+  const travaMensagemRef = useRef(criarTravaDeRajada())
   // Último estado que este painel leu ou gravou; undefined até a primeira leitura.
   const estadoGravadoRef = useRef<string | null | undefined>(undefined)
   // Em /mavi existem dois painéis (o da página e o do widget, escondido): id fixo se repetiria.
@@ -184,6 +189,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
 
       const lista = resposta.cards.find((c): c is CardLista => c.tipo === 'lista')
       if (lista) setCardLista(lista)
+      else if (resposta.estado.linhas.length === 0) setCardLista(null)
       const totais = resposta.cards.find((c): c is CardTotais => c.tipo === 'totais')
       if (totais) setCardTotais(totais)
       else if (resposta.estado.linhas.length === 0) setCardTotais(null)
@@ -331,6 +337,7 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
   async function enviarMensagem(mensagemBruta: string) {
     const mensagem = mensagemBruta.trim()
     if (!mensagem || carregando) return
+    if (!travaMensagemRef.current.permitir(mensagem)) return
     setTexto('')
     setAba('conversa')
     setMensagens((atual) => [...atual, { id: novoId(), autor: 'pessoa', texto: mensagem }])
@@ -374,15 +381,23 @@ export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
     )
   }
 
+  function podeAgirNaLista(acao: AcaoNaLista): boolean {
+    return !carregando && travaAcaoRef.current.permitir(JSON.stringify(acao))
+  }
+
+  // Ação na lista é silenciosa: o painel já mostra o resultado, e o chat fica só para conversa.
   function escolherOpcao(linhaId: string, produtoId: string) {
-    if (carregando) return
+    if (!podeAgirNaLista({ tipo: 'escolher_opcao', linhaId, produtoId })) return
     registrarEvento('mavi_opcao_escolhida')
-    void enviarPedido({ acao: 'escolher_opcao', mensagem: null, estado, escolha: { linhaId, produtoId } })
+    void enviarPedido(
+      { acao: 'escolher_opcao', mensagem: null, estado, escolha: { linhaId, produtoId } },
+      { silencioso: true },
+    )
   }
 
   function editar(operacao: OperacaoEditarLista) {
-    if (carregando) return
-    void enviarPedido({ acao: 'editar_lista', mensagem: null, estado, operacao })
+    if (!podeAgirNaLista(operacao)) return
+    void enviarPedido({ acao: 'editar_lista', mensagem: null, estado, operacao }, { silencioso: true })
   }
 
   const totalLinhas = cardLista?.linhas.length ?? estado.linhas.length

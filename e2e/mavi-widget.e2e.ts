@@ -30,6 +30,24 @@ async function pedirArroz(page: Page): Promise<void> {
   await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
 }
 
+// Por CSS, e não por papel: no celular a conversa fica escondida enquanto a aba da lista está aberta.
+function bolhasDoChat(page: Page, autor: 'mavi' | 'pessoa'): Locator {
+  const canto = autor === 'mavi' ? 'rounded-bl-md' : 'rounded-br-md'
+  // px-4 separa a mensagem dos cards de opções, que têm o mesmo canto e usam p-4
+  return dialogoMavi(page).locator(`section[aria-label="Conversa com a Mavi"] div.${canto}.px-4`)
+}
+
+async function abrirListaComLeite(page: Page): Promise<void> {
+  await page.goto('/')
+  await botaoFlutuante(page).click()
+  await campoMavi(page).fill('leite')
+  await dialogoMavi(page).getByRole('button', { name: 'Enviar' }).click()
+  await dialogoMavi(page).getByRole('button', { name: 'Minha lista (1)' }).click()
+  await expect(
+    dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras (1)', exact: true }),
+  ).toBeVisible()
+}
+
 // A marca some se o navegador recarregar a página: prova que a navegação foi só no cliente.
 async function marcarDocumento(page: Page): Promise<void> {
   await page.evaluate(() => document.documentElement.setAttribute('data-sem-recarga', 'sim'))
@@ -202,6 +220,57 @@ test.describe('celular', () => {
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page).getByRole('button', { name: 'Minha lista (2)' })).toBeVisible()
     await expect(dialogoMavi(page).getByText(/montei sua lista de compras/)).toBeVisible()
+  })
+
+  test('remover o último item em rajada esvazia o painel e não escreve no chat', async ({ page }) => {
+    await abrirListaComLeite(page)
+    const bolhasAntes = await bolhasDoChat(page, 'mavi').count()
+    expect(bolhasAntes).toBeGreaterThan(1)
+
+    const remover = dialogoMavi(page).getByRole('button', { name: /^Remover / })
+    await remover.click()
+    for (let tentativa = 0; tentativa < 10; tentativa++) {
+      // o botão some junto com o item: não achar é o esperado
+      await remover.click({ timeout: 200 }).catch(() => undefined)
+    }
+
+    await expect(
+      dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras', exact: true }),
+    ).toBeVisible()
+    await expect(dialogoMavi(page).getByText(/Sua lista de compras está vazia/)).toBeVisible()
+    await expect(remover).toHaveCount(0)
+    await expect(bolhasDoChat(page, 'mavi').filter({ hasText: 'Sua lista está vazia' })).toHaveCount(0)
+    await expect(bolhasDoChat(page, 'mavi')).toHaveCount(bolhasAntes)
+  })
+
+  test('mudar a quantidade pelo + e pelo − não escreve no chat', async ({ page }) => {
+    await abrirListaComLeite(page)
+    const bolhasAntes = await bolhasDoChat(page, 'mavi').count()
+    const quantidade = dialogoMavi(page).locator('[aria-label="Quantidade"] span')
+    const inicial = await quantidade.innerText()
+
+    await dialogoMavi(page)
+      .getByRole('button', { name: /^Aumentar / })
+      .click()
+    await expect(quantidade).not.toHaveText(inicial)
+    await dialogoMavi(page)
+      .getByRole('button', { name: /^Diminuir / })
+      .click()
+    await expect(quantidade).toHaveText(inicial)
+    await expect(bolhasDoChat(page, 'mavi')).toHaveCount(bolhasAntes)
+  })
+
+  test('a mesma mensagem enviada duas vezes seguidas vira um turno só', async ({ page }) => {
+    await page.goto('/')
+    await botaoFlutuante(page).click()
+    const sugestao = dialogoMavi(page).getByRole('button', { name: 'fralda', exact: true })
+    await sugestao.evaluate((botao: HTMLButtonElement) => {
+      botao.click()
+      botao.click()
+    })
+    await expect(sugestao).toBeEnabled()
+    await expect(bolhasDoChat(page, 'pessoa')).toHaveCount(1)
+    await expect(bolhasDoChat(page, 'mavi')).toHaveCount(2)
   })
 
   test('cada abertura registra mavi_aberta uma vez, com a origem de quem abriu', async ({ page }) => {

@@ -170,6 +170,17 @@ describe('POST /api/mavi/conversa: registro', () => {
     expect(erroNoConsole).toHaveBeenCalledTimes(1)
   })
 
+  it('mensagem idêntica em rajada responde sempre e grava uma vez só', async () => {
+    esperarRespostaNormal(await conversar())
+    esperarRespostaNormal(await conversar({ idMensagem: 'm2' }))
+    await rodarTarefas()
+    expect(inserir).toHaveBeenCalledTimes(1)
+
+    await conversar({ idMensagem: 'm3', mensagem: 'arroz 5kg' })
+    await rodarTarefas()
+    expect(inserir).toHaveBeenCalledTimes(2)
+  })
+
   it('kill switch: modo manual responde e nada é gravado', async () => {
     vi.stubEnv('MAVI_ATIVA', '0')
     const { status, corpo } = await conversar()

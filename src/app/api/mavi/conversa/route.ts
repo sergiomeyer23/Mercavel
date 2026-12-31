@@ -4,6 +4,7 @@ import { baseMaviNoServidor } from '../../../../mavi/base-servidor'
 import { pedidoConversaSchema } from '../../../../mavi/contratos'
 import type { PedidoConversa, RespostaConversa } from '../../../../mavi/contratos'
 import { processarConversa } from '../../../../mavi/conversa'
+import { criarDedupadorRegistro } from '../../../../mavi/dedupe-registro'
 import { gravarRegistro, relatarFalhaDoRegistro } from '../../../../mavi/gravacao-conversa'
 import { criarRastro, type RastroConversa } from '../../../../mavi/rastro-conversa'
 import { montarRegistro } from '../../../../mavi/registro-conversa'
@@ -17,6 +18,7 @@ export const dynamic = 'force-dynamic'
 
 const CORPO_MAX_BYTES = 64 * 1024
 const SEM_CACHE = { 'Cache-Control': 'no-store' }
+const dedupadorRegistro = criarDedupadorRegistro()
 
 function maviAtiva(): boolean {
   return process.env.MAVI_ATIVA !== '0'
@@ -28,7 +30,8 @@ function maviAtiva(): boolean {
 function agendarRegistro(pedido: PedidoConversa, resposta: RespostaConversa, rastro: RastroConversa): void {
   try {
     const registro = montarRegistro(pedido, resposta, rastro)
-    if (registro) after(() => gravarRegistro(registro))
+    if (!registro || !dedupadorRegistro.deveGravar(registro, Date.now())) return
+    after(() => gravarRegistro(registro))
   } catch (erro) {
     relatarFalhaDoRegistro(erro)
   }
