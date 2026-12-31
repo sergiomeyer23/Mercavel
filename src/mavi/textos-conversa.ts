@@ -1,6 +1,6 @@
 import type { BaseMavi } from './base'
 import type { EstadoMavi, ExpressaoMavi, ItemNaoEncontrado, LinhaMavi } from './contratos'
-import { compararTotal } from './ferramentas'
+import { compararTotal, linhaCard } from './ferramentas'
 import type { AdicaoDeItens } from './portao-existencia'
 import { acharCanonico, rotuloCanonico } from './produtos-canonicos'
 import { juntar, textoDosSemPreco, textoDoTotalSemPreco } from './textos-sem-preco'
@@ -77,7 +77,7 @@ export function textoDosTipos(base: BaseMavi, novas: LinhaMavi[]): string {
  * Nome para a confirmação, com acento: o termo do pedido é normalizado
  * ("cafe", "feijao carioca"); o dataset canônico guarda a grafia certa.
  */
-const nomeDaLinha = (linha: LinhaMavi): string => {
+export const nomeDaLinha = (linha: LinhaMavi): string => {
   if (linha.estado.tipo === 'sem_preco') return rotuloCanonico(linha.estado)
   const canonico = acharCanonico(linha.pedido.termo, linha.pedido.textoOriginal)
   if (!canonico) return linha.pedido.termo
@@ -140,6 +140,20 @@ export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): strin
   return partes.join(' ')
 }
 
+/** Diz o que entrou no lugar, pelo rótulo real; se a troca deu no mesmo produto, não finge que trocou. */
+export function textoDaTroca(base: BaseMavi, estado: EstadoMavi, antes: LinhaMavi, nova: LinhaMavi): string {
+  const rotulo = linhaCard(base, nova).rotulo.replace(/\s*\(mais barato de cada mercado\)/i, '')
+  const deuNoMesmo = JSON.stringify(antes.estado) === JSON.stringify(nova.estado)
+  const semPreco = nova.estado.tipo === 'sem_preco' ? [rotuloCanonico(nova.estado)] : []
+  return [
+    textoDaLista(estado, deuNoMesmo ? `Na sua lista já é ${rotulo}.` : `Troquei: agora é ${rotulo}.`),
+    textoDosSemPreco(semPreco),
+    textoDosTipos(base, [nova]),
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
 export function textoDosRetirados(termos: string[]): string {
   return termos.length > 0 ? ` Tirei da sua lista o que não existe no Mercavel: ${termos.join(', ')}.` : ''
 }
@@ -159,7 +173,8 @@ export function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): s
       (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
     ).length
     if (pendentes > 0) {
-      return `Comparei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
+      const avisoSemPreco = semPreco.length > 0 ? ` ${textoDosSemPreco(semPreco)}` : ''
+      return `Comparei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.${avisoSemPreco}`
     }
     if (semPreco.length > 0) return textoDoTotalSemPreco(semPreco)
     return 'Comparei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
@@ -297,6 +312,17 @@ export function textoConversa(
           'Você tem razão de reclamar, me desculpa. Me conta o que ficou ruim que eu corrijo agora: foi a lista, algum item errado ou a comparação?',
         expressao: 'pensando',
       }
+    case 'correcao_vaga':
+      return {
+        texto:
+          'Poxa, desculpa. Me diz o que você queria no lugar — ou fala “desfaz” que eu volto a última alteração.',
+        expressao: 'pensando',
+      }
+    case 'recusa_proposta':
+      return {
+        texto: 'Tudo bem, não coloquei nada. Se quiser, me diz os produtos e eu monto do seu jeito.',
+        expressao: 'qual-voce-quer',
+      }
     case 'risada':
       return { texto: `Adoro quando a compra começa leve assim. ${lista}`, expressao: 'achou-economia' }
     case 'piada':
@@ -318,7 +344,7 @@ export function textoConversa(
       }
     default:
       if (tipo?.startsWith('nome:')) {
-        const nome = tipo.slice(5)
+        const [nome] = tipo.slice(5).split(' ')
         const bonito = nome.charAt(0).toUpperCase() + nome.slice(1)
         return { texto: `Prazer, ${bonito}! Eu sou a Mavi. ${lista}`, expressao: 'lista-montada' }
       }

@@ -1,20 +1,24 @@
-import { normalizarTexto, type BaseMavi } from './base'
+import { linhasDoAlvo, linhasDoAlvoOuUltima, substituirLinha } from './alvo-da-lista'
+import type { BaseMavi } from './base'
 import { classificarIntencao } from './classificador-intencao'
-import type { EstadoMavi, LinhaMavi, PedidoConversa, RespostaConversa, SaidaParser } from './contratos'
+import { atualizarContextoAposMutacao, rotuloDaMutacao, semPendencias } from './contexto'
+import type { EstadoMavi, PedidoConversa, RespostaConversa, SaidaParser } from './contratos'
+import { comNovaQuantidade, trocarItemDaLinha } from './edicao-de-linha'
+import { executarPlano } from './executor'
 import { aplicarOperacao, faqDoSite, linhaCard, maioresDiferencas, produtoComparado } from './ferramentas'
+import { interpretarComLLM, planejar } from './interpretador'
 import { parsearMensagemRegras } from './parser-regras'
+import type { PlanoDeAcoes } from './plano-acoes'
+import { adicionarItens, adicionarPeloNome, pedidoDoItem, retirarInexistentes } from './portao-existencia'
+import { rotuloCanonico } from './produtos-canonicos'
+import { criarProvedorDoAmbiente, type ProvedorLLM } from './provedor-llm'
 import {
-  adicionarItens,
-  adicionarPeloNome,
-  pedidoDoItem,
-  rejeicaoDaLinha,
-  retirarInexistentes,
-} from './portao-existencia'
-import { acharCanonico, contemPalavras, rotuloCanonico } from './produtos-canonicos'
-import {
+  criarRastro,
   interpretacaoDasRegras,
   interpretacaoDoNomeExato,
   interpretacaoDoPapo,
+  interpretacaoDoPlano,
+  type MedicaoConversa,
   type RastroConversa,
 } from './rastro-conversa'
 import { resolverPedido, revalidarEstado } from './resolucao-canonica'
@@ -25,6 +29,7 @@ import {
   textoAposAdicionar,
   textoConversa,
   textoDaLista,
+  textoDaTroca,
   textoDoTotal,
   textoDosNaoEncontrados,
   textoDosRetirados,
@@ -32,8 +37,9 @@ import {
 } from './textos-conversa'
 import { textoDaPerguntaSemPreco, textoDosSemPreco } from './textos-sem-preco'
 
-// Orquestrador determinístico da Fase 1: lê a intenção, chama a ferramenta e
-// devolve a resposta. Os textos ficam em textos-conversa.ts.
+// Orquestrador. O plano (interpretador + executor) cuida de várias ações, referência
+// e contexto; o resto segue o fluxo determinístico de uma ação da Fase 1. O modelo só
+// entra em processarConversaAsync, quando há provedor e as regras não entenderam.
 
 const LISTA_AJUSTADA = 'Pronto, ajustei sua lista.'
 
@@ -42,45 +48,6 @@ export interface OpcoesConversa {
   agora?: Date
   /** Preenchido durante o processamento, para o registro da conversa. */
   rastro?: RastroConversa
-}
-
-/** "tira a mandioca" acha o item que entrou como "aipim". */
-function linhasDoCanonico(linhas: LinhaMavi[], alvoTermo: string): LinhaMavi[] {
-  const canonico = acharCanonico(alvoTermo)
-  if (!canonico) return []
-  const { produto, variante } = canonico
-  return linhas.filter(
-    ({ estado }) =>
-      estado.tipo === 'sem_preco' &&
-      estado.nome === produto.nome &&
-      (!variante || estado.variante === variante),
-  )
-}
-
-function linhasDoAlvo(estado: EstadoMavi, alvoTermo: string | null): LinhaMavi[] {
-  if (!alvoTermo) return []
-  const doCanonico = linhasDoCanonico(estado.linhas, alvoTermo)
-  if (doCanonico.length > 0) return doCanonico
-  const alvo = normalizarTexto(alvoTermo)
-  return estado.linhas.filter((linha) => {
-    const termo = normalizarTexto(linha.pedido.termo)
-    // Por palavra inteira: "maca" está dentro de "macarrao".
-    if (linha.estado.tipo === 'sem_preco') return contemPalavras(termo, alvo) || contemPalavras(alvo, termo)
-    const produtoId = linha.estado.tipo === 'resolvido' ? normalizarTexto(linha.estado.produtoId) : ''
-    return (
-      termo === alvo || termo.includes(alvo) || alvo.includes(termo) || produtoId.split(' ').includes(alvo)
-    )
-  })
-}
-
-/** Sem alvo nomeado ("muda pra 3 kg", "troca por pernil"), vale a última linha, que é a do contexto. */
-function linhasDoAlvoOuUltima(estado: EstadoMavi, alvoTermo: string | null): LinhaMavi[] {
-  return alvoTermo ? linhasDoAlvo(estado, alvoTermo) : estado.linhas.slice(-1)
-}
-
-function substituirLinha(estado: EstadoMavi, nova: LinhaMavi): EstadoMavi {
-  const linhas = estado.linhas.map((linha) => (linha.pedido.linhaId === nova.pedido.linhaId ? nova : linha))
-  return { ...estado, linhas }
 }
 
 // "arroz, não quero café": o café sai da lista se estava nela, e a resposta diz
@@ -117,7 +84,7 @@ function responderPapo(
   if (subtipo === 'limpar_lista') {
     return montarResposta(
       contexto,
-      { ...estado, linhas: [] },
+      semPendencias({ ...estado, linhas: [] }),
       'Pronto, limpei sua lista de compras. Me manda os produtos quando quiser começar outra.',
       { expressao: 'lista-vazia' },
     )
@@ -220,16 +187,7 @@ function responderQuantidade(
       { avisos: ['quantidade_ambigua'] },
     )
   }
-  const alvo = alvos[0]
-  const pedido = {
-    ...alvo.pedido,
-    quantidadeCompra: parser.novaQuantidade,
-    ...(parser.novaUnidade ? { unidadeCompra: parser.novaUnidade } : {}),
-  }
-  const resolvida = resolverPedido(contexto.base, pedido)
-  // Mudar a quantidade não pode derrubar produto que já estava certo na lista.
-  const perdeuProduto = resolvida.estado.tipo === 'sem_preco' && alvo.estado.tipo === 'resolvido'
-  const nova = rejeicaoDaLinha(resolvida) || perdeuProduto ? { ...alvo, pedido } : resolvida
+  const nova = comNovaQuantidade(contexto.base, alvos[0], parser.novaQuantidade, parser.novaUnidade)
   const ajustado = substituirLinha(estado, nova)
   return montarResposta(contexto, ajustado, textoDaLista(ajustado, LISTA_AJUSTADA))
 }
@@ -241,9 +199,9 @@ function responderTroca(
   mensagem: string,
 ): RespostaConversa {
   const { base } = contexto
-  const alvos = linhasDoAlvoOuUltima(estado, parser.alvoTermo)
+  const [alvo, ...outros] = linhasDoAlvoOuUltima(estado, parser.alvoTermo)
   const item = parser.itens[0]
-  if (alvos.length !== 1 || !item) {
+  if (!alvo || outros.length > 0 || !item) {
     return montarResposta(
       contexto,
       estado,
@@ -251,22 +209,13 @@ function responderTroca(
       { avisos: ['troca_ambigua'] },
     )
   }
-  const { linhaId, quantidadeCompra } = alvos[0].pedido
-  const nova = resolverPedido(base, { ...pedidoDoItem(item, linhaId, mensagem), quantidadeCompra })
-  const rejeitado = rejeicaoDaLinha(nova)
-  if (rejeitado) {
-    const texto = `${textoDosNaoEncontrados([rejeitado])} Mantive ${alvos[0].pedido.termo} como estava.`
-    return montarResposta(contexto, estado, texto, { itensNaoEncontrados: [rejeitado] })
+  const troca = trocarItemDaLinha(base, alvo, item, mensagem)
+  if ('rejeitado' in troca) {
+    const texto = `${textoDosNaoEncontrados([troca.rejeitado])} Mantive ${alvo.pedido.termo} como estava.`
+    return montarResposta(contexto, estado, texto, { itensNaoEncontrados: [troca.rejeitado] })
   }
-  const trocado = substituirLinha(estado, nova)
-  const semPreco = nova.estado.tipo === 'sem_preco' ? [rotuloCanonico(nova.estado)] : []
-  const partes = [
-    textoDaLista(trocado, LISTA_AJUSTADA),
-    textoDosSemPreco(semPreco),
-    textoDosTipos(base, [nova]),
-  ]
-  const texto = partes.filter(Boolean).join(' ')
-  return montarResposta(contexto, trocado, texto)
+  const trocado = substituirLinha(estado, troca.nova)
+  return montarResposta(contexto, trocado, textoDaTroca(base, trocado, alvo, troca.nova))
 }
 
 function responderAdicao(
@@ -317,6 +266,30 @@ function responderNaoEntendi(
   })
 }
 
+function responderPlano(
+  contexto: ContextoConversa,
+  estado: EstadoMavi,
+  mensagem: string,
+  plano: PlanoDeAcoes,
+  modo: 'deterministico' | 'llm',
+): RespostaConversa {
+  const { base, pedido, agora } = contexto
+  const feito = executarPlano(base, estado, plano, { agora, idMensagem: pedido.idMensagem, mensagem })
+  return montarResposta(contexto, feito.estado, feito.texto, {
+    modo,
+    cards: feito.cards,
+    avisos: feito.avisos,
+    expressao: feito.expressao,
+    itensNaoEncontrados: feito.barrados,
+  })
+}
+
+/** Clique e fluxo de uma ação também viram passo de desfazer; o plano já registra o dele. */
+function comPassoDeDesfazer(antes: EstadoMavi, resposta: RespostaConversa): RespostaConversa {
+  const { estado } = resposta
+  return { ...resposta, estado: atualizarContextoAposMutacao(antes, estado, rotuloDaMutacao(antes, estado)) }
+}
+
 function responderMensagem(
   contexto: ContextoConversa,
   estado: EstadoMavi,
@@ -324,10 +297,25 @@ function responderMensagem(
 ): RespostaConversa {
   if (!mensagem) return montarResposta(contexto, estado, textoDaLista(estado, 'Sua lista continua aqui.'))
 
-  const { base, pedido, agora, rastro } = contexto
+  const { base, rastro } = contexto
   // Cópia: o portão soma quantidade na própria linha, e o "antes" mudaria junto.
-  if (rastro) rastro.estadoAnterior = structuredClone(estado)
+  const antes = structuredClone(estado)
+  if (rastro) rastro.estadoAnterior = antes
 
+  const plano = planejar(mensagem, estado, base)
+  if (plano) {
+    if (rastro) rastro.interpretacao = interpretacaoDoPlano(plano, 'regras')
+    return responderPlano(contexto, estado, mensagem, plano, 'deterministico')
+  }
+  return comPassoDeDesfazer(antes, responderUmaAcao(contexto, estado, mensagem))
+}
+
+function responderUmaAcao(
+  contexto: ContextoConversa,
+  estado: EstadoMavi,
+  mensagem: string,
+): RespostaConversa {
+  const { base, pedido, agora, rastro } = contexto
   const { intencao, subtipo } = classificarIntencao(mensagem)
   if (intencao === 'papo') {
     if (rastro) rastro.interpretacao = interpretacaoDoPapo(subtipo)
@@ -389,7 +377,8 @@ export function processarConversa(
     agora: opcoes.agora ?? new Date(),
     rastro: opcoes.rastro,
   }
-  const revalidado = revalidarEstado(base, pedido.estado)
+  // Cópia: o estado do pedido é de quem chamou, e a soma em item repetido altera a linha.
+  const revalidado = revalidarEstado(base, structuredClone(pedido.estado))
 
   if (opcoes.ativa === false) {
     return montarResposta(
@@ -402,13 +391,16 @@ export function processarConversa(
   if (pedido.acao === 'recalcular') {
     return montarResposta(contexto, revalidado, textoDoTotal(base, revalidado, contexto.agora))
   }
-  if (pedido.acao === 'escolher_opcao' && pedido.escolha) {
-    const estado = aplicarOperacao(base, revalidado, { tipo: 'trocar', ...pedido.escolha })
-    return montarResposta(contexto, estado, textoDaLista(estado, LISTA_AJUSTADA))
-  }
-  if (pedido.acao === 'editar_lista' && pedido.operacao) {
-    const estado = aplicarOperacao(base, revalidado, pedido.operacao)
-    return montarResposta(contexto, estado, textoDaLista(estado, LISTA_AJUSTADA))
+  const operacao =
+    pedido.acao === 'escolher_opcao' && pedido.escolha
+      ? { tipo: 'trocar' as const, ...pedido.escolha }
+      : pedido.acao === 'editar_lista'
+        ? pedido.operacao
+        : undefined
+  if (operacao) {
+    const estado = aplicarOperacao(base, revalidado, operacao)
+    const resposta = montarResposta(contexto, estado, textoDaLista(estado, LISTA_AJUSTADA))
+    return comPassoDeDesfazer(revalidado, resposta)
   }
 
   const mensagem = pedido.mensagem?.trim() ?? ''
@@ -416,4 +408,64 @@ export function processarConversa(
   const { estado, retirados } = retirarInexistentes(revalidado)
   const resposta = responderMensagem(contexto, estado, mensagem)
   return { ...resposta, texto: resposta.texto + textoDosRetirados(retirados) }
+}
+
+export interface OpcoesConversaAsync extends OpcoesConversa {
+  /** Sem informar, vale o do ambiente; null força só regras. */
+  provedor?: ProvedorLLM | null
+}
+
+const CONFIANCA_SEM_MODELO = 0.6
+
+/** Só frase que as regras leram mal paga modelo. */
+function precisaDoModelo({ interpretacao }: RastroConversa): boolean {
+  const parser = interpretacao?.parser
+  return Boolean(parser && (parser.acao === 'nao_entendi' || parser.confianca < CONFIANCA_SEM_MODELO))
+}
+
+/** Responde pelas regras primeiro. O modelo só substitui essa resposta com plano válido e executado. */
+export async function processarConversaAsync(
+  base: BaseMavi,
+  pedido: PedidoConversa,
+  opcoes: OpcoesConversaAsync = {},
+): Promise<RespostaConversa> {
+  const inicio = performance.now()
+  const agora = opcoes.agora ?? new Date()
+  const rastro = opcoes.rastro ?? criarRastro()
+  const medir = (
+    origemPlano: MedicaoConversa['origemPlano'],
+    tokensEntrada: number | null = null,
+    tokensSaida: number | null = null,
+  ): void => {
+    const latenciaMs = Math.round(performance.now() - inicio)
+    rastro.medicao = { latenciaMs, origemPlano, tokensEntrada, tokensSaida }
+  }
+
+  const dasRegras = processarConversa(base, pedido, { ...opcoes, agora, rastro })
+  const provedor = opcoes.provedor === undefined ? criarProvedorDoAmbiente() : opcoes.provedor
+  if (!provedor || !precisaDoModelo(rastro)) {
+    medir('regras')
+    return dasRegras
+  }
+
+  const mensagem = pedido.mensagem?.trim() ?? ''
+  const { estado, retirados } = retirarInexistentes(revalidarEstado(base, structuredClone(pedido.estado)))
+  const lida = await interpretarComLLM(mensagem, estado, provedor)
+  if (!lida) {
+    medir('fallback')
+    return dasRegras
+  }
+  try {
+    const rastroDoPlano = criarRastro()
+    const contexto: ContextoConversa = { base, pedido, agora, rastro: rastroDoPlano }
+    const resposta = responderPlano(contexto, estado, mensagem, lida.plano, 'llm')
+    rastro.interpretacao = interpretacaoDoPlano(lida.plano, 'llm')
+    rastro.barrados = rastroDoPlano.barrados
+    medir('llm', lida.tokensEntrada, lida.tokensSaida)
+    return { ...resposta, texto: resposta.texto + textoDosRetirados(retirados) }
+  } catch (erro) {
+    console.error(`[mavi] plano não executado: ${erro instanceof Error ? erro.message : 'erro desconhecido'}`)
+    medir('fallback', lida.tokensEntrada, lida.tokensSaida)
+    return dasRegras
+  }
 }

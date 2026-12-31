@@ -3,14 +3,14 @@ import type { NextRequest } from 'next/server'
 import { baseMaviNoServidor } from '../../../../mavi/base-servidor'
 import { pedidoConversaSchema } from '../../../../mavi/contratos'
 import type { PedidoConversa, RespostaConversa } from '../../../../mavi/contratos'
-import { processarConversa } from '../../../../mavi/conversa'
+import { processarConversaAsync } from '../../../../mavi/conversa'
 import { criarDedupadorRegistro } from '../../../../mavi/dedupe-registro'
 import { gravarRegistro, relatarFalhaDoRegistro } from '../../../../mavi/gravacao-conversa'
 import { criarRastro, type RastroConversa } from '../../../../mavi/rastro-conversa'
 import { montarRegistro } from '../../../../mavi/registro-conversa'
 
-// Endpoint determinístico da Mavi (Fases 0 e 1). Sem LLM nesta fase: router de
-// regras, matching e total rodam no servidor sobre a base JSON versionada.
+// Endpoint da Mavi. Regras, matching e total rodam no servidor sobre a base JSON
+// versionada. O modelo só entra com GROQ_API_KEY e quando as regras não entendem.
 // Kill switch: MAVI_ATIVA=0 devolve modo manual sem apagar a lista do cliente.
 
 export const runtime = 'nodejs'
@@ -80,7 +80,10 @@ export async function POST(requisicao: NextRequest) {
 
   try {
     const rastro = criarRastro()
-    const resposta = processarConversa(baseMaviNoServidor(), pedido.data, { ativa: maviAtiva(), rastro })
+    const resposta = await processarConversaAsync(baseMaviNoServidor(), pedido.data, {
+      ativa: maviAtiva(),
+      rastro,
+    })
     agendarRegistro(pedido.data, resposta, rastro)
     return NextResponse.json(resposta, { headers: SEM_CACHE })
   } catch {

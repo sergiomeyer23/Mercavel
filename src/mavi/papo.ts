@@ -28,7 +28,14 @@ export function conversaDaMensagem(texto: string): string | null {
   if (/^(tudo bem|tudo certo|como voce esta|como vai|como esta|beleza)$/.test(limpo)) return 'como_esta'
   if (/^(obrigado|obrigada|brigado|brigada|valeu|muito obrigado|muito obrigada)$/.test(limpo))
     return 'obrigado'
-  if (/^(tchau|ate mais|ate logo|fui|falou)$/.test(limpo)) return 'tchau'
+  // A normalização já trocou a vírgula por espaço: "tchau, até mais" chega emendado.
+  if (/^(?:(?:tchau|ate mais|ate logo|fui|falou)(?: |$))+$/.test(limpo)) return 'tchau'
+  if (/^(?:valeu|obrigad[oa]|boa noite|bom dia|boa tarde) (?:tchau|ate mais|ate logo|fui|falou)$/.test(limpo)) {
+    return 'tchau'
+  }
+  if (/^(?:mas )?nao (?:era|foi) (?:bem )?iss?o(?: que eu (?:queria|quero|pedi|falei))?$/.test(limpo)) {
+    return 'correcao_vaga'
+  }
   if (
     /^(quem e voce|qual seu nome|como voce se chama|voce e um robo|voce e uma ia|voce e real)$/.test(limpo)
   ) {
@@ -43,7 +50,9 @@ export function conversaDaMensagem(texto: string): string | null {
     return 'conversa'
   }
   if (
-    /^(voce e linda|voce e legal|voce e fofa|gostei|parabens|muito bom|muito boa|adorei|show)$/.test(limpo)
+    /^(voce e linda|voce e legal|voce e fofa|gostei|parabens|muito bom|muito boa|adorei|show|perfeito|otimo|maravilha|excelente)$/.test(
+      limpo,
+    )
   ) {
     return 'elogio'
   }
@@ -51,8 +60,11 @@ export function conversaDaMensagem(texto: string): string | null {
 
   // Interação mais ampla: a pessoa conversa, a Mavi responde como gente e
   // traz de volta para a lista sem transformar papo em produto.
-  const nome = limpo.match(/^meu nome e ([a-z]+)$/)
-  if (nome) return `nome:${nome[1]}`
+  const nome = limpo.match(/^meu nome e ([a-z]+(?: [a-z]+){0,5})$/)?.[1]
+  // "meu nome é Ana e quero arroz" é pedido, não nome comprido.
+  if (nome && !temTermoConhecido(nome) && !/\b(quero|preciso|coloca|adiciona|bota|tira)\b/.test(nome)) {
+    return `nome:${nome}`
+  }
   if (/\b(o que tem|o que esta|quantos itens|como esta) (na |a )?minha lista\b/.test(limpo))
     return 'minha_lista'
   if (/^(limpa|apaga|esvazia|zera)( a| minha)? lista$/.test(limpo) || /^apaga tudo$/.test(limpo)) {

@@ -8,7 +8,7 @@ import type {
   PedidoConversa,
   RespostaConversa,
 } from './contratos'
-import type { InterpretacaoMensagem, RastroConversa } from './rastro-conversa'
+import type { InterpretacaoMensagem, MedicaoConversa, RastroConversa } from './rastro-conversa'
 import { ehIdDeSessao } from './sessao-anonima'
 
 // Monta a linha de `mavi_conversas` (supabase/schema.sql): o que a pessoa disse,
@@ -16,7 +16,7 @@ import { ehIdDeSessao } from './sessao-anonima'
 // gravacao-conversa.ts. Campos em snake_case porque viram coluna e chave de jsonb.
 
 /** Suba o número quando mudar regra de interpretação, para separar os registros no dataset. */
-const REVISAO_DO_MOTOR = 'regras-2'
+const REVISAO_DO_MOTOR = 'regras-3'
 export const VERSAO_MOTOR_MAVI = `${pacote.version}+${REVISAO_DO_MOTOR}`
 
 interface MedidaRegistrada {
@@ -63,6 +63,15 @@ export interface DesfechoRegistrado {
   barrados: ItemBarrado[]
   avisos: string[]
   resposta: string
+  medicao?: MedicaoRegistrada
+}
+
+/** Tokens null quando nenhum modelo respondeu: não é zero, é "não se aplica". */
+export interface MedicaoRegistrada {
+  latencia_ms: number
+  origem_plano: MedicaoConversa['origemPlano']
+  tokens_entrada: number | null
+  tokens_saida: number | null
 }
 
 export interface RegistroConversa {
@@ -162,11 +171,18 @@ function registrarDesfecho(
   }
 }
 
+const registrarMedicao = (medicao: MedicaoConversa): MedicaoRegistrada => ({
+  latencia_ms: medicao.latenciaMs,
+  origem_plano: medicao.origemPlano,
+  tokens_entrada: medicao.tokensEntrada,
+  tokens_saida: medicao.tokensSaida,
+})
+
 /** Null quando não houve mensagem interpretada: recálculo, clique, texto vazio ou Mavi desligada. */
 export function montarRegistro(
   pedido: PedidoConversa,
   resposta: RespostaConversa,
-  { interpretacao, estadoAnterior, barrados }: RastroConversa,
+  { interpretacao, estadoAnterior, barrados, medicao }: RastroConversa,
 ): RegistroConversa | null {
   if (!interpretacao || !estadoAnterior || !pedido.mensagem) return null
   return {
@@ -175,7 +191,10 @@ export function montarRegistro(
     mensagem: pedido.mensagem,
     intencao: interpretacao.intencao,
     interpretacao: registrarInterpretacao(interpretacao),
-    desfecho: registrarDesfecho(estadoAnterior, resposta, barrados),
+    desfecho: {
+      ...registrarDesfecho(estadoAnterior, resposta, barrados),
+      ...(medicao ? { medicao: registrarMedicao(medicao) } : {}),
+    },
     versao_motor: VERSAO_MOTOR_MAVI,
     versao_base: resposta.versaoBase,
   }

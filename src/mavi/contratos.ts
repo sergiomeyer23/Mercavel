@@ -9,12 +9,14 @@ export const MAVI_LIMITES = {
   linhasNaLista: 60,
   quantidadePorComando: 99,
   opcoesPorItem: 5,
+  passosParaDesfazer: 10,
 } as const
 
 export type IdLinha = string
 
-export type UnidadeCompra =
-  'un' | 'kg' | 'g' | 'l' | 'ml' | 'duzia' | 'bandeja' | 'pacote' | 'fardo' | 'caixa'
+// prettier-ignore
+const UNIDADES_COMPRA = ['un', 'kg', 'g', 'l', 'ml', 'duzia', 'bandeja', 'pacote', 'fardo', 'caixa'] as const
+export type UnidadeCompra = (typeof UNIDADES_COMPRA)[number]
 
 export interface TamanhoEmbalagem {
   valor: number
@@ -85,6 +87,18 @@ export interface EstadoMavi {
   linhas: LinhaMavi[]
   preferencias: { mercadosClube: string[] }
   atualizadoEm: string
+  /** Ausente em estado antigo ou sessão nova: vale o padrão de contexto.ts. */
+  contexto?: ContextoMavi
+}
+
+/** Memória da sessão, para referência, desfazer e pergunta em aberto. Nunca guarda dado pessoal. */
+export interface ContextoMavi {
+  ultimaLinhaId: IdLinha | null
+  ultimoTermoMencionado: string | null
+  orcamentoCentavos: number | null
+  ocasiaoPendente: { ocasiao: string; pessoas: number | null } | null
+  propostaPendente: { rotulos: string[]; itens: ItemParser[] } | null
+  desfazer: { rotulo: string; linhas: LinhaMavi[] }[]
 }
 
 export type OperacaoEditarLista =
@@ -239,20 +253,22 @@ export interface RespostaConversa {
   avisos: string[]
 }
 
-export type AcaoParser =
-  | 'montar_lista'
-  | 'adicionar'
-  | 'remover'
-  | 'trocar'
-  | 'mudar_quantidade'
-  | 'buscar_produto'
-  | 'comparar_produto'
-  | 'comparar_total'
-  | 'maiores_diferencas'
-  | 'faq'
-  | 'fora_escopo'
-  | 'conversa'
-  | 'nao_entendi'
+const ACOES_PARSER = [
+  'montar_lista',
+  'adicionar',
+  'remover',
+  'trocar',
+  'mudar_quantidade',
+  'buscar_produto',
+  'comparar_produto',
+  'comparar_total',
+  'maiores_diferencas',
+  'faq',
+  'fora_escopo',
+  'conversa',
+  'nao_entendi',
+] as const
+export type AcaoParser = (typeof ACOES_PARSER)[number]
 
 export interface ItemParser {
   termo: string
@@ -292,18 +308,7 @@ export const FAQ_IDS = [
 ] as const
 export type FaqId = (typeof FAQ_IDS)[number]
 
-const unidadeCompraSchema = z.enum([
-  'un',
-  'kg',
-  'g',
-  'l',
-  'ml',
-  'duzia',
-  'bandeja',
-  'pacote',
-  'fardo',
-  'caixa',
-])
+export const unidadeCompraSchema = z.enum(UNIDADES_COMPRA)
 
 const tamanhoSchema = z
   .object({
@@ -374,16 +379,61 @@ const estadoItemSchema = z.discriminatedUnion('tipo', [
     .strict(),
 ])
 
+export const linhaMaviSchema = z.object({ pedido: itemPedidoSchema, estado: estadoItemSchema }).strict()
+const linhasSchema = z.array(linhaMaviSchema).max(MAVI_LIMITES.linhasNaLista)
+
+const itemParserSchema = z
+  .object({
+    termo: z.string().min(1).max(120),
+    textoOriginal: z.string().max(200).optional(),
+    quantidadeCompra: z.number().positive().max(MAVI_LIMITES.quantidadePorComando),
+    unidadeCompra: unidadeCompraSchema,
+    marca: z.string().max(80).nullable(),
+    tamanhoEmbalagem: tamanhoSchema.nullable(),
+    restricoes: z.array(z.string().max(40)).max(12),
+    confianca: z.number().min(0).max(1),
+  })
+  .strict()
+
+/** Item de plano ou proposta: o teto é o da linha (999), e só o termo é obrigatório para o modelo. */
+export const itemDoPlanoSchema = itemParserSchema.extend({
+  quantidadeCompra: z.number().positive().max(999).default(1),
+  unidadeCompra: unidadeCompraSchema.default('un'),
+  marca: z.string().max(80).nullable().default(null),
+  tamanhoEmbalagem: tamanhoSchema.nullable().default(null),
+  restricoes: z.array(z.string().max(40)).max(12).default([]),
+  confianca: z.number().min(0).max(1).default(0.9),
+})
+export const itensDoPlanoSchema = z.array(itemDoPlanoSchema).min(1).max(MAVI_LIMITES.itensPorMensagem)
+
+export const contextoMaviSchema = z
+  .object({
+    ultimaLinhaId: z.string().max(80).nullable(),
+    ultimoTermoMencionado: z.string().max(120).nullable(),
+    orcamentoCentavos: z.number().int().positive().max(100_000_000).nullable(),
+    ocasiaoPendente: z
+      .object({ ocasiao: z.string().min(1).max(40), pessoas: z.number().int().positive().max(999).nullable() })
+      .strict()
+      .nullable(),
+    propostaPendente: z
+      .object({ rotulos: z.array(z.string().max(240)).max(30), itens: itensDoPlanoSchema })
+      .strict()
+      .nullable(),
+    desfazer: z
+      .array(z.object({ rotulo: z.string().max(80), linhas: linhasSchema }).strict())
+      .max(MAVI_LIMITES.passosParaDesfazer),
+  })
+  .strict()
+
 export const estadoMaviSchema = z
   .object({
     versao: z.literal(1),
     revisao: z.number().int().nonnegative(),
     versaoBase: z.string().max(160).nullable(),
-    linhas: z
-      .array(z.object({ pedido: itemPedidoSchema, estado: estadoItemSchema }).strict())
-      .max(MAVI_LIMITES.linhasNaLista),
+    linhas: linhasSchema,
     preferencias: z.object({ mercadosClube: z.array(z.string().max(80)).max(20) }).strict(),
     atualizadoEm: z.string().max(40),
+    contexto: contextoMaviSchema.optional(),
   })
   .strict()
 
@@ -427,37 +477,8 @@ export const pedidoConversaSchema = z
 
 export const saidaParserSchema = z
   .object({
-    acao: z.enum([
-      'montar_lista',
-      'adicionar',
-      'remover',
-      'trocar',
-      'mudar_quantidade',
-      'buscar_produto',
-      'comparar_produto',
-      'comparar_total',
-      'maiores_diferencas',
-      'faq',
-      'fora_escopo',
-      'conversa',
-      'nao_entendi',
-    ]),
-    itens: z
-      .array(
-        z
-          .object({
-            termo: z.string().min(1).max(120),
-            textoOriginal: z.string().max(200).optional(),
-            quantidadeCompra: z.number().positive().max(MAVI_LIMITES.quantidadePorComando),
-            unidadeCompra: unidadeCompraSchema,
-            marca: z.string().max(80).nullable(),
-            tamanhoEmbalagem: tamanhoSchema.nullable(),
-            restricoes: z.array(z.string().max(40)).max(12),
-            confianca: z.number().min(0).max(1),
-          })
-          .strict(),
-      )
-      .max(MAVI_LIMITES.itensPorMensagem),
+    acao: z.enum(ACOES_PARSER),
+    itens: z.array(itemParserSchema).max(MAVI_LIMITES.itensPorMensagem),
     alvoLinhaId: z.string().max(80).nullable(),
     alvoTermo: z.string().max(120).nullable(),
     novaQuantidade: z.number().positive().max(999).nullable(),

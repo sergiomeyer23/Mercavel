@@ -51,12 +51,19 @@ const EXPRESSAO_DE_PRECO =
   'comparar|compara|preco|valor d[oae]s?|menor preco|mais barat[oa]|quanto (?:custam?|ta|tao|esta|estao|e|deu|da|sai|fica|ficou|vale)'
 const PERGUNTA_DE_PRECO = new RegExp(`\\b(?:${EXPRESSAO_DE_PRECO})\\b`)
 const PERGUNTA_DE_TOTAL = /\b(total|qual mercado|onde sai mais barato|fecha a conta)\b/
+// "quanto vou gastar?", "quanto ficou tudo?": sem produto na frase, a conta é da lista
+// inteira. Com produto ("quanto fica o leite") continua sendo pergunta de preço.
+const TOTAL_SEM_PRODUTO =
+  /^(?:e )?(?:me (?:diz|fala) )?quanto (?:que )?(?:eu )?(?:vou gastar|gastar|gasto|fica|ficou|deu|da|sai|saiu)(?: (?:tudo|isso|isso tudo|no total|ao todo|a lista|a compra|agora|ate agora))*$/
 const PALAVRAS_DA_PERGUNTA = new RegExp(
   `\\b(?:qual o|qual a|qual e|me diz|me fala|onde|ta|quilo d[oae]s?|preco d[oae]s?|${EXPRESSAO_DE_PRECO})\\b`,
   'g',
 )
 
 function lerPergunta(mensagem: string, texto: string): SaidaParser | null {
+  if (TOTAL_SEM_PRODUTO.test(texto)) {
+    return saida({ acao: 'comparar_total', confianca: 0.94, cobertura: 1 })
+  }
   const perguntaPreco = PERGUNTA_DE_PRECO.test(texto)
   if ((!perguntaPreco && !PERGUNTA_DE_TOTAL.test(texto)) || /;|,(?!\d)/.test(mensagem)) return null
   // "comparar minha lista" é a lista inteira, não um produto chamado lista
@@ -64,6 +71,10 @@ function lerPergunta(mensagem: string, texto: string): SaidaParser | null {
     return saida({ acao: 'comparar_total', confianca: 0.94, cobertura: 1 })
   }
   const item = parsearItem(normalizarComMedidas(mensagem).replace(PALAVRAS_DA_PERGUNTA, ' '))
+  // "compara os preços" é a lista inteira: "preço" não é nome de produto.
+  if (item && ['preco', 'precos', 'valor', 'valores'].includes(item.termo)) {
+    return saida({ acao: 'comparar_total', confianca: 0.94, cobertura: 1 })
+  }
   if (item && perguntaPreco) {
     return saida({ acao: 'comparar_produto', itens: [item], confianca: 0.88, cobertura: 0.9 })
   }
@@ -280,6 +291,22 @@ function lerLista(mensagem: string, texto: string): SaidaParser {
   })
 }
 
+/**
+ * "Oi Mavi, arroz 5kg e leite" é lista com saudação na frente, não um item "oi".
+ * Null quando não há saudação ou quando a mensagem inteira é papo.
+ */
+export function restoDaSaudacao(mensagem: string): string | null {
+  const comSaudacao = mensagem.match(
+    /^\s*(oi|olá|ola|opa|eai|bom dia|boa tarde|boa noite|mavi)\b[\s,!:-]*(?:mavi\b[\s,!:-]*)?(.+)$/i,
+  )
+  // "oi, tudo bem? anota aí ...": a pergunta de papo no meio sai junto.
+  const resto = comSaudacao?.[2]
+    .replace(/^(tudo bem|tudo certo|como vai|como esta|como está|beleza)\?\s*/i, '')
+    .trim()
+  if (!resto || resto.length < 3 || conversaDaMensagem(normalizarTexto(resto))) return null
+  return resto
+}
+
 export function parsearMensagemRegras(mensagem: string): SaidaParser {
   const texto = normalizarTexto(mensagem)
   if (!texto) return saida({ confianca: 0 })
@@ -287,22 +314,8 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
   const conversa = conversaDaMensagem(texto)
   if (conversa) return saida({ acao: 'conversa', alvoTermo: conversa, confianca: 0.97, cobertura: 1 })
 
-  // "Oi Mavi, arroz 5kg e leite" é lista com saudação na frente, não um item "oi".
-  const comSaudacao = mensagem.match(
-    /^\s*(oi|olá|ola|opa|eai|bom dia|boa tarde|boa noite|mavi)\b[\s,!:-]*(?:mavi\b[\s,!:-]*)?(.+)$/i,
-  )
-  // "oi, tudo bem? anota aí ...": a pergunta de papo no meio sai junto.
-  const restoDaSaudacao = comSaudacao?.[2]
-    .replace(/^(tudo bem|tudo certo|como vai|como esta|como está|beleza)\?\s*/i, '')
-    .trim()
-  if (
-    comSaudacao &&
-    restoDaSaudacao &&
-    restoDaSaudacao.length >= 3 &&
-    !conversaDaMensagem(normalizarTexto(restoDaSaudacao))
-  ) {
-    return parsearMensagemRegras(restoDaSaudacao)
-  }
+  const semSaudacao = restoDaSaudacao(mensagem)
+  if (semSaudacao) return parsearMensagemRegras(semSaudacao)
 
   const faqId = faqDaMensagem(texto)
   if (faqId) return saida({ acao: 'faq', faqId, confianca: 0.95, cobertura: 1 })
