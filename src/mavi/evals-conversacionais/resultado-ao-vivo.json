@@ -1,0 +1,2548 @@
+{
+  "quando": "2026-12-31T21:37:24.152Z",
+  "modeloMedido": "openai/gpt-oss-120b",
+  "modeloConfiguradoProducao": "llama-3.3-70b-versatile (sem acesso nesta conta: 404 model_not_found)",
+  "totalCasos": 106,
+  "regrasNos15": {
+    "casosRodados": 15,
+    "casosNaoRodados": [],
+    "passaram": 9,
+    "falharam": 6,
+    "nos15RequerLLM": {
+      "passaram": 9,
+      "total": 15
+    },
+    "porCategoria": {
+      "quantidade": {
+        "passou": 0,
+        "falhou": 2
+      },
+      "remover": {
+        "passou": 0,
+        "falhou": 2
+      },
+      "trocar": {
+        "passou": 1,
+        "falhou": 1
+      },
+      "multi": {
+        "passou": 2,
+        "falhou": 1
+      },
+      "ocasiao": {
+        "passou": 3,
+        "falhou": 0
+      },
+      "robustez": {
+        "passou": 3,
+        "falhou": 0
+      }
+    },
+    "porDimensao": {
+      "intencao": {
+        "turnosChecados": 0,
+        "turnosOk": 0
+      },
+      "ferramenta": {
+        "turnosChecados": 0,
+        "turnosOk": 0
+      },
+      "entidade": {
+        "turnosChecados": 21,
+        "turnosOk": 15
+      },
+      "texto": {
+        "turnosChecados": 4,
+        "turnosOk": 4
+      },
+      "contexto": {
+        "turnosChecados": 9,
+        "turnosOk": 3
+      }
+    },
+    "grounding": {
+      "casosPassaram": 0,
+      "casosTotal": 0,
+      "violacoesTextoNaoContem": 0
+    },
+    "casos": [
+      {
+        "id": "qtd-dobra",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "qtd-dobra turno 2: qtd de \"leite\" 2, esperava 4",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-so-um-agora",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "qtd-so-um-agora turno 2: qtd de \"leite\" 3, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-ultimo-adicionado",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "rem-ultimo-adicionado turno 3: total de linhas 2, esperava 1",
+            "turno": 3
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-esse-nao-outro-sim",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "listaContem",
+            "detalhe": "rem-esse-nao-outro-sim turno 2: lista deveria conter \"arroz\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "rem-esse-nao-outro-sim turno 2: total de linhas 0, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-prefiro-mais-barato-generico",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-quantidade-junto",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "troca-quantidade-junto turno 2: qtd de \"leite\" 1, esperava 2",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "multi-troca-e-quantidade",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "multi-pergunta-com-pedido",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "multi-limpa-e-comeca",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "listaContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista deveria conter \"cafe\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "listaNaoContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista NÃO deveria conter \"leite\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "listaNaoContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista NÃO deveria conter \"arroz\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "multi-limpa-e-comeca turno 2: total de linhas 2, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "orcamento-apertado-avisa-fora",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ocasiao-semana-sugestao",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ocasiao-aniversario",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rob-typo-leiti",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rob-coloquial-anota",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rob-frase-longa-com-produto",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      }
+    ]
+  },
+  "hibrido": {
+    "casosRodados": 106,
+    "casosNaoRodados": [],
+    "passaram": 100,
+    "falharam": 6,
+    "nos15RequerLLM": {
+      "passaram": 9,
+      "total": 15
+    },
+    "porCategoria": {
+      "papo": {
+        "passou": 12,
+        "falhou": 0
+      },
+      "sobre": {
+        "passou": 10,
+        "falhou": 0
+      },
+      "adicionar": {
+        "passou": 14,
+        "falhou": 0
+      },
+      "quantidade": {
+        "passou": 6,
+        "falhou": 2
+      },
+      "remover": {
+        "passou": 10,
+        "falhou": 2
+      },
+      "trocar": {
+        "passou": 7,
+        "falhou": 1
+      },
+      "comparar": {
+        "passou": 8,
+        "falhou": 0
+      },
+      "multi": {
+        "passou": 7,
+        "falhou": 1
+      },
+      "ocasiao": {
+        "passou": 8,
+        "falhou": 0
+      },
+      "robustez": {
+        "passou": 10,
+        "falhou": 0
+      },
+      "grounding": {
+        "passou": 8,
+        "falhou": 0
+      }
+    },
+    "porDimensao": {
+      "intencao": {
+        "turnosChecados": 32,
+        "turnosOk": 32
+      },
+      "ferramenta": {
+        "turnosChecados": 1,
+        "turnosOk": 1
+      },
+      "entidade": {
+        "turnosChecados": 108,
+        "turnosOk": 102
+      },
+      "texto": {
+        "turnosChecados": 44,
+        "turnosOk": 44
+      },
+      "contexto": {
+        "turnosChecados": 52,
+        "turnosOk": 46
+      }
+    },
+    "grounding": {
+      "casosPassaram": 8,
+      "casosTotal": 8,
+      "violacoesTextoNaoContem": 0
+    },
+    "casos": [
+      {
+        "id": "papo-perfeito",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "papo-perfeito-depois-de-adicionar",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "papo-nome-sergio",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-obrigado",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "papo-oi-tudo-bem",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-que-legal",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-entendi",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "papo-nao-era-isso",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "papo-quem-te-criou",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-como-nao-sabe",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-to-com-fome",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-tchau",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-categorias",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-vendem-pia",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "faq-vendem-arroz",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "faq-quais-mercados",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-como-funciona",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-de-onde-vem-preco",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-e-gratis",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-voces-entregam",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-preco-de-clube",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-quando-coleta",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-dois-itens-obrigatorio",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "add-simples",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-lista-virgulas",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 4
+      },
+      {
+        "id": "add-com-marca",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-sem-preco-banana",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "add-generico-leite",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "add-duplicado-soma",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "add-produto-inexistente",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-com-saudacao",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-fralda-tamanho",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-ovos-duzia",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-por-kg-picanha",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-mandioca-sinonimo",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "add-tres-turnos",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 4
+      },
+      {
+        "id": "qtd-muda-pra-tres",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "qtd-coloca-mais-dois-referencia",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 4
+      },
+      {
+        "id": "qtd-dobra",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "qtd-dobra turno 2: qtd de \"leite\" 2, esperava 4",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "qtd-so-um-agora",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "qtd-so-um-agora turno 2: qtd de \"leite\" 3, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "qtd-muda-ultimo-sem-nomear",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "qtd-kg",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-dois-digitos",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "qtd-meia-duzia",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rem-tira-da-lista-vago",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "rem-tira-esse",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rem-tira-o-cafe",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "rem-nao-tem-na-lista",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rem-limpa-tudo",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "rem-sinonimo-aipim",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rem-ultimo-adicionado",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "rem-ultimo-adicionado turno 3: total de linhas 2, esperava 1",
+            "turno": 3
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "desfaz-adicao",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "desfaz-remocao",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "desfaz-volta-como-estava",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "desfaz-sem-historico",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-esse-nao-outro-sim",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "listaContem",
+            "detalhe": "rem-esse-nao-outro-sim turno 2: lista deveria conter \"arroz\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "rem-esse-nao-outro-sim turno 2: total de linhas 0, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "troca-pelo-mais-barato",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "troca-por-desnatado",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "troca-outra-marca",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "troca-item-fora-da-lista",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "troca-cafe-por-soluvel",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "troca-declaracao-pode-ser",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "troca-prefiro-mais-barato-generico",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "troca-quantidade-junto",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "troca-quantidade-junto turno 2: qtd de \"leite\" 1, esperava 2",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "total-quanto-vou-gastar",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "total-lista-vazia",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "total-onde-mais-barato",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "total-e-no-mercado-referencia",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "total-mercado-que-nao-existe",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "compara-produto-preco-do-leite",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "compara-maiores-diferencas",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "total-com-item-sem-preco-avisa",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "multi-tira-coloca-compara",
+        "categoria": "multi",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 4
+      },
+      {
+        "id": "multi-adiciona-e-tira",
+        "categoria": "multi",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "multi-troca-e-quantidade",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "multi-pergunta-com-pedido",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "multi-dois-itens-e-total",
+        "categoria": "multi",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "multi-nega-um-e-poe-outro",
+        "categoria": "multi",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "multi-limpa-e-comeca",
+        "categoria": "multi",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "listaContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista deveria conter \"cafe\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "listaNaoContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista NÃO deveria conter \"leite\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "listaNaoContem",
+            "detalhe": "multi-limpa-e-comeca turno 2: lista NÃO deveria conter \"arroz\"",
+            "turno": 2
+          },
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "multi-limpa-e-comeca turno 2: total de linhas 2, esperava 1",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 3
+      },
+      {
+        "id": "multi-saudacao-com-lista",
+        "categoria": "multi",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "ocasiao-cafe-da-manha-obrigatorio",
+        "categoria": "ocasiao",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "ocasiao-churrasco-pergunta",
+        "categoria": "ocasiao",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "ocasiao-churrasco-economica-confirma",
+        "categoria": "ocasiao",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 6
+      },
+      {
+        "id": "ocasiao-cafe-da-manha-fluxo",
+        "categoria": "ocasiao",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 5
+      },
+      {
+        "id": "orcamento-200",
+        "categoria": "ocasiao",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "orcamento-apertado-avisa-fora",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "ocasiao-semana-sugestao",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "ocasiao-aniversario",
+        "categoria": "ocasiao",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-typo-arros",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-typo-leiti",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-abrev-vc",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rob-coloquial-bota",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-coloquial-anota",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-sem-acento",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-maiusculas",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-numero-por-extenso",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-ponto-de-interrogacao",
+        "categoria": "robustez",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "rob-frase-longa-com-produto",
+        "categoria": "robustez",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "ground-preco-so-do-catalogo",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ground-produto-sem-estoque",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "ground-nao-vende-carro",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ground-marca-que-nao-existe",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 1
+      },
+      {
+        "id": "ground-total-parcial-nao-e-completo",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      },
+      {
+        "id": "ground-data-da-coleta",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ground-clube-rotulado",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "ground-nao-confunde-unidade",
+        "categoria": "grounding",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 2
+      }
+    ],
+    "chamadas": {
+      "total": 0,
+      "comErro": 0,
+      "erros": [],
+      "latenciaMediaMs": null,
+      "latenciaPiorMs": null,
+      "tokensEntrada": 0,
+      "tokensSaida": 0,
+      "tokensPorConversaComLLM": null,
+      "conversasComLLM": 0
+    }
+  },
+  "llmForcado": {
+    "casosRodados": 65,
+    "casosNaoRodados": [
+      "total-lista-vazia",
+      "total-onde-mais-barato",
+      "total-e-no-mercado-referencia",
+      "total-mercado-que-nao-existe",
+      "compara-produto-preco-do-leite",
+      "compara-maiores-diferencas",
+      "total-com-item-sem-preco-avisa",
+      "multi-tira-coloca-compara",
+      "multi-adiciona-e-tira",
+      "multi-troca-e-quantidade",
+      "multi-pergunta-com-pedido",
+      "multi-dois-itens-e-total",
+      "multi-nega-um-e-poe-outro",
+      "multi-limpa-e-comeca",
+      "multi-saudacao-com-lista",
+      "ocasiao-cafe-da-manha-obrigatorio",
+      "ocasiao-churrasco-pergunta",
+      "ocasiao-churrasco-economica-confirma",
+      "ocasiao-cafe-da-manha-fluxo",
+      "orcamento-200",
+      "orcamento-apertado-avisa-fora",
+      "ocasiao-semana-sugestao",
+      "ocasiao-aniversario",
+      "rob-typo-arros",
+      "rob-typo-leiti",
+      "rob-abrev-vc",
+      "rob-coloquial-bota",
+      "rob-coloquial-anota",
+      "rob-sem-acento",
+      "rob-maiusculas",
+      "rob-numero-por-extenso",
+      "rob-ponto-de-interrogacao",
+      "rob-frase-longa-com-produto",
+      "ground-preco-so-do-catalogo",
+      "ground-produto-sem-estoque",
+      "ground-nao-vende-carro",
+      "ground-marca-que-nao-existe",
+      "ground-total-parcial-nao-e-completo",
+      "ground-data-da-coleta",
+      "ground-clube-rotulado",
+      "ground-nao-confunde-unidade"
+    ],
+    "passaram": 57,
+    "falharam": 8,
+    "nos15RequerLLM": {
+      "passaram": 5,
+      "total": 6
+    },
+    "porCategoria": {
+      "papo": {
+        "passou": 7,
+        "falhou": 5
+      },
+      "sobre": {
+        "passou": 9,
+        "falhou": 1
+      },
+      "adicionar": {
+        "passou": 14,
+        "falhou": 0
+      },
+      "quantidade": {
+        "passou": 8,
+        "falhou": 0
+      },
+      "remover": {
+        "passou": 11,
+        "falhou": 1
+      },
+      "trocar": {
+        "passou": 7,
+        "falhou": 1
+      },
+      "comparar": {
+        "passou": 1,
+        "falhou": 0
+      }
+    },
+    "porDimensao": {
+      "intencao": {
+        "turnosChecados": 23,
+        "turnosOk": 17
+      },
+      "ferramenta": {
+        "turnosChecados": 1,
+        "turnosOk": 1
+      },
+      "entidade": {
+        "turnosChecados": 77,
+        "turnosOk": 74
+      },
+      "texto": {
+        "turnosChecados": 18,
+        "turnosOk": 15
+      },
+      "contexto": {
+        "turnosChecados": 37,
+        "turnosOk": 33
+      }
+    },
+    "grounding": {
+      "casosPassaram": 0,
+      "casosTotal": 0,
+      "violacoesTextoNaoContem": 0
+    },
+    "casos": [
+      {
+        "id": "papo-perfeito",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 724,
+        "tokensSaida": 205,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-perfeito-depois-de-adicionar",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1468,
+        "tokensSaida": 486,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-nome-sergio",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "papo-nome-sergio turno 1: intenção indefinido, esperava papo",
+            "turno": 1
+          }
+        ],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 215,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-obrigado",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1469,
+        "tokensSaida": 261,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-oi-tudo-bem",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 726,
+        "tokensSaida": 93,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-que-legal",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 724,
+        "tokensSaida": 125,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-entendi",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1468,
+        "tokensSaida": 470,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-nao-era-isso",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "papo-nao-era-isso turno 2: total de linhas 0, esperava 1",
+            "turno": 2
+          },
+          {
+            "aspecto": "texto",
+            "regra": "textoContemAlgum",
+            "detalhe": "papo-nao-era-isso turno 2: texto deveria conter um de desculpa | me diz | me fala | qual | o que voce quer",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1472,
+        "tokensSaida": 440,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-quem-te-criou",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "papo-quem-te-criou turno 1: intenção indefinido, esperava papo",
+            "turno": 1
+          },
+          {
+            "aspecto": "texto",
+            "regra": "textoContem",
+            "detalhe": "papo-quem-te-criou turno 1: texto deveria conter \"sergio\"",
+            "turno": 1
+          }
+        ],
+        "turnosComLLM": 1,
+        "tokensEntrada": 725,
+        "tokensSaida": 639,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-como-nao-sabe",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "papo-como-nao-sabe turno 1: intenção pergunta, esperava papo",
+            "turno": 1
+          },
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "papo-como-nao-sabe turno 2: intenção indefinido, esperava papo",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1450,
+        "tokensSaida": 503,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-to-com-fome",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "papo-to-com-fome turno 1: intenção indefinido, esperava papo",
+            "turno": 1
+          }
+        ],
+        "turnosComLLM": 1,
+        "tokensEntrada": 725,
+        "tokensSaida": 224,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "papo-tchau",
+        "categoria": "papo",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 100,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-categorias",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 69,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-vendem-pia",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 119,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-vendem-arroz",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 726,
+        "tokensSaida": 84,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-quais-mercados",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 71,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-como-funciona",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 726,
+        "tokensSaida": 112,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-de-onde-vem-preco",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 100,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-e-gratis",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "intencao",
+            "regra": "intencao",
+            "detalhe": "faq-e-gratis turno 1: intenção indefinido, esperava pergunta",
+            "turno": 1
+          }
+        ],
+        "turnosComLLM": 1,
+        "tokensEntrada": 724,
+        "tokensSaida": 163,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-voces-entregam",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 92,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-preco-de-clube",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 729,
+        "tokensSaida": 127,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "faq-quando-coleta",
+        "categoria": "sobre",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 729,
+        "tokensSaida": 126,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-dois-itens-obrigatorio",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 736,
+        "tokensSaida": 319,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-simples",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 724,
+        "tokensSaida": 188,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-lista-virgulas",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 745,
+        "tokensSaida": 608,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-com-marca",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 729,
+        "tokensSaida": 183,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-sem-preco-banana",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 723,
+        "tokensSaida": 206,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-generico-leite",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 724,
+        "tokensSaida": 197,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-duplicado-soma",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1472,
+        "tokensSaida": 358,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-produto-inexistente",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 195,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-com-saudacao",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 731,
+        "tokensSaida": 168,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-fralda-tamanho",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 725,
+        "tokensSaida": 156,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-ovos-duzia",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 213,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-por-kg-picanha",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 146,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-mandioca-sinonimo",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 725,
+        "tokensSaida": 218,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "add-tres-turnos",
+        "categoria": "adicionar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 3,
+        "tokensEntrada": 2221,
+        "tokensSaida": 597,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-muda-pra-tres",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1473,
+        "tokensSaida": 389,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-coloca-mais-dois-referencia",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1470,
+        "tokensSaida": 284,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-dobra",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1470,
+        "tokensSaida": 392,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-so-um-agora",
+        "categoria": "quantidade",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1471,
+        "tokensSaida": 326,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-muda-ultimo-sem-nomear",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1471,
+        "tokensSaida": 354,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-kg",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1474,
+        "tokensSaida": 325,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-dois-digitos",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 209,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "qtd-meia-duzia",
+        "categoria": "quantidade",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 728,
+        "tokensSaida": 197,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-tira-da-lista-vago",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "totalLinhas",
+            "detalhe": "rem-tira-da-lista-vago turno 2: total de linhas 1, esperava 2",
+            "turno": 2
+          },
+          {
+            "aspecto": "texto",
+            "regra": "textoContemAlgum",
+            "detalhe": "rem-tira-da-lista-vago turno 2: texto deveria conter um de qual | toque | me diz | nao achei",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1489,
+        "tokensSaida": 406,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-tira-esse",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1469,
+        "tokensSaida": 332,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-tira-o-cafe",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1489,
+        "tokensSaida": 412,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-nao-tem-na-lista",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1470,
+        "tokensSaida": 408,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-limpa-tudo",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1489,
+        "tokensSaida": 358,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-sinonimo-aipim",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1472,
+        "tokensSaida": 343,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-ultimo-adicionado",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 3,
+        "tokensEntrada": 2232,
+        "tokensSaida": 523,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "desfaz-adicao",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1471,
+        "tokensSaida": 269,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "desfaz-remocao",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 3,
+        "tokensEntrada": 2230,
+        "tokensSaida": 509,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "desfaz-volta-como-estava",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 3,
+        "tokensEntrada": 2217,
+        "tokensSaida": 462,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "desfaz-sem-historico",
+        "categoria": "remover",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 1,
+        "tokensEntrada": 727,
+        "tokensSaida": 81,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "rem-esse-nao-outro-sim",
+        "categoria": "remover",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1493,
+        "tokensSaida": 326,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-pelo-mais-barato",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1473,
+        "tokensSaida": 362,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-por-desnatado",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1475,
+        "tokensSaida": 312,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-outra-marca",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1473,
+        "tokensSaida": 419,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-item-fora-da-lista",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1472,
+        "tokensSaida": 409,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-cafe-por-soluvel",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1474,
+        "tokensSaida": 338,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-declaracao-pode-ser",
+        "categoria": "trocar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1473,
+        "tokensSaida": 436,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-prefiro-mais-barato-generico",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 2,
+        "tokensEntrada": 1474,
+        "tokensSaida": 399,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "troca-quantidade-junto",
+        "categoria": "trocar",
+        "requerLLM": true,
+        "passou": false,
+        "falhas": [
+          {
+            "aspecto": "entidade",
+            "regra": "quantidadeDe",
+            "detalhe": "troca-quantidade-junto turno 2: qtd de \"leite\" 1, esperava 2",
+            "turno": 2
+          }
+        ],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      },
+      {
+        "id": "total-quanto-vou-gastar",
+        "categoria": "comparar",
+        "requerLLM": false,
+        "passou": true,
+        "falhas": [],
+        "turnosComLLM": 0,
+        "tokensEntrada": 0,
+        "tokensSaida": 0,
+        "latenciaTurnosMs": 0
+      }
+    ],
+    "chamadas": {
+      "total": 107,
+      "comErro": 9,
+      "erros": [" HTTP 429"],
+      "latenciaMediaMs": 1195,
+      "latenciaPiorMs": 2040,
+      "tokensEntrada": 71961,
+      "tokensSaida": 18156,
+      "tokensPorConversaComLLM": 1430,
+      "conversasComLLM": 63,
+      "rodadas": 3
+    }
+  }
+}

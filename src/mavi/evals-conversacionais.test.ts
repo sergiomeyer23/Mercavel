@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { normalizarTexto } from './base'
 import { estadoVazio, type EstadoMavi, type PedidoConversa } from './contratos'
 import { processarConversa } from './conversa'
 import { CASOS_EVAL, type CasoEval, type ExpectativaTurno } from './evals-conversacionais/casos'
-import { linhaCard } from './ferramentas'
+import { avaliarTurno } from './evals-conversacionais/verificar'
 import { criarBaseFixture } from './fixtures'
 import { criarRastro } from './rastro-conversa'
 
@@ -23,61 +22,21 @@ function registrar(caso: CasoEval, resultado: 'passou' | 'falhou' | 'pendente') 
   placar.set(caso.categoria, atual)
 }
 
-function rotuloDaLinha(estado: EstadoMavi, indice: number): string {
-  const linha = estado.linhas[indice]
-  const canonico = linha.estado.tipo === 'sem_preco' ? linha.estado.nome : ''
-  // O item é o que ele resolveu ser ("arros" → Arroz), não o texto digitado:
-  // o rótulo do card traz o nome real do produto casado.
-  const resolvido = linhaCard(base, linha).rotulo
-  return normalizarTexto(`${linha.pedido.termo} ${canonico} ${resolvido}`)
-}
-
-function indiceDoTermo(estado: EstadoMavi, termo: string): number {
-  const alvo = normalizarTexto(termo)
-  return estado.linhas.findIndex((_, i) => rotuloDaLinha(estado, i).includes(alvo))
-}
-
-function conferir(caso: CasoEval, turno: number, espera: ExpectativaTurno, contexto: {
-  estado: EstadoMavi
-  texto: string
-  intencao: string | null
-  acao: string | null
-}) {
-  const onde = `${caso.id} turno ${turno + 1}`
-  const { estado, texto } = contexto
-  const textoNorm = normalizarTexto(texto)
-  if (espera.intencao) {
-    const aceitas = Array.isArray(espera.intencao) ? espera.intencao : [espera.intencao]
-    expect(aceitas, `${onde}: intenção ${contexto.intencao}`).toContain(contexto.intencao)
-  }
-  if (espera.acao) {
-    const aceitas = Array.isArray(espera.acao) ? espera.acao : [espera.acao]
-    expect(aceitas, `${onde}: ação ${contexto.acao}`).toContain(contexto.acao)
-  }
-  for (const termo of espera.listaContem ?? []) {
-    expect(indiceDoTermo(estado, termo), `${onde}: lista deveria conter "${termo}"`).toBeGreaterThanOrEqual(0)
-  }
-  for (const termo of espera.listaNaoContem ?? []) {
-    expect(indiceDoTermo(estado, termo), `${onde}: lista NÃO deveria conter "${termo}"`).toBe(-1)
-  }
-  if (espera.totalLinhas !== undefined) {
-    expect(estado.linhas.length, `${onde}: total de linhas`).toBe(espera.totalLinhas)
-  }
-  for (const [termo, quantidade] of Object.entries(espera.quantidadeDe ?? {})) {
-    const indice = indiceDoTermo(estado, termo)
-    expect(indice, `${onde}: quantidade de "${termo}"`).toBeGreaterThanOrEqual(0)
-    expect(estado.linhas[indice].pedido.quantidadeCompra, `${onde}: qtd de "${termo}"`).toBe(quantidade)
-  }
-  for (const trecho of espera.textoContem ?? []) {
-    expect(textoNorm, `${onde}: texto deveria conter "${trecho}"`).toContain(normalizarTexto(trecho))
-  }
-  if (espera.textoContemAlgum) {
-    const algum = espera.textoContemAlgum.some((trecho) => textoNorm.includes(normalizarTexto(trecho)))
-    expect(algum, `${onde}: texto deveria conter um de ${espera.textoContemAlgum.join(' | ')}`).toBe(true)
-  }
-  for (const trecho of espera.textoNaoContem ?? []) {
-    expect(textoNorm, `${onde}: texto NÃO deveria conter "${trecho}"`).not.toContain(normalizarTexto(trecho))
-  }
+function conferir(
+  caso: CasoEval,
+  turno: number,
+  espera: ExpectativaTurno,
+  contexto: {
+    estado: EstadoMavi
+    texto: string
+    intencao: string | null
+    acao: string | null
+  },
+) {
+  // A avaliação mora em evals-conversacionais/verificar.ts (compartilhada com
+  // o harness ao vivo); aqui ela vira asserção, com as mesmas mensagens.
+  const falhas = avaliarTurno(base, caso, turno, espera, contexto)
+  expect(falhas, falhas.map((f) => f.detalhe).join('\n')).toEqual([])
 }
 
 function rodarCaso(caso: CasoEval) {
@@ -128,7 +87,9 @@ describe('evals conversacionais da Mavi', () => {
     )
     const total = CASOS_EVAL.length
     const pendentes = CASOS_EVAL.filter((c) => c.requerLLM).length
-    console.log(`\n=== EVALS CONVERSACIONAIS (${total} casos, ${pendentes} pendentes da chave) ===\n${linhas.join('\n')}`)
+    console.log(
+      `\n=== EVALS CONVERSACIONAIS (${total} casos, ${pendentes} pendentes da chave) ===\n${linhas.join('\n')}`,
+    )
     expect(total).toBeGreaterThanOrEqual(100)
   })
 })

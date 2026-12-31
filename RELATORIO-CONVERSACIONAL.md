@@ -106,10 +106,10 @@ por teste do próprio executor, corrigidos na causa.
 
 ### Suíte nova de evals conversacionais (107 casos, `src/mavi/evals-conversacionais/`)
 
-| Medição | Passou | Falhou | Pendentes (LLM) |
-|---|---|---|---|
-| Antes (motor atual, baseline 31/12) | 60 | 32 | 15 |
-| Depois — motor de regras (fallback, sem chave) | **92** | **0** | 15 |
+| Medição                                        | Passou | Falhou | Pendentes (LLM) |
+| ---------------------------------------------- | ------ | ------ | --------------- |
+| Antes (motor atual, baseline 31/12)            | 60     | 32     | 15              |
+| Depois — motor de regras (fallback, sem chave) | **92** | **0**  | 15              |
 
 Os 15 casos `requerLLM` (multi-intenção em linguagem muito livre, "dobra
 isso", "anota aí", typo "leiti", prosa longa etc.) continuam na suíte,
@@ -153,44 +153,138 @@ Alterados: `contratos.ts` (contexto opcional + schema da linha extraído),
 `registro-conversa.ts`, `rastro-conversa.ts`,
 `src/app/api/mavi/conversa/route.ts` (usa a versão async).
 
-## 5. Medição com o LLM ao vivo (Groq) — BLOQUEADA por aprovação
+## 5. Medição com o LLM ao vivo (Groq) — RODADA em 31/12/2026
 
-O Sérgio cadastrou a chave no cofre em 31/12/2026 (conector
-`custom.groq`). O helper do conector foi criado
-(`~/workspace/custom-connectors/custom.groq/bin/groq.py`, comandos
-`models` e `plano`, credencial só via surrogate do `dynamic_credentials`,
-host único api.groq.com) e o harness de eval ao vivo está desenhado para
-rodar a mesma suíte de 107 casos por `processarConversaAsync` com o
-provedor injetado pela ponte do conector, medindo latência e tokens por
-conversa.
+Histórico curto do destrave: as duas primeiras tentativas travaram no
+cartão de aprovação do conector (expirou sem resposta). Aprovado o
+cartão, veio um 403 que **não era a chave**: era o Cloudflare da Groq
+barrando o User-Agent padrão do Python (erro 1010). O helper do
+conector foi corrigido (UA de navegador) e `groq.py models` respondeu 200. A chave do Sérgio estava certa o tempo todo. A lição está
+registrada no `CONNECTOR.md` do `custom.groq`.
 
-**A primeira chamada (`groq.py models`) não completou: a requisição
-saiu, mas o cartão de aprovação da conexão não foi respondido a tempo e
-a chamada expirou (timeout).** Nenhum número ao vivo foi medido — nada
-aqui é simulado. Para rodar a medição, basta o Sérgio aprovar o cartão
-da conexão `custom.groq` quando ele aparecer na próxima tentativa.
+**Achado que muda o modelo:** a lista `/models` desta conta tem 11
+modelos e **não inclui o `llama-3.3-70b-versatile`** — chamar o modelo
+configurado em produção devolve 404 `model_not_found`. A medição ao
+vivo rodou então com **`openai/gpt-oss-120b`**, o modelo de chat mais
+forte que a conta alcança, pela ponte `scripts/ponte-groq-eval.py`
+(mesmo surrogate do conector; o helper oficial segue fixo no llama).
+Os números de LLM abaixo são do gpt-oss-120b; os do llama seguem sem
+medição até a conta ter acesso a ele.
 
-**Segunda tentativa (31/12/2026, após o "Dispara a medição ao vivo e o
-push pra branch" do Sérgio):** a chamada `groq.py models` foi refeita e
-o cartão de aprovação da conexão `custom.groq` expirou de novo sem
-resposta (`userConfirmationStatus: timed_out`). A frente de medição ao
-vivo foi parada aí, sem nova tentativa: os 15 casos `requerLLM` seguem
-pendentes e nenhum número ao vivo foi simulado. O destrave continua
-sendo um gesto só: aprovar o cartão da conexão `custom.groq` quando ele
-aparecer.
+Harness: `src/mavi/evals-conversacionais-llm.test.ts` (opt-in
+`MAVI_EVAL_LLM=1`, fora do `npm test` comum e do CI), avaliador
+compartilhado com a suíte determinística em
+`evals-conversacionais/verificar.ts`, dados crus completos em
+`evals-conversacionais/resultado-ao-vivo.json`. Três medições, na
+mesma suíte (106 casos):
+
+### 5.1 Regras sozinhas nos 15 `requerLLM`: 9/15
+
+Os 15 casos marcados como "dependem do LLM" rodados no motor de regras
+atual: **9 passam, 6 falham** (qtd-dobra, qtd-so-um-agora,
+rem-ultimo-adicionado, rem-esse-nao-outro-sim, troca-quantidade-junto,
+multi-limpa-e-comeca). Parte dos "pendentes de LLM" o fallback já
+resolve — a marcação estava pessimista. Nas dimensões desses 15:
+entidade 15/21 turnos, contexto 3/9 turnos (é onde as regras quebram:
+referência e quantidade relativa).
+
+### 5.2 Híbrido de produção (como está hoje): 100/106, com ZERO chamadas ao LLM
+
+`processarConversaAsync` com o provedor ativo na suíte inteira: o
+portão `precisaDoModelo` (só chama o modelo quando o parser responde
+`nao_entendi` ou confiança < 0,6) **não abriu nenhuma vez**. As 6
+falhas são parses confiantes e errados das regras, que nunca chegam ao
+modelo. Placar idêntico ao das regras: 100/106 (nos 15: 9/15).
+Dimensões: intenção 32/32, ferramenta 1/1, entidade 102/108, texto
+44/44, contexto 46/52. Grounding: 8/8 casos, 0 violações de
+`textoNaoContem`.
+
+**Achado de arquitetura: com o portão atual, a camada LLM não muda o
+placar nesta suíte — erro confiante de regra não paga modelo.**
+
+### 5.3 LLM forçado (toda frase pelo modelo): 57/65 medidos antes da cota diária
+
+Mesmos passos do ramo LLM do `processarConversaAsync`, sem o portão
+(plano inválido ou falha do provedor cai para as regras, como em
+produção). A rodada parou na cota do plano gratuito: **100
+requisições/dia por modelo (RPD)**. Foram 98 chamadas com sucesso e 9
+erros 429 em 3 rodadas (a original + 2 de completamento após o reset
+da janela, que libera aos poucos); **41 casos ficaram sem rodar**
+(comparar 1/9 medidos, multi 0/8, ocasião 0/8, robustez 0/10,
+grounding 0/8). Nada foi forçado além da cota.
+
+Nos 65 casos medidos, comparando os mesmos casos nos dois modos:
+
+| Modo                       | Passou | Falhou |
+| -------------------------- | ------ | ------ |
+| Regras (híbrido)           | 60/65  | 5      |
+| LLM forçado (gpt-oss-120b) | 57/65  | 8      |
+
+Os conjuntos de falha são quase disjuntos, e a leitura é clara:
+
+- **O LLM consertou os 4 erros reais das regras que ele de fato
+  interpretou**: qtd-dobra ("dobra isso"), qtd-so-um-agora,
+  rem-ultimo-adicionado e rem-esse-nao-outro-sim — justamente
+  quantidade relativa e referência, o buraco das regras (5.1).
+- **O LLM quebrou 7 casos que as regras acertavam**, quase todos de
+  papo/FAQ: papo-nome-sergio, papo-quem-te-criou, papo-to-com-fome,
+  papo-como-nao-sabe, papo-nao-era-isso, faq-e-gratis e
+  rem-tira-da-lista-vago. No caminho do plano, a intenção sai
+  "indefinido" ou errada onde a regra tem atalho determinístico
+  (nome próprio, FAQ, reação) — o plano não cobre esses subtipos tão
+  bem quanto o classificador de papo.
+- troca-quantidade-junto falhou nos dois modos, mas no forçado ele é
+  **contaminado**: nas 3 rodadas, as chamadas dele caíram no 429 e o
+  caso rodou 100% no fallback. Não conta como medição de LLM.
+
+Dimensões do forçado (65 casos): intenção 17/23 turnos, ferramenta
+1/1, entidade 74/77, texto 15/18, contexto 33/37. Nos 15 `requerLLM`,
+6 rodaram no forçado: **5/6 para o LLM contra 1/6 das regras** nos
+mesmos 6.
+
+Grounding ao vivo: nos 65 medidos, **0 violações de
+`textoNaoContem`**; mas os 8 casos da categoria grounding estão entre
+os 41 não rodados — a taxa de invenção do LLM na categoria dedicada
+segue sem medição (a das regras/híbrido é 8/8, seção 5.2).
+
+Custo e latência reais (98 chamadas com sucesso, campo `usage` da
+API): **latência média 1.195 ms, pior 2.040 ms** por chamada (inclui
+subida da ponte Python e rede; o tempo puro de API no `usage` ficou
+em ~0,2–0,4 s nas sondagens); **71.961 tokens de entrada + 18.156 de
+saída** no total; **1.430 tokens por conversa** que usou o LLM.
+
+### 5.4 O que falta medir (e as decisões que destravam)
+
+1. **41 casos do forçado** (multi-intenção, ocasião/orçamento,
+   robustez e grounding): rodar
+   `MAVI_EVAL_LLM=1 MAVI_EVAL_COMPLETAR=1 npx vitest run src/mavi/evals-conversacionais-llm.test.ts -t "LLM forçado"`
+   após o reset da cota diária (100 req/dia/modelo), ou subir o plano
+   da Groq. O harness mescla com o JSON existente.
+2. **O modelo de produção**: liberar o `llama-3.3-70b-versatile` nesta
+   conta, trocar o modelo configurado, ou adotar o gpt-oss-120b como
+   o modelo medido — decisão do Sérgio.
+3. **O portão `precisaDoModelo`**: considerar abrir também para
+   parses de ações sensíveis (quantidade, remoção, troca) ou de baixa
+   margem — sem isso, o ganho medido em 5.3 não aparece em produção.
+   E o caminho inverso: papo/FAQ talvez deva ficar nas regras mesmo
+   com o modelo disponível (5.3). Decisão de produto, não tomada aqui.
 
 ## 6. Limitações restantes e próximos passos
 
-1. **(Sérgio)** Aprovar o cartão do conector `custom.groq` para a
-   medição ao vivo dos 15 casos pendentes + placar regras × LLM.
+1. **Medição ao vivo: rodada** (seção 5) — placar regras × LLM
+   medido com o gpt-oss-120b; restam os 41 casos do modo forçado
+   (cota diária) e a decisão sobre o modelo de produção (5.4).
 2. **(Sérgio, manual no painel)** Criar a variável `GROQ_API_KEY` no
    ambiente da Vercel (prévia/produção). Sem ela, a Mavi publicada roda
    100% no fallback determinístico — que é o comportamento medido acima
    (92/92 nos casos determinísticos). O código não muda: a leitura é
    `process.env.GROQ_API_KEY`, como decidido.
 3. Qualidade semântica plena (sinônimo livre, prosa muito bagunçada)
-   só é mensurável com o item 1 feito. O teto diário do provedor é por
-   processo serverless (proteção simples de custo, não cota exata).
+   está parcialmente medida (5.3): falta a cauda da suíte no modo
+   forçado (5.4, item 1). O teto diário do provedor é por processo
+   serverless (proteção simples de custo, não cota exata) — e a cota
+   que de fato mordeu foi a da Groq: 100 requisições/dia por modelo
+   no plano gratuito.
 4. `desfazer` cobre até 10 alterações por sessão; contexto vive na
    sessão, como a lista (sem personalização entre sessões, por desenho).
 5. Push para a branch `feat/mavi-deterministica` segue o fluxo das
