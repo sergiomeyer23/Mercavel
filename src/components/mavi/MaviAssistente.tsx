@@ -2,8 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { useCesta } from '../../context/BasketContext'
 import type { ItemCesta } from '../../context/BasketContext'
@@ -33,6 +32,7 @@ import type {
   RespostaConversa,
 } from '../../mavi/contratos'
 import { lerOuCriarSessao } from '../../mavi/sessao-anonima'
+import { EVENTO_ABRIR_MAVI } from './evento-widget'
 
 // Fase 2: a Mavi visível. Entrada na home, painel de conversa e lista
 // editável fora do chat. O cliente só guarda estado e desenha cards; quem
@@ -78,85 +78,42 @@ function lerEspelho(): ItemCesta[] {
 }
 
 export function MaviEntradaHome() {
-  const [aberto, setAberto] = useState(false)
-
   function abrir() {
     registrarEvento('mavi_aberta', { origem: 'home' })
-    setAberto(true)
+    window.dispatchEvent(new Event(EVENTO_ABRIR_MAVI))
   }
 
   return (
-    <>
-      <section
-        aria-labelledby="mavi-titulo"
-        className="mt-5 flex max-w-2xl items-center gap-4 rounded-3xl border border-marca-200 bg-gradient-to-br from-marca-50 to-white p-4 shadow-sm sm:p-5"
-      >
-        <Image
-          src="/mavi/oficial.svg"
-          alt="Mavi, assistente de compras do Mercavel, segurando lápis e prancheta de lista"
-          width={420}
-          height={298}
-          className="h-24 w-24 shrink-0 object-contain sm:h-32 sm:w-32"
-          priority
-          unoptimized
-        />
-        <div className="min-w-0">
-          <h2 id="mavi-titulo" className="text-xl font-extrabold tracking-tight text-tinta-900 sm:text-2xl">
-            Bora montar sua lista?
-          </h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base">
-            A Mavi monta sua lista de compras pela conversa. Depois você compara os preços nos mercados. É
-            grátis e sem cadastro.
-          </p>
-          <button
-            type="button"
-            onClick={abrir}
-            className="mt-3 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-marca-500 px-5 py-2.5 text-sm font-bold text-tinta-900 shadow-sm hover:bg-marca-400 sm:text-base"
-          >
-            Montar com a Mavi
-          </button>
-        </div>
-      </section>
-
-      {aberto && <MaviDialogo aoFechar={() => setAberto(false)} />}
-    </>
-  )
-}
-
-function MaviDialogo({ aoFechar }: { aoFechar: () => void }) {
-  useEffect(() => {
-    const anterior = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    function tecla(e: globalThis.KeyboardEvent) {
-      if (e.key === 'Escape') aoFechar()
-    }
-    window.addEventListener('keydown', tecla)
-    return () => {
-      document.body.style.overflow = anterior
-      window.removeEventListener('keydown', tecla)
-    }
-  }, [aoFechar])
-
-  // Portal no body: a seção da home tem transform de animação e prenderia o
-  // fixed embaixo do cabeçalho fixo do site.
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[70] flex items-end bg-tinta-900/60 p-0 sm:items-center sm:justify-center sm:p-4"
-      role="presentation"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) aoFechar()
-      }}
+    <section
+      aria-labelledby="mavi-titulo"
+      className="mt-5 flex max-w-2xl items-center gap-4 rounded-3xl border border-marca-200 bg-gradient-to-br from-marca-50 to-white p-4 shadow-sm sm:p-5"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mavi, assistente de compras do Mercavel"
-        className="flex h-[94dvh] w-full flex-col overflow-hidden bg-[#f5f8f7] shadow-2xl sm:h-[88dvh] sm:max-w-6xl sm:rounded-3xl"
-      >
-        <PainelMavi aoFechar={aoFechar} focarCampo />
+      <Image
+        src="/mavi/oficial.svg"
+        alt="Mavi, assistente de compras do Mercavel, segurando lápis e prancheta de lista"
+        width={420}
+        height={298}
+        className="h-24 w-24 shrink-0 object-contain sm:h-32 sm:w-32"
+        priority
+        unoptimized
+      />
+      <div className="min-w-0">
+        <h2 id="mavi-titulo" className="text-xl font-extrabold tracking-tight text-tinta-900 sm:text-2xl">
+          Bora montar sua lista?
+        </h2>
+        <p className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base">
+          A Mavi monta sua lista de compras pela conversa. Depois você compara os preços nos mercados. É
+          grátis e sem cadastro.
+        </p>
+        <button
+          type="button"
+          onClick={abrir}
+          className="mt-3 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-marca-500 px-5 py-2.5 text-sm font-bold text-tinta-900 shadow-sm hover:bg-marca-400 sm:text-base"
+        >
+          Montar com a Mavi
+        </button>
       </div>
-    </div>,
-    document.body,
+    </section>
   )
 }
 
@@ -176,7 +133,12 @@ export function MaviPagina() {
   )
 }
 
-function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; focarCampo?: boolean }) {
+interface PropsPainelMavi {
+  aoFechar?: () => void
+  focarCampo?: boolean
+}
+
+export function PainelMavi({ aoFechar, focarCampo = false }: PropsPainelMavi) {
   const cesta = useCesta()
   const cestaRef = useRef(cesta)
   useEffect(() => {
@@ -202,6 +164,10 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
   const campoRef = useRef<HTMLTextAreaElement>(null)
   const fimChatRef = useRef<HTMLDivElement>(null)
   const iniciouRef = useRef(false)
+  // Último estado que este painel leu ou gravou; undefined até a primeira leitura.
+  const estadoGravadoRef = useRef<string | null | undefined>(undefined)
+  // Em /mavi existem dois painéis (o da página e o do widget, escondido): id fixo se repetiria.
+  const campoId = useId()
 
   const aplicarResposta = useCallback(
     (resposta: RespostaConversa, opcoes: { silencioso?: boolean; mostrarComparacao?: boolean } = {}) => {
@@ -209,7 +175,9 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
       setExpressao(resposta.expressao)
       setModo(resposta.modo)
       try {
-        localStorage.setItem(CHAVE_ESTADO_MAVI, JSON.stringify(resposta.estado))
+        const estadoNovo = JSON.stringify(resposta.estado)
+        localStorage.setItem(CHAVE_ESTADO_MAVI, estadoNovo)
+        estadoGravadoRef.current = estadoNovo
       } catch {
         // sem armazenamento, a lista continua na sessão
       }
@@ -307,7 +275,8 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
       try {
         sessaoRef.current = lerOuCriarSessao(localStorage)
         espelhoRef.current = lerEspelho()
-        const guardado = lerEstadoGuardado(localStorage.getItem(CHAVE_ESTADO_MAVI))
+        estadoGravadoRef.current = localStorage.getItem(CHAVE_ESTADO_MAVI)
+        const guardado = lerEstadoGuardado(estadoGravadoRef.current)
         if (guardado && guardado.linhas.length > 0) {
           setEstado(guardado)
           setExpressao('lista-montada')
@@ -323,9 +292,37 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
       } catch {
         // armazenamento indisponível: começa do zero
       }
-      if (focarCampo) campoRef.current?.focus({ preventScroll: true })
     })
-  }, [enviarPedido, focarCampo])
+  }, [enviarPedido])
+
+  // O widget esconde o painel sem desmontar: cada reabertura volta a focar o campo e o fim da
+  // conversa, que não rola enquanto está escondida.
+  useEffect(() => {
+    if (!focarCampo) return
+    campoRef.current?.focus({ preventScroll: true })
+    fimChatRef.current?.scrollIntoView({ block: 'end' })
+  }, [focarCampo])
+
+  // Escondido, o painel do widget não vê o que mudou em /mavi: sem reler a lista ao reabrir, a
+  // próxima mensagem gravaria a lista antiga por cima da nova.
+  useEffect(() => {
+    if (!focarCampo) return
+    queueMicrotask(() => {
+      try {
+        const gravado = localStorage.getItem(CHAVE_ESTADO_MAVI)
+        if (estadoGravadoRef.current === undefined || gravado === estadoGravadoRef.current) return
+        const guardado = lerEstadoGuardado(gravado)
+        if (!guardado) return
+        estadoGravadoRef.current = gravado
+        espelhoRef.current = lerEspelho()
+        setEstado(guardado)
+        if (guardado.linhas.length === 0) setCardLista(null)
+        void enviarPedido({ acao: 'recalcular', mensagem: null, estado: guardado }, { silencioso: true })
+      } catch {
+        // armazenamento indisponível: o painel segue com a lista que já tem
+      }
+    })
+  }, [focarCampo, enviarPedido])
 
   useEffect(() => {
     fimChatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -480,11 +477,11 @@ function PainelMavi({ aoFechar, focarCampo = false }: { aoFechar?: () => void; f
                 ))}
               </div>
               <form onSubmit={aoEnviar} className="flex items-end gap-2">
-                <label className="sr-only" htmlFor="mavi-mensagem">
+                <label className="sr-only" htmlFor={campoId}>
                   Sua lista ou pergunta para a Mavi
                 </label>
                 <textarea
-                  id="mavi-mensagem"
+                  id={campoId}
                   ref={campoRef}
                   value={texto}
                   onChange={(e) => setTexto(e.target.value)}
