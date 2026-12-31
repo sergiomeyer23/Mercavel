@@ -86,7 +86,8 @@ function responder(mensagem: string): string {
     },
     { agora },
   )
-  return resposta.estado.linhas.map(descreverLinha).join(' | ') || '(nenhuma linha)'
+  const rejeitados = resposta.itensNaoEncontrados.map(({ termo }) => `fora da lista: ${termo}`)
+  return [...resposta.estado.linhas.map(descreverLinha), ...rejeitados].join(' | ') || '(nenhuma linha)'
 }
 
 it.each([

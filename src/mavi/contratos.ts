@@ -194,10 +194,17 @@ export type CardMavi =
 export type ExpressaoMavi =
   'lista-montada' | 'pensando' | 'qual-voce-quer' | 'achou-economia' | 'lista-vazia' | 'modo-manual'
 
+/** Pedido que não casou com nada do Mercavel: volta na resposta e fica fora da lista. */
+export interface ItemNaoEncontrado {
+  termo: string
+  alternativas: string[]
+}
+
 export interface RespostaConversa {
   versao: 1
   idMensagem: string
   estado: EstadoMavi
+  itensNaoEncontrados: ItemNaoEncontrado[]
   texto: string
   cards: CardMavi[]
   modo: 'deterministico' | 'llm' | 'manual'

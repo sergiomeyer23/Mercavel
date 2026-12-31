@@ -96,11 +96,15 @@ describe('matching determinístico', () => {
   })
 
   it('marca ausente não troca escondido', () => {
-    const resposta = conversar('chocolate da marca Inexistente')
-    expect(resposta.estado.linhas[0].estado).toMatchObject({
+    const mensagem = 'chocolate da marca Inexistente'
+    const [item] = parsearMensagemRegras(mensagem).itens
+    expect(resolverItemMatching(base, item).estado).toMatchObject({
       tipo: 'nao_encontrado',
       motivo: 'marca_ausente',
     })
+    const resposta = conversar(mensagem)
+    expect(resposta.estado.linhas).toHaveLength(0)
+    expect(resposta.itensNaoEncontrados.map((i) => i.termo)).toEqual([item.termo])
   })
 
   it('restrição sem lactose filtra de verdade', () => {
@@ -166,10 +170,13 @@ describe('conversa e total', () => {
     expect(resposta.avisos).toContain('item_por_kg_fora_do_total')
   })
 
-  it('produto inexistente fica pendente fora do total', () => {
+  it('produto inexistente fica fora da lista e não trava o total', () => {
     const resposta = conversar('produto que nao existe xyz, arroz 5kg')
-    expect(resposta.estado.linhas.some((l) => l.estado.tipo === 'nao_encontrado')).toBe(true)
-    expect(resposta.avisos).toContain('item_pendente')
+    expect(resposta.estado.linhas.map((l) => l.pedido.termo)).toEqual(['arroz'])
+    expect(resposta.itensNaoEncontrados).toHaveLength(1)
+    expect(resposta.avisos).not.toContain('item_pendente')
+    const totais = resposta.cards.find((c) => c.tipo === 'totais')
+    expect(totais?.tipo === 'totais' ? totais.completos.length : 0).toBeGreaterThan(0)
   })
 
   it('fora de escopo recusa curto com exemplos', () => {
@@ -218,7 +225,8 @@ describe('conversa natural', () => {
   })
 
   it('item pendente impede total completo', () => {
-    const resposta = conversar('produto que nao existe xyz, arroz 5kg')
+    const resposta = conversar('fralda, arroz 5kg')
+    expect(resposta.avisos).toContain('item_pendente')
     const totais = resposta.cards.find((c) => c.tipo === 'totais')
     expect(totais?.tipo).toBe('totais')
     if (totais?.tipo !== 'totais') throw new Error('sem card de totais')

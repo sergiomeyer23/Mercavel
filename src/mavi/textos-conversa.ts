@@ -1,0 +1,254 @@
+import type { BaseMavi } from './base'
+import type { EstadoMavi, ExpressaoMavi, ItemNaoEncontrado, LinhaMavi } from './contratos'
+import { compararTotal } from './ferramentas'
+import type { AdicaoDeItens } from './portao-existencia'
+import { tiposDisponiveis, type TiposDoGenerico } from './tipos-disponiveis'
+
+// Texto final é template com números vindos dos cards; nenhum modelo escreve
+// preço, mercado, data ou total.
+
+export const brl = (centavos: number): string =>
+  (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+export const dataCurta = (iso: string | null): string =>
+  iso ? iso.slice(0, 10).split('-').reverse().join('/') : 'data não informada'
+
+const juntar = (partes: string[], ultimo: string): string =>
+  partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} ${ultimo} ${partes.at(-1)}`
+
+// Montar a lista e comparar são dois momentos: primeiro a lista de compras,
+// sem preço; a comparação só aparece quando a pessoa toca em Comparar
+// preços (recalcular) ou pede a comparação na conversa.
+export function textoDaLista(estado: EstadoMavi, prefixo = 'Pronto, montei sua lista de compras.'): string {
+  const itens = estado.linhas.length
+  if (itens === 0) {
+    return 'Sua lista está vazia. Me diga os produtos, por exemplo: arroz 5kg, feijão carioca, 2 leites e café 500g.'
+  }
+  const pendentes = estado.linhas.filter(
+    (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+  ).length
+  const pendente =
+    pendentes > 0
+      ? ` ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha na lista.`
+      : ''
+  return `${prefixo} Ela está com ${itens} ${itens === 1 ? 'item' : 'itens'}, guardada na sua lista de compras.${pendente} Quer acrescentar mais alguma coisa ou tocar em Comparar preços para ver o menor preço em cada mercado?`
+}
+
+/** Sem preço de propósito: este texto sai junto com a lista, antes da comparação. */
+export function textoDosNaoEncontrados(itens: ItemNaoEncontrado[]): string {
+  if (itens.length === 0) return ''
+  const nomes = juntar(
+    itens.map((item) => item.termo),
+    'nem',
+  )
+  const entrou = itens.length === 1 ? 'não entrou na lista' : 'não entraram na lista'
+  const parecidos = itens
+    .filter((item) => item.alternativas.length > 0)
+    .map((item) => ` Parecido com ${item.termo}, existe: ${item.alternativas.join('; ')}.`)
+  const convite =
+    parecidos.length > 0
+      ? ' Se algum servir, escolha e me mande o nome, ou me dê mais detalhe do que você procura.'
+      : ' Se quiser, me dê mais detalhe ou outro nome do produto que eu procuro de novo.'
+  return `Não encontrei ${nomes} no Mercavel, por isso ${entrou}.${parecidos.join('')}${convite}`
+}
+
+/** Só para linhas criadas nesta mensagem, senão a explicação se repete a cada resposta. */
+export function textoDosTipos(base: BaseMavi, novas: LinhaMavi[]): string {
+  const genericos = novas
+    .map((linha) => tiposDisponiveis(base, linha))
+    .filter((tipos): tipos is TiposDoGenerico => tipos !== null)
+  const [primeiro] = genericos
+  if (!primeiro) return ''
+  const existentes = genericos.map(({ nome, tipos }) => `${nome}: ${juntar(tipos, 'ou')}`).join('; ')
+  const exemplo = `“troca ${primeiro.pedido} por ${primeiro.nome} ${primeiro.tipos[1]}”`
+  return `Escolhi uma opção padrão para o que veio sem detalhe. No Mercavel tem ${existentes}. Se quiser um tipo específico, me diga, por exemplo ${exemplo}; se não, pode deixar assim.`
+}
+
+export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): string {
+  const { estado, novas, entraram, rejeitados } = adicao
+  const naoEncontrados = textoDosNaoEncontrados(rejeitados)
+  if (entraram > 0) {
+    return [textoDaLista(estado), textoDosTipos(base, novas), naoEncontrados].filter(Boolean).join(' ')
+  }
+  if (naoEncontrados && estado.linhas.length === 0) return naoEncontrados
+  return [naoEncontrados, textoDaLista(estado, 'Sua lista continua aqui.')].filter(Boolean).join(' ')
+}
+
+export function textoDosRetirados(termos: string[]): string {
+  return termos.length > 0 ? ` Tirei da sua lista o que não existe no Mercavel: ${termos.join(', ')}.` : ''
+}
+
+export function textoDoTotal(base: BaseMavi, estado: EstadoMavi, agora: Date): string {
+  const totais = compararTotal(base, estado, agora)
+  const melhor = totais.completos[0]
+  if (melhor) {
+    const divisao = totais.divisao
+      ? ` Dividindo em dois mercados, sai por ${brl(totais.divisao.totalCentavos)} e economiza ${brl(totais.divisao.economiaCentavos)}.`
+      : ''
+    return `Comparei sua lista. O menor total completo é ${brl(melhor.totalCentavos)} no ${melhor.mercadoNome}, com coleta mais antiga de ${dataCurta(melhor.dataMaisAntiga)}.${divisao} Confira os itens e toque para trocar o que quiser.`
+  }
+  if (totais.incompletos.length > 0) {
+    const pendentes = estado.linhas.filter(
+      (l) => l.estado.tipo === 'ambiguo' || l.estado.tipo === 'nao_encontrado',
+    ).length
+    if (pendentes > 0) {
+      return `Comparei o que consegui, mas ${pendentes} ${pendentes === 1 ? 'item ainda precisa' : 'itens ainda precisam'} da sua escolha. Por isso o total ainda é parcial: confira a lista e toque no item pendente.`
+    }
+    return 'Comparei o que consegui, mas nenhum mercado tem a lista completa na base atual. Separei os totais parciais e mostrei o que falta em cada um.'
+  }
+  if (estado.linhas.length > 0) {
+    return 'Guardei os itens na lista, mas ainda não há total para comparar. Confira as opções e complete o que faltar.'
+  }
+  return 'Sua lista está vazia. Me diga os produtos, por exemplo: arroz 5kg, feijão carioca, 2 leites e café 500g.'
+}
+
+export function textoConversa(
+  tipo: string | null,
+  estado: EstadoMavi,
+): { texto: string; expressao: ExpressaoMavi } {
+  const itens = estado.linhas.length
+  const lista =
+    itens > 0
+      ? `Sua lista com ${itens} ${itens === 1 ? 'item' : 'itens'} continua aqui. Quer acrescentar alguma coisa ou tocar em Comparar preços?`
+      : 'Me manda os produtos do jeito que você fala, tipo “arroz 5kg, 2 leites e café 500g”, que eu monto sua lista de compras. Depois você toca em Comparar preços e eu busco cada item nos mercados de Cascavel.'
+  switch (tipo) {
+    case 'saudacao':
+      return { texto: `Oi! Que bom te ver por aqui. ${lista}`, expressao: 'lista-montada' }
+    case 'como_esta':
+      return { texto: `Estou bem, pronta para economizar com você. ${lista}`, expressao: 'lista-montada' }
+    case 'obrigado':
+      return {
+        texto:
+          itens > 0
+            ? 'Imagina! Sua lista continua guardada aqui. Quando quiser, toca em Comparar preços ou me manda mais itens.'
+            : 'Imagina! Quando quiser, me manda os produtos que eu monto sua lista.',
+        expressao: 'lista-montada',
+      }
+    case 'tchau':
+      return {
+        texto:
+          itens > 0
+            ? 'Tchau! Sua lista fica guardada aqui para quando você voltar. Boa compra!'
+            : 'Tchau! Quando for ao mercado, passa aqui que a gente monta a lista antes.',
+        expressao: 'lista-montada',
+      }
+    case 'quem_e_voce':
+      return {
+        texto:
+          'Eu sou a Mavi, a assistente de compras do Mercavel. Você conversa comigo, eu monto sua lista de compras e, quando você toca em Comparar preços, busco os itens nos mercados de Cascavel e mostro onde sai mais barato, com fonte e data de cada preço.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'quem_criou':
+      return {
+        texto: `Quem me criou foi o Sérgio Meyer, para o Mercavel. Estou aqui para te ajudar a montar a lista de compras e comparar os preços nos mercados de Cascavel. ${lista}`,
+        expressao: 'lista-montada',
+      }
+    case 'reacao_nao_sabe':
+      return {
+        texto:
+          'Pois é, essa me escapou! Por enquanto eu só entendo de compras. Nisso eu ajudo: posso montar sua lista, acrescentar um produto ou comparar preços nos mercados de Cascavel. Por onde a gente começa?',
+        expressao: 'qual-voce-quer',
+      }
+    case 'ajuda':
+      return {
+        texto:
+          'Você pode conversar comigo e me mandar os produtos (“arroz 5kg, feijão, 2 leites”) que eu monto sua lista de compras, sem preço. Dá para corrigir falando “tira o café”, perguntar “o que tem na minha lista?” e, quando estiver pronta, tocar em Comparar preços.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'elogio':
+      return { texto: `Obrigada! Fico feliz. ${lista}`, expressao: 'achou-economia' }
+    case 'confirmacao':
+      return {
+        texto:
+          itens > 0
+            ? 'Beleza. Vai acrescentar mais alguma coisa ou já toca em Comparar preços?'
+            : 'Beleza. Me manda os produtos quando estiver pronto.',
+        expressao: 'lista-montada',
+      }
+    case 'minha_lista': {
+      if (itens === 0)
+        return {
+          texto: 'Sua lista está vazia por enquanto. Me manda os produtos que eu começo a montar.',
+          expressao: 'lista-vazia',
+        }
+      const nomes = estado.linhas.map((l) => l.pedido.termo).join(', ')
+      return {
+        texto: `Na sua lista tem ${itens} ${itens === 1 ? 'item' : 'itens'}: ${nomes}. Quer acrescentar, tirar alguma coisa ou tocar em Comparar preços?`,
+        expressao: 'lista-montada',
+      }
+    }
+    case 'sentimento_bem':
+      return { texto: `Que bom! Dia bom combina com compra esperta. ${lista}`, expressao: 'achou-economia' }
+    case 'sentimento_mal':
+      return {
+        texto: `Poxa, sinto muito. Deixa a lista comigo que eu facilito: você só me diz os produtos e eu organizo tudo. ${lista}`,
+        expressao: 'lista-montada',
+      }
+    case 'fome':
+      return {
+        texto:
+          'Fome é um ótimo motivo para montar a lista antes de ir ao mercado, senão a gente compra com o estômago. O que você está pensando em comer?',
+        expressao: 'qual-voce-quer',
+      }
+    case 'economizar':
+      return {
+        texto:
+          itens > 0
+            ? 'É para isso que eu estou aqui. Sua lista já está montada: toca em Comparar preços que eu mostro o mercado mais barato e, se valer a pena, a divisão em dois mercados.'
+            : 'É para isso que eu estou aqui. Me manda sua lista primeiro, sem preço, e depois a gente compara mercado por mercado para você não pagar mais caro à toa.',
+        expressao: 'achou-economia',
+      }
+    case 'caro':
+      return {
+        texto:
+          itens > 0
+            ? 'Está caro mesmo, por isso comparar ajuda. Toca em Comparar preços que eu vejo onde sua lista sai mais barata.'
+            : 'Está caro mesmo. Me manda o que você precisa comprar que eu monto a lista e depois a gente compara onde sai mais barato.',
+        expressao: 'pensando',
+      }
+    case 'nao_sei':
+      return {
+        texto:
+          'Sem problema, a gente descobre junto. É compra da semana, do mês ou só faltou alguma coisa em casa? Me diz o que acabou que eu começo a lista.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'sugestao':
+      return {
+        texto:
+          'Posso sugerir pelo básico que costuma faltar: arroz, feijão, leite, café, ovos e papel higiênico. Quer que eu comece a lista com algum desses ou prefere me dizer o que acabou aí?',
+        expressao: 'qual-voce-quer',
+      }
+    case 'reclamacao':
+      return {
+        texto:
+          'Você tem razão de reclamar, me desculpa. Me conta o que ficou ruim que eu corrijo agora: foi a lista, algum item errado ou a comparação?',
+        expressao: 'pensando',
+      }
+    case 'risada':
+      return { texto: `Adoro quando a compra começa leve assim. ${lista}`, expressao: 'achou-economia' }
+    case 'piada':
+      return {
+        texto:
+          'Por que o arroz foi ao mercado sozinho? Porque ele queria sair do pacote e conhecer preços novos. Tá, eu sou melhor comparando lista do que contando piada. Bora montar a sua?',
+        expressao: 'achou-economia',
+      }
+    case 'sobre_mavi':
+      return {
+        texto:
+          'Eu moro aqui no Mercavel, em Cascavel, e minha idade é a da sua próxima lista: novinha. Meu trabalho é conversar com você, montar sua lista de compras e comparar os preços quando você pedir.',
+        expressao: 'qual-voce-quer',
+      }
+    case 'adiciona_isso':
+      return {
+        texto: 'Adiciono sim, só me diz o nome do produto para eu não colocar a coisa errada na sua lista.',
+        expressao: 'qual-voce-quer',
+      }
+    default:
+      if (tipo?.startsWith('nome:')) {
+        const nome = tipo.slice(5)
+        const bonito = nome.charAt(0).toUpperCase() + nome.slice(1)
+        return { texto: `Prazer, ${bonito}! Eu sou a Mavi. ${lista}`, expressao: 'lista-montada' }
+      }
+      return { texto: `Estou aqui, pode falar comigo. ${lista}`, expressao: 'lista-montada' }
+  }
+}

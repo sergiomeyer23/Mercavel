@@ -55,7 +55,10 @@ describe('falsos amigos de ponta a ponta', () => {
     ['guardanapo', /^guardanapo/],
     ['lâmina de barbear', /aparelho.*barbear/],
   ])('%s', (frase, esperado) => {
-    expect(linhasDe(frase).map(resumo).join(' | ')).toMatch(esperado)
+    // O portão deixa o que não existe fora das linhas; aqui ele conta como desfecho.
+    const { estado, itensNaoEncontrados } = conversar(frase)
+    const desfechos = [...estado.linhas.map(resumo), ...itensNaoEncontrados.map(() => 'nao_encontrado')]
+    expect(desfechos.join(' | ')).toMatch(esperado)
   })
 })
 
