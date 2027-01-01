@@ -435,7 +435,8 @@ export function faqDoSite(
       }
     case 'privacidade':
       return {
-        texto: 'Sem conta no MVP: a lista fica no seu navegador. Não mande dado pessoal na conversa.',
+        texto:
+          'Sem conta: sua lista fica no seu navegador. A conversa comigo fica guardada de forma anônima, sem nome, e-mail ou IP, para melhorar minhas próximas versões; antes de guardar, um filtro mascara CPF, e-mail e telefone, e a conversa só é usada depois de revisada e aprovada. Não mande dado pessoal na conversa.',
         links: [{ rotulo: 'Privacidade', href: '/privacidade' }],
       }
     case 'cadastro':
