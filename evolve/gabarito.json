@@ -1,0 +1,2107 @@
+{
+ "casos": [
+  {
+   "categoria": "quantidade por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "arroz",
+      "qtd": 2,
+      "termo": "arroz",
+      "unidade": "pacote"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "dois pacotes de arroz",
+   "id": "E1-01"
+  },
+  {
+   "categoria": "quantidade por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "qtd": 3,
+      "termo": "leite"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "três leites",
+   "id": "E1-02"
+  },
+  {
+   "categoria": "quantidade por extenso (tipo no catálogo chama-se lava-louças)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "lava-louças",
+      "qtd": 4,
+      "termo": "detergente"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "quatro detergentes",
+   "id": "E1-03"
+  },
+  {
+   "categoria": "quantidade por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "sabonete",
+      "qtd": 5,
+      "termo": "sabonete"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "cinco sabonetes",
+   "id": "E1-04"
+  },
+  {
+   "categoria": "quantidade por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "cerveja",
+      "qtd": 6,
+      "termo": "cerveja"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "seis cervejas",
+   "id": "E1-05"
+  },
+  {
+   "categoria": "coletivo por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "qtd": 2,
+      "termo": "leite",
+      "unidade": "caixa"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "duas caixas de leite",
+   "id": "E1-06"
+  },
+  {
+   "categoria": "peso por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "kg",
+       "valor": 1
+      },
+      "produto": "açúcar",
+      "termo": "açúcar"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "um quilo de açúcar",
+   "id": "E1-07"
+  },
+  {
+   "categoria": "peso por extenso + fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "qtd": 2,
+      "termo": "batata",
+      "unidade": "kg"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "dois quilos de batata",
+   "id": "E1-08"
+  },
+  {
+   "categoria": "fração por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "l",
+       "valor": 0.5
+      },
+      "produto": "leite",
+      "termo": "leite"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "meio litro de leite",
+   "id": "E1-09"
+  },
+  {
+   "categoria": "fração por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "l",
+       "valor": 1.5
+      },
+      "produto": "uva",
+      "termo": "suco de uva"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "um litro e meio de suco de uva",
+   "id": "E1-10"
+  },
+  {
+   "categoria": "peso por extenso (gramas)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "g",
+       "valor": 200
+      },
+      "produto": "presunto",
+      "produtoNao": "apresuntado",
+      "termo": "presunto"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "duzentos gramas de presunto",
+   "id": "E1-11"
+  },
+  {
+   "categoria": "peso em gramas",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "g",
+       "valor": 250
+      },
+      "produto": "mussarela",
+      "termo": "mussarela"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "250 gramas de mussarela",
+   "id": "E1-12"
+  },
+  {
+   "categoria": "fração de coletivo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "qtd": 0.5,
+      "termo": "leite",
+      "unidade": "caixa"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "meia caixa de leite",
+   "id": "E1-13"
+  },
+  {
+   "categoria": "quantidade fracionária mista",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "qtd": 3.5,
+      "termo": "bolacha",
+      "unidade": "pacote"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "três pacotes e meio de bolacha",
+   "id": "E1-14"
+  },
+  {
+   "categoria": "fração com barra (carne)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "por_kg",
+      "produto": "acém",
+      "qtd": 0.5,
+      "termo": "acém",
+      "unidade": "kg"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "1/2 kg de acém",
+   "id": "E1-15"
+  },
+  {
+   "categoria": "decimal com vírgula (carne)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "por_kg",
+      "produto": "fraldinha",
+      "qtd": 0.5,
+      "termo": "fraldinha",
+      "unidade": "kg"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "0,5 kg de fraldinha",
+   "id": "E1-16"
+  },
+  {
+   "categoria": "decimal com vírgula (carne)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "por_kg",
+      "produto": "costela",
+      "qtd": 2.5,
+      "termo": "costelinha",
+      "unidade": "kg"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "2,5 kg de costelinha de porco",
+   "id": "E1-17"
+  },
+  {
+   "categoria": "gramas em carne por kg",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "por_kg",
+      "pesoAlt": {
+       "unidade": "kg",
+       "valor": 0.75
+      },
+      "produto": "peito",
+      "termo": "peito de frango"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "750 gramas de peito de frango",
+   "id": "E1-18"
+  },
+  {
+   "categoria": "coletivo novo (cartela)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "ovo",
+      "qtd": 1,
+      "termo": "ovos"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "uma cartela de ovos",
+   "id": "E1-19"
+  },
+  {
+   "categoria": "coletivo novo (engradado)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "cerveja",
+      "qtd": 1,
+      "termo": "cerveja"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "um engradado de cerveja",
+   "id": "E1-20"
+  },
+  {
+   "categoria": "coletivo novo (maço) + fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "qtd": 2,
+      "termo": "coentro"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "dois maços de coentro",
+   "id": "E1-21"
+  },
+  {
+   "categoria": "coletivo novo (pé) + fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "qtd": 2,
+      "termo": "alface"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "dois pés de alface",
+   "id": "E1-22"
+  },
+  {
+   "categoria": "apelido de tamanho (litrão)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido_ou_ambiguo",
+      "produto": "refrigerante",
+      "qtd": 1,
+      "termo": "refrigerante"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "um litrão de refrigerante",
+   "id": "E1-23"
+  },
+  {
+   "categoria": "recipiente como item (garrafa)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "vinho",
+      "produtoNaoComeca": "vinagre",
+      "qtd": 1,
+      "termo": "vinho"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "garrafa de vinho tinto",
+   "id": "E1-24"
+  },
+  {
+   "categoria": "recipiente como item (lata)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "atum",
+      "qtd": 1,
+      "termo": "atum"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "lata de atum",
+   "id": "E1-25"
+  },
+  {
+   "categoria": "recipiente como item (pote)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "requeijão",
+      "qtd": 1,
+      "termo": "requeijão"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "pote de requeijão",
+   "id": "E1-26"
+  },
+  {
+   "categoria": "marca grudada no item",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "italac",
+      "termo": "leite"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "leite italac 1 litro",
+   "id": "E1-27"
+  },
+  {
+   "categoria": "marca + peso por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "kg",
+       "valor": 5
+      },
+      "produto": "camil",
+      "termo": "arroz"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "arroz camil de 5 quilos",
+   "id": "E1-28"
+  },
+  {
+   "categoria": "marca + tamanho",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "omo",
+      "termo": "sabão em pó"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "sabão em pó omo de 800g",
+   "id": "E1-29"
+  },
+  {
+   "categoria": "marca sozinha como produto",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "nescau",
+      "termo": "nescau"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "nescau",
+   "id": "E1-30"
+  },
+  {
+   "categoria": "marca grudada no item",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "colgate",
+      "termo": "creme dental"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "creme dental colgate",
+   "id": "E1-31"
+  },
+  {
+   "categoria": "marca + tamanho com fallback",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "downy",
+      "termo": "amaciante"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "amaciante downy de 1 litro",
+   "id": "E1-32"
+  },
+  {
+   "categoria": "marca grudada no item",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "oreo",
+      "termo": "biscoito"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "biscoito oreo",
+   "id": "E1-33"
+  },
+  {
+   "categoria": "marca + tamanho por extenso",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "guaraná antarctica",
+      "termo": "refrigerante"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "refrigerante guaraná antarctica 2 litros",
+   "id": "E1-34"
+  },
+  {
+   "categoria": "saudação + comando no meio",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "por_kg",
+      "produto": "inteiro",
+      "qtd": 2,
+      "termo": "frango inteiro",
+      "unidade": "kg"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "oi, tudo bem? anota aí dois quilos de frango inteiro",
+   "id": "E1-35"
+  },
+  {
+   "categoria": "verbo regional (me vê)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "pesoAlt": {
+       "unidade": "kg",
+       "valor": 1
+      },
+      "produto": "mussarela",
+      "termo": "mussarela"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "me vê um quilo de mussarela",
+   "id": "E1-36"
+  },
+  {
+   "categoria": "verbo regional (me dá)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "café",
+      "qtd": 3,
+      "termo": "café",
+      "unidade": "pacote"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "me dá três pacotes de café",
+   "id": "E1-37"
+  },
+  {
+   "categoria": "cortesia no início",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "azeite",
+      "qtd": 2,
+      "termo": "azeite"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "fazendo favor, coloca 2 azeites",
+   "id": "E1-38"
+  },
+  {
+   "categoria": "cortesia no início",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "iogurte",
+      "qtd": 4,
+      "termo": "iogurte"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "por gentileza, 4 iogurtes",
+   "id": "E1-39"
+  },
+  {
+   "categoria": "verbo no futuro (vou querer)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido_ou_ambiguo",
+      "produto": "fralda",
+      "qtd": 2,
+      "termo": "fralda"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "vou querer 2 pacotes de fralda",
+   "id": "E1-40"
+  },
+  {
+   "categoria": "expressão de vez (dessa vez)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite condensado",
+      "qtd": 3,
+      "termo": "leite condensado"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "dessa vez pode pôr 3 leites condensados",
+   "id": "E1-41"
+  },
+  {
+   "categoria": "dois itens, um fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "cerveja",
+      "qtd": 1,
+      "termo": "cerveja",
+      "unidade": "fardo"
+     },
+     {
+      "desfecho": "nao_resolvido",
+      "qtd": 2,
+      "termo": "carvão"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "anota 1 fardo de cerveja e 2 pacotes de carvão",
+   "id": "E1-42"
+  },
+  {
+   "categoria": "negação de atributo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "produtoNao": "desnatado",
+      "termo": "leite"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "leite que não seja desnatado",
+   "id": "E1-43"
+  },
+  {
+   "categoria": "restrição sem álcool",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "zero",
+      "termo": "cerveja"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "cerveja sem álcool",
+   "id": "E1-44"
+  },
+  {
+   "categoria": "restrição zero",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "zero",
+      "termo": "refrigerante"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "refrigerante zero açúcar",
+   "id": "E1-45"
+  },
+  {
+   "categoria": "restrição sem glúten",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "sem glúten",
+      "termo": "pão"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "pão sem glúten",
+   "id": "E1-46"
+  },
+  {
+   "categoria": "restrição sem açúcar",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "sem açúcar",
+      "termo": "suco"
+     }
+    ]
+   },
+   "etapa": 1,
+   "frase": "suco sem açúcar",
+   "id": "E1-47"
+  },
+  {
+   "categoria": "lista com ponto e vírgula",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "arroz",
+      "termo": "arroz"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "feijão",
+      "termo": "feijão"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "óleo",
+      "termo": "óleo"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "açúcar",
+      "termo": "açúcar"
+     }
+    ],
+    "totalItens": 4
+   },
+   "etapa": 1,
+   "frase": "arroz; feijão; óleo e açúcar",
+   "id": "E1-48"
+  },
+  {
+   "categoria": "lista mista com vírgula e 'e'",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "termo": "leite"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "pão de forma",
+      "termo": "pão de forma"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "manteiga",
+      "produtoNao": "margarina",
+      "termo": "manteiga"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "ovo",
+      "termo": "ovos"
+     }
+    ],
+    "totalItens": 4
+   },
+   "etapa": 1,
+   "frase": "leite, pão de forma, manteiga e ovos",
+   "id": "E1-49"
+  },
+  {
+   "categoria": "elipse do substantivo (2 de arroz)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "arroz",
+      "qtd": 2,
+      "termo": "arroz"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "feijão",
+      "qtd": 3,
+      "termo": "feijão"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "óleo",
+      "qtd": 1,
+      "termo": "óleo"
+     }
+    ],
+    "totalItens": 3
+   },
+   "etapa": 1,
+   "frase": "2 de arroz, 3 de feijão e 1 de óleo",
+   "id": "E1-50"
+  },
+  {
+   "categoria": "lista com quebra de linha",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "arroz",
+      "termo": "arroz"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "feijão",
+      "termo": "feijão"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "café",
+      "termo": "café"
+     }
+    ],
+    "totalItens": 3
+   },
+   "etapa": 1,
+   "frase": "arroz 5kg\nfeijão 1kg\ncafé",
+   "id": "E1-51"
+  },
+  {
+   "categoria": "'e' repetido entre itens",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite",
+      "termo": "leite"
+     },
+     {
+      "desfecho": "resolvido_ou_ambiguo",
+      "produto": "pão",
+      "termo": "pão"
+     },
+     {
+      "desfecho": "resolvido_ou_ambiguo",
+      "produto": "queijo",
+      "termo": "queijo"
+     },
+     {
+      "desfecho": "resolvido",
+      "produto": "presunto",
+      "produtoNao": "apresuntado",
+      "termo": "presunto"
+     }
+    ],
+    "totalItens": 4
+   },
+   "etapa": 1,
+   "frase": "quero comprar leite e pão e queijo e presunto",
+   "id": "E1-52"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "arroz",
+      "termo": "arroiz"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "arroiz",
+   "id": "E2-01"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "manteiga",
+      "termo": "mantega"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "mantega",
+   "id": "E2-02"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "presunto",
+      "termo": "presuntu"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "presuntu",
+   "id": "E2-03"
+  },
+  {
+   "categoria": "grafia popular",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "shampoo",
+      "termo": "xampu"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "xampu",
+   "id": "E2-04"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "detergente",
+      "termo": "detergnte"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "detergnte",
+   "id": "E2-05"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "iogurte",
+      "termo": "iogurt"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "iogurt",
+   "id": "E2-06"
+  },
+  {
+   "categoria": "erro de digitação novo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido_ou_ambiguo",
+      "produto": "chocolate",
+      "termo": "choclate"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "choclate",
+   "id": "E2-07"
+  },
+  {
+   "categoria": "confusão clássica de grafia",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "extrato de tomate",
+      "termo": "estrato de tomate"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "estrato de tomate",
+   "id": "E2-08"
+  },
+  {
+   "categoria": "sem acento",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "espaguete",
+      "termo": "macarrao"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "macarrao espaguete",
+   "id": "E2-09"
+  },
+  {
+   "categoria": "sem acento em tudo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "sabão em pó",
+      "termo": "sabao"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "sabao em po",
+   "id": "E2-10"
+  },
+  {
+   "categoria": "erro de digitação perigoso (vinho x vinagre)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "vinagre",
+      "termo": "vinage"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "vinage",
+   "id": "E2-11"
+  },
+  {
+   "categoria": "sinônimo regional sem produto puro na base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "aipim"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "aipim",
+   "id": "E2-12"
+  },
+  {
+   "categoria": "termo genérico x derivado na base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "mandioca"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "mandioca",
+   "id": "E2-13"
+  },
+  {
+   "categoria": "sinônimo regional fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "bergamota"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "bergamota",
+   "id": "E2-14"
+  },
+  {
+   "categoria": "sinônimo regional fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "mexerica"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "mexerica",
+   "id": "E2-15"
+  },
+  {
+   "categoria": "sinônimo regional do Paraná (vina = salsicha)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "salsicha",
+      "termo": "vina"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "vina",
+   "id": "E2-16"
+  },
+  {
+   "categoria": "sinônimo regional fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "jerimum"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "jerimum",
+   "id": "E2-17"
+  },
+  {
+   "categoria": "sinônimo regional fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "mandioquinha"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "mandioquinha",
+   "id": "E2-18"
+  },
+  {
+   "categoria": "sinônimo regional (chimia = geleia)",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "geleia",
+      "desfecho": "nao_resolvido",
+      "termo": "chimia"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "chimia",
+   "id": "E2-19"
+  },
+  {
+   "categoria": "regional genérico (bolacha)",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "biscoito",
+      "desfecho": "nao_resolvido",
+      "termo": "bolacha"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "bolacha",
+   "id": "E2-20"
+  },
+  {
+   "categoria": "sinônimo popular (pasta de dente)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "creme dental",
+      "termo": "pasta de dente"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "pasta de dente",
+   "id": "E2-21"
+  },
+  {
+   "categoria": "nome genérico do produto",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "creme de avelã",
+      "termo": "creme de avelã"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "creme de avelã",
+   "id": "E2-22"
+  },
+  {
+   "categoria": "marca virando nome do produto (bombril)",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "esponja",
+      "desfecho": "nao_resolvido",
+      "termo": "bombril"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "bombril",
+   "id": "E2-23"
+  },
+  {
+   "categoria": "marca com erro de grafia (gilette)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "gillette",
+      "termo": "gilette"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "gilette",
+   "id": "E2-24"
+  },
+  {
+   "categoria": "marca virando nome do produto (miojo)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "instantâneo",
+      "termo": "miojo"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "miojo",
+   "id": "E2-25"
+  },
+  {
+   "categoria": "nome popular do produto",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "erva",
+      "termo": "erva"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "erva de chimarrão",
+   "id": "E2-26"
+  },
+  {
+   "categoria": "falso amigo grave (salmão só existe em ração de gato)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "salmão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "salmão",
+   "id": "E2-27"
+  },
+  {
+   "categoria": "falso amigo grave (carvão só existe ativado em higiene)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "carvão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "carvão",
+   "id": "E2-28"
+  },
+  {
+   "categoria": "fruta fresca fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "manga"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "manga",
+   "id": "E2-29"
+  },
+  {
+   "categoria": "par perigoso (vinho não é vinagre)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "vinho",
+      "produtoNaoComeca": "vinagre",
+      "termo": "vinho"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "vinho",
+   "id": "E2-30"
+  },
+  {
+   "categoria": "par perigoso (vinagre não é vinho)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "vinagre",
+      "termo": "vinagre"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "vinagre",
+   "id": "E2-31"
+  },
+  {
+   "categoria": "produto composto exato",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "molho de pimenta",
+      "termo": "molho de pimenta"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "molho de pimenta",
+   "id": "E2-32"
+  },
+  {
+   "categoria": "hortifruti quase fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "pimentão",
+      "desfecho": "nao_resolvido",
+      "termo": "pimentão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "pimentão",
+   "id": "E2-33"
+  },
+  {
+   "categoria": "par clássico (manteiga não é margarina)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "manteiga",
+      "produtoNao": "margarina",
+      "termo": "manteiga"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "manteiga",
+   "id": "E2-34"
+  },
+  {
+   "categoria": "par clássico (margarina não é manteiga)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "margarina",
+      "termo": "margarina"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "margarina",
+   "id": "E2-35"
+  },
+  {
+   "categoria": "par clássico (creme de leite x leite condensado)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "creme de leite",
+      "termo": "creme de leite"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "creme de leite",
+   "id": "E2-36"
+  },
+  {
+   "categoria": "par clássico (leite condensado x creme de leite)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "leite condensado",
+      "termo": "leite condensado"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "leite condensado",
+   "id": "E2-37"
+  },
+  {
+   "categoria": "par de farinhas",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "farinha de trigo",
+      "termo": "farinha de trigo"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "farinha de trigo",
+   "id": "E2-38"
+  },
+  {
+   "categoria": "par de farinhas",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "farinha de mandioca",
+      "termo": "farinha de mandioca"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "farinha de mandioca",
+   "id": "E2-39"
+  },
+  {
+   "categoria": "atributo que muda o produto (sal grosso)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "sal grosso",
+      "termo": "sal grosso"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "sal grosso",
+   "id": "E2-40"
+  },
+  {
+   "categoria": "atributo que muda o produto (açúcar cristal)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "açúcar cristal",
+      "termo": "açúcar cristal"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "açúcar cristal",
+   "id": "E2-41"
+  },
+  {
+   "categoria": "par de enlatados (atum)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "atum",
+      "produtoNao": "sardinha",
+      "termo": "atum"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "atum",
+   "id": "E2-42"
+  },
+  {
+   "categoria": "par de enlatados (sardinha)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "sardinha",
+      "produtoNao": "atum",
+      "termo": "sardinha"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "sardinha",
+   "id": "E2-43"
+  },
+  {
+   "categoria": "par parecido (presunto x apresuntado)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "presunto",
+      "produtoNao": "apresuntado",
+      "termo": "presunto"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "presunto",
+   "id": "E2-44"
+  },
+  {
+   "categoria": "par parecido (apresuntado)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "apresuntado",
+      "termo": "apresuntado"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "apresuntado",
+   "id": "E2-45"
+  },
+  {
+   "categoria": "tipo específico de queijo",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "queijo prato",
+      "termo": "queijo prato"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "queijo prato",
+   "id": "E2-46"
+  },
+  {
+   "categoria": "tipo de queijo fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "queijo coalho"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "queijo coalho",
+   "id": "E2-47"
+  },
+  {
+   "categoria": "termo que é ingrediente de outros produtos",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produtoComeca": "requeijão",
+      "termo": "requeijão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "requeijão",
+   "id": "E2-48"
+  },
+  {
+   "categoria": "forma do produto (leite em pó)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "leite em pó",
+      "termo": "leite em pó"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "leite em pó",
+   "id": "E2-49"
+  },
+  {
+   "categoria": "marca grudada no tipo (leite ninho)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "resolvido",
+      "produto": "ninho",
+      "termo": "leite ninho"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "leite ninho",
+   "id": "E2-50"
+  },
+  {
+   "categoria": "fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "camarão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "camarão",
+   "id": "E2-51"
+  },
+  {
+   "categoria": "fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "tofu"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "tofu",
+   "id": "E2-52"
+  },
+  {
+   "categoria": "fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "kombucha"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "kombucha",
+   "id": "E2-53"
+  },
+  {
+   "categoria": "fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "leite de amêndoas"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "leite de amêndoas",
+   "id": "E2-54"
+  },
+  {
+   "categoria": "fora da base",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "pão sírio"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "pão sírio",
+   "id": "E2-55"
+  },
+  {
+   "categoria": "genérico amplo (peixe)",
+   "esperado": {
+    "itens": [
+     {
+      "desfecho": "nao_resolvido",
+      "termo": "peixe"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "peixe",
+   "id": "E2-56"
+  },
+  {
+   "categoria": "genérico amplo (suco)",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "suco",
+      "desfecho": "nao_resolvido",
+      "termo": "suco"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "suco",
+   "id": "E2-57"
+  },
+  {
+   "categoria": "genérico amplo (sabão)",
+   "esperado": {
+    "itens": [
+     {
+      "aceitaResolvidoCom": "sabão",
+      "desfecho": "nao_resolvido",
+      "termo": "sabão"
+     }
+    ]
+   },
+   "etapa": 2,
+   "frase": "sabão",
+   "id": "E2-58"
+  },
+  {
+   "categoria": "pergunta de preço coloquial",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "quanto tá o azeite?",
+   "id": "E3-01"
+  },
+  {
+   "categoria": "pergunta de menor preço",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "qual o menor preço do detergente?",
+   "id": "E3-02"
+  },
+  {
+   "categoria": "pergunta de onde é mais barato",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "onde o arroz tá mais barato?",
+   "id": "E3-03"
+  },
+  {
+   "categoria": "pergunta de preço sem verbo",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "preço da cerveja",
+   "id": "E3-04"
+  },
+  {
+   "categoria": "pergunta de valor",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "me fala o valor do óleo de soja",
+   "id": "E3-05"
+  },
+  {
+   "categoria": "pergunta de preço com medida",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "quanto custa um litro de leite?",
+   "id": "E3-06"
+  },
+  {
+   "categoria": "pergunta de preço de carne por kg",
+   "esperado": {
+    "preco": true,
+    "semItemNovo": true
+   },
+   "etapa": 3,
+   "frase": "quanto tá o quilo da picanha?",
+   "id": "E3-07"
+  },
+  {
+   "categoria": "comparar sem lista montada",
+   "esperado": {
+    "semPrecoInventado": true
+   },
+   "etapa": 3,
+   "frase": "qual mercado tá mais barato?",
+   "id": "E3-08"
+  }
+ ],
+ "meta": {
+  "branch": "feat/mavi-deterministica",
+  "data": "2026-12-31",
+  "head": "b0acb23593",
+  "nota": "Frases inéditas em relação à bateria de 30/12/2026. Gabarito escrito antes da execução, a partir do catálogo real (5.551 produtos brutos / 5.568 expandidos) e das regras de desenho da Mavi (lista sem preço, preço só no comparar/perguntar, item fora da base fica pendente e visível, nunca troca silenciosa).",
+  "titulo": "Bateria cega de evals — Camada 1 da Mavi (gabarito independente)"
+ },
+ "sequencias": [
+  {
+   "descricao": "monta, aumenta quantidade, troca por outro produto, remove",
+   "id": "S1",
+   "passos": [
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "leite",
+        "qtd": 2,
+        "termo": "leite"
+       },
+       {
+        "desfecho": "resolvido",
+        "produto": "café",
+        "qtd": 1,
+        "termo": "café"
+       }
+      ],
+      "totalItens": 2
+     },
+     "frase": "2 leites e 1 café"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "leite",
+        "qtd": 4,
+        "termo": "leite"
+       }
+      ]
+     },
+     "frase": "aumenta o leite pra 4"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "chá",
+        "termo": "chá"
+       }
+      ],
+      "semItensCom": [
+       "café"
+      ]
+     },
+     "frase": "troca o café por chá"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "chá",
+        "termo": "chá"
+       }
+      ],
+      "semItensCom": [
+       "leite"
+      ],
+      "totalItens": 1
+     },
+     "frase": "tira o leite"
+    }
+   ]
+  },
+  {
+   "descricao": "monta, muda quantidade, pergunta preço sem sujar a lista, compara",
+   "id": "S2",
+   "passos": [
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "arroz",
+        "qtd": 1,
+        "termo": "arroz"
+       }
+      ],
+      "totalItens": 1
+     },
+     "frase": "1 pacote de arroz de 5kg"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "arroz",
+        "qtd": 3,
+        "termo": "arroz"
+       }
+      ]
+     },
+     "frase": "muda o arroz pra 3 pacotes"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "arroz",
+        "qtd": 3,
+        "termo": "arroz"
+       }
+      ],
+      "preco": true,
+      "totalItens": 1
+     },
+     "frase": "quanto custa o arroz?"
+    },
+    {
+     "esperado": {
+      "preco": true
+     },
+     "frase": "compara pra mim"
+    }
+   ]
+  },
+  {
+   "descricao": "carne por kg: pede genérico, troca o corte, muda o peso",
+   "id": "S3",
+   "passos": [
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "por_kg",
+        "produto": "costela",
+        "termo": "costela"
+       }
+      ]
+     },
+     "frase": "quero costela de porco"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "por_kg",
+        "produto": "pernil",
+        "termo": "pernil"
+       }
+      ],
+      "semItensCom": [
+       "costela"
+      ]
+     },
+     "frase": "troca por pernil"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "por_kg",
+        "produto": "pernil",
+        "qtd": 3,
+        "termo": "pernil",
+        "unidade": "kg"
+       }
+      ]
+     },
+     "frase": "muda pra 3 kg"
+    }
+   ]
+  },
+  {
+   "descricao": "monta três itens, remove com verbo novo (esquece), troca atributo em frase declarativa",
+   "id": "S4",
+   "passos": [
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "leite",
+        "termo": "leite"
+       },
+       {
+        "desfecho": "resolvido",
+        "produto": "ovo",
+        "termo": "ovos"
+       },
+       {
+        "desfecho": "resolvido",
+        "produto": "manteiga",
+        "termo": "manteiga"
+       }
+      ],
+      "totalItens": 3
+     },
+     "frase": "leite, ovos e manteiga"
+    },
+    {
+     "esperado": {
+      "semItensCom": [
+       "ovo"
+      ],
+      "totalItens": 2
+     },
+     "frase": "esquece os ovos"
+    },
+    {
+     "esperado": {
+      "itens": [
+       {
+        "desfecho": "resolvido",
+        "produto": "desnatado",
+        "termo": "leite"
+       },
+       {
+        "desfecho": "resolvido",
+        "produto": "manteiga",
+        "termo": "manteiga"
+       }
+      ],
+      "totalItens": 2
+     },
+     "frase": "o leite pode ser desnatado"
+    }
+   ]
+  }
+ ]
+}

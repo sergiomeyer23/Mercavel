@@ -69,7 +69,9 @@ describe('validação automática do índice compacto publicado', () => {
       produtosCompactos,
       precosCompactos,
       coletas,
-      { tetoGzipBytes: TETO_GZIP_BYTES },
+      // O arquivo é uma foto do dia da coleta: conferir com o relógio de hoje acusaria como vazamento
+      // toda oferta que venceu depois de publicada. O vencimento posterior é garantido no teste abaixo.
+      { tetoGzipBytes: TETO_GZIP_BYTES, agora: new Date(indiceBrutoPublicado.geradoEm) },
     )
     expect(problemas).toEqual([])
     expect(stats).not.toBeNull()
@@ -80,6 +82,42 @@ describe('validação automática do índice compacto publicado', () => {
     for (const item of indice.itens) {
       expect(produtoNoServidor(item.id)?.id, item.id).toBe(item.id)
     }
+  })
+
+  it('nenhuma oferta de clube vencida do índice publicado vaza na exibição, hoje ou no dia seguinte a cada validade', () => {
+    const itensComClube = indice.itens.filter((item) => item.ofertasClube)
+    const validades = itensComClube.flatMap((item) => item.ofertasClube!.flatMap((o) => o.club?.until ?? []))
+    const diaSeguinte = (dia: string) =>
+      new Date(Date.parse(`${dia}T12:00:00Z`) + 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+
+    for (const dia of new Set([hoje, ...validades.map(diaSeguinte)])) {
+      const precosDoDia = expandirPrecos(precosCompactos, coletas, new Date(`${dia}T12:00:00Z`))
+      for (const item of itensComClube) {
+        const daBase = precosDoDia.filter((p) => p.productId === item.id)
+        const clubesDaBase = precosComClube(daBase, 'so-clube')
+        for (const modo of ['todos', 'so-clube', 'sem-clube'] as const) {
+          const exib = resolverExibicaoItem(item, modo, dia)
+          const comparaveis = precosComClube(daBase, modo === 'sem-clube' ? 'sem-clube' : 'todos')
+          const destaque = modo === 'so-clube' ? (clubesDaBase[0] ?? comparaveis[0]) : comparaveis[0]
+          const rotulo = `${item.id} [${modo}] em ${dia}`
+          expect(exib.temClubeValido, rotulo).toBe(clubesDaBase.length > 0)
+          expect(exib.destaque?.preco, rotulo).toBe(destaque && precoEfetivo(destaque, modo))
+          expect(exib.destaque?.clube ?? null, rotulo).toEqual(destaque ? clubeDoPreco(destaque, modo) : null)
+        }
+      }
+    }
+  })
+
+  it('o validador continua acusando bloco de clube em item sem oferta de clube na base', () => {
+    const posicao = indice.itens.findIndex((item) => !item.ofertasClube && item.qtdMercados > 0)
+    const adulterado = {
+      ...indiceBrutoPublicado,
+      clubes: { ...indiceBrutoPublicado.clubes, [String(posicao)]: [[0, 10, '', 5, 0, '', '']] },
+    }
+    const { problemas } = validarIndiceBusca(adulterado, produtosCompactos, precosCompactos, coletas, {
+      agora: new Date(indiceBrutoPublicado.geradoEm),
+    })
+    expect(problemas).toEqual([`bloco de clube indevido em ${indice.itens[posicao].id}`])
   })
 
   it('rejeita payloads corrompidos, truncados ou de versão incompatível', () => {

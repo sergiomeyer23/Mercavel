@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { produtosDoGenerico } from '../generico'
+import { produtoNoServidor } from '../servidor'
 import { baseMaviNoServidor } from './base-servidor'
 import { itensParaListaCompras } from './cliente'
 import {
@@ -146,7 +147,13 @@ describe('produto real sem casado no catálogo entra sem preço', () => {
 
   it('queijo branco é queijo, não macarrão ao molho branco', () => {
     const [card] = cardsDaLista(conversar('queijo branco'))
-    expect(card.rotulo).toMatch(/^queijo minas/i)
+    // O catálogo põe a marca no meio do nome ("Queijo Président Minas Fatiado 150g").
+    const queijoMinasFatiado = /^queijo (\S+ )*minas (\S+ )*fatiado\b/i
+    expect(card).toMatchObject({ estado: 'resolvido' })
+    expect(card.rotulo).toMatch(queijoMinasFatiado)
+    const produto = produtoNoServidor(card.produtoId!)
+    expect(produto?.name).toMatch(queijoMinasFatiado)
+    expect(produto?.categoryId).toBe('cat-laticinios')
   })
 })
 
