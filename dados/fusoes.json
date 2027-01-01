@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-30T17:21:34.173Z",
+ "geradoEm": "2026-12-31T17:32:38.139Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -120,34 +120,6 @@
    "revisar": []
   },
   {
-   "vencedor": "detergente-ype-clear-care-500ml-1bb915",
-   "perdedores": [
-    {
-     "id": "detergente-liquido-ype-500ml-clear-care-45ea21",
-     "ean": "mf-irani-568385"
-    }
-   ],
-   "mercadosAntes": {
-    "detergente-ype-clear-care-500ml-1bb915": [
-     "muffato",
-     "atacadao"
-    ],
-    "detergente-liquido-ype-500ml-clear-care-45ea21": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "detergente-ype-limao-500ml-2920da",
    "perdedores": [
     {
@@ -189,6 +161,34 @@
      "atacadao"
     ],
     "detergente-liquido-ype-500ml-maca-f84ee4": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "detergente-ype-clear-care-500ml-1bb915",
+   "perdedores": [
+    {
+     "id": "detergente-liquido-ype-500ml-clear-care-45ea21",
+     "ean": "mf-irani-568385"
+    }
+   ],
+   "mercadosAntes": {
+    "detergente-ype-clear-care-500ml-1bb915": [
+     "muffato",
+     "atacadao"
+    ],
+    "detergente-liquido-ype-500ml-clear-care-45ea21": [
      "irani",
      "riviera"
     ]
@@ -271,34 +271,6 @@
    "revisar": []
   },
   {
-   "vencedor": "steak-frango-sadia-100g-ebc479",
-   "perdedores": [
-    {
-     "id": "steak-de-frango-sadia-100g-044b1f",
-     "ean": "mf-irani-591773"
-    }
-   ],
-   "mercadosAntes": {
-    "steak-frango-sadia-100g-ebc479": [
-     "muffato",
-     "atacadao"
-    ],
-    "steak-de-frango-sadia-100g-044b1f": [
-     "irani",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "aveia-em-flocos-finos-nestle-170g-c268ce",
    "perdedores": [
     {
@@ -320,6 +292,34 @@
    "mercadosDepois": [
     "muffato",
     "festval",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "steak-frango-sadia-100g-ebc479",
+   "perdedores": [
+    {
+     "id": "steak-de-frango-sadia-100g-044b1f",
+     "ean": "mf-irani-591773"
+    }
+   ],
+   "mercadosAntes": {
+    "steak-frango-sadia-100g-ebc479": [
+     "muffato",
+     "atacadao"
+    ],
+    "steak-de-frango-sadia-100g-044b1f": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
     "atacadao",
     "irani",
     "puppo"
@@ -378,6 +378,34 @@
    },
    "mercadosDepois": [
     "muffato",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "salsicha-hot-dog-perdigao-500g-fd30d1",
+   "perdedores": [
+    {
+     "id": "salsicha-perdigao-500g-hot-dog-c86ed5",
+     "ean": "mf-irani-567589"
+    }
+   ],
+   "mercadosAntes": {
+    "salsicha-hot-dog-perdigao-500g-fd30d1": [
+     "festval",
+     "atacadao"
+    ],
+    "salsicha-perdigao-500g-hot-dog-c86ed5": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "festval",
     "atacadao",
     "irani",
     "puppo"
@@ -705,19 +733,19 @@
    "revisar": []
   },
   {
-   "vencedor": "biscoito-isabela-agua-e-sal-350g-4a43b6",
+   "vencedor": "biscoito-isabela-cream-cracker-350g-ac7f1d",
    "perdedores": [
     {
-     "id": "biscoito-isabela-350g-agua-e-sal-68000c",
-     "ean": "mf-irani-570618"
+     "id": "biscoito-isabela-350g-cream-cracker-228cb3",
+     "ean": "mf-irani-570617"
     }
    ],
    "mercadosAntes": {
-    "biscoito-isabela-agua-e-sal-350g-4a43b6": [
+    "biscoito-isabela-cream-cracker-350g-ac7f1d": [
      "muffato",
      "atacadao"
     ],
-    "biscoito-isabela-350g-agua-e-sal-68000c": [
+    "biscoito-isabela-350g-cream-cracker-228cb3": [
      "irani",
      "riviera"
     ]
@@ -733,19 +761,19 @@
    "revisar": []
   },
   {
-   "vencedor": "biscoito-isabela-cream-cracker-350g-ac7f1d",
+   "vencedor": "biscoito-isabela-agua-e-sal-350g-4a43b6",
    "perdedores": [
     {
-     "id": "biscoito-isabela-350g-cream-cracker-228cb3",
-     "ean": "mf-irani-570617"
+     "id": "biscoito-isabela-350g-agua-e-sal-68000c",
+     "ean": "mf-irani-570618"
     }
    ],
    "mercadosAntes": {
-    "biscoito-isabela-cream-cracker-350g-ac7f1d": [
+    "biscoito-isabela-agua-e-sal-350g-4a43b6": [
      "muffato",
      "atacadao"
     ],
-    "biscoito-isabela-350g-cream-cracker-228cb3": [
+    "biscoito-isabela-350g-agua-e-sal-68000c": [
      "irani",
      "riviera"
     ]
@@ -1003,36 +1031,6 @@
    "revisar": []
   },
   {
-   "vencedor": "wafer-bauducco-triplo-chocolate-140g-1111be",
-   "perdedores": [
-    {
-     "id": "wafer-bauducco-140g-triplo-chocolate-adc788",
-     "ean": "mf-riviera-9611"
-    }
-   ],
-   "mercadosAntes": {
-    "wafer-bauducco-triplo-chocolate-140g-1111be": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "wafer-bauducco-140g-triplo-chocolate-adc788": [
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "wafer-bauducco-morango-140g-16bbf9",
    "perdedores": [
     {
@@ -1057,6 +1055,36 @@
     "festval",
     "atacadao",
     "irani",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "wafer-bauducco-triplo-chocolate-140g-1111be",
+   "perdedores": [
+    {
+     "id": "wafer-bauducco-140g-triplo-chocolate-adc788",
+     "ean": "mf-riviera-9611"
+    }
+   ],
+   "mercadosAntes": {
+    "wafer-bauducco-triplo-chocolate-140g-1111be": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "wafer-bauducco-140g-triplo-chocolate-adc788": [
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
     "riviera",
     "puppo"
    ],
@@ -1313,34 +1341,6 @@
     "atacadao",
     "irani",
     "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
-   "vencedor": "oleo-de-soja-coamo-900ml-35126c",
-   "perdedores": [
-    {
-     "id": "oleo-soja-coamo-900ml-f3133c",
-     "ean": "mf-irani-568291"
-    }
-   ],
-   "mercadosAntes": {
-    "oleo-de-soja-coamo-900ml-35126c": [
-     "muffato",
-     "atacadao"
-    ],
-    "oleo-soja-coamo-900ml-f3133c": [
-     "irani",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "atacadao",
-    "irani",
-    "puppo"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
@@ -1898,6 +1898,34 @@
    "revisar": []
   },
   {
+   "vencedor": "molho-de-tomate-fugini-tradicional-300g-4e58c5",
+   "perdedores": [
+    {
+     "id": "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c",
+     "ean": "mf-irani-568419"
+    }
+   ],
+   "mercadosAntes": {
+    "molho-de-tomate-fugini-tradicional-300g-4e58c5": [
+     "muffato",
+     "festval"
+    ],
+    "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "extrato-de-tomate-elefante-so-tomate-300g-7b7f92",
    "perdedores": [
     {
@@ -1958,34 +1986,6 @@
    "revisar": [
     "ean-ean"
    ]
-  },
-  {
-   "vencedor": "molho-de-tomate-fugini-tradicional-300g-4e58c5",
-   "perdedores": [
-    {
-     "id": "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c",
-     "ean": "mf-irani-568419"
-    }
-   ],
-   "mercadosAntes": {
-    "molho-de-tomate-fugini-tradicional-300g-4e58c5": [
-     "muffato",
-     "festval"
-    ],
-    "molho-de-tomate-fugini-sache-300g-tradicional-ec6e3c": [
-     "irani",
-     "riviera"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani",
-    "riviera"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
   },
   {
    "vencedor": "ketchup-heinz-tradicional-397g-e8c65f",
@@ -2315,36 +2315,6 @@
    ]
   },
   {
-   "vencedor": "refrigerante-coca-cola-2l-7a209d",
-   "perdedores": [
-    {
-     "id": "refrigerante-coca-cola-original-garrafa-2l-c30b51",
-     "ean": "7894900027013"
-    }
-   ],
-   "mercadosAntes": {
-    "refrigerante-coca-cola-original-garrafa-2l-c30b51": [
-     "muffato",
-     "festval"
-    ],
-    "refrigerante-coca-cola-2l-7a209d": [
-     "atacadao",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "cerveja-heineken-ultimate-long-neck-330ml-466d99",
    "perdedores": [
     {
@@ -2377,6 +2347,36 @@
      ]
     }
    ],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
+   "vencedor": "refrigerante-coca-cola-2l-7a209d",
+   "perdedores": [
+    {
+     "id": "refrigerante-coca-cola-original-garrafa-2l-c30b51",
+     "ean": "7894900027013"
+    }
+   ],
+   "mercadosAntes": {
+    "refrigerante-coca-cola-original-garrafa-2l-c30b51": [
+     "muffato",
+     "festval"
+    ],
+    "refrigerante-coca-cola-2l-7a209d": [
+     "atacadao",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
    "revisar": [
     "ean-ean"
    ]
@@ -2711,6 +2711,38 @@
    ]
   },
   {
+   "vencedor": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
+   "perdedores": [
+    {
+     "id": "refrigerante-schweppes-citrus-original-350ml-e9f641",
+     "ean": "7894900180503"
+    }
+   ],
+   "mercadosAntes": {
+    "refrigerante-citrus-schweppes-lata-350ml-b0763a": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "refrigerante-schweppes-citrus-original-350ml-e9f641": [
+     "muffato",
+     "festval",
+     "irani"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": [
+    "ean-ean"
+   ]
+  },
+  {
    "vencedor": "suco-concentrado-maguary-maracuja-500ml-989b30",
    "perdedores": [
     {
@@ -2782,38 +2814,6 @@
     ],
     "refrigerante-fanta-laranja-600ml-0ea307": [
      "atacadao",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "refrigerante-citrus-schweppes-lata-350ml-b0763a",
-   "perdedores": [
-    {
-     "id": "refrigerante-schweppes-citrus-original-350ml-e9f641",
-     "ean": "7894900180503"
-    }
-   ],
-   "mercadosAntes": {
-    "refrigerante-citrus-schweppes-lata-350ml-b0763a": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "refrigerante-schweppes-citrus-original-350ml-e9f641": [
-     "muffato",
-     "festval",
      "irani"
     ]
    },
@@ -3138,8 +3138,8 @@
     {
      "mercado": "muffato",
      "valores": [
-      11.39,
-      12.9
+      12.9,
+      14.02
      ]
     },
     {
@@ -3253,49 +3253,6 @@
    ],
    "motivo": "estrito",
    "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
-   "vencedor": "nozes-sem-casca-la-violetera-100g-3cbb57",
-   "perdedores": [
-    {
-     "id": "nozes-sem-casca-la-violetera-100g-5ba76b",
-     "ean": "7891089061449"
-    }
-   ],
-   "mercadosAntes": {
-    "nozes-sem-casca-la-violetera-100g-5ba76b": [
-     "festval",
-     "atacadao"
-    ],
-    "nozes-sem-casca-la-violetera-100g-3cbb57": [
-     "festval",
-     "atacadao"
-    ]
-   },
-   "mercadosDepois": [
-    "festval",
-    "atacadao"
-   ],
-   "motivo": "estrito",
-   "valoresDiferentes": [
-    {
-     "mercado": "festval",
-     "valores": [
-      23.79,
-      24.98
-     ]
-    },
-    {
-     "mercado": "atacadao",
-     "valores": [
-      14.99,
-      15.99
-     ]
-    }
-   ],
    "revisar": [
     "ean-ean"
    ]
