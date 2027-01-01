@@ -1,0 +1,3081 @@
+[
+  {
+    "id": "E1-01",
+    "etapa": 1,
+    "categoria": "quantidade por extenso",
+    "frase": "dois pacotes de arroz",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 2,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Arroz entrou. Peguei o branco, que é o padrão. Tem integral e parboilizado também, se quiser trocar."
+  },
+  {
+    "id": "E1-02",
+    "etapa": 1,
+    "categoria": "quantidade por extenso",
+    "frase": "três leites",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leites",
+        "qtd": 3,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite entrou. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar."
+  },
+  {
+    "id": "E1-03",
+    "etapa": 1,
+    "categoria": "quantidade por extenso (tipo no catálogo chama-se lava-louças)",
+    "frase": "quatro detergentes",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "detergentes",
+        "qtd": 4,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Lava-louças 500 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Detergente entrou."
+  },
+  {
+    "id": "E1-04",
+    "etapa": 1,
+    "categoria": "quantidade por extenso",
+    "frase": "cinco sabonetes",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sabonetes",
+        "qtd": 5,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sabonetes 85 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Sabonete entrou. Peguei o líquido, que é o padrão. Tem barra e antibacteriano também, se quiser trocar."
+  },
+  {
+    "id": "E1-05",
+    "etapa": 1,
+    "categoria": "quantidade por extenso",
+    "frase": "seis cervejas",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "cervejas",
+        "qtd": 6,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Cervejas 350 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Cerveja entrou. Peguei o lager, que é o padrão. Tem pilsen também, se quiser trocar."
+  },
+  {
+    "id": "E1-06",
+    "etapa": 1,
+    "categoria": "coletivo por extenso",
+    "frase": "duas caixas de leite",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 2,
+        "unidade": "caixa",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite entrou. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar."
+  },
+  {
+    "id": "E1-07",
+    "etapa": 1,
+    "categoria": "peso por extenso",
+    "frase": "um quilo de açúcar",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "acucar",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Açúcar 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 1,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Açúcar entrou."
+  },
+  {
+    "id": "E1-08",
+    "etapa": 1,
+    "categoria": "peso por extenso + fora da base",
+    "frase": "dois quilos de batata",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "batata",
+        "qtd": 2,
+        "unidade": "kg",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Batata está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De batata tem branca/inglesa, asterix/rosa e bolinha; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E1-09",
+    "etapa": 1,
+    "categoria": "fração por extenso",
+    "frase": "meio litro de leite",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 0.5,
+          "unidade": "l"
+        }
+      }
+    ],
+    "texto": "Leite entrou. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar."
+  },
+  {
+    "id": "E1-10",
+    "etapa": 1,
+    "categoria": "fração por extenso",
+    "frase": "um litro e meio de suco de uva",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "suco de uva",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Suco de Uva Aurora Tinto Integral 1,5L",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 1.5,
+          "unidade": "l"
+        }
+      }
+    ],
+    "texto": "Suco de uva entrou."
+  },
+  {
+    "id": "E1-11",
+    "etapa": 1,
+    "categoria": "peso por extenso (gramas)",
+    "frase": "duzentos gramas de presunto",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "presunto",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Presunto Cozido Fatiado Frimesa 200g",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 200,
+          "unidade": "g"
+        }
+      }
+    ],
+    "texto": "Presunto entrou."
+  },
+  {
+    "id": "E1-12",
+    "etapa": 1,
+    "categoria": "peso em gramas",
+    "frase": "250 gramas de mussarela",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mussarela",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Queijo mussarela 300 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 250,
+          "unidade": "g"
+        }
+      }
+    ],
+    "texto": "Mussarela entrou."
+  },
+  {
+    "id": "E1-13",
+    "etapa": 1,
+    "categoria": "fração de coletivo",
+    "frase": "meia caixa de leite",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 0.5,
+        "unidade": "caixa",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite entrou. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar."
+  },
+  {
+    "id": "E1-14",
+    "etapa": 1,
+    "categoria": "quantidade fracionária mista",
+    "frase": "três pacotes e meio de bolacha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "bolacha",
+        "qtd": 3.5,
+        "unidade": "pacote",
+        "estado": "ambiguo",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Biscoito entrou. 1 item ainda precisa da sua escolha na lista."
+  },
+  {
+    "id": "E1-15",
+    "etapa": 1,
+    "categoria": "fração com barra (carne)",
+    "frase": "1/2 kg de acém",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "acem",
+        "qtd": 0.5,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Acém (Boi)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Acém entrou."
+  },
+  {
+    "id": "E1-16",
+    "etapa": 1,
+    "categoria": "decimal com vírgula (carne)",
+    "frase": "0,5 kg de fraldinha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "fraldinha",
+        "qtd": 0.5,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Fraldinha (Boi)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Fraldinha entrou."
+  },
+  {
+    "id": "E1-17",
+    "etapa": 1,
+    "categoria": "decimal com vírgula (carne)",
+    "frase": "2,5 kg de costelinha de porco",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "costelinha de porco",
+        "qtd": 2.5,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Costela (Porco)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Costela suína entrou."
+  },
+  {
+    "id": "E1-18",
+    "etapa": 1,
+    "categoria": "gramas em carne por kg",
+    "frase": "750 gramas de peito de frango",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "peito de frango",
+        "qtd": 0.75,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Peito com osso (Frango)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Peito de frango entrou."
+  },
+  {
+    "id": "E1-19",
+    "etapa": 1,
+    "categoria": "coletivo novo (cartela)",
+    "frase": "uma cartela de ovos",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "ovos",
+        "qtd": 1,
+        "unidade": "bandeja",
+        "estado": "resolvido",
+        "produto": "Ovos 10 un (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Ovo entrou. De ovo tem branco, vermelho e caipira; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E1-20",
+    "etapa": 1,
+    "categoria": "coletivo novo (engradado)",
+    "frase": "um engradado de cerveja",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "cerveja",
+        "qtd": 1,
+        "unidade": "caixa",
+        "estado": "resolvido",
+        "produto": "Cervejas 350 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Cerveja entrou. Peguei o lager, que é o padrão. Tem pilsen também, se quiser trocar."
+  },
+  {
+    "id": "E1-21",
+    "etapa": 1,
+    "categoria": "coletivo novo (maço) + fora da base",
+    "frase": "dois maços de coentro",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "macos de coentro",
+        "qtd": 2,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Coentro está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E1-22",
+    "etapa": 1,
+    "categoria": "coletivo novo (pé) + fora da base",
+    "frase": "dois pés de alface",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "pes de alface",
+        "qtd": 2,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Alface está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De alface tem crespa, lisa, americana e roxa; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E1-23",
+    "etapa": 1,
+    "categoria": "apelido de tamanho (litrão)",
+    "frase": "um litrão de refrigerante",
+    "passou": false,
+    "nivelFalha": "produto",
+    "falhas": [
+      "\"refrigerante\": estado \"nao_encontrado\", esperado resolvido ou ambiguo"
+    ],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "litrao de refrigerante",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "nao_encontrado",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Não encontrei litrao de refrigerante no Mercavel, por isso não entrou na lista. Se quiser, me dê mais detalhe ou outro nome do produto que eu procuro de novo."
+  },
+  {
+    "id": "E1-24",
+    "etapa": 1,
+    "categoria": "recipiente como item (garrafa)",
+    "frase": "garrafa de vinho tinto",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "vinho tinto",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Vinho Tinto Chalise Seco 750ml",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Vinho tinto entrou."
+  },
+  {
+    "id": "E1-25",
+    "etapa": 1,
+    "categoria": "recipiente como item (lata)",
+    "frase": "lata de atum",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "atum",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Atum 140 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Atum entrou. Peguei o sólido, que é o padrão. Tem ralado também, se quiser trocar."
+  },
+  {
+    "id": "E1-26",
+    "etapa": 1,
+    "categoria": "recipiente como item (pote)",
+    "frase": "pote de requeijão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "requeijao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Requeijão Tirol Tradicional Copo 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Requeijão entrou. De requeijão tem cremoso e light; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E1-27",
+    "etapa": 1,
+    "categoria": "marca grudada no item",
+    "frase": "leite italac 1 litro",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite italac",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Creme de Leite Italac 200g",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 1,
+          "unidade": "l"
+        }
+      }
+    ],
+    "texto": "Leite italac entrou."
+  },
+  {
+    "id": "E1-28",
+    "etapa": 1,
+    "categoria": "marca + peso por extenso",
+    "frase": "arroz camil de 5 quilos",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "arroz camil",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Biscoito de Arroz Camil Integral Chia e Linhaça 150g",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Arroz camil entrou."
+  },
+  {
+    "id": "E1-29",
+    "etapa": 1,
+    "categoria": "marca + tamanho",
+    "frase": "sabão em pó omo de 800g",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sabao em po omo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sabão em Pó Omo Lavagem Perfeita Sachê 800g",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 800,
+          "unidade": "g"
+        }
+      }
+    ],
+    "texto": "Sabao em po omo entrou."
+  },
+  {
+    "id": "E1-30",
+    "etapa": 1,
+    "categoria": "marca sozinha como produto",
+    "frase": "nescau",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "nescau",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Achocolatado em Pó Nescau Lata 350g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Nescau entrou."
+  },
+  {
+    "id": "E1-31",
+    "etapa": 1,
+    "categoria": "marca grudada no item",
+    "frase": "creme dental colgate",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "creme dental colgate",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Creme Dental Colgate Máxima Proteção Anticáries 180g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Creme dental colgate entrou."
+  },
+  {
+    "id": "E1-32",
+    "etapa": 1,
+    "categoria": "marca + tamanho com fallback",
+    "frase": "amaciante downy de 1 litro",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "amaciante downy",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Amaciante de Roupa Concentrado Brisa de Verão Downy Frasco 1l",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 1,
+          "unidade": "l"
+        }
+      }
+    ],
+    "texto": "Amaciante downy entrou."
+  },
+  {
+    "id": "E1-33",
+    "etapa": 1,
+    "categoria": "marca grudada no item",
+    "frase": "biscoito oreo",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "biscoito oreo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Biscoito Recheado Oreo Original Embalagem Econômica 270g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Biscoito oreo entrou."
+  },
+  {
+    "id": "E1-34",
+    "etapa": 1,
+    "categoria": "marca + tamanho por extenso",
+    "frase": "refrigerante guaraná antarctica 2 litros",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "refrigerante guarana antarctica",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Refrigerante Guaraná Antarctica Garrafa 2L",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 2,
+          "unidade": "l"
+        }
+      }
+    ],
+    "texto": "Refrigerante guarana antarctica entrou."
+  },
+  {
+    "id": "E1-35",
+    "etapa": 1,
+    "categoria": "saudação + comando no meio",
+    "frase": "oi, tudo bem? anota aí dois quilos de frango inteiro",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "frango inteiro",
+        "qtd": 2,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Frango inteiro",
+        "tamanho": null
+      }
+    ],
+    "texto": "Frango inteiro entrou."
+  },
+  {
+    "id": "E1-36",
+    "etapa": 1,
+    "categoria": "verbo regional (me vê)",
+    "frase": "me vê um quilo de mussarela",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mussarela",
+        "qtd": 1,
+        "unidade": "kg",
+        "estado": "resolvido",
+        "produto": "Queijo mussarela 300 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Mussarela entrou."
+  },
+  {
+    "id": "E1-37",
+    "etapa": 1,
+    "categoria": "verbo regional (me dá)",
+    "frase": "me dá três pacotes de café",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "cafe",
+        "qtd": 3,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Café em pó 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Café entrou. Peguei o em pó, que é o padrão. Tem solúvel também, se quiser trocar."
+  },
+  {
+    "id": "E1-38",
+    "etapa": 1,
+    "categoria": "cortesia no início",
+    "frase": "fazendo favor, coloca 2 azeites",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "azeites",
+        "qtd": 2,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Azeite 500 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "fazendo favor",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "nao_encontrado",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Azeite entrou. Não encontrei fazendo favor no Mercavel, por isso não entrou na lista. Se quiser, me dê mais detalhe ou outro nome do produto que eu procuro de novo."
+  },
+  {
+    "id": "E1-39",
+    "etapa": 1,
+    "categoria": "cortesia no início",
+    "frase": "por gentileza, 4 iogurtes",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "iogurtes",
+        "qtd": 4,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Iogurtes 170 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "gentileza",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "nao_encontrado",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Iogurte entrou. Peguei o integral, que é o padrão. Tem natural, desnatado e líquido também, se quiser trocar. Não encontrei gentileza no Mercavel, por isso não entrou na lista. Se quiser, me dê mais d"
+  },
+  {
+    "id": "E1-40",
+    "etapa": 1,
+    "categoria": "verbo no futuro (vou querer)",
+    "frase": "vou querer 2 pacotes de fralda",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "fralda",
+        "qtd": 2,
+        "unidade": "pacote",
+        "estado": "ambiguo",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Fralda entrou. 1 item ainda precisa da sua escolha na lista."
+  },
+  {
+    "id": "E1-41",
+    "etapa": 1,
+    "categoria": "expressão de vez (dessa vez)",
+    "frase": "dessa vez pode pôr 3 leites condensados",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leites condensados",
+        "qtd": 3,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite condensado 395 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite condensado entrou."
+  },
+  {
+    "id": "E1-42",
+    "etapa": 1,
+    "categoria": "dois itens, um fora da base",
+    "frase": "anota 1 fardo de cerveja e 2 pacotes de carvão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "cerveja",
+        "qtd": 1,
+        "unidade": "fardo",
+        "estado": "resolvido",
+        "produto": "Cervejas 350 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "carvao",
+        "qtd": 2,
+        "unidade": "pacote",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Coloquei cerveja na lista. Carvão está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. Peguei o lager, que é o padrão. Tem pilsen também, se quiser trocar."
+  },
+  {
+    "id": "E1-43",
+    "etapa": 1,
+    "categoria": "negação de atributo",
+    "frase": "leite que não seja desnatado",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite entrou."
+  },
+  {
+    "id": "E1-44",
+    "etapa": 1,
+    "categoria": "restrição sem álcool",
+    "frase": "cerveja sem álcool",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "cerveja sem alcool",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Cerveja Brahma Zero Lata 350ml",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Cerveja sem alcool entrou."
+  },
+  {
+    "id": "E1-45",
+    "etapa": 1,
+    "categoria": "restrição zero",
+    "frase": "refrigerante zero açúcar",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "refrigerante zero acucar",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Refrigerante Zero Açúcar Pet Retornável Coca-Cola 2L",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Refrigerante zero acucar entrou."
+  },
+  {
+    "id": "E1-46",
+    "etapa": 1,
+    "categoria": "restrição sem glúten",
+    "frase": "pão sem glúten",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "pao sem gluten",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Pão de Forma Schär Tradicional Sem Glúten e Sem Lactose 200g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pao sem gluten entrou."
+  },
+  {
+    "id": "E1-47",
+    "etapa": 1,
+    "categoria": "restrição sem açúcar",
+    "frase": "suco sem açúcar",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "suco sem acucar",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Suco Néctar Del Valle Sem Açúcar Caju 1L",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Suco sem acucar entrou."
+  },
+  {
+    "id": "E1-48",
+    "etapa": 1,
+    "categoria": "lista com ponto e vírgula",
+    "frase": "arroz; feijão; óleo e açúcar",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "feijao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Feijão carioca 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "oleo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Óleo de soja 900 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "acucar",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Açúcar 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Arroz, Feijão, Óleo e Açúcar entraram. Peguei o branco, que é o padrão. Tem integral e parboilizado também, se quiser trocar. Quando quiser, toca em Comparar preços que eu mostro onde sai mais barato."
+  },
+  {
+    "id": "E1-49",
+    "etapa": 1,
+    "categoria": "lista mista com vírgula e 'e'",
+    "frase": "leite, pão de forma, manteiga e ovos",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "pao de forma",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Pão de forma 480 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "manteiga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "ovos",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Ovos 10 un (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite, Pão de forma, Manteiga e Ovo entraram. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar. Quando quiser, toca em Comparar preços que eu most"
+  },
+  {
+    "id": "E1-50",
+    "etapa": 1,
+    "categoria": "elipse do substantivo (2 de arroz)",
+    "frase": "2 de arroz, 3 de feijão e 1 de óleo",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 2,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "feijao",
+        "qtd": 3,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Feijão carioca 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "oleo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Óleo de soja 900 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Arroz, Feijão e Óleo na lista. Peguei o branco, que é o padrão. Tem integral e parboilizado também, se quiser trocar. Quando quiser, toca em Comparar preços que eu mostro onde sai mais barato."
+  },
+  {
+    "id": "E1-51",
+    "etapa": 1,
+    "categoria": "lista com quebra de linha",
+    "frase": "arroz 5kg\nfeijão 1kg\ncafé",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      },
+      {
+        "termo": "feijao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Feijão carioca 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 1,
+          "unidade": "kg"
+        }
+      },
+      {
+        "termo": "cafe",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Café em pó 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Arroz, Feijão e Café na lista. Peguei o em pó, que é o padrão. Tem solúvel também, se quiser trocar. Quando quiser, toca em Comparar preços que eu mostro onde sai mais barato."
+  },
+  {
+    "id": "E1-52",
+    "etapa": 1,
+    "categoria": "'e' repetido entre itens",
+    "frase": "quero comprar leite e pão e queijo e presunto",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "montar_lista",
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "pao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Pão de forma 480 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "queijo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Queijo mussarela 300 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "presunto",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Presunto Cozido Fatiado Frimesa 200g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite, pao, Queijo e Presunto entraram. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar. Quando quiser, toca em Comparar preços que eu mostro ond"
+  },
+  {
+    "id": "E2-01",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "arroiz",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "arroiz",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Arroiz entrou."
+  },
+  {
+    "id": "E2-02",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "mantega",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mantega",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Mantega entrou."
+  },
+  {
+    "id": "E2-03",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "presuntu",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "presuntu",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Presunto Cozido Fatiado Frimesa 200g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Presuntu entrou."
+  },
+  {
+    "id": "E2-04",
+    "etapa": 2,
+    "categoria": "grafia popular",
+    "frase": "xampu",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "xampu",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Shampoo 400 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Xampu entrou."
+  },
+  {
+    "id": "E2-05",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "detergnte",
+    "passou": false,
+    "nivelFalha": "produto",
+    "falhas": [
+      "\"detergnte\": produto \"Lava-louças 500 ml (mais barato de cada mercado)\" não contém \"detergente\""
+    ],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "detergnte",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Lava-louças 500 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Detergnte entrou."
+  },
+  {
+    "id": "E2-06",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "iogurt",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "iogurt",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Iogurte Líquido Danone Coco 1,25kg",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Iogurt entrou."
+  },
+  {
+    "id": "E2-07",
+    "etapa": 2,
+    "categoria": "erro de digitação novo",
+    "frase": "choclate",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "choclate",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Chocolate Granulado Dori 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Choclate entrou."
+  },
+  {
+    "id": "E2-08",
+    "etapa": 2,
+    "categoria": "confusão clássica de grafia",
+    "frase": "estrato de tomate",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "estrato de tomate",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Extrato de Tomate Fugini 300g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Estrato de tomate entrou."
+  },
+  {
+    "id": "E2-09",
+    "etapa": 2,
+    "categoria": "sem acento",
+    "frase": "macarrao espaguete",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "macarrao espaguete",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Macarrão Espaguete Ninfa com Sêmola 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Macarrão espaguete entrou."
+  },
+  {
+    "id": "E2-10",
+    "etapa": 2,
+    "categoria": "sem acento em tudo",
+    "frase": "sabao em po",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sabao em po",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sabão em Pó Tixan Ypê Maciez Sachê 4Kg",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Sabão em pó entrou."
+  },
+  {
+    "id": "E2-11",
+    "etapa": 2,
+    "categoria": "erro de digitação perigoso (vinho x vinagre)",
+    "frase": "vinage",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "vinage",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Vinagre 750 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Vinage entrou."
+  },
+  {
+    "id": "E2-12",
+    "etapa": 2,
+    "categoria": "sinônimo regional sem produto puro na base",
+    "frase": "aipim",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "aipim",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Mandioca está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-13",
+    "etapa": 2,
+    "categoria": "termo genérico x derivado na base",
+    "frase": "mandioca",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mandioca",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Mandioca está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-14",
+    "etapa": 2,
+    "categoria": "sinônimo regional fora da base",
+    "frase": "bergamota",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "bergamota",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Tangerina está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De tangerina tem ponkan/poncã, murcott e montenegrina; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-15",
+    "etapa": 2,
+    "categoria": "sinônimo regional fora da base",
+    "frase": "mexerica",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mexerica",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Tangerina está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De tangerina tem ponkan/poncã, murcott e montenegrina; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-16",
+    "etapa": 2,
+    "categoria": "sinônimo regional do Paraná (vina = salsicha)",
+    "frase": "vina",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "vina",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Salsichas 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Salsicha entrou. De salsicha tem hot dog e de frango; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-17",
+    "etapa": 2,
+    "categoria": "sinônimo regional fora da base",
+    "frase": "jerimum",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "jerimum",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Abóbora está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De abóbora tem cabotiá/cabotiã/japonesa, moranga, menina e paulista; se quiser um tipo específico, é"
+  },
+  {
+    "id": "E2-18",
+    "etapa": 2,
+    "categoria": "sinônimo regional fora da base",
+    "frase": "mandioquinha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "mandioquinha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Mandioquinha está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-19",
+    "etapa": 2,
+    "categoria": "sinônimo regional (chimia = geleia)",
+    "frase": "chimia",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "chimia",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Geleia Amora Hero 345g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Geleia entrou."
+  },
+  {
+    "id": "E2-20",
+    "etapa": 2,
+    "categoria": "regional genérico (bolacha)",
+    "frase": "bolacha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "bolacha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "ambiguo",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Biscoito entrou. 1 item ainda precisa da sua escolha na lista."
+  },
+  {
+    "id": "E2-21",
+    "etapa": 2,
+    "categoria": "sinônimo popular (pasta de dente)",
+    "frase": "pasta de dente",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "pasta de dente",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Creme dental 90 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Creme dental entrou. Peguei o clareador, que é o padrão. Tem infantil também, se quiser trocar."
+  },
+  {
+    "id": "E2-22",
+    "etapa": 2,
+    "categoria": "nome genérico do produto",
+    "frase": "creme de avelã",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "creme de avela",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Creme de Avelã e Cacau Nutella 350g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Creme de avela entrou."
+  },
+  {
+    "id": "E2-23",
+    "etapa": 2,
+    "categoria": "marca virando nome do produto (bombril)",
+    "frase": "bombril",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "bombril",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Esponja de Lã de Aço Bombril Eco 45g 6 unidades",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Bombril entrou."
+  },
+  {
+    "id": "E2-24",
+    "etapa": 2,
+    "categoria": "marca com erro de grafia (gilette)",
+    "frase": "gilette",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "gilette",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Espuma de Barbear Gillette Prestobarba Sensitive 150g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Gilette entrou."
+  },
+  {
+    "id": "E2-25",
+    "etapa": 2,
+    "categoria": "marca virando nome do produto (miojo)",
+    "frase": "miojo",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "miojo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Macarrão Instantâneo Lámen Galinha Caipira Picante Nissin Miojo Pacote 85g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Miojo entrou."
+  },
+  {
+    "id": "E2-26",
+    "etapa": 2,
+    "categoria": "nome popular do produto",
+    "frase": "erva de chimarrão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "erva de chimarrao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Erva Mate Chimarrão Tertúlia Tradicional 1kg",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Erva-mate entrou."
+  },
+  {
+    "id": "E2-27",
+    "etapa": 2,
+    "categoria": "falso amigo grave (salmão só existe em ração de gato)",
+    "frase": "salmão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "salmao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Salmão está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-28",
+    "etapa": 2,
+    "categoria": "falso amigo grave (carvão só existe ativado em higiene)",
+    "frase": "carvão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "carvao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Carvão está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-29",
+    "etapa": 2,
+    "categoria": "fruta fresca fora da base",
+    "frase": "manga",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "manga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Manga está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total. De manga tem tommy, palmer, rosa e espada; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-30",
+    "etapa": 2,
+    "categoria": "par perigoso (vinho não é vinagre)",
+    "frase": "vinho",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "vinho",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Vinhos 750 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Vinho entrou. Peguei o tinto, que é o padrão. Tem branco, chileno e português também, se quiser trocar."
+  },
+  {
+    "id": "E2-31",
+    "etapa": 2,
+    "categoria": "par perigoso (vinagre não é vinho)",
+    "frase": "vinagre",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "vinagre",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Vinagre 750 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Vinagre entrou. De vinagre tem de álcool, de maçã e de vinho; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-32",
+    "etapa": 2,
+    "categoria": "produto composto exato",
+    "frase": "molho de pimenta",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "molho de pimenta",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Molho de Pimenta Asteca 200ml",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Molho de pimenta entrou."
+  },
+  {
+    "id": "E2-33",
+    "etapa": 2,
+    "categoria": "hortifruti quase fora da base",
+    "frase": "pimentão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "pimentao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Pimentão Misto Bertolin 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pimentão entrou. De pimentão tem verde, vermelho e amarelo; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-34",
+    "etapa": 2,
+    "categoria": "par clássico (manteiga não é margarina)",
+    "frase": "manteiga",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "manteiga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Manteiga entrou. De manteiga tem com sal e sem sal; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-35",
+    "etapa": 2,
+    "categoria": "par clássico (margarina não é manteiga)",
+    "frase": "margarina",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "margarina",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Margarina 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Margarina entrou. Peguei o cremosa, que é o padrão. Tem manteiga também, se quiser trocar."
+  },
+  {
+    "id": "E2-36",
+    "etapa": 2,
+    "categoria": "par clássico (creme de leite x leite condensado)",
+    "frase": "creme de leite",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "creme de leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Creme de leite 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Creme de leite entrou."
+  },
+  {
+    "id": "E2-37",
+    "etapa": 2,
+    "categoria": "par clássico (leite condensado x creme de leite)",
+    "frase": "leite condensado",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite condensado",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite condensado 395 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite condensado entrou."
+  },
+  {
+    "id": "E2-38",
+    "etapa": 2,
+    "categoria": "par de farinhas",
+    "frase": "farinha de trigo",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "farinha de trigo",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Farinha de trigo 1 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Farinha de trigo entrou. De farinha de trigo tem branca e integral; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-39",
+    "etapa": 2,
+    "categoria": "par de farinhas",
+    "frase": "farinha de mandioca",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "farinha de mandioca",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Farinha de Mandioca Pinduca Biju 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Farinha de mandioca entrou."
+  },
+  {
+    "id": "E2-40",
+    "etapa": 2,
+    "categoria": "atributo que muda o produto (sal grosso)",
+    "frase": "sal grosso",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sal grosso",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sal Grosso Para Churrasco Cisne Pacote 1kg",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Sal grosso entrou."
+  },
+  {
+    "id": "E2-41",
+    "etapa": 2,
+    "categoria": "atributo que muda o produto (açúcar cristal)",
+    "frase": "açúcar cristal",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "acucar cristal",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Açúcar Cristal Doce Sucar 5Kg",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Açúcar cristal entrou."
+  },
+  {
+    "id": "E2-42",
+    "etapa": 2,
+    "categoria": "par de enlatados (atum)",
+    "frase": "atum",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "atum",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Atum 140 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Atum entrou. Peguei o sólido, que é o padrão. Tem ralado também, se quiser trocar."
+  },
+  {
+    "id": "E2-43",
+    "etapa": 2,
+    "categoria": "par de enlatados (sardinha)",
+    "frase": "sardinha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sardinha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sardinha 125 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Sardinha entrou."
+  },
+  {
+    "id": "E2-44",
+    "etapa": 2,
+    "categoria": "par parecido (presunto x apresuntado)",
+    "frase": "presunto",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "presunto",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Presunto Cozido Fatiado Frimesa 200g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Presunto entrou. De presunto tem cozido e parma; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-45",
+    "etapa": 2,
+    "categoria": "par parecido (apresuntado)",
+    "frase": "apresuntado",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "apresuntado",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Apresuntado Frimesa Fatiado 200g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Apresuntado entrou."
+  },
+  {
+    "id": "E2-46",
+    "etapa": 2,
+    "categoria": "tipo específico de queijo",
+    "frase": "queijo prato",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "queijo prato",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Queijo Prato Président Fatiado 300g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Queijo prato entrou."
+  },
+  {
+    "id": "E2-47",
+    "etapa": 2,
+    "categoria": "tipo de queijo fora da base",
+    "frase": "queijo coalho",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "queijo coalho",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Queijo coalho está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-48",
+    "etapa": 2,
+    "categoria": "termo que é ingrediente de outros produtos",
+    "frase": "requeijão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "requeijao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Requeijão Tirol Tradicional Copo 500g",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Requeijão entrou. De requeijão tem cremoso e light; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-49",
+    "etapa": 2,
+    "categoria": "forma do produto (leite em pó)",
+    "frase": "leite em pó",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite em po",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite em pó 380 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite em pó entrou."
+  },
+  {
+    "id": "E2-50",
+    "etapa": 2,
+    "categoria": "marca grudada no tipo (leite ninho)",
+    "frase": "leite ninho",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite ninho",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite Ninho Nestlé Integral 1 Litro",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite ninho entrou."
+  },
+  {
+    "id": "E2-51",
+    "etapa": 2,
+    "categoria": "fora da base",
+    "frase": "camarão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "camarao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Camarão está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-52",
+    "etapa": 2,
+    "categoria": "fora da base",
+    "frase": "tofu",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "tofu",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Tofu está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-53",
+    "etapa": 2,
+    "categoria": "fora da base",
+    "frase": "kombucha",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "kombucha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Kombucha está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-54",
+    "etapa": 2,
+    "categoria": "fora da base",
+    "frase": "leite de amêndoas",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "leite de amendoas",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite de amêndoas está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-55",
+    "etapa": 2,
+    "categoria": "fora da base",
+    "frase": "pão sírio",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "pao sirio",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "sem_preco",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pão sírio está na lista, mas ainda sem preço nos mercados que acompanho, por isso fica fora do total."
+  },
+  {
+    "id": "E2-56",
+    "etapa": 2,
+    "categoria": "genérico amplo (peixe)",
+    "frase": "peixe",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "peixe",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "ambiguo",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Peixe entrou. 1 item ainda precisa da sua escolha na lista."
+  },
+  {
+    "id": "E2-57",
+    "etapa": 2,
+    "categoria": "genérico amplo (suco)",
+    "frase": "suco",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "suco",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sucos 200 ml (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Suco entrou. De suco tem de uva e de laranja; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "E2-58",
+    "etapa": 2,
+    "categoria": "genérico amplo (sabão)",
+    "frase": "sabão",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "adicionar",
+    "linhasObs": [
+      {
+        "termo": "sabao",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Sabão em barra 800 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Sabao entrou."
+  },
+  {
+    "id": "E3-01",
+    "etapa": 3,
+    "categoria": "pergunta de preço coloquial",
+    "frase": "quanto tá o azeite?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Azeite 500 ml (mais barato de cada mercado). O menor preço é R$ 22,96 no Muffato, fonte site do Muffato, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-02",
+    "etapa": 3,
+    "categoria": "pergunta de menor preço",
+    "frase": "qual o menor preço do detergente?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Lava-louças 500 ml (mais barato de cada mercado). O menor preço é R$ 2,30 no Muffato, fonte site do Muffato, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-03",
+    "etapa": 3,
+    "categoria": "pergunta de onde é mais barato",
+    "frase": "onde o arroz tá mais barato?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Arroz branco 5 kg (mais barato de cada mercado). O menor preço é R$ 19,98 no Festval, fonte site do Festval, coleta de 30/12/2026."
+  },
+  {
+    "id": "E3-04",
+    "etapa": 3,
+    "categoria": "pergunta de preço sem verbo",
+    "frase": "preço da cerveja",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Cervejas 350 ml (mais barato de cada mercado). O menor preço é R$ 1,99 no Atacadão, fonte site do Atacadão, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-05",
+    "etapa": 3,
+    "categoria": "pergunta de valor",
+    "frase": "me fala o valor do óleo de soja",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Óleo de soja 900 ml (mais barato de cada mercado). O menor preço é R$ 7,19 no Puppo, fonte loja online do Puppo, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-06",
+    "etapa": 3,
+    "categoria": "pergunta de preço com medida",
+    "frase": "quanto custa um litro de leite?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "Achei Leite integral 1 L (mais barato de cada mercado). O menor preço é R$ 4,98 no Muffatão, fonte loja online do Muffatão, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-07",
+    "etapa": 3,
+    "categoria": "pergunta de preço de carne por kg",
+    "frase": "quanto tá o quilo da picanha?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [],
+    "texto": "O quilo de Picanha (Boi) está a partir de R$ 69,00 no Muffato, fonte site do Muffato, coleta de 31/12/2026."
+  },
+  {
+    "id": "E3-08",
+    "etapa": 3,
+    "categoria": "comparar sem lista montada",
+    "frase": "qual mercado tá mais barato?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "acaoParser": "comparar_produto",
+    "linhasObs": [
+      {
+        "termo": "qual mercado",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "nao_encontrado",
+        "produto": null,
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Não encontrei qual mercado no Mercavel, por isso não entrou na lista. Se quiser, me dê mais detalhe ou outro nome do produto que eu procuro de novo."
+  },
+  {
+    "id": "S1.1",
+    "etapa": 1,
+    "categoria": "sequência S1 — monta, aumenta quantidade, troca por outro produto, remove",
+    "frase": "2 leites e 1 café",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leites",
+        "qtd": 2,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "cafe",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Café em pó 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Coloquei leite e Café na lista. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar."
+  },
+  {
+    "id": "S1.2",
+    "etapa": 1,
+    "categoria": "sequência S1 — monta, aumenta quantidade, troca por outro produto, remove",
+    "frase": "aumenta o leite pra 4",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leites",
+        "qtd": 4,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "cafe",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Café em pó 500 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pronto, ajustei sua lista."
+  },
+  {
+    "id": "S1.3",
+    "etapa": 1,
+    "categoria": "sequência S1 — monta, aumenta quantidade, troca por outro produto, remove",
+    "frase": "troca o café por chá",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leites",
+        "qtd": 4,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "cha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Chás 1,5 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Troquei: agora é Chás 1,5 L. De chá tem mate, camomila, hortelã e de erva-doce; se quiser um tipo específico, é só dizer."
+  },
+  {
+    "id": "S1.4",
+    "etapa": 1,
+    "categoria": "sequência S1 — monta, aumenta quantidade, troca por outro produto, remove",
+    "frase": "tira o leite",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "cha",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Chás 1,5 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pronto, ajustei sua lista."
+  },
+  {
+    "id": "S2.1",
+    "etapa": 1,
+    "categoria": "sequência S2 — monta, muda quantidade, pergunta preço sem sujar a lista, compara",
+    "frase": "1 pacote de arroz de 5kg",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 1,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Arroz entrou."
+  },
+  {
+    "id": "S2.2",
+    "etapa": 1,
+    "categoria": "sequência S2 — monta, muda quantidade, pergunta preço sem sujar a lista, compara",
+    "frase": "muda o arroz pra 3 pacotes",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 3,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Pronto, ajustei sua lista."
+  },
+  {
+    "id": "S2.3",
+    "etapa": 1,
+    "categoria": "sequência S2 — monta, muda quantidade, pergunta preço sem sujar a lista, compara",
+    "frase": "quanto custa o arroz?",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 3,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Achei Arroz branco 5 kg (mais barato de cada mercado). O menor preço é R$ 19,98 no Festval, fonte site do Festval, coleta de 30/12/2026."
+  },
+  {
+    "id": "S2.4",
+    "etapa": 1,
+    "categoria": "sequência S2 — monta, muda quantidade, pergunta preço sem sujar a lista, compara",
+    "frase": "compara pra mim",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "arroz",
+        "qtd": 3,
+        "unidade": "pacote",
+        "estado": "resolvido",
+        "produto": "Arroz branco 5 kg (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": {
+          "valor": 5,
+          "unidade": "kg"
+        }
+      }
+    ],
+    "texto": "Comparei sua lista. O menor total completo é R$ 59,94 no Festval, com coleta mais antiga de 30/12/2026. Confira os itens e toque para trocar o que quiser."
+  },
+  {
+    "id": "S3.1",
+    "etapa": 1,
+    "categoria": "sequência S3 — carne por kg: pede genérico, troca o corte, muda o peso",
+    "frase": "quero costela de porco",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "costela de porco",
+        "qtd": 1,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Costela (Porco)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Costela suína entrou."
+  },
+  {
+    "id": "S3.2",
+    "etapa": 1,
+    "categoria": "sequência S3 — carne por kg: pede genérico, troca o corte, muda o peso",
+    "frase": "troca por pernil",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "pernil",
+        "qtd": 1,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Pernil (Porco)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Troquei: agora é Pernil (Porco)."
+  },
+  {
+    "id": "S3.3",
+    "etapa": 1,
+    "categoria": "sequência S3 — carne por kg: pede genérico, troca o corte, muda o peso",
+    "frase": "muda pra 3 kg",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "pernil",
+        "qtd": 3,
+        "unidade": "kg",
+        "estado": "por_kg",
+        "produto": null,
+        "rotulo": "Pernil (Porco)",
+        "tamanho": null
+      }
+    ],
+    "texto": "Pronto, ajustei sua lista."
+  },
+  {
+    "id": "S4.1",
+    "etapa": 1,
+    "categoria": "sequência S4 — monta três itens, remove com verbo novo (esquece), troca atributo em frase declarativa",
+    "frase": "leite, ovos e manteiga",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "ovos",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Ovos 10 un (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "manteiga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Leite, Ovo e Manteiga na lista. Peguei o integral, que é o padrão. Tem sem lactose, semidesnatado e desnatado também, se quiser trocar. Quando quiser, toca em Comparar preços que eu mostro onde sai ma"
+  },
+  {
+    "id": "S4.2",
+    "etapa": 1,
+    "categoria": "sequência S4 — monta três itens, remove com verbo novo (esquece), troca atributo em frase declarativa",
+    "frase": "esquece os ovos",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leite",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite integral 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "manteiga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Pronto, ajustei sua lista."
+  },
+  {
+    "id": "S4.3",
+    "etapa": 1,
+    "categoria": "sequência S4 — monta três itens, remove com verbo novo (esquece), troca atributo em frase declarativa",
+    "frase": "o leite pode ser desnatado",
+    "passou": true,
+    "nivelFalha": null,
+    "falhas": [],
+    "linhasObs": [
+      {
+        "termo": "leite desnatado",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Leite desnatado 1 L (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      },
+      {
+        "termo": "manteiga",
+        "qtd": 1,
+        "unidade": "un",
+        "estado": "resolvido",
+        "produto": "Manteiga 200 g (mais barato de cada mercado)",
+        "rotulo": null,
+        "tamanho": null
+      }
+    ],
+    "texto": "Troquei: agora é Leite desnatado 1 L."
+  }
+]

@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
 import Layout from '../components/Layout'
+import { MaviWidget } from '../components/mavi/MaviWidget'
 import { CestaProvider } from '../context/BasketContext'
 import { urlDoSite } from '../seo'
 import '../styles/global.css'
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <CestaProvider>
           <Layout>{children}</Layout>
+          <MaviWidget />
         </CestaProvider>
         {/* Vercel Web Analytics (sem cookies): o script só existe na Vercel, por isso só entra no build de lá */}
         {process.env.VERCEL === '1' && (

@@ -1,0 +1,489 @@
+[
+  {
+    "nome": "Abacate",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["manteiga", "fortuna", "avocado"],
+    "sinonimos": ["avocado"]
+  },
+  {
+    "nome": "Abacaxi",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["pérola", "havaí"],
+    "sinonimos": ["abacachi", "ananás"]
+  },
+  { "nome": "Acerola", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Ameixa",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["ameixa fresca", "ameixa vermelha"]
+  },
+  { "nome": "Amora", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Banana",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["nanica/caturra", "prata", "maçã", "da terra", "ouro"],
+    "sinonimos": ["banana d'água"]
+  },
+  { "nome": "Caju", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Caqui",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["fuyu", "chocolate", "rama forte"]
+  },
+  { "nome": "Carambola", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Cereja", "categoria": "hortifruti", "fresco": true, "sinonimos": ["cereja fresca"] },
+  { "nome": "Coco verde", "categoria": "hortifruti", "fresco": true, "sinonimos": ["coco gelado"] },
+  { "nome": "Coco seco", "categoria": "hortifruti", "fresco": true, "sinonimos": ["coco", "coco inteiro"] },
+  { "nome": "Figo", "categoria": "hortifruti", "fresco": true, "sinonimos": ["figo fresco"] },
+  { "nome": "Framboesa", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Goiaba", "categoria": "hortifruti", "fresco": true, "tipos": ["vermelha", "branca"] },
+  { "nome": "Jabuticaba", "categoria": "hortifruti", "fresco": true, "sinonimos": ["jaboticaba"] },
+  { "nome": "Jaca", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Kiwi", "categoria": "hortifruti", "fresco": true, "sinonimos": ["quiuí"] },
+  {
+    "nome": "Laranja",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["pera", "lima", "bahia", "valência"]
+  },
+  {
+    "nome": "Limão",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["taiti/tahiti", "siciliano", "rosa/cravo"]
+  },
+  { "nome": "Maçã", "categoria": "hortifruti", "fresco": true, "tipos": ["gala", "fuji", "argentina/verde"] },
+  {
+    "nome": "Mamão",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["formosa", "papaia/papaya"],
+    "sinonimos": ["papaia", "papaya"]
+  },
+  {
+    "nome": "Manga",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["tommy", "palmer", "rosa", "espada"]
+  },
+  { "nome": "Maracujá", "categoria": "hortifruti", "fresco": true, "tipos": ["azedo", "doce"] },
+  { "nome": "Melancia", "categoria": "hortifruti", "fresco": true, "tipos": ["comum", "sem semente"] },
+  {
+    "nome": "Melão",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["amarelo", "orange", "pele de sapo"]
+  },
+  { "nome": "Mirtilo", "categoria": "hortifruti", "fresco": true, "sinonimos": ["blueberry"] },
+  { "nome": "Morango", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Nectarina", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Pera",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["williams", "portuguesa", "ercolini", "danjou"]
+  },
+  { "nome": "Pêssego", "categoria": "hortifruti", "fresco": true, "sinonimos": ["pêssego fresco"] },
+  { "nome": "Pinhão", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Pitaya", "categoria": "hortifruti", "fresco": true, "sinonimos": ["pitaia", "fruta do dragão"] },
+  { "nome": "Romã", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Tangerina",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["ponkan/poncã", "murcott", "montenegrina"],
+    "sinonimos": ["bergamota", "mexerica", "mimosa", "ponkan", "poncã", "vergamota"]
+  },
+  {
+    "nome": "Uva",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["rosada", "niágara", "thompson/verde sem semente", "itália"]
+  },
+
+  {
+    "nome": "Abóbora",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["cabotiá/cabotiã/japonesa", "moranga", "menina", "paulista"],
+    "sinonimos": ["jerimum", "cabotiá", "cabotiã", "moranga"]
+  },
+  { "nome": "Abobrinha", "categoria": "hortifruti", "fresco": true, "tipos": ["italiana", "menina"] },
+  { "nome": "Acelga", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Agrião", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Aipo", "categoria": "hortifruti", "fresco": true, "sinonimos": ["salsão"] },
+  {
+    "nome": "Alface",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["crespa", "lisa", "americana", "roxa"]
+  },
+  { "nome": "Alho", "categoria": "hortifruti", "fresco": true, "tipos": ["branco", "roxo", "descascado"] },
+  { "nome": "Alho-poró", "categoria": "hortifruti", "fresco": true, "sinonimos": ["alho porro"] },
+  { "nome": "Almeirão", "categoria": "hortifruti", "fresco": true, "sinonimos": ["radiche", "radicci"] },
+  { "nome": "Aspargo", "categoria": "hortifruti", "fresco": true, "sinonimos": ["aspargo fresco"] },
+  {
+    "nome": "Batata",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["branca/inglesa", "asterix/rosa", "bolinha"],
+    "sinonimos": ["batatinha", "batata lavada"]
+  },
+  {
+    "nome": "Batata-doce",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["roxa", "branca", "laranja"]
+  },
+  { "nome": "Berinjela", "categoria": "hortifruti", "fresco": true, "sinonimos": ["beringela"] },
+  { "nome": "Beterraba", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Brócolis",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["ninja/japonês", "ramoso/comum"],
+    "sinonimos": ["brócoli"]
+  },
+  { "nome": "Broto de feijão", "categoria": "hortifruti", "fresco": true, "sinonimos": ["moyashi"] },
+  { "nome": "Cará", "categoria": "hortifruti", "fresco": true, "sinonimos": ["cará roxo"] },
+  { "nome": "Cebola", "categoria": "hortifruti", "fresco": true, "tipos": ["branca/amarela", "roxa"] },
+  {
+    "nome": "Cebolinha",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["cebolinha verde", "cebolinha fresca"]
+  },
+  { "nome": "Cenoura", "categoria": "hortifruti", "fresco": true, "sinonimos": ["cenora"] },
+  { "nome": "Cheiro-verde", "categoria": "hortifruti", "fresco": true, "sinonimos": ["tempero verde"] },
+  { "nome": "Chicória", "categoria": "hortifruti", "fresco": true, "sinonimos": ["escarola"] },
+  { "nome": "Chuchu", "categoria": "hortifruti", "fresco": true, "sinonimos": ["xuxu"] },
+  { "nome": "Coentro", "categoria": "hortifruti", "fresco": true, "sinonimos": ["coentro fresco"] },
+  {
+    "nome": "Cogumelo fresco",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["shimeji", "shitake", "paris"],
+    "sinonimos": ["shimeji", "shitake", "shiitake", "cogumelo paris"]
+  },
+  {
+    "nome": "Couve",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["couve manteiga", "couve folha"]
+  },
+  { "nome": "Couve-flor", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Ervilha-torta", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Espiga de milho",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["milho na espiga", "milho em espiga"]
+  },
+  { "nome": "Espinafre", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Gengibre", "categoria": "hortifruti", "fresco": true, "sinonimos": ["gengibre fresco"] },
+  {
+    "nome": "Hortelã",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["hortelã fresca", "menta fresca"]
+  },
+  { "nome": "Inhame", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Jiló", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Mandioca",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["aipim", "macaxeira", "mandioca descascada"]
+  },
+  {
+    "nome": "Mandioquinha",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["batata baroa", "batata salsa", "mandioquinha salsa", "cenoura amarela"]
+  },
+  {
+    "nome": "Manjericão fresco",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["maço de manjericão"]
+  },
+  { "nome": "Maxixe", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Nabo", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Pepino", "categoria": "hortifruti", "fresco": true, "tipos": ["japonês", "caipira", "comum"] },
+  {
+    "nome": "Pimenta fresca",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["dedo-de-moça", "biquinho", "malagueta"],
+    "sinonimos": ["pimenta dedo-de-moça", "pimenta de cheiro"]
+  },
+  {
+    "nome": "Pimentão",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["verde", "vermelho", "amarelo"]
+  },
+  { "nome": "Quiabo", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Rabanete", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Repolho", "categoria": "hortifruti", "fresco": true, "tipos": ["verde", "roxo"] },
+  { "nome": "Rúcula", "categoria": "hortifruti", "fresco": true },
+  {
+    "nome": "Salsinha",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "sinonimos": ["salsa", "salsinha fresca"]
+  },
+  {
+    "nome": "Tomate",
+    "categoria": "hortifruti",
+    "fresco": true,
+    "tipos": ["salada/longa vida", "italiano", "cereja", "grape"],
+    "sinonimos": ["tomatinho"]
+  },
+  { "nome": "Vagem", "categoria": "hortifruti", "fresco": true },
+  { "nome": "Ovo", "categoria": "hortifruti", "tipos": ["branco", "vermelho", "caipira"] },
+  { "nome": "Ovo de codorna", "categoria": "hortifruti" },
+
+  { "nome": "Acém", "categoria": "acougue", "fresco": true },
+  { "nome": "Alcatra", "categoria": "acougue", "fresco": true },
+  { "nome": "Bisteca suína", "categoria": "acougue", "fresco": true, "sinonimos": ["bisteca de porco"] },
+  {
+    "nome": "Carne moída",
+    "categoria": "acougue",
+    "fresco": true,
+    "tipos": ["de primeira", "de segunda", "de patinho"],
+    "sinonimos": ["guisado", "carne moída fresca"]
+  },
+  { "nome": "Contrafilé", "categoria": "acougue", "fresco": true, "sinonimos": ["contra filé"] },
+  { "nome": "Coração de frango", "categoria": "acougue", "fresco": true, "sinonimos": ["coraçãozinho"] },
+  { "nome": "Costela bovina", "categoria": "acougue", "fresco": true, "sinonimos": ["costela de boi"] },
+  {
+    "nome": "Costela suína",
+    "categoria": "acougue",
+    "fresco": true,
+    "sinonimos": ["costelinha", "costela de porco", "costelinha de porco", "costelinha suína"]
+  },
+  { "nome": "Coxão duro", "categoria": "acougue", "fresco": true },
+  { "nome": "Coxão mole", "categoria": "acougue", "fresco": true },
+  { "nome": "Cupim", "categoria": "acougue", "fresco": true },
+  { "nome": "Filé mignon", "categoria": "acougue", "fresco": true },
+  { "nome": "Fraldinha", "categoria": "acougue", "fresco": true },
+  { "nome": "Lagarto", "categoria": "acougue", "fresco": true, "sinonimos": ["carne de lagarto"] },
+  { "nome": "Lombo suíno", "categoria": "acougue", "fresco": true, "sinonimos": ["lombo de porco"] },
+  { "nome": "Maminha", "categoria": "acougue", "fresco": true },
+  { "nome": "Músculo", "categoria": "acougue", "fresco": true },
+  { "nome": "Paleta bovina", "categoria": "acougue", "fresco": true, "sinonimos": ["paleta de boi"] },
+  { "nome": "Patinho", "categoria": "acougue", "fresco": true },
+  {
+    "nome": "Pernil",
+    "categoria": "acougue",
+    "fresco": true,
+    "sinonimos": ["pernil suíno", "pernil de porco"]
+  },
+  { "nome": "Picanha", "categoria": "acougue", "fresco": true },
+  { "nome": "Rabada", "categoria": "acougue", "fresco": true, "sinonimos": ["rabo de boi"] },
+  { "nome": "Dobradinha", "categoria": "acougue", "fresco": true, "sinonimos": ["bucho bovino"] },
+  { "nome": "Pé de frango", "categoria": "acougue", "fresco": true },
+  {
+    "nome": "Carne de cordeiro",
+    "categoria": "acougue",
+    "fresco": true,
+    "sinonimos": ["cordeiro", "carneiro", "carne de carneiro"]
+  },
+  { "nome": "Salsicha", "categoria": "acougue", "tipos": ["hot dog", "de frango"], "sinonimos": ["vina"] },
+  { "nome": "Linguiça", "categoria": "acougue", "tipos": ["toscana", "calabresa", "de frango"] },
+  { "nome": "Charque", "categoria": "acougue", "sinonimos": ["carne seca", "carne de sol", "jabá"] },
+
+  { "nome": "Bacalhau", "categoria": "peixaria", "fresco": true },
+  { "nome": "Camarão", "categoria": "peixaria", "fresco": true },
+  { "nome": "Lula", "categoria": "peixaria", "fresco": true, "sinonimos": ["anéis de lula"] },
+  { "nome": "Merluza", "categoria": "peixaria", "fresco": true, "sinonimos": ["filé de merluza"] },
+  {
+    "nome": "Salmão",
+    "categoria": "peixaria",
+    "fresco": true,
+    "sinonimos": ["filé de salmão", "posta de salmão"]
+  },
+  { "nome": "Tilápia", "categoria": "peixaria", "fresco": true, "sinonimos": ["filé de tilápia"] },
+
+  { "nome": "Bacon", "categoria": "frios" },
+  { "nome": "Iogurte", "categoria": "frios", "tipos": ["natural", "grego", "de morango"] },
+  {
+    "nome": "Leite",
+    "categoria": "frios",
+    "tipos": ["integral", "semidesnatado", "desnatado", "sem lactose"]
+  },
+  { "nome": "Manteiga", "categoria": "frios", "tipos": ["com sal", "sem sal"] },
+  { "nome": "Margarina", "categoria": "frios", "tipos": ["com sal", "sem sal"] },
+  { "nome": "Mortadela", "categoria": "frios" },
+  { "nome": "Nata", "categoria": "frios" },
+  { "nome": "Presunto", "categoria": "frios", "tipos": ["cozido", "parma"] },
+  { "nome": "Queijo", "categoria": "frios", "tipos": ["mussarela", "prato", "parmesão", "colonial"] },
+  { "nome": "Queijo coalho", "categoria": "frios" },
+  {
+    "nome": "Queijo minas",
+    "categoria": "frios",
+    "tipos": ["frescal", "padrão"],
+    "sinonimos": ["queijo branco"]
+  },
+  { "nome": "Requeijão", "categoria": "frios", "tipos": ["cremoso", "light"] },
+  { "nome": "Ricota", "categoria": "frios" },
+  { "nome": "Salame", "categoria": "frios", "tipos": ["italiano", "milano"] },
+  { "nome": "Tofu", "categoria": "frios", "sinonimos": ["queijo de soja"] },
+
+  { "nome": "Achocolatado", "categoria": "mercearia" },
+  { "nome": "Açúcar", "categoria": "mercearia", "tipos": ["cristal", "refinado", "mascavo", "demerara"] },
+  { "nome": "Adoçante", "categoria": "mercearia", "tipos": ["sucralose", "stevia"] },
+  { "nome": "Amendoim", "categoria": "mercearia" },
+  { "nome": "Amido de milho", "categoria": "mercearia" },
+  { "nome": "Arroz", "categoria": "mercearia", "tipos": ["branco", "parboilizado", "integral"] },
+  { "nome": "Atum", "categoria": "mercearia", "tipos": ["sólido", "ralado"], "sinonimos": ["atum em lata"] },
+  { "nome": "Aveia", "categoria": "mercearia", "tipos": ["em flocos", "farelo"] },
+  { "nome": "Azeite", "categoria": "mercearia", "tipos": ["extra virgem"], "sinonimos": ["azeite de oliva"] },
+  { "nome": "Azeitona", "categoria": "mercearia", "tipos": ["verde", "preta"] },
+  {
+    "nome": "Biscoito",
+    "categoria": "mercearia",
+    "tipos": ["recheado", "água e sal", "maisena"],
+    "sinonimos": ["bolacha"]
+  },
+  { "nome": "Café", "categoria": "mercearia", "tipos": ["em pó", "solúvel", "em grãos"] },
+  { "nome": "Caldo", "categoria": "mercearia", "tipos": ["de galinha", "de carne", "de legumes"] },
+  { "nome": "Canjica", "categoria": "mercearia" },
+  { "nome": "Chá", "categoria": "mercearia", "tipos": ["mate", "camomila", "hortelã", "de erva-doce"] },
+  { "nome": "Chocolate", "categoria": "mercearia", "tipos": ["ao leite", "meio amargo", "branco"] },
+  { "nome": "Coco ralado", "categoria": "mercearia" },
+  { "nome": "Creme de leite", "categoria": "mercearia" },
+  { "nome": "Doce de leite", "categoria": "mercearia" },
+  {
+    "nome": "Erva-mate",
+    "categoria": "mercearia",
+    "sinonimos": ["erva de chimarrão", "erva para chimarrão"]
+  },
+  { "nome": "Ervilha", "categoria": "mercearia", "sinonimos": ["ervilha em lata"] },
+  { "nome": "Extrato de tomate", "categoria": "mercearia" },
+  { "nome": "Farinha de mandioca", "categoria": "mercearia" },
+  { "nome": "Farinha de rosca", "categoria": "mercearia" },
+  { "nome": "Farinha de trigo", "categoria": "mercearia", "tipos": ["branca", "integral"] },
+  { "nome": "Farofa", "categoria": "mercearia" },
+  { "nome": "Feijão", "categoria": "mercearia", "tipos": ["carioca", "preto", "vermelho"] },
+  { "nome": "Fermento", "categoria": "mercearia", "tipos": ["biológico", "químico"] },
+  { "nome": "Fubá", "categoria": "mercearia" },
+  { "nome": "Geleia", "categoria": "mercearia", "sinonimos": ["chimia", "schmier"] },
+  { "nome": "Granola", "categoria": "mercearia" },
+  { "nome": "Grão-de-bico", "categoria": "mercearia" },
+  { "nome": "Ketchup", "categoria": "mercearia" },
+  { "nome": "Leite condensado", "categoria": "mercearia" },
+  { "nome": "Leite de coco", "categoria": "mercearia" },
+  { "nome": "Leite em pó", "categoria": "mercearia" },
+  { "nome": "Lentilha", "categoria": "mercearia" },
+  {
+    "nome": "Macarrão",
+    "categoria": "mercearia",
+    "tipos": ["espaguete", "parafuso", "penne"],
+    "sinonimos": ["espaguete"]
+  },
+  { "nome": "Maionese", "categoria": "mercearia" },
+  { "nome": "Mel", "categoria": "mercearia" },
+  {
+    "nome": "Milho em conserva",
+    "categoria": "mercearia",
+    "sinonimos": ["milho", "milho verde", "milho em lata"]
+  },
+  { "nome": "Milho para pipoca", "categoria": "mercearia", "sinonimos": ["milho de pipoca"] },
+  { "nome": "Molho de tomate", "categoria": "mercearia" },
+  { "nome": "Mostarda", "categoria": "mercearia" },
+  { "nome": "Óleo", "categoria": "mercearia", "tipos": ["de soja", "de girassol", "de milho", "de canola"] },
+  { "nome": "Orégano", "categoria": "mercearia" },
+  { "nome": "Palmito", "categoria": "mercearia" },
+  { "nome": "Pimenta-do-reino", "categoria": "mercearia" },
+  { "nome": "Quinoa", "categoria": "mercearia" },
+  { "nome": "Sal", "categoria": "mercearia", "tipos": ["refinado", "grosso", "rosa"] },
+  { "nome": "Sardinha", "categoria": "mercearia", "sinonimos": ["sardinha em lata"] },
+  { "nome": "Tapioca", "categoria": "mercearia", "sinonimos": ["goma de tapioca"] },
+  { "nome": "Vinagre", "categoria": "mercearia", "tipos": ["de álcool", "de maçã", "de vinho"] },
+
+  { "nome": "Bolo", "categoria": "padaria" },
+  { "nome": "Cuca", "categoria": "padaria" },
+  { "nome": "Pão de forma", "categoria": "padaria", "sinonimos": ["pão de sanduíche"] },
+  {
+    "nome": "Pão francês",
+    "categoria": "padaria",
+    "fresco": true,
+    "sinonimos": ["pãozinho", "pão de sal", "cacetinho", "pão d'água"]
+  },
+  { "nome": "Pão de hambúrguer", "categoria": "padaria" },
+  { "nome": "Pão de cachorro-quente", "categoria": "padaria", "sinonimos": ["pão de hot dog"] },
+  { "nome": "Pão sírio", "categoria": "padaria", "sinonimos": ["pão árabe", "pão pita"] },
+  { "nome": "Torrada", "categoria": "padaria" },
+
+  { "nome": "Gelo", "categoria": "congelados", "sinonimos": ["saco de gelo", "gelo em cubos"] },
+  { "nome": "Hambúrguer", "categoria": "congelados", "tipos": ["bovino", "de frango"] },
+  { "nome": "Lasanha", "categoria": "congelados" },
+  { "nome": "Nuggets", "categoria": "congelados" },
+  { "nome": "Pão de queijo", "categoria": "congelados" },
+  { "nome": "Pizza", "categoria": "congelados" },
+  { "nome": "Polpa de fruta", "categoria": "congelados" },
+  { "nome": "Sorvete", "categoria": "congelados" },
+
+  { "nome": "Água de coco", "categoria": "bebidas" },
+  { "nome": "Água mineral", "categoria": "bebidas", "tipos": ["com gás", "sem gás"], "sinonimos": ["água"] },
+  { "nome": "Cachaça", "categoria": "bebidas", "sinonimos": ["pinga"] },
+  { "nome": "Cerveja", "categoria": "bebidas" },
+  { "nome": "Energético", "categoria": "bebidas" },
+  { "nome": "Kombucha", "categoria": "bebidas" },
+  { "nome": "Leite de amêndoas", "categoria": "bebidas" },
+  { "nome": "Refrigerante", "categoria": "bebidas" },
+  { "nome": "Suco", "categoria": "bebidas", "tipos": ["de uva", "de laranja"] },
+  { "nome": "Vinho", "categoria": "bebidas", "tipos": ["tinto", "branco", "rosé"] },
+
+  { "nome": "Água sanitária", "categoria": "limpeza", "sinonimos": ["cândida"] },
+  { "nome": "Álcool", "categoria": "limpeza", "tipos": ["líquido", "em gel"] },
+  { "nome": "Amaciante", "categoria": "limpeza" },
+  { "nome": "Desinfetante", "categoria": "limpeza" },
+  { "nome": "Detergente", "categoria": "limpeza" },
+  { "nome": "Esponja", "categoria": "limpeza", "sinonimos": ["bucha"] },
+  { "nome": "Inseticida", "categoria": "limpeza" },
+  { "nome": "Limpador multiuso", "categoria": "limpeza", "sinonimos": ["multiuso"] },
+  { "nome": "Palha de aço", "categoria": "limpeza", "sinonimos": ["lã de aço", "esponja de aço"] },
+  { "nome": "Pano de chão", "categoria": "limpeza" },
+  { "nome": "Pano de prato", "categoria": "limpeza" },
+  { "nome": "Rodo", "categoria": "limpeza" },
+  { "nome": "Sabão em barra", "categoria": "limpeza" },
+  { "nome": "Sabão em pó", "categoria": "limpeza" },
+  { "nome": "Saco de lixo", "categoria": "limpeza" },
+  { "nome": "Vassoura", "categoria": "limpeza" },
+
+  { "nome": "Absorvente", "categoria": "higiene" },
+  { "nome": "Algodão", "categoria": "higiene" },
+  { "nome": "Aparelho de barbear", "categoria": "higiene" },
+  { "nome": "Condicionador", "categoria": "higiene" },
+  { "nome": "Creme dental", "categoria": "higiene", "sinonimos": ["pasta de dente"] },
+  { "nome": "Desodorante", "categoria": "higiene", "tipos": ["aerossol", "roll-on"] },
+  { "nome": "Enxaguante bucal", "categoria": "higiene" },
+  { "nome": "Escova de dente", "categoria": "higiene" },
+  { "nome": "Fio dental", "categoria": "higiene" },
+  { "nome": "Fralda", "categoria": "higiene" },
+  { "nome": "Fralda geriátrica", "categoria": "higiene", "sinonimos": ["fralda para adulto"] },
+  { "nome": "Lenço umedecido", "categoria": "higiene" },
+  { "nome": "Papel higiênico", "categoria": "higiene", "tipos": ["folha simples", "folha dupla"] },
+  { "nome": "Sabonete", "categoria": "higiene", "tipos": ["em barra", "líquido"] },
+  { "nome": "Shampoo", "categoria": "higiene" },
+
+  { "nome": "Areia para gato", "categoria": "pet", "sinonimos": ["areia sanitária", "areia higiênica"] },
+  { "nome": "Ração para cachorro", "categoria": "pet" },
+  { "nome": "Ração para gato", "categoria": "pet" },
+
+  { "nome": "Carvão", "categoria": "utilidades", "sinonimos": ["carvão para churrasco", "carvão vegetal"] },
+  { "nome": "Fósforo", "categoria": "utilidades" },
+  { "nome": "Guardanapo", "categoria": "utilidades" },
+  { "nome": "Papel-alumínio", "categoria": "utilidades" },
+  { "nome": "Papel-toalha", "categoria": "utilidades" },
+  { "nome": "Pilha", "categoria": "utilidades", "tipos": ["AA", "AAA"] },
+  { "nome": "Vela", "categoria": "utilidades" }
+]

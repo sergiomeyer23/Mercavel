@@ -1,5 +1,6 @@
 'use client'
 
+import { MaviEntradaHome } from '../components/mavi/MaviAssistente'
 import BarraDoPortal from '../components/portal/BarraDoPortal'
 import BuscaDoPortal from '../components/portal/BuscaDoPortal'
 import ContinuarListaHome from '../components/portal/ContinuarListaHome'
@@ -55,6 +56,8 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
             </div>
 
             <ContinuarListaHome />
+
+            <MaviEntradaHome />
 
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700">
               <IconeCheck className="h-4 w-4 shrink-0 text-marca-700" />

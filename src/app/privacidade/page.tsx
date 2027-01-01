@@ -13,16 +13,17 @@ export default function Pagina() {
     <article className="mx-auto max-w-2xl space-y-6 text-sm leading-relaxed text-gray-700">
       <header>
         <h1 className="text-2xl font-extrabold text-gray-900">Privacidade</h1>
-        <p className="mt-1 text-xs text-gray-500">Atualizada em 26 de dezembro de 2026.</p>
+        <p className="mt-1 text-xs text-gray-500">Atualizada em 1º de janeiro de 2027.</p>
       </header>
 
       <section className="space-y-2">
         <h2 className="text-base font-bold text-gray-900">Em resumo</h2>
         <p>
-          Para consultar preços você não precisa se cadastrar, e o Mercavel não pede nome, e-mail, telefone nem CPF. Só
-          guardamos dados se você enviar o preço de uma etiqueta pela tela{' '}
-          <Link href="/contribuir" className="font-semibold text-marca-700 underline">Contribuir</Link>. O Mercavel não
-          tem anúncios e não vende dados.
+          Para consultar preços você não precisa se cadastrar, e o Mercavel não pede nome, e-mail, telefone nem CPF.
+          Guardamos dados em dois casos: se você enviar o preço de uma etiqueta pela tela{' '}
+          <Link href="/contribuir" className="font-semibold text-marca-700 underline">Contribuir</Link> e quando você
+          conversa com a Mavi, nossa assistente de compras — nesse caso, de forma anônima, como explicado abaixo. O
+          Mercavel não tem anúncios e não vende dados.
         </p>
       </section>
 
@@ -75,6 +76,43 @@ export default function Pagina() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-base font-bold text-gray-900">Quando você conversa com a Mavi</h2>
+        <p>
+          A Mavi é a assistente que monta sua lista conversando com você, tanto na página dela quanto no botão que
+          aparece nas outras páginas do site. Para ela melhorar, <strong>guardamos as conversas</strong>:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <strong>O que fica guardado:</strong> as mensagens que você manda, o que a Mavi entendeu delas e o que ela
+            respondeu. A sua lista em si continua no seu navegador, como explicado acima.
+          </li>
+          <li>
+            <strong>Sem identificar você:</strong> as conversas ficam ligadas apenas a um identificador aleatório
+            gerado no seu navegador, <strong>sem nome, e-mail ou IP</strong>. Não há cadastro e não ligamos a conversa
+            a uma pessoa. Mesmo assim, não escreva dados pessoais na conversa.
+          </li>
+          <li>
+            <strong>Filtro automático:</strong> antes de guardar, um filtro procura e mascara CPF, e-mail e telefone
+            que apareçam na conversa. Mensagens que são só lixo ou propaganda nem são guardadas.
+          </li>
+          <li>
+            <strong>Quarentena:</strong> toda conversa guardada entra marcada como pendente e{' '}
+            <strong>não é usada para treinar ou melhorar a Mavi direto</strong>. Ela só entra nesse material depois de
+            ser revisada e aprovada pelo responsável pelo site; o que não for aprovado é descartado.
+          </li>
+          <li>
+            <strong>Por quanto tempo:</strong> definimos um prazo de guarda de <strong>90 dias</strong> para as
+            conversas. A exclusão automática ao fim desse prazo está em implantação; enquanto isso, o pedido de
+            exclusão pelo e-mail abaixo é atendido manualmente.
+          </li>
+        </ul>
+        <p>
+          A base legal é o nosso interesse legítimo em melhorar o serviço (LGPD, art. 7º, IX), com os dados
+          anonimizados na prática: sem cadastro e sem identificadores de pessoa.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-base font-bold text-gray-900">Quando você envia um preço (Contribuir)</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
@@ -110,9 +148,10 @@ export default function Pagina() {
       <section className="space-y-2">
         <h2 className="text-base font-bold text-gray-900">Seus direitos</h2>
         <p>
-          Pela LGPD você pode pedir acesso, correção, exclusão dos seus envios e informações sobre o tratamento. Peça por
-          e-mail, informando a data aproximada e o produto do envio, para que possamos localizá-lo sem precisar de
-          outros dados seus. Os preços já confirmados e publicados não identificam você.
+          Pela LGPD você pode pedir acesso, correção, exclusão dos seus envios e das suas conversas com a Mavi, e
+          informações sobre o tratamento. Peça por e-mail, informando a data aproximada e, no caso de um envio, o
+          produto, para que possamos localizá-lo sem precisar de outros dados seus. Os preços já confirmados e
+          publicados não identificam você.
         </p>
       </section>
 
