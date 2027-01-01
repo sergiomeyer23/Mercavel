@@ -4,8 +4,70 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { baseMaviNoServidor } from './base-servidor'
 import { processarConversa } from './conversa'
 import { parsearMensagemRegras } from './parser-regras'
-import { estadoVazio, type EstadoMavi, type PedidoConversa, type RespostaConversa } from './contratos'
+import {
+  estadoVazio,
+  type AcaoParser,
+  type EstadoMavi,
+  type PedidoConversa,
+  type RespostaConversa,
+  type SaidaParser,
+} from './contratos'
 import { produtoGenerico } from '../generico'
+
+interface ItemEsperado {
+  termo: string
+  qtd?: number
+  unidade?: string
+  pesoAlt?: { valor: number; unidade: string }
+  desfecho?: string
+  produto?: string
+  produtoComeca?: string
+  produtoNao?: string
+  produtoNaoComeca?: string
+  aceitaResolvidoCom?: string
+}
+
+interface Esperado {
+  itens?: ItemEsperado[]
+  totalItens?: number
+  semItensCom?: string[]
+  semItemNovo?: boolean
+  preco?: boolean
+  semPrecoInventado?: boolean
+}
+
+interface Gabarito {
+  casos: {
+    id: string
+    etapa: number
+    categoria: string
+    frase: string
+    esperado: Esperado
+  }[]
+  sequencias: {
+    id: string
+    descricao: string
+    passos: { frase: string; esperado: Esperado }[]
+  }[]
+}
+
+interface ResultadoCaso {
+  id: string
+  etapa: number
+  categoria: string
+  frase: string
+  passou: boolean
+  nivelFalha: string | null
+  falhas: string[]
+  acaoParser?: AcaoParser
+  linhasObs?: LinhaObs[]
+  texto?: string
+}
+
+function mensagemDoErro(erro: unknown): string {
+  if (typeof erro === 'object' && erro !== null && 'message' in erro) return String(erro.message)
+  return 'undefined'
+}
 
 function nomeProduto(produtoId: string): string {
   if (produtoId.startsWith('tipo~')) return produtoGenerico(produtoId)?.name ?? produtoId
@@ -22,7 +84,9 @@ const norm = (s: string) =>
 
 const base = baseMaviNoServidor()
 const agora = new Date('2026-12-31T12:00:00.000Z')
-const gabarito = JSON.parse(readFileSync(process.cwd() + '/evolve/gabarito.json', 'utf-8'))
+const gabarito = JSON.parse(
+  readFileSync(process.cwd() + '/evolve/gabarito.json', 'utf-8'),
+) as Gabarito
 
 interface LinhaObs {
   termo: string
@@ -36,7 +100,7 @@ interface LinhaObs {
 
 function observar(estado: EstadoMavi): LinhaObs[] {
   return estado.linhas.map((l) => {
-    const e: any = l.estado
+    const e = l.estado
     return {
       termo: l.pedido.termo,
       qtd: l.pedido.quantidadeCompra,
@@ -81,7 +145,7 @@ function conversar(mensagem: string, estado: EstadoMavi, id: string) {
   return processarConversa(base, pedido, { agora })
 }
 
-function acharLinha(linhas: LinhaObs[], esp: any): LinhaObs | undefined {
+function acharLinha(linhas: LinhaObs[], esp: ItemEsperado):LinhaObs | undefined {
   const alvo = norm(esp.produto ?? esp.termo)
   return (
     linhas.find((l) => l.produto && norm(l.produto).includes(alvo)) ??
@@ -91,7 +155,7 @@ function acharLinha(linhas: LinhaObs[], esp: any): LinhaObs | undefined {
   )
 }
 
-function julgarItem(linhas: LinhaObs[], esp: any, falhas: string[], nivel: { v: string }) {
+function julgarItem(linhas: LinhaObs[], esp: ItemEsperado,falhas: string[], nivel: { v: string }) {
   const l = acharLinha(linhas, esp)
   if (!l) {
     falhas.push(`item "${esp.termo}" não apareceu na lista`)
@@ -188,9 +252,9 @@ function julgarItem(linhas: LinhaObs[], esp: any, falhas: string[], nivel: { v: 
 }
 
 function julgarEsperado(
-  resp: any,
+  resp: RespostaConversa,
   frase: string,
-  esperado: any,
+  esperado: Esperado,
   falhas: string[],
   nivel: { v: string },
 ): LinhaObs[] {
@@ -223,7 +287,7 @@ function julgarEsperado(
     nivel.v = 'preco'
   }
   if (esperado.preco) {
-    const tiposCards = (resp.cards ?? []).map((c: any) => c.tipo)
+    const tiposCards = (resp.cards ?? []).map((c) => c.tipo)
     const temPreco =
       resp.texto.includes('R$') || tiposCards.includes('totais') || tiposCards.includes('produto')
     if (!temPreco) {
@@ -243,17 +307,17 @@ function julgarEsperado(
 import { test } from 'vitest'
 
 test('bateria cega evolve', () => {
-  const resultados: any[] = []
+  const resultados: ResultadoCaso[] = []
 
   for (const caso of gabarito.casos) {
     const falhas: string[] = []
     const nivel = { v: 'ok' }
-    let resp: any
-    let parser: any = null
+    let resp: RespostaConversa
+    let parser: SaidaParser | null = null
     try {
       parser = parsearMensagemRegras(caso.frase)
       resp = conversar(caso.frase, estadoVazio(agora), caso.id)
-    } catch (e: any) {
+    } catch (e: unknown) {
       resultados.push({
         id: caso.id,
         etapa: caso.etapa,
@@ -261,7 +325,7 @@ test('bateria cega evolve', () => {
         frase: caso.frase,
         passou: false,
         nivelFalha: 'erro',
-        falhas: [`exceção: ${e?.message}`],
+        falhas: [`exceção: ${mensagemDoErro(e)}`],
       })
       continue
     }
@@ -287,14 +351,14 @@ test('bateria cega evolve', () => {
 
   for (const seq of gabarito.sequencias) {
     let estado = estadoVazio(agora)
-    seq.passos.forEach((passo: any, i: number) => {
+    seq.passos.forEach((passo, i) => {
       const falhas: string[] = []
       const nivel = { v: 'ok' }
-      let resp: any
+      let resp: RespostaConversa
       try {
         resp = conversar(passo.frase, estado, `${seq.id}-${i + 1}`)
         estado = resp.estado
-      } catch (e: any) {
+      } catch (e: unknown) {
         resultados.push({
           id: `${seq.id}.${i + 1}`,
           etapa: 1,
@@ -302,7 +366,7 @@ test('bateria cega evolve', () => {
           frase: passo.frase,
           passou: false,
           nivelFalha: 'erro',
-          falhas: [`exceção: ${e?.message}`],
+          falhas: [`exceção: ${mensagemDoErro(e)}`],
         })
         return
       }
@@ -322,7 +386,7 @@ test('bateria cega evolve', () => {
   }
 
   writeFileSync(process.cwd() + '/evolve/resultados.json', JSON.stringify(resultados, null, 2))
-  const por = (f: (r: any) => boolean) => {
+  const por = (f: (r: ResultadoCaso) => boolean) => {
     const g = resultados.filter(f)
     return `${g.filter((r) => r.passou).length}/${g.length}`
   }
@@ -335,6 +399,10 @@ test('bateria cega evolve', () => {
     `Falhas por nível:`,
     resultados
       .filter((r) => !r.passou)
-      .reduce((a: any, r: any) => ((a[r.nivelFalha] = (a[r.nivelFalha] ?? 0) + 1), a), {}),
+      .reduce<Record<string, number>>((a, r) => {
+        const chave = String(r.nivelFalha)
+        a[chave] = (a[chave] ?? 0) + 1
+        return a
+      }, {}),
   )
 })
