@@ -97,6 +97,7 @@ const REGISTRO_DA_ACAO: Record<AcaoPlano['tipo'], { acao: AcaoRegistrada; intenc
   orcamento: { acao: 'orcamento', intencao: 'pedido_produto' },
   desfazer: { acao: 'desfazer', intencao: 'comando_lista' },
   esclarecer: { acao: 'esclarecer', intencao: 'indefinido' },
+  perguntar_generico: { acao: 'esclarecer', intencao: 'pedido_produto' },
 }
 
 /** Ação e intenção são da primeira do plano; `subtipo` guarda todas: "remover+adicionar+total". */

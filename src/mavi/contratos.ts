@@ -98,6 +98,12 @@ export interface ContextoMavi {
   orcamentoCentavos: number | null
   ocasiaoPendente: { ocasiao: string; pessoas: number | null } | null
   propostaPendente: { rotulos: string[]; itens: ItemParser[] } | null
+  /** Pergunta de genérico de carne em aberto ("frango" → inteiro, peito ou coxa?). */
+  genericoPendente: {
+    generico: 'frango' | 'carne' | 'bife'
+    quantidadeCompra: number
+    unidadeCompra: UnidadeCompra
+  } | null
   desfazer: { rotulo: string; linhas: LinhaMavi[] }[]
 }
 
@@ -419,6 +425,15 @@ export const contextoMaviSchema = z
       .object({ rotulos: z.array(z.string().max(240)).max(30), itens: itensDoPlanoSchema })
       .strict()
       .nullable(),
+    genericoPendente: z
+      .object({
+        generico: z.enum(['frango', 'carne', 'bife']),
+        quantidadeCompra: z.number().positive().max(999),
+        unidadeCompra: unidadeCompraSchema,
+      })
+      .strict()
+      .nullable()
+      .default(null),
     desfazer: z
       .array(z.object({ rotulo: z.string().max(80), linhas: linhasSchema }).strict())
       .max(MAVI_LIMITES.passosParaDesfazer),

@@ -12,6 +12,7 @@ import type { CardMavi, ContextoMavi, EstadoMavi, ExpressaoMavi, ItemBarrado } f
 import { executarEdicao, type AcaoDeEdicao } from './executor-edicao'
 import { faqDoSite, produtoComparado } from './ferramentas'
 import { buscarProdutos, listarCategorias, listarMercados } from './ferramentas-busca'
+import { PERGUNTAS_DOS_GENERICOS, termosDasOpcoes } from './generico-carne'
 import { sugerirParaOcasiao } from './ocasioes'
 import { montarComOrcamento } from './orcamento'
 import type { AcaoPlano, PlanoDeAcoes } from './plano-acoes'
@@ -66,13 +67,34 @@ function executarAdicao(
   { idMensagem, mensagem }: OpcoesDoPlano,
 ): ResultadoDaAcao {
   const adicao = adicionarItens(base, estado, itens, idMensagem, mensagem)
-  const { propostaPendente } = contextoDoEstado(estado)
+  const { propostaPendente, genericoPendente } = contextoDoEstado(estado)
   const montouProposta =
     propostaPendente !== null && JSON.stringify(propostaPendente.itens) === JSON.stringify(itens)
+  // A resposta à pergunta do genérico entra pelo termo concreto da opção: é ela
+  // que fecha a pendência, como a proposta confirmada fecha a da ocasião.
+  const resolveuGenerico =
+    genericoPendente !== null &&
+    itens.some((item) => termosDasOpcoes(genericoPendente.generico).includes(item.termo))
+  const estadoFinal = montouProposta
+    ? semPendencias(adicao.estado)
+    : resolveuGenerico
+      ? ajustarContexto(adicao.estado, { genericoPendente: null })
+      : adicao.estado
   return {
-    estado: montouProposta ? semPendencias(adicao.estado) : adicao.estado,
+    estado: estadoFinal,
     texto: textoAposAdicionar(base, adicao),
     barrados: adicao.rejeitados,
+  }
+}
+
+function executarPerguntaGenerico(
+  estado: EstadoMavi,
+  { generico, quantidadeCompra, unidadeCompra }: Extract<AcaoPlano, { tipo: 'perguntar_generico' }>,
+): ResultadoDaAcao {
+  return {
+    estado: ajustarContexto(estado, { genericoPendente: { generico, quantidadeCompra, unidadeCompra } }),
+    texto: PERGUNTAS_DOS_GENERICOS[generico].pergunta,
+    expressao: 'qual-voce-quer',
   }
 }
 
@@ -198,6 +220,8 @@ function executarAcao(
       return executarDesfazer(base, estado)
     case 'esclarecer':
       return { estado, texto: acao.pergunta, expressao: 'qual-voce-quer' }
+    case 'perguntar_generico':
+      return executarPerguntaGenerico(estado, acao)
   }
 }
 

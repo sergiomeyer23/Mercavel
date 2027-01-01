@@ -1,5 +1,6 @@
 import { normalizarTexto, type BaseMavi } from './base'
 import type { EstadoMavi } from './contratos'
+import { lerPedidoGenerico, lerRespostaGenerico, planoDoGenerico } from './generico-carne'
 import { lerItensDaLista } from './item-parser'
 import { lerMultiAcao } from './multi-acao'
 import { lerOcasiaoNova, lerOrcamento, lerRespostaPendente } from './ocasiao-na-mensagem'
@@ -50,6 +51,10 @@ export function planejar(mensagem: string, estado: EstadoMavi, base: BaseMavi): 
 
   const pendente = lerRespostaPendente(frase, estado)
   if (pendente) return pendente
+  const genericoRespondido = lerRespostaGenerico(frase, estado)
+  if (genericoRespondido) return genericoRespondido
+  const pedidoGenerico = lerPedidoGenerico(frase)
+  if (pedidoGenerico) return planoDoGenerico(pedidoGenerico)
   const sozinha = (acao: AcaoPlano | null): PlanoDeAcoes | null => (acao ? [acao] : null)
   return (
     sozinha(lerOcasiaoNova(frase)) ??

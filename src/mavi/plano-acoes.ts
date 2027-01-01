@@ -1,5 +1,12 @@
 import { z } from 'zod'
-import { FAQ_IDS, itensDoPlanoSchema, type FaqId, type ItemParser } from './contratos'
+import {
+  FAQ_IDS,
+  itensDoPlanoSchema,
+  unidadeCompraSchema,
+  type FaqId,
+  type ItemParser,
+  type UnidadeCompra,
+} from './contratos'
 
 // O que o interpretador (regras ou LLM) produz e o executor consome: uma ou mais
 // ações por mensagem. Plano que não passa no schema é descartado inteiro.
@@ -9,6 +16,10 @@ export type OcasiaoId = (typeof OCASIOES)[number]
 
 export const ESTILOS_OCASIAO = ['economica', 'caprichada'] as const
 export type EstiloOcasiao = (typeof ESTILOS_OCASIAO)[number]
+
+/** Genéricos de carne que viram pergunta em vez de chute (generico-carne.ts). */
+export const GENERICOS_CARNE = ['frango', 'carne', 'bife'] as const
+export type GenericoCarneId = (typeof GENERICOS_CARNE)[number]
 
 export type ReferenciaItem =
   | { tipo: 'termo'; termo: string }
@@ -38,6 +49,12 @@ export type AcaoPlano =
   | { tipo: 'orcamento'; tetoCentavos: number; itens: ItemParser[] }
   | { tipo: 'desfazer' }
   | { tipo: 'esclarecer'; pergunta: string }
+  | {
+      tipo: 'perguntar_generico'
+      generico: GenericoCarneId
+      quantidadeCompra: number
+      unidadeCompra: UnidadeCompra
+    }
 
 export type PlanoDeAcoes = AcaoPlano[]
 
@@ -100,6 +117,14 @@ const acaoPlanoSchema = z.discriminatedUnion('tipo', [
     .strict(),
   acaoSemCampos('desfazer'),
   z.object({ tipo: z.literal('esclarecer'), pergunta: z.string().trim().min(1).max(300) }).strict(),
+  z
+    .object({
+      tipo: z.literal('perguntar_generico'),
+      generico: z.enum(GENERICOS_CARNE),
+      quantidadeCompra: z.number().positive().max(999),
+      unidadeCompra: unidadeCompraSchema,
+    })
+    .strict(),
 ])
 
 export const planoAcoesSchema: z.ZodType<PlanoDeAcoes> = z.array(acaoPlanoSchema).min(1).max(ACOES_POR_PLANO)

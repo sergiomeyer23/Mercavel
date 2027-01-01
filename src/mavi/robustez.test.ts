@@ -107,17 +107,22 @@ describe('decisões do produto', () => {
     expect(linhasDe('coisas pra um churrasco pra 10 pessoas')).toHaveLength(0)
   })
 
-  it('frango genérico mantém o comportamento anterior à camada 1', () => {
+  // Decisão do Sérgio (01/01/2027) substitui a anterior, que este teste fixava:
+  // genérico não é chute (caía em fígado de frango). Toda forma de pedir frango
+  // sem dizer o corte vira a pergunta curta, sem linha nova, com a quantidade
+  // guardada na pendência. O fluxo completo está em generico-carne.test.ts.
+  it('frango genérico vira pergunta, sem chute, em qualquer forma de pedir', () => {
     const estados = ['frango', 'frgo', '1kg de frango', '2 frangos', 'frango 1kg'].map((frase) => {
-      const linha = linhasDe(frase)[0]
-      return `${frase}: ${resumo(linha)} x${linha.pedido.quantidadeCompra}${linha.pedido.unidadeCompra}`
+      const { estado, texto } = conversar(frase)
+      const pendente = estado.contexto?.genericoPendente
+      return `${frase}: ${estado.linhas.length} linhas, pergunta=${texto.startsWith('Frango como:')}, pendente=${pendente ? `x${pendente.quantidadeCompra}${pendente.unidadeCompra}` : 'nenhuma'}`
     })
     expect(estados).toEqual([
-      'frango: figado-de-frango-lar-congelado-700g-e9f737 x1un',
-      'frgo: figado-de-frango-lar-congelado-700g-e9f737 x1un',
-      '1kg de frango: por_kg frango-file-de-peito x1kg',
-      '2 frangos: figado-de-frango-lar-congelado-700g-e9f737 x2un',
-      'frango 1kg: figado-de-frango-perdigao-congelado-1kg-e53c23 x1un',
+      'frango: 0 linhas, pergunta=true, pendente=x1un',
+      'frgo: 0 linhas, pergunta=true, pendente=x1un',
+      '1kg de frango: 0 linhas, pergunta=true, pendente=x1kg',
+      '2 frangos: 0 linhas, pergunta=true, pendente=x2un',
+      'frango 1kg: 0 linhas, pergunta=true, pendente=x1kg',
     ])
   })
 })

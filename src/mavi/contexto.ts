@@ -17,6 +17,7 @@ export const CONTEXTO_PADRAO: Readonly<ContextoMavi> = {
   orcamentoCentavos: null,
   ocasiaoPendente: null,
   propostaPendente: null,
+  genericoPendente: null,
   desfazer: [],
 }
 
@@ -30,10 +31,15 @@ export function comContexto(estado: EstadoMavi, contexto: ContextoMavi): EstadoM
   return { ...estado, contexto }
 }
 
-/** Fecha a ocasião e a proposta em aberto: um "sim" depois disso não monta mais nada. */
+/** Fecha a ocasião, a proposta e a pergunta de genérico em aberto: resposta depois disso não monta mais nada. */
 export function semPendencias(estado: EstadoMavi): EstadoMavi {
   if (!estado.contexto) return estado
-  return comContexto(estado, { ...estado.contexto, ocasiaoPendente: null, propostaPendente: null })
+  return comContexto(estado, {
+    ...estado.contexto,
+    ocasiaoPendente: null,
+    propostaPendente: null,
+    genericoPendente: null,
+  })
 }
 
 export function mesmasLinhas(a: EstadoMavi, b: EstadoMavi): boolean {
