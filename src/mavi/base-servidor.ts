@@ -1,5 +1,7 @@
 import manifestoJson from '../../dados/manifesto-base.json'
 import carnesJson from '../data/carnes.json'
+import postosJson from '../data/postos.json'
+import { validarPostos } from '../postos'
 import { coletasDoServidor, mercadosDoServidor, precosDoServidor, produtosDoServidor } from '../servidor'
 import { criarBaseMavi, type BaseMavi, type CorteBase } from './base'
 
@@ -33,6 +35,7 @@ export function baseMaviNoServidor(): BaseMavi {
       versao: versaoDaBase(),
       cortes: carnes.cortes,
       coletasCarnes: carnes.coletas,
+      postos: validarPostos(postosJson),
     })
   }
   return base

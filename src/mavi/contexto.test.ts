@@ -3,6 +3,7 @@ import {
   aplicarDesfazer,
   atualizarContextoAposMutacao,
   comContexto,
+  comNaoEntendidos,
   contextoDoEstado,
   CONTEXTO_PADRAO,
   resolverReferencia,
@@ -53,6 +54,28 @@ describe('contexto da sessão', () => {
     expect(pedidoConversaSchema.safeParse(pedidoCom(estado)).success).toBe(true)
     const comNome = { ...estado, contexto: { ...estado.contexto, nome: 'Fulano' } } as EstadoMavi
     expect(pedidoConversaSchema.safeParse(pedidoCom(comNome)).success).toBe(false)
+  })
+
+  it('contador de não-entendidos é opcional: contexto antigo passa, valor inválido não', () => {
+    const comContador = (naoEntendidosSeguidos?: number) =>
+      pedidoCom(
+        comContexto(estadoCom(linha('a', 'leite')), {
+          ...CONTEXTO_PADRAO,
+          ...(naoEntendidosSeguidos === undefined ? {} : { naoEntendidosSeguidos }),
+        }),
+      )
+    expect(pedidoConversaSchema.safeParse(comContador()).success).toBe(true)
+    expect(pedidoConversaSchema.safeParse(comContador(3)).success).toBe(true)
+    expect(pedidoConversaSchema.safeParse(comContador(-1)).success).toBe(false)
+    expect(pedidoConversaSchema.safeParse(comContador(1.5)).success).toBe(false)
+  })
+
+  it('contar não cria contexto à toa e nunca passa do teto do schema', () => {
+    const estado = estadoCom(linha('a', 'leite'))
+    expect(comNaoEntendidos(estado, 0).contexto).toBeUndefined()
+    const cheio = comNaoEntendidos(estado, 5000)
+    expect(pedidoConversaSchema.safeParse(pedidoCom(cheio)).success).toBe(true)
+    expect(comNaoEntendidos(cheio, 0).contexto).toEqual(CONTEXTO_PADRAO)
   })
 })
 

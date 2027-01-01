@@ -1,5 +1,6 @@
 import { agruparPorProduto, precosDisponiveis } from '../calculos'
 import { lerGenerico, precosGenericos, produtoGenerico, tamanhoDe } from '../generico'
+import type { Posto } from '../postos'
 import { classificar, type Tipo } from '../taxonomia'
 import type { Market, Price, Product } from '../types'
 
@@ -29,6 +30,7 @@ export interface EntradaBaseMavi {
   versao: string
   cortes?: CorteBase[]
   coletasCarnes?: Record<string, string>
+  postos?: Posto[]
 }
 
 export interface ProdutoIndexado {
@@ -48,6 +50,8 @@ export interface BaseMavi {
   versao: string
   cortes: CorteBase[]
   coletasCarnes: Record<string, string>
+  /** Preços de combustível da ANP; servem para responder, nunca entram na lista. */
+  postos: Posto[]
   produtoPorId: Map<string, Product>
   mercadoPorId: Map<string, Market>
   precosPorProduto: Map<string, Price[]>
@@ -124,6 +128,7 @@ export function criarBaseMavi(entrada: EntradaBaseMavi): BaseMavi {
     versao: entrada.versao,
     cortes: entrada.cortes ?? [],
     coletasCarnes: entrada.coletasCarnes ?? {},
+    postos: entrada.postos ?? [],
     produtoPorId: new Map(entrada.produtos.map((p) => [p.id, p])),
     mercadoPorId: new Map(entrada.mercados.map((m) => [m.id, m])),
     precosPorProduto,

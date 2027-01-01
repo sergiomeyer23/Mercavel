@@ -1,6 +1,6 @@
 import produtosJson from './dados/produtos-canonicos.json'
 import { normalizarTexto, tokensDe } from './base'
-import { singularizar } from './busca-grupos'
+import { singularizar } from './singularizar'
 import type { CategoriaCanonica } from './contratos'
 
 // O universo da Mavi: o que é produto de supermercado, exista ou não na coleta.

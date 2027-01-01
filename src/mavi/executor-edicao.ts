@@ -1,4 +1,4 @@
-import { substituirLinha } from './alvo-da-lista'
+import { linhasDoAlvo, substituirLinha } from './alvo-da-lista'
 import { semAtributos } from './atributos'
 import type { BaseMavi } from './base'
 import type { ReferenciaResolvida } from './contexto'
@@ -9,7 +9,14 @@ import { aplicarOperacao } from './ferramentas'
 import { parsearItem } from './item-parser'
 import { parsearMensagemRegras } from './parser-regras'
 import type { AcaoPlano, ReferenciaItem } from './plano-acoes'
-import { nomeDaLinha, textoDaTroca, textoDosNaoEncontrados } from './textos-conversa'
+import { nomeNaFrase, textoDaTroca, textoDosNaoEncontrados } from './textos-conversa'
+import {
+  AVISO_REMOCAO_AMBIGUA,
+  AVISO_REMOCAO_NAO_ENCONTRADA,
+  textoDaRemocaoAmbigua,
+  textoDoItemAusente,
+  textoDoItemTirado,
+} from './textos-remocao'
 
 // Ações do plano que mexem numa linha existente. A referência já chega resolvida:
 // uma linha, mais de uma possível (pergunta) ou nenhuma (diz que não achou).
@@ -26,16 +33,10 @@ interface ContextoDaEdicao {
 type ComLinha = Omit<ContextoDaEdicao, 'alvo'> & { linha: LinhaMavi }
 
 const QUANTIDADE_MAXIMA = 999
-const PERGUNTA_DA_ACAO: Record<AcaoDeEdicao['tipo'], { pergunta: string; aviso: string }> = {
-  remover: { pergunta: 'Qual você quer tirar?', aviso: 'remocao_ambigua' },
+type EdicaoSemRemover = Exclude<AcaoDeEdicao['tipo'], 'remover'>
+const PERGUNTA_DA_ACAO: Record<EdicaoSemRemover, { pergunta: string; aviso: string }> = {
   trocar: { pergunta: 'Qual você quer trocar?', aviso: 'troca_ambigua' },
   mudar_quantidade: { pergunta: 'Qual você quer ajustar?', aviso: 'quantidade_ambigua' },
-}
-
-/** "Café" no meio da frase vira "café". */
-function nomeNaFrase(linha: LinhaMavi): string {
-  const nome = nomeDaLinha(linha)
-  return nome.charAt(0).toLowerCase() + nome.slice(1)
 }
 
 const nomeDaReferencia = (referencia: ReferenciaItem): string =>
@@ -44,7 +45,23 @@ const nomeDaReferencia = (referencia: ReferenciaItem): string =>
 function remover({ base, estado, linha }: ComLinha): ResultadoDaAcao {
   const semItem = aplicarOperacao(base, estado, { tipo: 'remover', linhaId: linha.pedido.linhaId })
   const vazia = semItem.linhas.length === 0 ? ' Sua lista ficou vazia.' : ''
-  return { estado: semItem, texto: `Tirei ${nomeNaFrase(linha)}.${vazia}` }
+  return { estado: semItem, texto: `${textoDoItemTirado([nomeNaFrase(base, linha)])}${vazia}` }
+}
+
+function naoRemover({ base, estado, alvo }: ContextoDaEdicao, referencia: ReferenciaItem): ResultadoDaAcao {
+  const nome = nomeDaReferencia(referencia)
+  if (!alvo) {
+    const texto = textoDoItemAusente([nome], estado.linhas.length === 0)
+    return { estado, texto, avisos: [AVISO_REMOCAO_NAO_ENCONTRADA] }
+  }
+  const parecidas = referencia.tipo === 'termo' ? linhasDoAlvo(estado, referencia.termo) : []
+  const candidatos = parecidas.map((linha) => nomeNaFrase(base, linha))
+  return {
+    estado,
+    texto: textoDaRemocaoAmbigua(nome, candidatos),
+    avisos: [AVISO_REMOCAO_AMBIGUA],
+    expressao: 'qual-voce-quer',
+  }
 }
 
 function mudarQuantidade(contexto: ComLinha, acao: Acao<'mudar_quantidade'>): ResultadoDaAcao {
@@ -57,7 +74,7 @@ function mudarQuantidade(contexto: ComLinha, acao: Acao<'mudar_quantidade'>): Re
   const unidade = unidadeCompra === 'un' ? '' : ` ${unidadeCompra}`
   return {
     estado: substituirLinha(estado, nova),
-    texto: `Ajustei ${nomeNaFrase(linha)} para ${quantidade}${unidade}.`,
+    texto: `Ajustei ${nomeNaFrase(base, linha)} para ${quantidade}${unidade}.`,
   }
 }
 
@@ -75,18 +92,20 @@ function trocar(contexto: ComLinha, { destino, preferencia }: Acao<'trocar'>): R
     const nova = trocarPorPreferencia(base, linha, preferencia)
     if (!nova) {
       const criterio = preferencia === 'mais_barato' ? 'opção mais barata' : 'outra marca com preço'
-      return { estado, texto: `Não achei ${criterio} para ${nomeNaFrase(linha)}. Deixei como estava.` }
+      return { estado, texto: `Não achei ${criterio} para ${nomeNaFrase(base, linha)}. Deixei como estava.` }
     }
     const trocado = substituirLinha(estado, nova)
     return { estado: trocado, texto: textoDaTroca(base, trocado, linha, nova) }
   }
   const item = itemDeDestino(linha, destino)
-  if (!item) return { estado, texto: `Não entendi pelo que trocar ${nomeNaFrase(linha)}. Me diz o produto?` }
+  if (!item) {
+    return { estado, texto: `Não entendi pelo que trocar ${nomeNaFrase(base, linha)}. Me diz o produto?` }
+  }
   const troca = trocarItemDaLinha(base, linha, item, mensagem)
   if ('rejeitado' in troca) {
     return {
       estado,
-      texto: `${textoDosNaoEncontrados([troca.rejeitado])} Mantive ${nomeNaFrase(linha)} como estava.`,
+      texto: `${textoDosNaoEncontrados([troca.rejeitado])} Mantive ${nomeNaFrase(base, linha)} como estava.`,
       barrados: [troca.rejeitado],
     }
   }
@@ -97,6 +116,10 @@ function trocar(contexto: ComLinha, { destino, preferencia }: Acao<'trocar'>): R
 export function executarEdicao(contexto: ContextoDaEdicao, acao: AcaoDeEdicao): ResultadoDaAcao {
   const { alvo, ...resto } = contexto
   const { estado } = resto
+  if (acao.tipo === 'remover') {
+    if (!alvo || 'ambigua' in alvo) return naoRemover(contexto, acao.referencia)
+    return remover({ ...resto, linha: alvo })
+  }
   const { pergunta, aviso } = PERGUNTA_DA_ACAO[acao.tipo]
   if (!alvo) {
     const texto =
@@ -114,6 +137,5 @@ export function executarEdicao(contexto: ContextoDaEdicao, acao: AcaoDeEdicao): 
     }
   }
   const comLinha: ComLinha = { ...resto, linha: alvo }
-  if (acao.tipo === 'remover') return remover(comLinha)
   return acao.tipo === 'trocar' ? trocar(comLinha, acao) : mudarQuantidade(comLinha, acao)
 }

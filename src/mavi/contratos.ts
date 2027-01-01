@@ -10,6 +10,7 @@ export const MAVI_LIMITES = {
   quantidadePorComando: 99,
   opcoesPorItem: 5,
   passosParaDesfazer: 10,
+  naoEntendidosSeguidos: 99,
 } as const
 
 export type IdLinha = string
@@ -105,6 +106,8 @@ export interface ContextoMavi {
     unidadeCompra: UnidadeCompra
   } | null
   desfazer: { rotulo: string; linhas: LinhaMavi[] }[]
+  /** Mensagens seguidas sem entendimento. Ausente vale zero, como no estado de versão anterior. */
+  naoEntendidosSeguidos?: number
 }
 
 export type OperacaoEditarLista =
@@ -269,6 +272,7 @@ const ACOES_PARSER = [
   'comparar_produto',
   'comparar_total',
   'maiores_diferencas',
+  'combustivel',
   'faq',
   'fora_escopo',
   'conversa',
@@ -437,6 +441,7 @@ export const contextoMaviSchema = z
     desfazer: z
       .array(z.object({ rotulo: z.string().max(80), linhas: linhasSchema }).strict())
       .max(MAVI_LIMITES.passosParaDesfazer),
+    naoEntendidosSeguidos: z.number().int().nonnegative().max(MAVI_LIMITES.naoEntendidosSeguidos).optional(),
   })
   .strict()
 

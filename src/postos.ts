@@ -135,7 +135,7 @@ export function menorPrecoPorCombustivel(postos: Posto[]): MenorPreco[] {
 }
 
 // "AUTO POSTO MUFFATO LTDA" -> "AUTO POSTO MUFFATO": o sufixo societário só atrapalha a busca no mapa
-function nomeParaBusca(nome: string): string {
+export function nomeParaBusca(nome: string): string {
   return nome.replace(/\s+(LTDA|EIRELI|S\/A|SA|ME|EPP)\.?$/i, '').trim()
 }
 

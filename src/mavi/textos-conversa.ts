@@ -1,10 +1,13 @@
 import type { BaseMavi } from './base'
+import { naoEntendidosSeguidos } from './contexto'
 import type { EstadoMavi, ExpressaoMavi, ItemNaoEncontrado, LinhaMavi } from './contratos'
 import { compararTotal, linhaCard } from './ferramentas'
 import type { AdicaoDeItens } from './portao-existencia'
 import { acharCanonico, rotuloCanonico } from './produtos-canonicos'
+import { ehTipoDeFallback, textoDeFallback } from './textos-fallback'
 import { juntar, textoDosSemPreco, textoDoTotalSemPreco } from './textos-sem-preco'
 import { tiposDisponiveis, type TiposDoGenerico } from './tipos-disponiveis'
+import { aplicarSinonimos } from './vocabulario'
 
 // Texto final é template com números vindos dos cards; nenhum modelo escreve
 // preço, mercado, data ou total.
@@ -75,13 +78,27 @@ export function textoDosTipos(base: BaseMavi, novas: LinhaMavi[]): string {
 
 /**
  * Nome para a confirmação, com acento: o termo do pedido é normalizado
- * ("cafe", "feijao carioca"); o dataset canônico guarda a grafia certa.
+ * ("cafe", "feijao carioca"); o dataset canônico guarda a grafia certa. Fora dele,
+ * vale o produto que casou: repetir o digitado esconderia uma correção errada.
  */
-export const nomeDaLinha = (linha: LinhaMavi): string => {
-  if (linha.estado.tipo === 'sem_preco') return rotuloCanonico(linha.estado)
-  const canonico = acharCanonico(linha.pedido.termo, linha.pedido.textoOriginal)
-  if (!canonico) return linha.pedido.termo
-  return canonico.variante ? `${canonico.produto.nome} ${canonico.variante}` : canonico.produto.nome
+export const nomeDaLinha = (base: BaseMavi, linha: LinhaMavi): string => {
+  const { pedido, estado } = linha
+  if (estado.tipo === 'sem_preco') return rotuloCanonico(estado)
+  const canonico =
+    acharCanonico(pedido.termo, pedido.textoOriginal) ?? acharCanonico(aplicarSinonimos(pedido.termo))
+  if (canonico) {
+    return canonico.variante ? `${canonico.produto.nome} ${canonico.variante}` : canonico.produto.nome
+  }
+  return estado.tipo === 'resolvido' || estado.tipo === 'por_kg' ? rotuloDoCasado(base, linha) : pedido.termo
+}
+
+const rotuloDoCasado = (base: BaseMavi, linha: LinhaMavi): string =>
+  linhaCard(base, linha).rotulo.replace(/\s*\(mais barato de cada mercado\)/i, '')
+
+/** "Café" no meio da frase vira "café". */
+export function nomeNaFrase(base: BaseMavi, linha: LinhaMavi): string {
+  const nome = nomeDaLinha(base, linha)
+  return nome.charAt(0).toLowerCase() + nome.slice(1)
 }
 
 const capitalizar = (texto: string): string => texto.charAt(0).toUpperCase() + texto.slice(1)
@@ -91,8 +108,8 @@ const capitalizar = (texto: string): string => texto.charAt(0).toUpperCase() + t
  * mensagens seguidas não repetem a mesma frase. Rotação determinística, sem
  * modelo: o índice é o número de itens da lista depois da adição.
  */
-function confirmacaoDeAdicao(novas: LinhaMavi[], totalDeItens: number): string {
-  const nomes = novas.map(nomeDaLinha)
+function confirmacaoDeAdicao(base: BaseMavi, novas: LinhaMavi[], totalDeItens: number): string {
+  const nomes = novas.map((linha) => nomeDaLinha(base, linha))
   const juntos = juntar(nomes, 'e')
   const minusculo = juntos.charAt(0).toLowerCase() + juntos.slice(1)
   const modelos = [
@@ -114,7 +131,7 @@ export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): strin
   // Item sem preço já se confirma no texto dele (textoDosSemPreco); repetir o
   // nome na confirmação curta só duplicaria a frase.
   const confirmaveis = novas.filter((linha) => linha.estado.tipo !== 'sem_preco')
-  if (confirmaveis.length > 0) partes.push(confirmacaoDeAdicao(confirmaveis, estado.linhas.length))
+  if (confirmaveis.length > 0) partes.push(confirmacaoDeAdicao(base, confirmaveis, estado.linhas.length))
   else if (novas.length === 0) partes.push('Atualizei a quantidade na lista.')
   const dosSemPreco = textoDosSemPreco(semPreco)
   if (dosSemPreco) partes.push(dosSemPreco)
@@ -142,7 +159,7 @@ export function textoAposAdicionar(base: BaseMavi, adicao: AdicaoDeItens): strin
 
 /** Diz o que entrou no lugar, pelo rótulo real; se a troca deu no mesmo produto, não finge que trocou. */
 export function textoDaTroca(base: BaseMavi, estado: EstadoMavi, antes: LinhaMavi, nova: LinhaMavi): string {
-  const rotulo = linhaCard(base, nova).rotulo.replace(/\s*\(mais barato de cada mercado\)/i, '')
+  const rotulo = rotuloDoCasado(base, nova)
   const deuNoMesmo = JSON.stringify(antes.estado) === JSON.stringify(nova.estado)
   const semPreco = nova.estado.tipo === 'sem_preco' ? [rotuloCanonico(nova.estado)] : []
   return [
@@ -192,6 +209,9 @@ export function textoConversa(
   tipo: string | null,
   estado: EstadoMavi,
 ): { texto: string; expressao: ExpressaoMavi } {
+  if (ehTipoDeFallback(tipo)) {
+    return { texto: textoDeFallback(tipo, naoEntendidosSeguidos(estado)), expressao: 'pensando' }
+  }
   const itens = estado.linhas.length
   const lista =
     itens > 0
@@ -226,8 +246,13 @@ export function textoConversa(
       }
     case 'quem_criou':
       return {
-        texto: `Quem me criou foi o Sérgio Meyer, para o Mercavel. Estou aqui para te ajudar a montar a lista de compras e comparar os preços nos mercados de Cascavel. ${lista}`,
+        texto: `Quem me criou foi o Sérgio Meyer, que também fez o Mercavel. Estou aqui para te ajudar a montar a lista de compras e comparar os preços nos mercados de Cascavel. ${lista}`,
         expressao: 'lista-montada',
+      }
+    case 'fora_do_mercado':
+      return {
+        texto: `Isso eu não procuro: aqui é só compra de supermercado, então não coloquei nada na lista. ${lista}`,
+        expressao: 'qual-voce-quer',
       }
     case 'reacao_nao_sabe':
       return {

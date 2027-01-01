@@ -1,5 +1,5 @@
 import { normalizarTexto } from './base'
-import { singularizar } from './busca-grupos'
+import { singularizar } from './singularizar'
 import { contextoDoEstado } from './contexto'
 import type { EstadoMavi, ItemParser, UnidadeCompra } from './contratos'
 import { lerItensDaLista, parsearItem } from './item-parser'

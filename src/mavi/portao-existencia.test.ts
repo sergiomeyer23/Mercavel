@@ -65,6 +65,23 @@ describe('classificador de intenção', () => {
     ['não sabe nada', 'reacao_nao_sabe'],
     ['você é uma IA?', 'quem_e_voce'],
     ['você é humana?', 'quem_e_voce'],
+    ['quem te criou mesmo?', 'quem_criou'],
+    ['mas quem foi que te fez afinal?', 'quem_criou'],
+    ['quem fez esse site?', 'quem_criou'],
+    ['quem criou o Mercavel?', 'quem_criou'],
+    ['quem desenvolveu este aplicativo?', 'quem_criou'],
+    ['quem é o dono do Mercavel?', 'quem_criou'],
+    ['quem é o criador desse site?', 'quem_criou'],
+    ['de quem é o Mercavel?', 'quem_criou'],
+    ['cocaína', 'fora_do_mercado'],
+    ['quero comprar uma arma', 'fora_do_mercado'],
+    ['você é burra', 'insulto'],
+    ['sua inútil', 'insulto'],
+    ['que lixo', 'insulto'],
+    ['não entendi nada', 'frustracao'],
+    ['não entendi', 'frustracao'],
+    ['você não entende nada', 'frustracao'],
+    ['já falei isso mil vezes', 'frustracao'],
   ])('"%s" é papo (%s)', (mensagem, subtipo) => {
     expect(classificarIntencao(mensagem)).toEqual({ intencao: 'papo', subtipo })
   })
@@ -74,6 +91,14 @@ describe('classificador de intenção', () => {
     'arroz e quem te criou',
     'você não sabe onde tem leite?',
     'você é linda, quero café',
+    'quem fez o pão de queijo?',
+    'saco de lixo',
+    'lixo',
+    'faca',
+    'pistola de cola quente',
+    'não entendi o preço do arroz',
+    'pão cacete',
+    'cacete',
     '',
   ])('na dúvida ("%s") deixa o pipeline decidir', (mensagem) => {
     expect(classificarIntencao(mensagem)).toEqual({ intencao: 'indefinido', subtipo: null })
@@ -112,6 +137,16 @@ describe('papo não vira item', () => {
     expect(resposta.texto).toContain('Mercavel')
     expect(resposta.estado.linhas).toEqual(comArroz.estado.linhas)
   })
+
+  it.each(['quem te criou mesmo?', 'quem fez esse site?', 'quem é o dono do Mercavel?'])(
+    '"%s" também responde o criador',
+    (mensagem) => {
+      const resposta = conversar(mensagem)
+      expect(resposta.texto).toContain('Sérgio Meyer')
+      expect(resposta.texto).toContain('Mercavel')
+      expect(resposta.estado.linhas).toHaveLength(0)
+    },
+  )
 
   it('"como não sabe?" reconhece o limite e oferece o caminho', () => {
     const { texto } = conversar('como não sabe?')
@@ -177,6 +212,109 @@ describe('o que não é produto de supermercado não entra na lista', () => {
     const resposta = conversar('fralda')
     expect(resposta.estado.linhas.map((linha) => linha.estado.tipo)).toEqual(['ambiguo'])
     expect(resposta.itensNaoEncontrados).toEqual([])
+  })
+})
+
+// Conversas reais de 01/01/2027: "cocaina" entrou como cocada e "arma" como aroma.
+describe('correção de grafia não inventa produto', () => {
+  it.each(['cocaina', 'cocaína', 'arma', 'armas', '1 arma', 'quero cocaína', 'vocês têm arma?'])(
+    '"%s" vira conversa e não entra',
+    (mensagem) => {
+      const resposta = conversar(mensagem)
+      expect(resposta.estado.linhas).toHaveLength(0)
+      expect(resposta.itensNaoEncontrados).toEqual([])
+      expect(resposta.texto).toMatch(/supermercado/)
+      expect(resposta.texto).not.toMatch(/cocada|aroma/i)
+    },
+  )
+
+  it('no meio da lista, só o produto de verdade entra e o resto é avisado', () => {
+    const resposta = conversar('arroz e cocaína')
+    expect(termosDe(resposta.estado)).toEqual(['arroz'])
+    expect(resposta.itensNaoEncontrados).toEqual([{ termo: 'cocaina', alternativas: [] }])
+  })
+
+  // Sem lista de proibidos no meio: quem barra estes é o veto do vocabulário.
+  it.each([
+    ['cocadq', /cocada/i],
+    ['aromq', /aroma/i],
+  ])('"%s" não é corrigido para palavra que não nomeia produto', (mensagem, parecido) => {
+    const resposta = conversar(mensagem)
+    expect(resposta.estado.linhas).toHaveLength(0)
+    expect(resposta.texto).not.toMatch(/entrou\.|na lista\.$/)
+    expect(resposta.itensNaoEncontrados[0].termo).not.toMatch(parecido)
+  })
+
+  // Marca não está no dataset canônico: o veto não pode barrar erro de digitação nela.
+  it.each([
+    ['heinekem', /heineken|baden/i],
+    ['detergnte ype', /yp[eê]/i],
+    ['leite italc', /italac/i],
+  ])('marca com erro de digitação continua entrando: %s', (mensagem, produto) => {
+    const resposta = conversar(mensagem)
+    expect(resposta.estado.linhas).toHaveLength(1)
+    const [lista] = resposta.cards
+    expect(lista.tipo === 'lista' ? lista.linhas[0].rotulo : '').toMatch(produto)
+  })
+
+  it.each([
+    ['leiti', /Leite/],
+    ['iorgute', /^Iogurte entrou/],
+    ['mantega', /Manteiga/],
+    ['heinekem', /Cerveja/],
+  ])('a confirmação de "%s" mostra o produto casado, não o que foi digitado', (mensagem, produto) => {
+    const { texto } = conversar(mensagem)
+    expect(texto).toMatch(produto)
+    expect(texto).not.toMatch(new RegExp(`^${mensagem} `, 'i'))
+  })
+})
+
+describe('remoção cita o item e separa os casos', () => {
+  it('não achado', () => {
+    const comArroz = conversar('arroz')
+    const resposta = conversar('tira o pneu', comArroz.estado, 'm2')
+    expect(resposta.texto).toContain('Não achei pneu na sua lista')
+    expect(resposta.avisos).toContain('remocao_nao_encontrada')
+    expect(resposta.avisos).not.toContain('remocao_ambigua')
+    expect(resposta.estado.linhas).toEqual(comArroz.estado.linhas)
+  })
+
+  it('ambíguo: diz quais são os candidatos', () => {
+    const comLeites = conversar('leite integral, leite desnatado')
+    const resposta = conversar('tira o leite', comLeites.estado, 'm2')
+    expect(resposta.texto).toContain('parecido com leite')
+    expect(resposta.texto).toMatch(/leite integral e leite desnatado/i)
+    expect(resposta.avisos).toContain('remocao_ambigua')
+    expect(resposta.avisos).not.toContain('remocao_nao_encontrada')
+    expect(resposta.estado.linhas).toEqual(comLeites.estado.linhas)
+  })
+
+  it('lista vazia também cita o item', () => {
+    const resposta = conversar('tira o arroz')
+    expect(resposta.texto).toMatch(/vazia/)
+    expect(resposta.texto).toContain('arroz')
+    expect(resposta.avisos).toContain('remocao_nao_encontrada')
+  })
+
+  it('achado: diz o que saiu', () => {
+    const resposta = conversar('tira o arroz', conversar('arroz, leite').estado, 'm2')
+    expect(resposta.texto).toContain('Tirei arroz')
+    expect(termosDe(resposta.estado)).toEqual(['leite'])
+  })
+
+  it('vários de uma vez: só diz que tirou o que estava na lista', () => {
+    const resposta = conversar('tira o arroz e o pneu', conversar('arroz, leite').estado, 'm2')
+    expect(resposta.texto).toContain('Tirei arroz')
+    expect(resposta.texto).toContain('Não achei pneu na sua lista')
+    expect(resposta.avisos).toContain('remocao_nao_encontrada')
+    expect(termosDe(resposta.estado)).toEqual(['leite'])
+  })
+
+  it('no plano de várias ações o aviso também distingue', () => {
+    const resposta = conversar('tira o pneu e coloca leite', conversar('arroz').estado, 'm2')
+    expect(resposta.texto).toContain('Não achei pneu na sua lista')
+    expect(resposta.avisos).toContain('remocao_nao_encontrada')
+    expect(resposta.avisos).not.toContain('remocao_ambigua')
   })
 })
 

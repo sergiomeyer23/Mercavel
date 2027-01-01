@@ -42,6 +42,18 @@ export function semPendencias(estado: EstadoMavi): EstadoMavi {
   })
 }
 
+export const naoEntendidosSeguidos = (estado: EstadoMavi): number =>
+  estado.contexto?.naoEntendidosSeguidos ?? 0
+
+/** Zero sai do contexto em vez de ficar gravado: conversa normal não carrega o campo. */
+export function comNaoEntendidos(estado: EstadoMavi, seguidos: number): EstadoMavi {
+  if (seguidos === 0 && !naoEntendidosSeguidos(estado)) return estado
+  const contexto = { ...contextoDoEstado(estado) }
+  if (seguidos === 0) delete contexto.naoEntendidosSeguidos
+  else contexto.naoEntendidosSeguidos = Math.min(seguidos, MAVI_LIMITES.naoEntendidosSeguidos)
+  return comContexto(estado, contexto)
+}
+
 export function mesmasLinhas(a: EstadoMavi, b: EstadoMavi): boolean {
   return JSON.stringify(a.linhas) === JSON.stringify(b.linhas)
 }

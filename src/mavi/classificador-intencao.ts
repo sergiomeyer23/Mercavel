@@ -1,4 +1,6 @@
 import { normalizarTexto } from './base'
+import { lerDesabafo } from './desabafo'
+import { pedeForaDoMercado } from './fora-do-mercado'
 
 // Camada de intenção: roda antes do parser de itens e diz o que a pessoa quis.
 //
@@ -23,6 +25,11 @@ export interface ClassificacaoIntencao {
 const VOCE = '(?:voce|vc|tu)'
 const CRIAR = '(?:criou|fez|programou|desenvolveu|inventou|construiu)'
 const CRIADA = '(?:criad|feit|programad|desenvolvid|inventad)[oa]'
+const SITE =
+  '(?:(?:o|a|esse|essa|este|esta|d[oa]|desse|dessa|deste|desta) )?(?:site|mercavel|app|aplicativo|sistema|projeto|pagina|mavi|assistente|robo)'
+const DONO = '(?:criador|dono|programador|desenvolvedor|responsavel|autor)a?'
+/** "quem te criou mesmo?": o reforço no fim não muda a pergunta. */
+const REFORCO = / (?:mesmo|mesma|afinal|entao|hein|ai|mavi|de verdade)$/
 const ABERTURA = /^(?:(?:oi|ola|opa|mavi|mas|e|ue|nossa|entao|poxa|bom dia|boa tarde|boa noite)\s+)+(?=\S)/
 
 // Só frase inteira: na dúvida entre papo e produto, o pipeline decide.
@@ -33,6 +40,9 @@ const PADROES_DE_PAPO: [subtipo: string, padrao: RegExp][] = [
     'quem_criou',
     /^quem (?:e|foi) (?:o |a )?(?:seu|sua|teu|tua) (?:criador|dono|programador|desenvolvedor)a?$/,
   ],
+  ['quem_criou', new RegExp(`^quem (?:foi que )?${CRIAR} ${SITE}$`)],
+  ['quem_criou', new RegExp(`^quem (?:e|foi|sao) (?:o |a |os )?${DONO} ${SITE}$`)],
+  ['quem_criou', new RegExp(`^de quem (?:e|foi) ${SITE}$`)],
   ['quem_criou', new RegExp(`^(?:por quem )?${VOCE} foi ${CRIADA}(?: por quem)?$`)],
   ['reacao_nao_sabe', new RegExp(`^como (?:assim )?(?:${VOCE} )?nao sabe(?: nada| disso| isso)?$`)],
   ['reacao_nao_sabe', new RegExp(`^${VOCE} nao sabe(?: de)?(?: nada| disso| isso)?$`)],
@@ -49,6 +59,8 @@ const PADROES_DE_PAPO: [subtipo: string, padrao: RegExp][] = [
 
 export function classificarIntencao(mensagem: string): ClassificacaoIntencao {
   const texto = normalizarTexto(mensagem).replace(ABERTURA, '')
-  const achado = PADROES_DE_PAPO.find(([, padrao]) => padrao.test(texto))
-  return achado ? { intencao: 'papo', subtipo: achado[0] } : { intencao: 'indefinido', subtipo: null }
+  const semReforco = texto.replace(REFORCO, '')
+  const achado = PADROES_DE_PAPO.find(([, padrao]) => padrao.test(texto) || padrao.test(semReforco))
+  const subtipo = achado?.[0] ?? (pedeForaDoMercado(texto) ? 'fora_do_mercado' : lerDesabafo(texto))
+  return subtipo ? { intencao: 'papo', subtipo } : { intencao: 'indefinido', subtipo: null }
 }
