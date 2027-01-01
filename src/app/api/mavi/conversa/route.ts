@@ -5,6 +5,7 @@ import { pedidoConversaSchema } from '../../../../mavi/contratos'
 import type { PedidoConversa, RespostaConversa } from '../../../../mavi/contratos'
 import { processarConversaAsync } from '../../../../mavi/conversa'
 import { criarDedupadorRegistro } from '../../../../mavi/dedupe-registro'
+import { filtrarRegistroParaGravacao } from '../../../../mavi/filtro-registro'
 import { gravarRegistro, relatarFalhaDoRegistro } from '../../../../mavi/gravacao-conversa'
 import { criarRastro, type RastroConversa } from '../../../../mavi/rastro-conversa'
 import { montarRegistro } from '../../../../mavi/registro-conversa'
@@ -31,7 +32,11 @@ function agendarRegistro(pedido: PedidoConversa, resposta: RespostaConversa, ras
   try {
     const registro = montarRegistro(pedido, resposta, rastro)
     if (!registro || !dedupadorRegistro.deveGravar(registro, Date.now())) return
-    after(() => gravarRegistro(registro))
+    // Filtro por último, sobre a cópia gravada: mascara dado pessoal (a linha
+    // nasce 'filtrada' no banco) e descarta lixo estrutural/spam sem gravar.
+    const filtrado = filtrarRegistroParaGravacao(registro)
+    if (filtrado.acao === 'descartar') return
+    after(() => gravarRegistro(filtrado.registro))
   } catch (erro) {
     relatarFalhaDoRegistro(erro)
   }

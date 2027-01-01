@@ -64,6 +64,13 @@ export interface DesfechoRegistrado {
   avisos: string[]
   resposta: string
   medicao?: MedicaoRegistrada
+  /**
+   * Veredito do filtro de registro (filtro-registro.ts), quando ele mascarou
+   * dado pessoal. A trigger da seção 10 do schema lê este campo e grava a
+   * linha como revisao='filtrada' com este motivo: a chave pública não tem
+   * permissão de escrita nas colunas `revisao`/`motivo_filtro`.
+   */
+  filtro?: { motivos: string }
 }
 
 /** Tokens null quando nenhum modelo respondeu: não é zero, é "não se aplica". */
