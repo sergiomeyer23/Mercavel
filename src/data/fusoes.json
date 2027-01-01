@@ -23,7 +23,6 @@
   "energetico-red-bull-energy-drink-250ml-9eae31": "energetico-red-bull-energy-drink-250ml-137502",
   "refrigerante-sem-acucar-coca-cola-lata-310ml-2ccfde": "refrigerante-coca-cola-sem-acucar-310ml-5131b7",
   "agua-mineral-natural-crystal-com-gas-garrafa-500ml-24b02c": "agua-mineral-crystal-com-gas-500ml-5fb949",
-  "espumante-rose-zero-alcool-aurora-750ml-1201f8": "espumante-aurora-zero-alcool-750ml-4aeffa",
   "creme-dental-total-original-mint-90g-f8af4b": "creme-dental-colgate-total-original-mint-90g-d5578b",
   "creme-dental-colgate-total-12-90g-whitening-c60a4e": "creme-dental-colgate-total-12-whitening-90g-a48a33",
   "absorvente-interno-intimus-super-caixa-8-unidades-c04b2a": "absorvente-interno-intimus-super-caixa-8-unidades-1dd1d9",
@@ -110,7 +109,6 @@
   "chocolate-nestle-charge-40g-d1fa0c": "chocolate-charge-40g-7bcdf5",
   "ketchup-heinz-pet-397g-209119": "ketchup-heinz-tradicional-397g-e8c65f",
   "agua-mineral-natural-crystal-sem-gas-garrafa-1-5l-5f3c9b": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
-  "cerveja-pilsen-original-antarctica-lata-269ml-25fe43": "cerveja-antarctica-original-pilsen-lata-269ml-630b75",
   "suco-maguary-concentrado-500ml-maracuja-ddf1fc": "suco-concentrado-maguary-maracuja-500ml-989b30",
   "chocolate-snickers-dark-42g-e80754": "chocolate-snickers-dark-42g-540cdf",
   "erva-mate-tertulia-chimarrao-a-vacuo-1kg-c37030": "erva-mate-tertulia-chimarrao-a-vacuo-1kg-04328e",
@@ -120,8 +118,8 @@
   "mostarda-heinz-255g-pet-ce3a4b": "mostarda-heinz-tradicional-255g-b65600",
   "pao-de-forma-original-pullman-artesano-pacote-500g-a7deb5": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
   "pao-na-chapa-pullman-artesano-pacote-500g-6a1bd9": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
-  "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315",
-  "salsicha-perdigao-500g-hot-dog-c86ed5": "salsicha-hot-dog-perdigao-500g-fd30d1"
+  "salsicha-perdigao-500g-hot-dog-c86ed5": "salsicha-hot-dog-perdigao-500g-fd30d1",
+  "chocolate-lacta-ao-leite-80g-7f8ed4": "chocolate-ao-leite-lacta-pacote-80g-97e3d6"
  },
  "porEan": {
   "64159940": "refrigerante-coca-cola-sem-acucar-1l-023cdc",
@@ -132,7 +130,6 @@
   "9002490225216": "energetico-red-bull-energy-drink-250ml-137502",
   "7894900701166": "refrigerante-coca-cola-sem-acucar-310ml-5131b7",
   "7894900531008": "agua-mineral-crystal-com-gas-500ml-5fb949",
-  "7891141037856": "espumante-aurora-zero-alcool-750ml-4aeffa",
   "7896007542871": "absorvente-interno-intimus-super-caixa-8-unidades-1dd1d9",
   "4005900633293": "nivea-desodorante-aerossol-black-white-invisible-clear-200ml-08e36b",
   "7896102503814": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
@@ -162,12 +159,11 @@
   "7622210571663": "refresco-em-po-tang-uva-18g-f31233",
   "7896327512363": "amido-de-milho-apti-500g-8429bf",
   "7894900530032": "agua-mineral-crystal-sem-gas-1-5l-bb7735",
-  "7891991295093": "cerveja-antarctica-original-pilsen-lata-269ml-630b75",
   "7896423439014": "chocolate-snickers-dark-42g-540cdf",
   "7896394600079": "erva-mate-tertulia-chimarrao-a-vacuo-1kg-04328e",
   "7894000010014": "amido-de-milho-maizena-200g-5c5498",
   "7896002302197": "pao-brioche-de-forma-pullman-artesano-pacote-500g-1dd4a1",
   "7896002310345": "pao-na-chapa-pullman-artesano-pacote-500g-105861",
-  "7894900321753": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315"
+  "7622210673831": "chocolate-ao-leite-lacta-pacote-80g-97e3d6"
  }
 }

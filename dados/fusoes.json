@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-31T17:32:38.139Z",
+ "geradoEm": "2027-01-01T17:43:35.107Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -1752,21 +1752,20 @@
    ]
   },
   {
-   "vencedor": "chocolate-prestigio-33g-8c9058",
+   "vencedor": "chocolate-ao-leite-lacta-pacote-80g-97e3d6",
    "perdedores": [
     {
-     "id": "chocolate-nestle-prestigio-33g-885d73",
-     "ean": "mf-irani-600780"
+     "id": "chocolate-lacta-ao-leite-80g-7f8ed4",
+     "ean": "7622210673831"
     }
    ],
    "mercadosAntes": {
-    "chocolate-prestigio-33g-8c9058": [
+    "chocolate-lacta-ao-leite-80g-7f8ed4": [
      "muffato",
-     "festval",
      "atacadao"
     ],
-    "chocolate-nestle-prestigio-33g-885d73": [
-     "irani",
+    "chocolate-ao-leite-lacta-pacote-80g-97e3d6": [
+     "festval",
      "riviera"
     ]
    },
@@ -1774,12 +1773,13 @@
     "muffato",
     "festval",
     "atacadao",
-    "irani",
     "riviera"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
-   "revisar": []
+   "revisar": [
+    "ean-ean"
+   ]
   },
   {
    "vencedor": "marshmallow-fini-torcao-original-80g-4d0860",
@@ -1868,6 +1868,36 @@
    "revisar": [
     "ean-ean"
    ]
+  },
+  {
+   "vencedor": "chocolate-prestigio-33g-8c9058",
+   "perdedores": [
+    {
+     "id": "chocolate-nestle-prestigio-33g-885d73",
+     "ean": "mf-irani-600780"
+    }
+   ],
+   "mercadosAntes": {
+    "chocolate-prestigio-33g-8c9058": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "chocolate-nestle-prestigio-33g-885d73": [
+     "irani",
+     "riviera"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
+    "riviera"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
   },
   {
    "vencedor": "chocolate-charge-40g-7bcdf5",
@@ -2218,7 +2248,7 @@
      "mercado": "festval",
      "valores": [
       16.9,
-      16.99
+      17.9
      ]
     }
    ],
@@ -2342,7 +2372,7 @@
     {
      "mercado": "festval",
      "valores": [
-      5.99,
+      7.19,
       7.29
      ]
     }
@@ -2651,36 +2681,6 @@
    ]
   },
   {
-   "vencedor": "cerveja-antarctica-original-pilsen-lata-269ml-630b75",
-   "perdedores": [
-    {
-     "id": "cerveja-pilsen-original-antarctica-lata-269ml-25fe43",
-     "ean": "7891991295093"
-    }
-   ],
-   "mercadosAntes": {
-    "cerveja-antarctica-original-pilsen-lata-269ml-630b75": [
-     "muffato",
-     "atacadao"
-    ],
-    "cerveja-pilsen-original-antarctica-lata-269ml-25fe43": [
-     "festval",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "cha-ice-tea-leao-limao-1-5l-e477ce",
    "perdedores": [
     {
@@ -2769,35 +2769,6 @@
    "motivo": "matcher",
    "valoresDiferentes": [],
    "revisar": []
-  },
-  {
-   "vencedor": "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315",
-   "perdedores": [
-    {
-     "id": "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236",
-     "ean": "7894900321753"
-    }
-   ],
-   "mercadosAntes": {
-    "refrigerante-citrus-schweppes-garrafa-1-5l-1fc236": [
-     "muffato",
-     "festval"
-    ],
-    "refrigerante-citrus-original-schweppes-garrafa-1-5l-194315": [
-     "muffato",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
   },
   {
    "vencedor": "refrigerante-fanta-laranja-600ml-0ea307",
@@ -3044,6 +3015,36 @@
    ]
   },
   {
+   "vencedor": "nivea-creme-facial-nutritivo-100g-758da9",
+   "perdedores": [
+    {
+     "id": "creme-hidratante-facial-nivea-100g-nutritivo-203f7d",
+     "ean": "mf-irani-598644"
+    }
+   ],
+   "mercadosAntes": {
+    "nivea-creme-facial-nutritivo-100g-758da9": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": [
+     "irani",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
    "vencedor": "absorvente-interno-intimus-super-caixa-8-unidades-1dd1d9",
    "perdedores": [
     {
@@ -3082,32 +3083,36 @@
    ]
   },
   {
-   "vencedor": "nivea-creme-facial-nutritivo-100g-758da9",
+   "vencedor": "chocolate-snickers-dark-42g-540cdf",
    "perdedores": [
     {
-     "id": "creme-hidratante-facial-nivea-100g-nutritivo-203f7d",
-     "ean": "mf-irani-598644"
+     "id": "chocolate-snickers-dark-42g-e80754",
+     "ean": "7896423439014"
     }
    ],
    "mercadosAntes": {
-    "nivea-creme-facial-nutritivo-100g-758da9": [
-     "muffato",
+    "chocolate-snickers-dark-42g-e80754": [
+     "festval",
      "atacadao"
     ],
-    "creme-hidratante-facial-nivea-100g-nutritivo-203f7d": [
+    "chocolate-snickers-dark-42g-540cdf": [
+     "muffato",
      "irani",
-     "puppo"
+     "riviera"
     ]
    },
    "mercadosDepois": [
     "muffato",
+    "festval",
     "atacadao",
     "irani",
-    "puppo"
+    "riviera"
    ],
    "motivo": "matcher",
    "valoresDiferentes": [],
-   "revisar": []
+   "revisar": [
+    "ean-ean"
+   ]
   },
   {
    "vencedor": "amido-de-milho-maizena-tradicional-500g-df3086",
