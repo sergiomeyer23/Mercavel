@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
+import { simularFotosExternas } from './fotos-externas'
 
 // Abaixo de 768px a lista tem tela própria (e2e/lista-mobile*.e2e.ts); aqui fica a de 768px para cima.
 const produtos = JSON.parse(
@@ -103,10 +104,12 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
     if (m.type() === 'error') erros.push(m.text())
   })
 
+  await simularFotosExternas(page)
+
   // 1. Home em 360px mostra botão "Lista" no topo e abre /lista em "Minha lista no mercado"
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
-  const botaoLista = page.locator('header').getByRole('link', { name: /^Lista$/ })
+  const botaoLista = page.locator('header').getByRole('link', { name: /^Lista( sem itens pendentes)?$/ })
   await expect(botaoLista).toBeVisible()
   await expect(botaoLista).toHaveAttribute('href', '/lista')
   await page.setViewportSize({ width: 768, height: 800 })
@@ -265,6 +268,8 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
 
   await page.setViewportSize({ width: 360, height: 800 })
 
+  await simularFotosExternas(page)
+
   // 1. Sem lista: home não mostra "Continuar lista" e guarda a posição Y do campo de busca
   await page.goto('/')
   await page.waitForLoadState('networkidle')
@@ -299,7 +304,7 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.getByRole('link', { name: /Continuar lista: 2 pendentes/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Continuar lista com 2 itens pendentes', exact: true })).toBeVisible()
   const textoHero = await page.locator('main section').first().innerText()
   expect(textoHero).not.toContain('Água mineral')
   expect(textoHero).not.toContain('Picanha')

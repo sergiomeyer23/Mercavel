@@ -5,6 +5,11 @@ import type { Locator, Page } from 'playwright/test'
 // Evidência visual do layout aprovado da Mavi (despacho de 01/01/2027): lista semeada, backend da
 // conversa simulado e animação congelada. O backend real é coberto por mavi.e2e.ts.
 // Destino das imagens: MAVI_SCREENSHOTS_DIR (padrão test-results/mavi-layout).
+//
+// REVOGAÇÃO PARCIAL decidida pelo Sérgio em 02/01/2027 (despacho da home, trava T4=B): só em "/" e só
+// abaixo de 768px, a pílula "Mavi / montar lista" dá lugar ao avatar redondo com o selo, que some com o
+// card da Mavi à vista. Mudaram por isso só as medidas da pílula e o recolher na home; a pílula segue
+// conferida em outra rota. Os nomes da lista na home são os do mesmo despacho.
 const PASTA = process.env.MAVI_SCREENSHOTS_DIR ?? join('test-results', 'mavi-layout')
 
 interface ItemSemeado {
@@ -208,9 +213,23 @@ async function listarCobertosPelaPilula(page: Page): Promise<string[]> {
 }
 
 async function conferirContadorNaHome(page: Page, n: number): Promise<void> {
-  await expect(page.locator('header').getByRole('link', { name: `Lista · ${n}`, exact: true })).toBeVisible()
-  await expect(page.getByRole('link', { name: `Continuar lista: ${n} pendentes`, exact: true })).toBeVisible()
+  await expect(
+    page.locator('header').getByRole('link', { name: `Lista com ${n} itens pendentes`, exact: true }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: `Continuar lista com ${n} itens pendentes`, exact: true }),
+  ).toBeVisible()
   await expect(page.getByTestId('selo-mavi')).toHaveText(String(n))
+}
+
+/** Exceção de 02/01/2027: na home o avatar só aparece onde não cobre nada; procura a partir de `inicio`. */
+async function rolarAteOAvatarAparecer(page: Page, inicio: number): Promise<void> {
+  for (let y = inicio; y < inicio + 400; y += 20) {
+    await page.evaluate((topo) => window.scrollTo(0, topo), y)
+    await page.waitForTimeout(260)
+    if (await flutuante(page).isVisible()) return
+  }
+  throw new Error(`recebeu avatar escondido em toda rolagem de ${inicio} a ${inicio + 400}, esperava vê-lo`)
 }
 
 async function abrirComQuatroItens(page: Page): Promise<void> {
@@ -231,10 +250,9 @@ test.describe('390×844', () => {
     await page.goto('/')
     await conferirContadorNaHome(page, 2)
     await expect(page.getByPlaceholder('Busque um produto', { exact: true })).toBeVisible()
-    await expect(flutuante(page)).toHaveAttribute('data-recolhido', 'false')
-    const pilula = await flutuante(page).boundingBox()
-    expect(pilula?.height).toBe(64)
-    expect(pilula?.width).toBeGreaterThanOrEqual(156)
+    const avatar = await flutuante(page).boundingBox()
+    expect(avatar?.height).toBe(48)
+    expect(avatar?.width).toBe(48)
     await conferirSemRolagemLateral(page)
     await fotografar(page, 'estado01-390x844')
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
@@ -294,7 +312,7 @@ test.describe('390×844', () => {
   }) => {
     await prepararCenario(page, DOIS_PENDENTES)
     await page.goto('/')
-    await page.evaluate(() => window.scrollTo(0, 700))
+    await rolarAteOAvatarAparecer(page, 200)
     const antes = await page.evaluate(() => window.scrollY)
     const jeitosDeFechar = [
       () => dialogo(page).getByRole('button', { name: 'Fechar a Mavi', exact: true }).click(),
@@ -316,19 +334,30 @@ test.describe('390×844', () => {
     await expect(page.getByText(/Lista salva/)).toHaveCount(0)
   })
 
-  test('o flutuante recolhe ao rolar e com o card da home à vista', async ({ page }) => {
+  test('fora da home a pílula continua inteira e recolhe ao rolar', async ({ page }) => {
     await prepararCenario(page, DOIS_PENDENTES)
-    await page.goto('/')
+    await page.goto('/supermercados')
     await expect(flutuante(page)).toHaveAttribute('data-recolhido', 'false')
+    const pilula = await flutuante(page).boundingBox()
+    expect(pilula?.height).toBe(64)
+    expect(pilula?.width).toBeGreaterThanOrEqual(156)
+    await expect(page.getByTestId('selo-mavi')).toHaveText('2')
     await page.evaluate(() => window.scrollTo(0, 120))
     await expect(flutuante(page)).toHaveAttribute('data-recolhido', 'true')
     expect((await flutuante(page).boundingBox())?.width).toBe(56)
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(flutuante(page)).toHaveAttribute('data-recolhido', 'false')
+  })
 
+  test('na home o avatar some com o card da Mavi à vista e volta quando ele sai', async ({ page }) => {
+    await prepararCenario(page, DOIS_PENDENTES)
+    await page.goto('/')
+    await expect(flutuante(page)).toBeVisible()
     await page.getByRole('heading', { name: 'Bora montar sua lista?' }).scrollIntoViewIfNeeded()
     await page.waitForTimeout(900)
-    await expect(flutuante(page)).toHaveAttribute('data-recolhido', 'true')
+    await expect(flutuante(page)).toBeHidden()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(flutuante(page)).toBeVisible()
   })
 
   test('10 itens: Comparar preços fixo acima do campo, também com o teclado aberto', async ({ page }) => {
@@ -426,6 +455,8 @@ test.describe('360×740', () => {
     await prepararCenario(page, DOIS_PENDENTES)
     await page.goto('/')
     await conferirSemRolagemLateral(page)
+    // no topo, nesta tela, o vão mais perto fica ~138px acima do canto: o avatar espera a rolagem
+    await rolarAteOAvatarAparecer(page, 0)
     await abrirComQuatroItens(page)
     await expect(comparar(page)).toBeInViewport({ ratio: 1 })
     const cortados = await dialogo(page)

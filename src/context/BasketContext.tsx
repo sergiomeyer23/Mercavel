@@ -1,8 +1,8 @@
 'use client'
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { AvisoCesta } from '../components/AvisoCesta'
 import { acharProduto, aoCarregarDados } from '../data'
 import { espelharProdutoNaListaAtual } from '../gondola/espelho-comparar'
 
@@ -119,12 +119,12 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // compartilhado), ela já está em memória e é a da página que vale
   const itens = useSyncExternalStore(assinarCesta, cestaAtual, () => CESTA_VAZIA)
   // aviso rápido (popup) quando um produto entra na cesta
-  const [aviso, setAviso] = useState<{ nome: string | undefined; chave: number } | null>(null)
+  const [aviso, setAviso] = useState<{ nome: string | undefined } | null>(null)
   const avisoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function mostrarAviso(productId: string, nomeOpcional?: string) {
     const nome = nomeOpcional ?? acharProduto(productId)?.name
-    setAviso({ nome, chave: Date.now() })
+    setAviso({ nome })
     if (avisoTimer.current) clearTimeout(avisoTimer.current)
     avisoTimer.current = setTimeout(() => setAviso(null), 5000)
   }
@@ -184,28 +184,8 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   return (
     <CestaContext.Provider value={{ itens, qtdItens, adicionar, remover, mudarQtd, limpar, substituir }}>
       {children}
-      {aviso && (
-        <div
-          key={aviso.chave}
-          role="status"
-          aria-live="polite"
-          className="fixed inset-x-4 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 mx-auto grid max-w-md grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl bg-[#111214] px-4 py-2 text-sm text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
-        >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca-500 text-sm font-bold text-tinta-900">
-            ✓
-          </span>
-          <p className="font-semibold">Adicionado para comparar</p>
-          <Link
-            href="/lista?aba=comparar"
-            className="-mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-sm font-semibold text-marca-400"
-            onClick={() => setAviso(null)}
-          >
-            Ver comparação
-          </Link>
-          {/* o nome usa a largura toda e não é cortado: é no fim dele que vem o tamanho do produto */}
-          {aviso.nome && <p className="col-span-3 pb-1 text-gray-300">{aviso.nome}</p>}
-        </div>
-      )}
+      {/* sem key: adicionar em sequência atualiza a mesma barra, em vez de montar outra */}
+      {aviso && <AvisoCesta nome={aviso.nome} aoAbrir={() => setAviso(null)} />}
     </CestaContext.Provider>
   )
 }

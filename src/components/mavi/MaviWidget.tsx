@@ -11,6 +11,7 @@ import { JanelaMavi } from './JanelaMavi'
 import { MaviFlutuante } from './MaviFlutuante'
 import { widgetMaviVisivel } from './visibilidade-widget'
 
+const ROTA_HOME = '/'
 const ROTA_LISTA = '/lista'
 
 interface PosicoesDoWidget {
@@ -73,9 +74,14 @@ export function MaviWidget() {
     const abertura = aberturaRef.current
     aberturaRef.current = null
     setAberto(false)
-    // Com o flutuante escondido (lista no celular), o foco volta para quem abriu o painel.
-    const flutuanteVisivel = (botaoRef.current?.getClientRects().length ?? 0) > 0
-    const destino = flutuanteVisivel ? botaoRef.current : gatilhoRef.current
+    // Com o flutuante escondido (lista no celular, ou home com o card à vista), o foco volta para quem
+    // abriu o painel.
+    const flutuante = botaoRef.current
+    const flutuanteVisivel =
+      flutuante !== null &&
+      flutuante.getClientRects().length > 0 &&
+      getComputedStyle(flutuante).visibility === 'visible'
+    const destino = flutuanteVisivel ? flutuante : gatilhoRef.current
     destino?.focus({ preventScroll: true })
     if (!abertura) return
     // O iOS pode rolar a página atrás do painel ao abrir o teclado.
@@ -109,6 +115,7 @@ export function MaviWidget() {
           botaoRef={botaoRef}
           aberto={aberto}
           posicao={posicao.flutuante}
+          naHome={rota === ROTA_HOME}
           aoAbrir={() => abrir('widget')}
         />
       )}

@@ -136,6 +136,28 @@ export function IconeSalvo({ className }: IconeProps) {
   )
 }
 
+export function IconeCofre({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M10.500 8.500h3.300c.6 0 1.100.1 1.700.3L18 7.500v2.800c.6.6 1 1.200 1.300 1.900H21v3.600h-1.900c-.4.700-1 1.300-1.700 1.800V20h-3v-1.500h-3.600V20h-3v-2.600c-1.500-1-2.400-2.500-2.400-4.100 0-2.700 2.300-4.800 5.100-4.800zm5.300 4.300a.9.900 0 1 0 0-1.800.9.900 0 0 0 0 1.800z"
+      />
+      <path {...traco} d="M11.500 2v4M9.700 4.500l1.800 1.700 1.800-1.700" />
+    </svg>
+  )
+}
+
+export function IconeEscudo({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z" />
+      <path {...traco} d="M9 12l2.200 2.200L15.200 10" />
+    </svg>
+  )
+}
+
 export function IconeCheck({ className }: IconeProps) {
   return (
     <svg {...base} viewBox="0 0 24 24" className={className}>

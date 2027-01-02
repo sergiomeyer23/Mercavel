@@ -1,62 +1,21 @@
 'use client'
 
-import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Link, NavLink, useNavigate } from '../navegacao'
-import type { FormEvent, ReactNode } from 'react'
-import { useListaAtual } from '../gondola/lista-atual'
-import { HREF_BOTAO_LISTA_TOPO, rotuloBotaoListaTopo } from '../lista-unificada'
+import type { ReactNode } from 'react'
 import { LINK_AVISAR_ERRO } from '../contato'
-import { IconeLista } from './portal/Icones'
+import { useListaAtual } from '../gondola/lista-atual'
+import { LINKS_DO_SITE } from '../links-do-site'
+import { HREF_BOTAO_LISTA_TOPO, rotuloBotaoListaTopo } from '../lista-unificada'
+import { Link, NavLink } from '../navegacao'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
-import { LINKS_DO_SITE } from '../links-do-site'
-import { precarregarIndiceBusca } from '../prefetch-busca'
-import { caminhoDaBusca } from '../utils'
-
-function CampoBusca({ aoBuscar }: { aoBuscar?: () => void }) {
-  const [texto, setTexto] = useState('')
-  const navigate = useNavigate()
-
-  function enviar(e: FormEvent) {
-    e.preventDefault()
-    if (!texto.trim()) return
-    precarregarIndiceBusca()
-    navigate(caminhoDaBusca(texto))
-    setTexto('')
-    aoBuscar?.()
-  }
-
-  return (
-    <form onSubmit={enviar} role="search" className="flex w-full min-w-0 items-center gap-1.5">
-      <input
-        type="search"
-        aria-label="buscar produto, remédio ou combustível"
-        value={texto}
-        onFocus={precarregarIndiceBusca}
-        onPointerDown={precarregarIndiceBusca}
-        onChange={(e) => {
-          precarregarIndiceBusca()
-          setTexto(e.target.value)
-        }}
-        placeholder="buscar em tudo..."
-        className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-marca-700 focus:ring-2 focus:ring-marca-300"
-      />
-      <button
-        type="submit"
-        aria-label="Buscar em tudo"
-        className="min-h-[44px] shrink-0 rounded-lg bg-marca-500 px-3 text-sm font-bold text-tinta-900 hover:bg-marca-400"
-      >
-        Buscar
-      </button>
-    </form>
-  )
-}
+import { BotaoDoMenu } from './menu/BotaoDoMenu'
+import { CampoBusca } from './menu/CampoBusca'
+import { IconeLista } from './portal/Icones'
 
 const ROTA_LISTA = '/lista'
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const [menuAberto, setMenuAberto] = useState(false)
   const { pendentes } = useListaAtual()
   const rota = usePathname()
 
@@ -93,15 +52,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <IconeLista className="h-5 w-5 shrink-0" />
                 {rotuloBotaoListaTopo(pendentes.length)}
               </Link>
-              <button
-                type="button"
-                aria-label={menuAberto ? 'fechar menu' : 'abrir menu'}
-                aria-expanded={menuAberto}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-gray-300 px-3 text-sm md:hidden"
-                onClick={() => setMenuAberto(!menuAberto)}
-              >
-                ☰
-              </button>
+              <BotaoDoMenu />
             </div>
           </div>
 
@@ -126,22 +77,6 @@ export default function Layout({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </div>
-
-        {menuAberto && (
-          <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 md:hidden">
-            {LINKS_DO_SITE.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setMenuAberto(false)}
-                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700"
-              >
-                {l.marca && <BrandSymbol brand={l.marca} size={18} mono />}
-                {l.texto}
-              </Link>
-            ))}
-          </nav>
-        )}
       </header>
 
       <main

@@ -129,24 +129,53 @@ export function serieDaGasolina(postos: Posto[], minPostos = 5, minPontos = 3): 
   return serie.length >= minPontos ? serie : []
 }
 
+export interface PrecoDaDiferenca {
+  preco: number
+  mercado: string
+  /** "01/01" */
+  coleta: string
+  /** data real da coleta deste preço (ISO) */
+  coletadoEm: string
+}
+
 export interface DiferencaPortal {
   id: string
   nome: string
-  menor: { preco: number; mercado: string; coleta: string }
-  maior: { preco: number; mercado: string; coleta: string }
+  imagem: string | null
+  categoria: string
+  subcategoria: string | null
+  menor: PrecoDaDiferenca
+  maior: PrecoDaDiferenca
   diferenca: number
 }
 
-/**
- * Maiores diferenças de preço (em reais) entre mercados na última coleta,
- * considerando apenas o menor preço em estoque por mercado em produtos com 2+ mercados.
- */
+/** As maiores diferenças de preço (em reais) entre mercados na última coleta. */
 export function maioresDiferencasDoPortal(
   produtos: Product[],
   precos: Price[],
   nomesDosMercados: Record<string, string> = {},
   limite = 5,
 ): DiferencaPortal[] {
+  return diferencasEntreMercados(produtos, precos, nomesDosMercados)
+    .sort((a, b) => b.diferenca - a.diferenca || a.id.localeCompare(b.id))
+    .slice(0, limite)
+}
+
+/**
+ * Todo produto com diferença de preço entre mercados, considerando apenas o menor preço em estoque
+ * por mercado em produtos com 2+ mercados. Sem ordem definida.
+ */
+export function diferencasEntreMercados(
+  produtos: Product[],
+  precos: Price[],
+  nomesDosMercados: Record<string, string> = {},
+): DiferencaPortal[] {
+  const precoDaDiferenca = (p: Price): PrecoDaDiferenca => ({
+    preco: p.price,
+    mercado: nomesDosMercados[p.marketId] ?? p.marketId,
+    coleta: diaDaColeta(p.collectedAt),
+    coletadoEm: p.collectedAt,
+  })
   const porProduto = agruparPorProduto(precos)
   const lista: DiferencaPortal[] = []
   for (const produto of produtos) {
@@ -168,20 +197,15 @@ export function maioresDiferencasDoPortal(
     lista.push({
       id: produto.id,
       nome: produto.name,
-      menor: {
-        preco: barato.price,
-        mercado: nomesDosMercados[barato.marketId] ?? barato.marketId,
-        coleta: diaDaColeta(barato.collectedAt),
-      },
-      maior: {
-        preco: caro.price,
-        mercado: nomesDosMercados[caro.marketId] ?? caro.marketId,
-        coleta: diaDaColeta(caro.collectedAt),
-      },
+      imagem: produto.imageUrl ?? null,
+      categoria: produto.categoryId,
+      subcategoria: produto.subcategory ?? null,
+      menor: precoDaDiferenca(barato),
+      maior: precoDaDiferenca(caro),
       diferenca,
     })
   }
-  return lista.sort((a, b) => b.diferenca - a.diferenca || a.id.localeCompare(b.id)).slice(0, limite)
+  return lista
 }
 
 export function radarDoPortal(precosMercados: Price[], postos: Posto[], precosFarmacia: PrecoFarmacia[]): RadarPortal {

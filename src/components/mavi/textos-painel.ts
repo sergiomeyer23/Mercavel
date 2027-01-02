@@ -29,6 +29,16 @@ export function textoListaSalva(pendentes: number): string {
   return `Lista salva · ${contarItens(pendentes)}`
 }
 
+/** "3 pendentes" */
+export function contarPendentes(pendentes: number): string {
+  return `${pendentes} ${pendentes === 1 ? 'pendente' : 'pendentes'}`
+}
+
+/** "3 itens pendentes", para os rótulos lidos em voz alta. */
+export function contarItensPendentes(pendentes: number): string {
+  return pendentes === 1 ? '1 item pendente' : `${pendentes} itens pendentes`
+}
+
 export function textoContinuarLista(pendentes: number): string {
-  return `Continuar lista: ${pendentes} ${pendentes === 1 ? 'pendente' : 'pendentes'}`
+  return `Continuar lista: ${contarPendentes(pendentes)}`
 }

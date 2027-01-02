@@ -18,6 +18,8 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: `npm run build && npm run start -- -p ${PORTA}`,
+    // rota /?cenario=... com dados semeados (next.config.ts), usada por home-mobile.e2e.ts
+    env: { MERCAVEL_HARNESS_E2E: '1' },
     url: `http://localhost:${PORTA}`,
     reuseExistingServer: !process.env.CI,
     // o build gera ~4.100 páginas estáticas
