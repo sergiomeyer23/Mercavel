@@ -158,7 +158,7 @@ test.describe('celular', () => {
 
     await page.getByRole('main').locator('a[href="/lista"]').first().click()
     await expect(page).toHaveURL(/\/lista$/)
-    await page.locator('a[href="/"]').first().click()
+    await page.locator('a[href="/"]').locator('visible=true').first().click()
     await expect(page).toHaveURL(/:\d+\/$/)
     await conferirSemRecarga(page)
 
@@ -304,7 +304,7 @@ test.describe('celular', () => {
     await expect(dialogoMavi(page).getByText(/Não consegui abrir a Mavi/)).toBeVisible()
     await dialogoMavi(page).getByRole('button', { name: 'Fechar a Mavi' }).click()
     await expect(dialogoMavi(page)).toBeHidden()
-    await expect(page.getByLabel('Produto', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Adicionar item')).toBeVisible()
   })
 
   test('/mavi: sem botão flutuante, porque a página já tem o painel', async ({ page }) => {
@@ -314,6 +314,18 @@ test.describe('celular', () => {
   })
 
   for (const largura of [320, 390, 640]) {
+    test(`/lista: sem botão flutuante em ${largura}px, a Mavi fica dentro da barra de adicionar`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: largura, height: 844 })
+      await page.goto('/lista')
+      await expect(botaoFlutuante(page)).toHaveCount(1)
+      await expect(page.locator('[data-barra-de-adicionar]').getByRole('button')).toHaveCount(1)
+      await expect(page.locator('[data-recolhido]')).toBeHidden()
+    })
+  }
+
+  for (const largura of [768, 1024]) {
     test(`/lista: o botão flutuante fica acima da barra de fechar compra em ${largura}px`, async ({
       page,
     }) => {

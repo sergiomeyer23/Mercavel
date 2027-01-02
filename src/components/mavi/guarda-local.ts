@@ -1,4 +1,5 @@
 import type { ItemCesta } from '../../context/BasketContext'
+import { ID_LISTA_MAVI } from '../../gondola/store'
 import { CHAVE_ESPELHO_MAVI, CHAVE_ESTADO_MAVI } from '../../mavi/cliente'
 import type { EstadoMavi } from '../../mavi/contratos'
 
@@ -29,11 +30,20 @@ export function gravarEspelho(espelho: ItemCesta[]): void {
   }
 }
 
+/** Cada lista tem a própria conversa; a da Lista da Mavi mantém a chave de sempre. */
+function chaveDoEstado(listaId: string): string {
+  return listaId === ID_LISTA_MAVI ? CHAVE_ESTADO_MAVI : `${CHAVE_ESTADO_MAVI}:${listaId}`
+}
+
+export function lerTextoDoEstado(listaId: string): string | null {
+  return localStorage.getItem(chaveDoEstado(listaId))
+}
+
 /** Devolve o texto gravado, para reconhecer depois se outro painel mudou o estado; null se não gravou. */
-export function gravarEstado(estado: EstadoMavi): string | null {
+export function gravarEstado(estado: EstadoMavi, listaId: string): string | null {
   try {
     const texto = JSON.stringify(estado)
-    localStorage.setItem(CHAVE_ESTADO_MAVI, texto)
+    localStorage.setItem(chaveDoEstado(listaId), texto)
     return texto
   } catch {
     return null
