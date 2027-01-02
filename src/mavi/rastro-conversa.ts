@@ -44,6 +44,7 @@ const INTENCAO_DA_ACAO: Record<AcaoParser, IntencaoMavi> = {
   conversa: 'papo',
   faq: 'pergunta',
   maiores_diferencas: 'pergunta',
+  combustivel: 'pergunta',
   comparar_total: 'pergunta',
   buscar_produto: 'pergunta',
   comparar_produto: 'pergunta',

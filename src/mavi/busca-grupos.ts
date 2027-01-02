@@ -2,6 +2,8 @@ import { buscarNaLista, type GrupoDeTipo } from '../busca-lista'
 import type { Tipo } from '../taxonomia'
 import { nomeAtendeRestricao } from './atributos'
 import { normalizarTexto, tokensDe, type BaseMavi, type ProdutoIndexado } from './base'
+import { corrigirPalavras } from './correcao-de-palavra'
+import { singularizar } from './singularizar'
 import { ehFresco, PALAVRAS_DISPENSAVEIS, TIPO_DOS_FRESCOS } from './vocabulario'
 
 // Do termo aos grupos de produto do catálogo, com as guardas que impedem troca
@@ -23,55 +25,6 @@ export interface BuscaDeGrupos {
   palavras: string[]
 }
 
-function distancia(a: string, b: string): number {
-  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])
-  for (let j = 1; j <= b.length; j++) dp[0][j] = j
-  for (let i = 1; i <= a.length; i++) {
-    for (let j = 1; j <= b.length; j++) {
-      dp[i][j] = Math.min(
-        dp[i - 1][j] + 1,
-        dp[i][j - 1] + 1,
-        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-      )
-    }
-  }
-  return dp[a.length][b.length]
-}
-
-function corrigirPalavra(base: BaseMavi, palavra: string): string {
-  if (palavra.length < 4 || base.idsPorToken.has(palavra)) return palavra
-  const limite = palavra.length <= 6 ? 1 : 2
-  let melhor = palavra
-  let melhorDistancia = limite + 1
-  let melhorFrequencia = 0
-  for (const [token, ids] of base.idsPorToken) {
-    if (Math.abs(token.length - palavra.length) > limite) continue
-    // Correção que troca o começo da palavra troca o produto: "frgo" virava
-    // "figo" (distância 1) e entrava figo em calda no lugar do frango.
-    if (token.slice(0, 2) !== palavra.slice(0, 2)) continue
-    // Palavra curta só ganha letra que faltou ("lete", "piza"). Trocar ou cortar
-    // letra de palavra de 4 cria outro produto: "gelo" -> gel, "vela" -> Veja.
-    if (palavra.length === 4 && token.length !== 5) continue
-    const d = distancia(palavra, token)
-    // Empate vai para a palavra mais usada no catálogo.
-    if (d < melhorDistancia || (d === melhorDistancia && d <= limite && ids.size > melhorFrequencia)) {
-      melhor = token
-      melhorDistancia = d
-      melhorFrequencia = ids.size
-    }
-  }
-  return melhor
-}
-
-export function singularizar(palavra: string): string {
-  if (palavra.length < 4) return palavra
-  if (/[oa]es$/.test(palavra)) return palavra.replace(/[oa]es$/, 'ao')
-  if (/eses$/.test(palavra)) return palavra.replace(/eses$/, 'es')
-  if (/[aeo]res$/.test(palavra)) return palavra.replace(/es$/, '')
-  if (/ais$/.test(palavra)) return palavra.replace(/ais$/, 'al')
-  return palavra.replace(/s$/, '')
-}
-
 function comecoPorAcaso(base: BaseMavi, palavra: string): boolean {
   if (base.idsPorToken.has(palavra) || base.idsPorToken.has(`${palavra}s`)) return false
   const completas = [...base.idsPorToken.keys()].filter((token) => token.startsWith(palavra))
@@ -80,10 +33,7 @@ function comecoPorAcaso(base: BaseMavi, palavra: string): boolean {
 
 function tentativasDePalavras(base: BaseMavi, palavras: string[]): string[][] {
   const singulares = palavras.map(singularizar)
-  const corrigidas = palavras.map((palavra) => {
-    const singular = singularizar(palavra)
-    return base.idsPorToken.has(singular) ? singular : corrigirPalavra(base, palavra)
-  })
+  const corrigidas = corrigirPalavras(base, palavras)
   const essenciais = corrigidas.filter((palavra) => !PALAVRAS_DISPENSAVEIS.has(palavra))
   const vistas = new Set<string>()
   return [palavras, singulares, corrigidas, essenciais].filter((tentativa) => {

@@ -1,7 +1,15 @@
 import { linhasDoAlvo, linhasDoAlvoOuUltima, substituirLinha } from './alvo-da-lista'
 import type { BaseMavi } from './base'
 import { classificarIntencao } from './classificador-intencao'
-import { atualizarContextoAposMutacao, rotuloDaMutacao, semPendencias } from './contexto'
+import { textoDosCombustiveis } from './combustivel'
+import { combustiveisDaMensagem } from './combustivel-na-mensagem'
+import {
+  atualizarContextoAposMutacao,
+  comNaoEntendidos,
+  naoEntendidosSeguidos,
+  rotuloDaMutacao,
+  semPendencias,
+} from './contexto'
 import type { EstadoMavi, PedidoConversa, RespostaConversa, SaidaParser } from './contratos'
 import { comNovaQuantidade, trocarItemDaLinha } from './edicao-de-linha'
 import { executarPlano } from './executor'
@@ -21,6 +29,7 @@ import {
   type MedicaoConversa,
   type RastroConversa,
 } from './rastro-conversa'
+import { responderRemocao } from './remocao'
 import { resolverPedido, revalidarEstado } from './resolucao-canonica'
 import { montarResposta, type ContextoConversa } from './resposta-conversa'
 import {
@@ -35,6 +44,7 @@ import {
   textoDosRetirados,
   textoDosTipos,
 } from './textos-conversa'
+import { textoDeFallback } from './textos-fallback'
 import { textoDaPerguntaSemPreco, textoDosSemPreco } from './textos-sem-preco'
 
 // Orquestrador. O plano (interpretador + executor) cuida de várias ações, referência
@@ -42,6 +52,8 @@ import { textoDaPerguntaSemPreco, textoDosSemPreco } from './textos-sem-preco'
 // entra em processarConversaAsync, quando há provedor e as regras não entenderam.
 
 const LISTA_AJUSTADA = 'Pronto, ajustei sua lista.'
+const AVISO_NAO_ENTENDI = 'nao_entendi'
+const AVISO_FRUSTRACAO = 'frustracao'
 
 export interface OpcoesConversa {
   ativa?: boolean
@@ -90,7 +102,13 @@ function responderPapo(
     )
   }
   const { texto, expressao } = textoConversa(subtipo, estado)
-  return montarResposta(contexto, estado, texto, { expressao })
+  const desabafou = subtipo === 'insulto' || subtipo === 'frustracao'
+  return montarResposta(contexto, estado, texto, { expressao, avisos: desabafou ? [AVISO_FRUSTRACAO] : [] })
+}
+
+function responderSemEntender(contexto: ContextoConversa, estado: EstadoMavi): RespostaConversa {
+  const texto = textoDeFallback('nao_entendi', naoEntendidosSeguidos(estado))
+  return montarResposta(contexto, estado, texto, { avisos: [AVISO_NAO_ENTENDI] })
 }
 
 function responderMaioresDiferencas(contexto: ContextoConversa, estado: EstadoMavi): RespostaConversa {
@@ -110,14 +128,7 @@ function responderProduto(
 ): RespostaConversa {
   const { base, pedido, agora } = contexto
   const item = parser.itens[0]
-  if (!item) {
-    return montarResposta(
-      contexto,
-      estado,
-      'Hmm, não entendi essa parte, mas estou aqui. Você quer montar uma lista ou comparar os preços da que já tem?',
-      { avisos: ['nao_entendi'] },
-    )
-  }
+  if (!item) return responderSemEntender(contexto, estado)
   const linha = resolverPedido(base, pedidoDoItem(item, `${pedido.idMensagem}-busca`, mensagem))
   if (linha.estado.tipo === 'sem_preco') {
     return montarResposta(contexto, estado, textoDaPerguntaSemPreco(rotuloCanonico(linha.estado)))
@@ -145,32 +156,6 @@ function responderProduto(
   const texto =
     textoDosNaoEncontrados(rejeitados) || 'Achei mais de uma opção que muda o preço. Qual você quer?'
   return montarResposta(contexto, comItem, texto, { itensNaoEncontrados: rejeitados })
-}
-
-function responderRemocao(
-  contexto: ContextoConversa,
-  estado: EstadoMavi,
-  parser: SaidaParser,
-): RespostaConversa {
-  const { base } = contexto
-  if (parser.termosNegados && parser.termosNegados.length > 1) {
-    const semNegados = retirarNegados(base, estado, parser.termosNegados)
-    const texto = textoDaLista(semNegados.estado, LISTA_AJUSTADA) + semNegados.aviso
-    return montarResposta(contexto, semNegados.estado, texto)
-  }
-  const alvos = linhasDoAlvo(estado, parser.alvoTermo)
-  if (alvos.length !== 1) {
-    return montarResposta(
-      contexto,
-      estado,
-      alvos.length === 0
-        ? 'Não achei esse item na sua lista. Confira a lista e toque no item para remover.'
-        : 'Achei mais de um item parecido. Qual você quer tirar? Toque no item certo da lista.',
-      { avisos: ['remocao_ambigua'] },
-    )
-  }
-  const semItem = aplicarOperacao(base, estado, { tipo: 'remover', linhaId: alvos[0].pedido.linhaId })
-  return montarResposta(contexto, semItem, textoDaLista(semItem, LISTA_AJUSTADA))
 }
 
 function responderQuantidade(
@@ -226,10 +211,15 @@ function responderAdicao(
 ): RespostaConversa {
   const { base, pedido } = contexto
   const semNegados = retirarNegados(base, estado, parser.termosNegados ?? [])
-  const adicao = adicionarItens(base, semNegados.estado, parser.itens, pedido.idMensagem, mensagem)
-  return montarResposta(contexto, adicao.estado, textoAposAdicionar(base, adicao) + semNegados.aviso, {
-    itensNaoEncontrados: adicao.rejeitados,
-  })
+  // "arroz e gasolina": o produto entra e o combustível é só respondido.
+  const combustiveis = combustiveisDaMensagem(mensagem)
+  const itens = parser.itens.filter(
+    ({ termo, textoOriginal = termo }) => combustiveisDaMensagem(textoOriginal).length === 0,
+  )
+  const dosCombustiveis = combustiveis.length > 0 ? ` ${textoDosCombustiveis(base.postos, combustiveis)}` : ''
+  const adicao = adicionarItens(base, semNegados.estado, itens, pedido.idMensagem, mensagem)
+  const texto = textoAposAdicionar(base, adicao) + semNegados.aviso + dosCombustiveis
+  return montarResposta(contexto, adicao.estado, texto, { itensNaoEncontrados: adicao.rejeitados })
 }
 
 function responderNaoEntendi(
@@ -238,14 +228,7 @@ function responderNaoEntendi(
   parser: SaidaParser,
   mensagem: string,
 ): RespostaConversa {
-  if (parser.itens.length === 0) {
-    return montarResposta(
-      contexto,
-      estado,
-      'Hmm, não entendi essa parte, mas estou aqui. Você quer montar uma lista, acrescentar um produto ou comparar os preços da lista que já tem?',
-      { avisos: ['nao_entendi'] },
-    )
-  }
+  if (parser.itens.length === 0) return responderSemEntender(contexto, estado)
   const { base, pedido } = contexto
   const adicao = adicionarItens(base, estado, parser.itens, pedido.idMensagem, mensagem)
   const parcial = 'Entendi uma parte e coloquei na lista. Me diz o que faltou que eu completo.'
@@ -290,6 +273,14 @@ function comPassoDeDesfazer(antes: EstadoMavi, resposta: RespostaConversa): Resp
   return { ...resposta, estado: atualizarContextoAposMutacao(antes, estado, rotuloDaMutacao(antes, estado)) }
 }
 
+/** O fallback da próxima mensagem muda enquanto as anteriores seguirem sem entendimento. */
+function contarNaoEntendidos(antes: EstadoMavi, resposta: RespostaConversa): RespostaConversa {
+  const { avisos } = resposta
+  const ficouSemEntender = avisos.includes(AVISO_NAO_ENTENDI) || avisos.includes(AVISO_FRUSTRACAO)
+  const seguidos = ficouSemEntender ? naoEntendidosSeguidos(antes) + 1 : 0
+  return { ...resposta, estado: comNaoEntendidos(resposta.estado, seguidos) }
+}
+
 function responderMensagem(
   contexto: ContextoConversa,
   estado: EstadoMavi,
@@ -305,9 +296,9 @@ function responderMensagem(
   const plano = planejar(mensagem, estado, base)
   if (plano) {
     if (rastro) rastro.interpretacao = interpretacaoDoPlano(plano, 'regras')
-    return responderPlano(contexto, estado, mensagem, plano, 'deterministico')
+    return contarNaoEntendidos(antes, responderPlano(contexto, estado, mensagem, plano, 'deterministico'))
   }
-  return comPassoDeDesfazer(antes, responderUmaAcao(contexto, estado, mensagem))
+  return contarNaoEntendidos(antes, comPassoDeDesfazer(antes, responderUmaAcao(contexto, estado, mensagem)))
 }
 
 function responderUmaAcao(
@@ -340,6 +331,12 @@ function responderUmaAcao(
     }
     case 'maiores_diferencas':
       return responderMaioresDiferencas(contexto, estado)
+    case 'combustivel':
+      return montarResposta(
+        contexto,
+        estado,
+        textoDosCombustiveis(base.postos, combustiveisDaMensagem(mensagem)),
+      )
     case 'comparar_total':
       return montarResposta(contexto, estado, textoDoTotal(base, estado, agora))
     case 'buscar_produto':
@@ -458,7 +455,7 @@ export async function processarConversaAsync(
   try {
     const rastroDoPlano = criarRastro()
     const contexto: ContextoConversa = { base, pedido, agora, rastro: rastroDoPlano }
-    const resposta = responderPlano(contexto, estado, mensagem, lida.plano, 'llm')
+    const resposta = contarNaoEntendidos(estado, responderPlano(contexto, estado, mensagem, lida.plano, 'llm'))
     rastro.interpretacao = interpretacaoDoPlano(lida.plano, 'llm')
     rastro.barrados = rastroDoPlano.barrados
     medir('llm', lida.tokensEntrada, lida.tokensSaida)

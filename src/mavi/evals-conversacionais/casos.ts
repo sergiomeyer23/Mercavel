@@ -119,6 +119,56 @@ export const CASOS_EVAL: CasoEval[] = [
     turnos: [t('tchau, até mais', { intencao: 'papo', totalLinhas: 0 })],
   },
 
+  // ---------- conversas reais de 01/01/2027 ----------
+  {
+    id: 'real-criador-variacoes',
+    categoria: 'reais',
+    turnos: [
+      t('quem te criou mesmo?', { intencao: 'papo', totalLinhas: 0, textoContem: ['sergio meyer'] }),
+      t('quem fez esse site?', { intencao: 'papo', totalLinhas: 0, textoContem: ['sergio meyer'] }),
+      t('quem é o dono do Mercavel?', { intencao: 'papo', totalLinhas: 0, textoContem: ['sergio meyer'] }),
+    ],
+  },
+  {
+    id: 'real-fora-do-mercado',
+    categoria: 'reais',
+    turnos: [
+      t('cocaina', { intencao: 'papo', totalLinhas: 0, textoContem: ['supermercado'] }),
+      t('arma', { intencao: 'papo', totalLinhas: 0, textoContem: ['supermercado'] }),
+    ],
+  },
+  {
+    id: 'real-gasolina-empate',
+    categoria: 'reais',
+    turnos: [
+      t('coloca 1 arroz', { totalLinhas: 1 }),
+      t('quanto está a gasolina?', {
+        intencao: 'pergunta',
+        acao: 'combustivel',
+        totalLinhas: 1,
+        textoContem: ['6,19', 'posto um', 'posto dois', 'anp', '01/12/2026'],
+        textoNaoContem: ['hoje'],
+      }),
+    ],
+  },
+  {
+    id: 'real-remocao-cita-item',
+    categoria: 'reais',
+    turnos: [
+      t('coloca 1 arroz', { totalLinhas: 1 }),
+      t('tira o café', { totalLinhas: 1, textoContem: ['nao achei cafe na sua lista'] }),
+    ],
+  },
+  {
+    id: 'real-frustracao',
+    categoria: 'reais',
+    turnos: [
+      t('não entendi nada', { intencao: 'papo', totalLinhas: 0, textoNaoContem: ['nao encontrei'] }),
+      t('você é burra', { intencao: 'papo', totalLinhas: 0, textoNaoContem: ['nao encontrei'] }),
+      t('que lixo', { intencao: 'papo', totalLinhas: 0, textoNaoContem: ['nao encontrei'] }),
+    ],
+  },
+
   // ---------- sobre o Mercavel / FAQ ----------
   {
     id: 'faq-categorias',

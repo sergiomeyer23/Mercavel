@@ -62,6 +62,74 @@ describe('falsos amigos de ponta a ponta', () => {
   })
 })
 
+describe('erro de digitação em produto de verdade continua entrando', () => {
+  it.each([
+    ['leiti', /leite/],
+    ['fejao', /feijao/],
+    ['iorgute', /iogurte/],
+    ['mantega', /manteiga/],
+    ['muzarela', /mussarela/],
+    // Fora do dataset canônico, mas dão nome a vários produtos do catálogo.
+    ['panettne', /panett?one/],
+    ['bicabonato', /bicarbonato/],
+    ['esmate', /esmalte/],
+  ])('%s', (frase, produto) => {
+    const { estado, itensNaoEncontrados } = conversar(frase)
+    expect(itensNaoEncontrados).toEqual([])
+    expect(estado.linhas.map(resumo).join(' | ')).toMatch(produto)
+  })
+})
+
+describe('frustração e fallback com memória', () => {
+  function sequencia(frases: string[], inicial?: EstadoMavi) {
+    let estado = inicial ?? estadoVazio(agora)
+    return frases.map((frase, indice) => {
+      const resposta = conversar(frase, estado, `f${indice}`)
+      estado = resposta.estado
+      return resposta
+    })
+  }
+
+  it('três turnos de frustração: a resposta muda e nada vira produto', () => {
+    const comArroz = conversar('arroz')
+    const respostas = sequencia(['não entendi nada', 'você é burra', 'que lixo'], comArroz.estado)
+    expect(new Set(respostas.map(({ texto }) => texto)).size).toBe(3)
+    for (const { estado, itensNaoEncontrados, texto } of respostas) {
+      expect(estado.linhas).toEqual(comArroz.estado.linhas)
+      expect(itensNaoEncontrados).toEqual([])
+      expect(texto).not.toMatch(/não encontrei/i)
+    }
+    expect(respostas.map(({ estado }) => estado.contexto?.naoEntendidosSeguidos)).toEqual([1, 2, 3])
+  })
+
+  it('a mesma frase não entendida três vezes recebe três respostas diferentes', () => {
+    const frase = 'eu estou aqui pensando muito longe'
+    const respostas = sequencia([frase, frase, frase])
+    for (const { avisos } of respostas) expect(avisos).toContain('nao_entendi')
+    expect(new Set(respostas.map(({ texto }) => texto)).size).toBe(3)
+  })
+
+  it('mensagem entendida zera a contagem', () => {
+    const [, entendida, depois] = sequencia(['não entendi nada', 'arroz', 'não entendi nada'])
+    expect(entendida.estado.contexto?.naoEntendidosSeguidos).toBeUndefined()
+    expect(depois.estado.contexto?.naoEntendidosSeguidos).toBe(1)
+  })
+
+  it.each(['burra', 'sua inútil', 'idiota', 'que merda', 'vocês são um lixo'])(
+    'insulto não é busca de produto: %s',
+    (frase) => {
+      const { estado, itensNaoEncontrados, texto } = conversar(frase)
+      expect(estado.linhas).toHaveLength(0)
+      expect(itensNaoEncontrados).toEqual([])
+      expect(texto).not.toMatch(/não encontrei|parecido com/i)
+    },
+  )
+
+  it('insulto junto do pedido não atrapalha o pedido', () => {
+    expect(termosDe(conversar('você é burra, quero arroz').estado)).toEqual(['arroz'])
+  })
+})
+
 describe('negação na conversa', () => {
   it('avisa o que ficou de fora em vez de ignorar', () => {
     const resposta = conversar('arroz e feijão, não quero café')

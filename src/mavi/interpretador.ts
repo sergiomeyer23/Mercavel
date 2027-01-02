@@ -1,4 +1,6 @@
 import { normalizarTexto, type BaseMavi } from './base'
+import { classificarIntencao } from './classificador-intencao'
+import { combustiveisDaMensagem } from './combustivel-na-mensagem'
 import type { EstadoMavi } from './contratos'
 import { lerPedidoGenerico, lerRespostaGenerico, planoDoGenerico } from './generico-carne'
 import { lerItensDaLista } from './item-parser'
@@ -53,6 +55,8 @@ export function planejar(mensagem: string, estado: EstadoMavi, base: BaseMavi): 
   if (pendente) return pendente
   const genericoRespondido = lerRespostaGenerico(frase, estado)
   if (genericoRespondido) return genericoRespondido
+  // "vocês têm arma?" e "tem gasolina?" não são busca no catálogo: o fluxo de uma ação responde.
+  if (classificarIntencao(frase).intencao === 'papo' || combustiveisDaMensagem(frase).length > 0) return null
   const pedidoGenerico = lerPedidoGenerico(frase)
   if (pedidoGenerico) return planoDoGenerico(pedidoGenerico)
   const sozinha = (acao: AcaoPlano | null): PlanoDeAcoes | null => (acao ? [acao] : null)

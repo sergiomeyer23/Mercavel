@@ -1,3 +1,4 @@
+import type { Posto } from '../postos'
 import type { Market, Price, Product } from '../types'
 import { criarBaseMavi, type BaseMavi } from './base'
 
@@ -58,6 +59,16 @@ const preco = (
   marketEan: null,
   marketProductName: null,
   marketBrand: null,
+})
+
+const posto = (nome: string, preco: number): Posto => ({
+  nome,
+  bandeira: 'BRANCA',
+  endereco: 'AVENIDA BRASIL, 100',
+  bairro: 'CENTRO',
+  combustivel: 'GASOLINA COMUM',
+  preco,
+  dataColeta: '2026-12-01',
 })
 
 export function criarBaseFixture(): BaseMavi {
@@ -145,5 +156,6 @@ export function criarBaseFixture(): BaseMavi {
       completo: '2026-12-29T12:00:00.000Z',
       barato: '2026-12-29T12:00:00.000Z',
     },
+    postos: [posto('POSTO UM LTDA', 6.19), posto('POSTO DOIS LTDA', 6.19), posto('POSTO TRES LTDA', 6.49)],
   })
 }

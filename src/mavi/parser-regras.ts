@@ -1,9 +1,11 @@
 import { lerAtributos, semAtributos } from './atributos'
 import { normalizarTexto } from './base'
+import { combustiveisDaMensagem } from './combustivel-na-mensagem'
 import type { ItemParser, SaidaParser } from './contratos'
 import { lerItensDaLista, limparTermo, parsearItem, type LeituraDaLista } from './item-parser'
 import { lerNumero, normalizarComMedidas } from './medidas'
 import { conversaDaMensagem, faqDaMensagem } from './papo'
+import { acharCanonico } from './produtos-canonicos'
 import { TERMOS_CONHECIDOS, temTermoConhecido } from './vocabulario'
 
 // Parser determinístico da Fase 1. Ele resolve lista separável, comando simples,
@@ -291,6 +293,15 @@ function lerLista(mensagem: string, texto: string): SaidaParser {
   })
 }
 
+/** "arroz e gasolina": o arroz ainda precisa entrar, então a mensagem segue como lista. */
+function temProdutoJunto(mensagem: string): boolean {
+  return lerItensDaLista(mensagem).itens.some(
+    ({ termo, textoOriginal = termo }) =>
+      combustiveisDaMensagem(textoOriginal).length === 0 &&
+      (temTermoConhecido(termo) || acharCanonico(termo) !== null),
+  )
+}
+
 /**
  * "Oi Mavi, arroz 5kg e leite" é lista com saudação na frente, não um item "oi".
  * Null quando não há saudação ou quando a mensagem inteira é papo.
@@ -316,6 +327,10 @@ export function parsearMensagemRegras(mensagem: string): SaidaParser {
 
   const semSaudacao = restoDaSaudacao(mensagem)
   if (semSaudacao) return parsearMensagemRegras(semSaudacao)
+
+  if (combustiveisDaMensagem(mensagem).length > 0 && !temProdutoJunto(mensagem)) {
+    return saida({ acao: 'combustivel', confianca: 0.95, cobertura: 1 })
+  }
 
   const faqId = faqDaMensagem(texto)
   if (faqId) return saida({ acao: 'faq', faqId, confianca: 0.95, cobertura: 1 })

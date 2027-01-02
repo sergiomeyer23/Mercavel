@@ -10,6 +10,7 @@ import {
   type ItemPedido,
   type LinhaMavi,
 } from './contratos'
+import { pedeForaDoMercado } from './fora-do-mercado'
 import { rotuloCanonico } from './produtos-canonicos'
 import { resolverPedido } from './resolucao-canonica'
 
@@ -117,7 +118,12 @@ export function adicionarItens(
     .map((item, indice) =>
       resolverPedido(base, pedidoDoItem(item, idDaLinha(idMensagem, indice), textoOriginal)),
     )
-  return passarPeloPortao(estado, candidatas)
+  // Droga ou arma no meio da lista não pode sumir calada nem ganhar "parecido com".
+  const recusados = itens
+    .filter(({ termo }) => pedeForaDoMercado(termo))
+    .map(({ termo }): ItemBarrado => ({ termo, motivo: 'sem_candidato', alternativas: [] }))
+  const adicao = passarPeloPortao(estado, candidatas)
+  return { ...adicao, rejeitados: [...recusados, ...adicao.rejeitados] }
 }
 
 /**
