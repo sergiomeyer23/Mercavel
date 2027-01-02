@@ -22,11 +22,11 @@ const POSICAO_PADRAO: PosicoesDoWidget = {
   flutuante: 'bottom-[calc(16px+env(safe-area-inset-bottom))] lg:bottom-6',
   aviso: 'bottom-[calc(96px+env(safe-area-inset-bottom))] lg:bottom-[104px]',
 }
-// Na lista, a barra de fechar compra quebra em duas ou três linhas no celular e fica mais alta.
+// Na lista o flutuante fica acima da barra de fechar compra. No celular ele não existe: a Mavi mora
+// dentro do campo "Adicionar item ou falar com a Mavi".
 const POSICAO_NA_LISTA: PosicoesDoWidget = {
-  flutuante:
-    'bottom-[calc(10rem+env(safe-area-inset-bottom))] sm:bottom-[calc(6rem+env(safe-area-inset-bottom))]',
-  aviso: 'bottom-[calc(15rem+env(safe-area-inset-bottom))] sm:bottom-[calc(11rem+env(safe-area-inset-bottom))]',
+  flutuante: 'max-md:hidden bottom-[calc(6rem+env(safe-area-inset-bottom))]',
+  aviso: 'max-md:hidden bottom-[calc(11rem+env(safe-area-inset-bottom))]',
 }
 
 interface RetratoDaAbertura {
@@ -48,6 +48,7 @@ export function MaviWidget() {
   const [rotaAnterior, setRotaAnterior] = useState(rota)
   const botaoRef = useRef<HTMLButtonElement>(null)
   const aberturaRef = useRef<RetratoDaAbertura | null>(null)
+  const gatilhoRef = useRef<HTMLElement | null>(null)
   const posicao = rota === ROTA_LISTA ? POSICAO_NA_LISTA : POSICAO_PADRAO
 
   // O layout raiz não desmonta: sem isto, o painel aberto cobriria a página nova (ex.: botão voltar).
@@ -61,6 +62,7 @@ export function MaviWidget() {
   const abrir = useCallback((origem?: 'widget') => {
     // Quem abre pelo evento já registrou a própria origem; registrar aqui contaria a abertura em dobro.
     if (origem) registrarEvento('mavi_aberta', { origem })
+    gatilhoRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     aberturaRef.current = { rolagemY: window.scrollY, lista: assinarLista() }
     setAvisoVisivel(false)
     setJaAbriu(true)
@@ -71,7 +73,10 @@ export function MaviWidget() {
     const abertura = aberturaRef.current
     aberturaRef.current = null
     setAberto(false)
-    botaoRef.current?.focus({ preventScroll: true })
+    // Com o flutuante escondido (lista no celular), o foco volta para quem abriu o painel.
+    const flutuanteVisivel = (botaoRef.current?.getClientRects().length ?? 0) > 0
+    const destino = flutuanteVisivel ? botaoRef.current : gatilhoRef.current
+    destino?.focus({ preventScroll: true })
     if (!abertura) return
     // O iOS pode rolar a página atrás do painel ao abrir o teclado.
     if (Math.abs(window.scrollY - abertura.rolagemY) > 1) {
@@ -107,9 +112,7 @@ export function MaviWidget() {
           aoAbrir={() => abrir('widget')}
         />
       )}
-      {jaAbriu && (
-        <JanelaMavi aberto={aberto && visivel} aoFechar={fechar} aoNavegar={fecharAoNavegar} />
-      )}
+      {jaAbriu && <JanelaMavi aberto={aberto && visivel} aoFechar={fechar} aoNavegar={fecharAoNavegar} />}
     </>
   )
 }

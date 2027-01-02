@@ -3,12 +3,17 @@
 import { useState, useSyncExternalStore } from 'react'
 import ComDados from '../components/ComDados'
 import ListaGenerica from '../components/gondola/ListaGenerica'
+import ListaMobile from '../components/gondola/mobile/ListaMobile'
+import PonteComparar from '../components/gondola/PonteComparar'
+import { IconeVoltar } from '../components/portal/Icones'
 import { useCesta } from '../context/BasketContext'
 import { colecaoDeVersaoFutura } from '../gondola/armazenamento'
 import { useListaOffline, useListaOnline } from '../gondola/lista-offline'
 import { assinarEstadoGondola } from '../gondola/store'
+import { useCelular } from '../gondola/use-celular'
 import {
   abaInicialDaLista,
+  parametroListaCompartilhada,
   rotuloAbaComparar,
   type AbaDaLista,
 } from '../lista-unificada'
@@ -22,6 +27,7 @@ import Cesta from './Cesta'
 export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
   const offlinePronto = useListaOffline(offlineAtivo)
   const online = useListaOnline()
+  const celular = useCelular()
   const listaMaisNova = useSyncExternalStore(assinarEstadoGondola, colecaoDeVersaoFutura, () => false)
   const [params] = useSearchParams()
   const { qtdItens } = useCesta()
@@ -38,7 +44,63 @@ export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
     if (typeof window !== 'undefined') {
       const proximaUrl = novo === 'comparar' ? '/lista?aba=comparar' : '/lista'
       window.history.replaceState(null, '', proximaUrl)
+      if (celular && novo === 'comparar') window.scrollTo({ top: 0, behavior: 'instant' })
     }
+  }
+
+  const avisoOfflinePronto = offlinePronto
+    ? 'Arquivos para abrir a lista offline estão guardados agora neste navegador.'
+    : null
+  const avisoVersaoNova = (
+    <p role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+      Sua lista foi salva por uma versão mais nova. Abra a página com internet para atualizar o Mercavel.
+    </p>
+  )
+  const comparacao =
+    online === false ? (
+      <div role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+        <p>Conecte-se à internet para comparar os preços. Você ainda pode usar sua lista no mercado.</p>
+        <button type="button" className="mt-2 min-h-[44px] font-bold underline" onClick={() => trocarModo('mercado')}>
+          Voltar para minha lista
+        </button>
+      </div>
+    ) : (
+      online && (
+        <ComDados>
+          <PonteComparar listaRecebida={parametroListaCompartilhada(params) !== null} />
+          <Cesta embutida />
+        </ComDados>
+      )
+    )
+
+  if (celular) {
+    return (
+      <div data-lista-hub>
+        <p aria-live="polite" className="sr-only">
+          {avisoOfflinePronto}
+        </p>
+        {modo === 'comparar' ? (
+          <>
+            <div className="flex h-14 items-center gap-1 border-b border-mavi-borda bg-white pl-1.5 pr-4">
+              <button
+                type="button"
+                aria-label="Voltar para minha lista"
+                onClick={() => trocarModo('mercado')}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-mavi-texto"
+              >
+                <IconeVoltar className="h-6 w-6" />
+              </button>
+              <h1 className="text-lg font-bold text-mavi-texto">Comparar nos mercados</h1>
+            </div>
+            <div className="space-y-5 bg-[#f5f8f7] px-4 pb-24 pt-4">{comparacao}</div>
+          </>
+        ) : listaMaisNova ? (
+          <div className="p-4">{avisoVersaoNova}</div>
+        ) : (
+          <ListaMobile online={online} aoComparar={() => trocarModo('comparar')} />
+        )}
+      </div>
+    )
   }
 
   return (
@@ -49,7 +111,7 @@ export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
           Use no corredor, mesmo sem internet. Ou compare os itens nos mercados de Cascavel.
         </p>
         <p aria-live="polite" className="text-sm text-slate-600">
-          {offlinePronto ? 'Arquivos para abrir a lista offline estão guardados agora neste navegador.' : null}
+          {avisoOfflinePronto}
         </p>
       </div>
 
@@ -87,22 +149,9 @@ export default function ListaHub({ offlineAtivo }: { offlineAtivo: boolean }) {
       </div>
 
       {modo === 'mercado' ? (
-        listaMaisNova ? (
-          <p role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-            Sua lista foi salva por uma versão mais nova. Abra a página com internet para atualizar o Mercavel.
-          </p>
-        ) : <ListaGenerica onAbrirComparador={() => trocarModo('comparar')} />
-      ) : online === false ? (
-        <div role="status" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-          <p>Conecte-se à internet para comparar os preços. Você ainda pode usar sua lista no mercado.</p>
-          <button type="button" className="mt-2 min-h-[44px] font-bold underline" onClick={() => trocarModo('mercado')}>
-            Voltar para minha lista
-          </button>
-        </div>
-      ) : online && (
-        <ComDados>
-          <Cesta embutida />
-        </ComDados>
+        listaMaisNova ? avisoVersaoNova : <ListaGenerica onAbrirComparador={() => trocarModo('comparar')} />
+      ) : (
+        comparacao
       )}
     </div>
   )

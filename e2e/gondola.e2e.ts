@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
 
+// Abaixo de 768px a lista tem tela própria (e2e/lista-mobile*.e2e.ts); aqui fica a de 768px para cima.
 const produtos = JSON.parse(
   readFileSync(new URL('../src/data/products.json', import.meta.url), 'utf8'),
 ) as { id: string }[]
 
-test('lista genérica + conferência Gôndola × Caixa: fluxo completo com persistência local após reload (360px)', async ({
+test('lista genérica + conferência Gôndola × Caixa: fluxo completo com persistência local após reload (768px)', async ({
   page,
 }) => {
   const erros: string[] = []
@@ -14,7 +15,7 @@ test('lista genérica + conferência Gôndola × Caixa: fluxo completo com persi
     if (m.type() === 'error') erros.push(m.text())
   })
 
-  await page.setViewportSize({ width: 360, height: 800 })
+  await page.setViewportSize({ width: 768, height: 800 })
 
   // Confirma que /lista abre instantaneamente sem baixar a base completa de produtos
   const scripts: Promise<string>[] = []
@@ -108,6 +109,7 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
   const botaoLista = page.locator('header').getByRole('link', { name: /^Lista$/ })
   await expect(botaoLista).toBeVisible()
   await expect(botaoLista).toHaveAttribute('href', '/lista')
+  await page.setViewportSize({ width: 768, height: 800 })
   await botaoLista.click()
   await expect(page).toHaveURL(/\/lista$/)
   await expect(page.getByRole('tab', { name: 'Minha lista no mercado' })).toHaveAttribute('aria-selected', 'true')
@@ -127,8 +129,11 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
   await page.getByRole('button', { name: '+ comparar' }).first().click()
   await page.locator('header').getByRole('link', { name: 'Lista · 2', exact: true }).click()
   await expect(page).toHaveURL(/\/lista$/)
-  const abaComparar = page.getByRole('tab', { name: 'Comparar nos mercados (1)' })
+  const abaComparar = page.getByRole('tab', { name: /^Comparar nos mercados/ })
+  await expect(abaComparar).toHaveText('Comparar nos mercados (1)')
   await abaComparar.click()
+  // A comparação recebe a lista inteira: o arroz digitado à mão entra junto do produto da busca
+  await expect(abaComparar).toHaveText('Comparar nos mercados (2)')
   await expect(page).toHaveURL(/\/lista\?aba=comparar/)
   await expect(abaComparar).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
@@ -154,7 +159,7 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
   expect(erros).toEqual([])
 })
 
-test('categorias automáticas, unidades (fardo/kg/L), persistência, atalho Comparar preço e Gôndola × Caixa (360px e 1280px)', async ({
+test('categorias automáticas, unidades (fardo/kg/L), persistência, atalho Comparar preço e Gôndola × Caixa (768px e 1280px)', async ({
   page,
 }) => {
   const erros: string[] = []
@@ -163,7 +168,7 @@ test('categorias automáticas, unidades (fardo/kg/L), persistência, atalho Comp
     if (m.type() === 'error') erros.push(m.text())
   })
 
-  await page.setViewportSize({ width: 360, height: 800 })
+  await page.setViewportSize({ width: 768, height: 800 })
   await page.goto('/lista')
   await page.waitForLoadState('networkidle')
 
@@ -269,6 +274,7 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
   // 2. Cria itens em /lista (1 pego, 2 pendentes) + testa backup com telemetria sem conteúdo
+  await page.setViewportSize({ width: 768, height: 800 })
   await page.goto('/lista')
   await page.evaluate(() => {
     ;(window as unknown as { __mercavelEventos: unknown[] }).__mercavelEventos = []
@@ -290,6 +296,7 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
   await page.getByLabel('Marcar Leite como pego').check()
 
   // 3. Volta na home: mostra "Continuar lista: 2 pendentes", sem nome de item e sem empurrar a busca
+  await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   await expect(page.getByRole('link', { name: /Continuar lista: 2 pendentes/ })).toBeVisible()
@@ -301,6 +308,7 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
   // 4. Gera backup desta lista em /lista e verifica aviso + link no fragmento + evento sem conteúdo
+  await page.setViewportSize({ width: 768, height: 800 })
   await page.getByRole('link', { name: /Continuar lista: 2 pendentes/ }).click()
   await expect(page).toHaveURL(/\/lista$/)
   await page.evaluate(() => {
@@ -320,7 +328,7 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
   expect(JSON.stringify(eventosGeracao)).not.toContain('#backup-lista=')
 
   // 5. Abre o link em outro perfil limpo: prévia antes de salvar, importa como nova lista e limpa hash
-  const outroContexto = await browser.newContext({ viewport: { width: 360, height: 800 } })
+  const outroContexto = await browser.newContext({ viewport: { width: 768, height: 800 } })
   const outraPagina = await outroContexto.newPage()
   await outraPagina.addInitScript(() => {
     ;(window as unknown as { __mercavelEventos: unknown[] }).__mercavelEventos = []

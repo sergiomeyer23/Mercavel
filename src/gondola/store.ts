@@ -99,11 +99,20 @@ export function assinarEstadoGondola(cb: () => void): () => void {
 }
 
 export function atualizarListaNoStore(mudar: (atual: ItemListaGenerica[]) => ItemListaGenerica[]) {
+  atualizarItensDaListaNoStore(obterEstadoCliente().listaAtivaId, mudar)
+}
+
+/** Muda os itens de uma lista específica sem trocar qual é a ativa. */
+export function atualizarItensDaListaNoStore(
+  listaId: string,
+  mudar: (atual: ItemListaGenerica[]) => ItemListaGenerica[],
+): void {
   const atual = obterEstadoCliente()
-  const proximosItens = mudar(atual.itens).slice(0, LIMITES_COMPRA.maxItens)
   const agora = new Date().toISOString()
   const proximasListas = atual.listas.map((l) =>
-    l.id === atual.listaAtivaId ? { ...l, itens: proximosItens, atualizadaEm: agora } : l,
+    l.id === listaId
+      ? { ...l, itens: mudar(l.itens).slice(0, LIMITES_COMPRA.maxItens), atualizadaEm: agora }
+      : l,
   )
   salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximasListas })
   cache = montarEstado(proximasListas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
@@ -117,6 +126,11 @@ const PREFIXO_ITEM_MAVI = 'mavi-'
 interface OpcoesSincronizarMavi {
   /** A pessoa mexeu na lista pela Mavi: ela passa a ser a lista atual do site. */
   tornarAtual?: boolean
+}
+
+/** Linha de outra conversa: com o prefixo da Mavi, a próxima resposta a apagaria como removida. */
+function soltarDaConversa(item: ItemListaGenerica): ItemListaGenerica {
+  return item.id.startsWith(PREFIXO_ITEM_MAVI) ? { ...item, id: `trazido-${item.id}` } : item
 }
 
 // A Mavi monta a lista de compras do cliente: os itens dela vivem numa lista
@@ -144,7 +158,7 @@ export function sincronizarListaMaviNoStore(
   // junto (a original fica intacta), senão o contador cairia ao acrescentar um item.
   const trazidos =
     tornarAtual && atual.listaAtivaId !== ID_LISTA_MAVI
-      ? atual.itens.filter((item) => !item.pego && !anteriores.has(item.id))
+      ? atual.itens.filter((item) => !item.pego && !anteriores.has(item.id)).map(soltarDaConversa)
       : []
   const itens = [...trazidos, ...avulsos, ...daMavi].slice(0, LIMITES_COMPRA.maxItens)
   // Só abrir o painel não pode trocar a lista da pessoa, a não ser que a atual esteja vazia.

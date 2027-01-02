@@ -14,6 +14,13 @@ export function saudacaoDaMavi(pendentes: number): string {
   return `Oi! Você tem ${rotulo}. Quer continuar essa lista ou começar outra?`
 }
 
+/** "Começar do zero" em /lista: tira o que a conversa pôs e diz o que ficou. */
+export function textoRecomecoNaLista(restantes: number): string {
+  if (restantes === 0) return SAUDACAO_LISTA_VAZIA
+  const ficaram = restantes === 1 ? 'Ficou 1 item seu' : `Ficaram ${restantes} itens seus`
+  return `Tirei o que eu tinha colocado. ${ficaram} na lista. O que mais você precisa?`
+}
+
 export function tituloDoCupom(pendentes: number): string {
   return `Sua lista · ${contarItens(pendentes)}`
 }

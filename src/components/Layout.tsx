@@ -10,7 +10,7 @@ import { LINK_AVISAR_ERRO } from '../contato'
 import { IconeLista } from './portal/Icones'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
-import type { Brand } from './brand/brand-config'
+import { LINKS_DO_SITE } from '../links-do-site'
 import { precarregarIndiceBusca } from '../prefetch-busca'
 import { caminhoDaBusca } from '../utils'
 
@@ -53,17 +53,7 @@ function CampoBusca({ aoBuscar }: { aoBuscar?: () => void }) {
   )
 }
 
-const links: { to: string; texto: string; marca?: Brand }[] = [
-  { to: '/supermercados', texto: 'Mercavel', marca: 'mercavel' },
-  { to: '/bomba', texto: 'Bombavel', marca: 'bombavel' },
-  { to: '/medivel', texto: 'Medivel', marca: 'medivel' },
-  { to: '/categorias', texto: 'Categorias' },
-  { to: '/mercados', texto: 'Empresas' },
-  { to: '/clubes', texto: 'Clubes' },
-  { to: '/dashboard', texto: 'Economia' },
-  { to: '/precificacao', texto: 'Precificação' },
-  { to: '/contribuir', texto: 'Contribuir' },
-]
+const ROTA_LISTA = '/lista'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
@@ -73,11 +63,18 @@ export default function Layout({ children }: { children: ReactNode }) {
   // a home (portal) tem topo, fundo e rodapé próprios, e a Mavi é tela cheia: sem cabeçalho claro
   if (rota === '/' || rota === '/mavi') return <>{children}</>
 
+  // No celular a lista é tela de corredor: cabeçalho, busca e rodapé do site dão lugar à própria
+  // barra dela, e os destinos ficam em "Menu do site". Do tablet para cima nada muda.
+  const listaNoCelular = rota === ROTA_LISTA
+  const foraDaListaNoCelular = listaNoCelular ? 'max-md:hidden' : ''
+
   return (
     // o respiro de baixo deixa o fim do rodapé alcançável acima do botão flutuante da Mavi
-    <div className="flex min-h-screen flex-col bg-[#f5f8f7] pb-[calc(6rem+env(safe-area-inset-bottom))]">
+    <div
+      className={`flex min-h-screen flex-col bg-[#f5f8f7] pb-[calc(6rem+env(safe-area-inset-bottom))] ${listaNoCelular ? 'max-md:bg-white max-md:pb-0' : ''}`}
+    >
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
-      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
+      <header className={`sticky top-0 z-40 border-b border-gray-200 bg-white ${foraDaListaNoCelular}`}>
         <div className="mx-auto max-w-5xl px-4">
           <div className="flex min-h-16 items-center gap-2 py-2">
             <Link to="/" aria-label="página inicial" className="shrink-0">
@@ -113,7 +110,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <nav className="hidden flex-wrap items-center gap-0.5 pb-2 md:flex">
-            {links.map((l) => (
+            {LINKS_DO_SITE.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
@@ -132,7 +129,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         {menuAberto && (
           <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 md:hidden">
-            {links.map((l) => (
+            {LINKS_DO_SITE.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
@@ -147,11 +144,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main id="conteudo" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+      <main
+        id="conteudo"
+        className={`mx-auto w-full max-w-5xl flex-1 px-4 py-6 ${listaNoCelular ? 'max-md:p-0' : ''}`}
+      >
         {children}
       </main>
 
-      <footer className="border-t border-gray-200 bg-white py-6">
+      <footer className={`border-t border-gray-200 bg-white py-6 ${foraDaListaNoCelular}`}>
         <div className="mx-auto max-w-5xl px-4 text-xs text-gray-500">
           <BrandLogo brand="mercavel" size={30} theme="light" />
           <p className="mt-2">

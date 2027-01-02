@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 import { useCesta } from '../../context/BasketContext'
 import { registrarEvento } from '../../eventos'
@@ -14,13 +15,15 @@ import type { ItemListaGenerica } from '../../gondola/tipos'
 import type { LinhaMavi } from '../../mavi/contratos'
 import { idItemDaLinha } from './conciliar-lista'
 import { novoId } from './guarda-local'
-import { SAUDACAO_LISTA_VAZIA, saudacaoDaMavi } from './textos-painel'
+import { SAUDACAO_LISTA_VAZIA, saudacaoDaMavi, textoRecomecoNaLista } from './textos-painel'
 import type { AcaoNaLista, MensagemChat } from './tipos-painel'
 import { criarTravaDeRajada } from './trava-de-rajada'
 import { useEstadoMavi } from './use-estado-mavi'
 import type { EstadoDoPainel } from './use-estado-mavi'
 
 const PEDE_COMPARACAO = /\b(comparar|compara|total|mais barato|onde sai|menor preco|menores precos)\b/i
+
+const ROTA_LISTA = '/lista'
 
 export interface ConversaMavi extends Omit<EstadoDoPainel, 'setMensagens' | 'enviarPedido'> {
   pendentes: ItemListaGenerica[]
@@ -41,13 +44,15 @@ function criarMensagem(autor: MensagemChat['autor'], texto: string): MensagemCha
 export function useConversaMavi(reaberto: boolean): ConversaMavi {
   const cesta = useCesta()
   const { listaId, pendentes } = useListaAtual()
-  const { setMensagens, enviarPedido, ...painel } = useEstadoMavi(reaberto)
+  // Em /lista a conversa mexe na lista que está na tela; nas outras rotas, na Lista da Mavi.
+  const listaAlvo = usePathname() === ROTA_LISTA ? listaId : ID_LISTA_MAVI
+  const { setMensagens, enviarPedido, ...painel } = useEstadoMavi(reaberto, listaAlvo)
   const { estado, carregando } = painel
   const travaAcaoRef = useRef(criarTravaDeRajada())
   const travaMensagemRef = useRef(criarTravaDeRajada())
 
   function acharLinha(item: ItemListaGenerica): LinhaMavi | undefined {
-    if (listaId !== ID_LISTA_MAVI) return undefined
+    if (listaId !== listaAlvo) return undefined
     return estado.linhas.find((linha) => idItemDaLinha(linha.pedido.linhaId) === item.id)
   }
 
@@ -89,6 +94,13 @@ export function useConversaMavi(reaberto: boolean): ConversaMavi {
       )
       // Sem resposta o estado da Mavi continua cheio: esvaziar só a gôndola deixaria os dois divergentes.
       if (!resposta) return
+    }
+    // Na lista em exibição sai só o que a conversa pôs: apagar os itens da pessoa, ou trocar de lista
+    // por baixo dela, não é o que ela pediu.
+    if (listaAlvo !== ID_LISTA_MAVI) {
+      const recomeco = textoRecomecoNaLista(contarPendentesAgora())
+      escrever([criarMensagem('pessoa', 'Começar do zero'), criarMensagem('mavi', recomeco)], pendentesAntes)
+      return
     }
     const atual = obterEstadoCliente()
     if (atual.listaAtivaId === ID_LISTA_MAVI) {
