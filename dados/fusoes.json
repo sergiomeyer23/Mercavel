@@ -1,5 +1,5 @@
 {
- "geradoEm": "2027-01-01T17:43:35.107Z",
+ "geradoEm": "2027-01-02T16:34:44.784Z",
  "fusoes": [
   {
    "vencedor": "detergente-ype-clear-500ml-01032f",
@@ -905,70 +905,6 @@
    ]
   },
   {
-   "vencedor": "torrada-bauducco-tradicional-142g-dec208",
-   "perdedores": [
-    {
-     "id": "torrada-bauducco-142g-tradicional-c1b836",
-     "ean": "mf-irani-569873"
-    }
-   ],
-   "mercadosAntes": {
-    "torrada-bauducco-tradicional-142g-dec208": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "torrada-bauducco-142g-tradicional-c1b836": [
-     "irani",
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
-   "vencedor": "torrada-bauducco-integral-142g-fca921",
-   "perdedores": [
-    {
-     "id": "torrada-bauducco-142g-integral-b0769d",
-     "ean": "mf-irani-569872"
-    }
-   ],
-   "mercadosAntes": {
-    "torrada-bauducco-integral-142g-fca921": [
-     "muffato",
-     "festval",
-     "atacadao"
-    ],
-    "torrada-bauducco-142g-integral-b0769d": [
-     "irani",
-     "riviera",
-     "puppo"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani",
-    "riviera",
-    "puppo"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": []
-  },
-  {
    "vencedor": "wafer-bauducco-chocolate-140g-df2ea2",
    "perdedores": [
     {
@@ -1085,6 +1021,70 @@
     "muffato",
     "festval",
     "atacadao",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "torrada-bauducco-tradicional-142g-dec208",
+   "perdedores": [
+    {
+     "id": "torrada-bauducco-142g-tradicional-c1b836",
+     "ean": "mf-irani-569873"
+    }
+   ],
+   "mercadosAntes": {
+    "torrada-bauducco-tradicional-142g-dec208": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "torrada-bauducco-142g-tradicional-c1b836": [
+     "irani",
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
+    "riviera",
+    "puppo"
+   ],
+   "motivo": "matcher",
+   "valoresDiferentes": [],
+   "revisar": []
+  },
+  {
+   "vencedor": "torrada-bauducco-integral-142g-fca921",
+   "perdedores": [
+    {
+     "id": "torrada-bauducco-142g-integral-b0769d",
+     "ean": "mf-irani-569872"
+    }
+   ],
+   "mercadosAntes": {
+    "torrada-bauducco-integral-142g-fca921": [
+     "muffato",
+     "festval",
+     "atacadao"
+    ],
+    "torrada-bauducco-142g-integral-b0769d": [
+     "irani",
+     "riviera",
+     "puppo"
+    ]
+   },
+   "mercadosDepois": [
+    "muffato",
+    "festval",
+    "atacadao",
+    "irani",
     "riviera",
     "puppo"
    ],
@@ -2160,36 +2160,6 @@
    "revisar": []
   },
   {
-   "vencedor": "molho-de-tomate-tradicional-heinz-sache-240g-d0836a",
-   "perdedores": [
-    {
-     "id": "molho-de-tomate-tradicional-heinz-sache-240g-f430f3",
-     "ean": "7896102503814"
-    }
-   ],
-   "mercadosAntes": {
-    "molho-de-tomate-tradicional-heinz-sache-240g-f430f3": [
-     "muffato",
-     "atacadao"
-    ],
-    "molho-de-tomate-tradicional-heinz-sache-240g-d0836a": [
-     "festval",
-     "irani"
-    ]
-   },
-   "mercadosDepois": [
-    "muffato",
-    "festval",
-    "atacadao",
-    "irani"
-   ],
-   "motivo": "matcher",
-   "valoresDiferentes": [],
-   "revisar": [
-    "ean-ean"
-   ]
-  },
-  {
    "vencedor": "pao-de-forma-tradicional-pullman-pacote-480g-34607c",
    "perdedores": [
     {
@@ -2372,7 +2342,7 @@
     {
      "mercado": "festval",
      "valores": [
-      7.19,
+      5.99,
       7.29
      ]
     }
@@ -2651,19 +2621,19 @@
    ]
   },
   {
-   "vencedor": "refrigerante-fanta-laranja-zero-350ml-86930d",
+   "vencedor": "cha-ice-tea-leao-limao-1-5l-e477ce",
    "perdedores": [
     {
-     "id": "refrigerante-fanta-laranja-zero-350ml-e342b7",
-     "ean": "7894900150018"
+     "id": "cha-leao-ice-tea-limao-1-5l-92e7cc",
+     "ean": "7891098040855"
     }
    ],
    "mercadosAntes": {
-    "refrigerante-fanta-laranja-zero-350ml-e342b7": [
+    "cha-leao-ice-tea-limao-1-5l-92e7cc": [
      "muffato",
      "festval"
     ],
-    "refrigerante-fanta-laranja-zero-350ml-86930d": [
+    "cha-ice-tea-leao-limao-1-5l-e477ce": [
      "atacadao",
      "irani"
     ]
@@ -2681,19 +2651,19 @@
    ]
   },
   {
-   "vencedor": "cha-ice-tea-leao-limao-1-5l-e477ce",
+   "vencedor": "refrigerante-fanta-laranja-zero-350ml-86930d",
    "perdedores": [
     {
-     "id": "cha-leao-ice-tea-limao-1-5l-92e7cc",
-     "ean": "7891098040855"
+     "id": "refrigerante-fanta-laranja-zero-350ml-e342b7",
+     "ean": "7894900150018"
     }
    ],
    "mercadosAntes": {
-    "cha-leao-ice-tea-limao-1-5l-92e7cc": [
+    "refrigerante-fanta-laranja-zero-350ml-e342b7": [
      "muffato",
      "festval"
     ],
-    "cha-ice-tea-leao-limao-1-5l-e477ce": [
+    "refrigerante-fanta-laranja-zero-350ml-86930d": [
      "atacadao",
      "irani"
     ]
