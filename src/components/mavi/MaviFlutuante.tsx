@@ -35,9 +35,10 @@ export function MaviFlutuante({ botaoRef, aberto, posicao, naHome, aoAbrir }: Pr
   const visivel = temLugar && !cardVisivel
 
   // As classes max-md valem já no HTML do build: no celular a pílula nunca pisca antes do avatar.
+  // motion-safe na transição: max-md sozinho vem depois de motion-reduce no CSS e animaria mesmo assim.
   const formato = recolhido ? 'h-14 min-w-14 px-[5px]' : 'h-16 min-w-[156px] pl-2 pr-5'
   const formatoNaHome = naHome
-    ? `max-md:h-12 max-md:w-12 max-md:min-w-0 max-md:justify-center max-md:p-0 max-md:transition-opacity ${visivel ? '' : 'max-md:invisible max-md:opacity-0 max-md:transition-none'}`
+    ? `max-md:h-12 max-md:w-12 max-md:min-w-0 max-md:justify-center max-md:p-0 motion-safe:max-md:transition-opacity ${visivel ? '' : 'max-md:invisible max-md:opacity-0 max-md:transition-none'}`
     : ''
 
   return (

@@ -21,34 +21,21 @@ interface Faixa {
   base: number
 }
 
-/** Quanto a peça pode sair do lugar padrão e a folga que ela guarda dos vizinhos, em px. */
-export interface LimitesDoLugar {
-  subida: number
-  descida: number
-  folga: number
-}
-
-const LIMITES_DO_AVATAR: LimitesDoLugar = {
-  subida: SUBIDA_MAXIMA_PX,
-  descida: DESCIDA_MAXIMA_PX,
-  folga: FOLGA_PX,
-}
-
 /** Topo mais perto de `topoPadrao`, para cima ou para baixo, em que nada encosta; null se não houver. */
 export function acharTopoLivre(
   ocupadas: readonly Faixa[],
   topoPadrao: number,
   altura: number,
-  { subida, descida, folga }: LimitesDoLugar = LIMITES_DO_AVATAR,
 ): number | null {
   const livre = (topo: number): boolean =>
     ocupadas.every(
-      (f) => f.base + folga <= topo + ERRO_DE_CONTA_PX || f.topo - folga >= topo + altura - ERRO_DE_CONTA_PX,
+      (f) =>
+        f.base + FOLGA_PX <= topo + ERRO_DE_CONTA_PX || f.topo - FOLGA_PX >= topo + altura - ERRO_DE_CONTA_PX,
     )
   // Sem arredondar: o vão entre duas linhas de diferença é justo (52px) e cai em fração de pixel.
-  const encostados = ocupadas.flatMap((f) => [f.topo - folga - altura, f.base + folga])
+  const encostados = ocupadas.flatMap((f) => [f.topo - FOLGA_PX - altura, f.base + FOLGA_PX])
   const candidatos = [topoPadrao, ...encostados]
-    .filter((topo) => topo >= topoPadrao - subida && topo <= topoPadrao + descida)
+    .filter((topo) => topo >= topoPadrao - SUBIDA_MAXIMA_PX && topo <= topoPadrao + DESCIDA_MAXIMA_PX)
     .sort((a, b) => Math.abs(a - topoPadrao) - Math.abs(b - topoPadrao))
   return candidatos.find(livre) ?? null
 }
@@ -69,14 +56,13 @@ function ehPecaPintada(el: Element): boolean {
  * letras da pílula "-R$ 8,00" têm 15px e o fundo dela 24px. O cartão que só agrupa não conta, senão a
  * lista inteira seria ocupada. Texto só de leitor de tela também não.
  */
-export function medirFaixasOcupadas(esquerda: number, direita: number, ignorar?: string): Faixa[] {
+function medirFaixasOcupadas(esquerda: number, direita: number): Faixa[] {
   const faixas: Faixa[] = []
   for (const el of document.querySelectorAll('#conteudo *, footer, footer *')) {
     const r = el.getBoundingClientRect()
     const naColuna = r.width > 0 && r.height > 0 && r.left < direita && r.right > esquerda
     if (!naColuna || r.bottom <= 0 || r.top >= window.innerHeight) continue
     if (!el.matches(CONTROLES_E_IMAGENS) && !temTextoProprio(el) && !ehPecaPintada(el)) continue
-    if (ignorar && el.closest(ignorar)) continue
     if (el.closest('.sr-only') || getComputedStyle(el).visibility !== 'visible') continue
     faixas.push({ topo: r.top, base: r.bottom })
   }
@@ -87,7 +73,7 @@ export function medirFaixasOcupadas(esquerda: number, direita: number, ignorar?:
  * Chama `medir` já, quando a página para de rolar e quando o conteúdo muda; `aoMover`, a cada passo de
  * rolagem ou mudança de tamanho. Devolve a função que desliga tudo.
  */
-export function observarPaginaParada(medir: () => void, aoMover: () => void): () => void {
+function observarPaginaParada(medir: () => void, aoMover: () => void): () => void {
   let espera: ReturnType<typeof setTimeout> | undefined
   function esperarParar(): void {
     aoMover()
@@ -111,7 +97,7 @@ export function observarPaginaParada(medir: () => void, aoMover: () => void): ()
   }
 }
 
-export interface LugarLivre {
+interface LugarLivre {
   visivel: boolean
   /** Quanto subir em relação ao canto, em px; negativo desce. */
   subida: number

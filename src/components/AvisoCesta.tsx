@@ -4,47 +4,53 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 import { useCelular } from '../gondola/use-celular'
-import { useLugarDoAviso } from './use-lugar-do-aviso'
+import { useRevelarBotaoTocado } from './use-revelar-botao-tocado'
 
 const HREF_COMPARACAO = '/lista?aba=comparar'
 
-interface PropsAvisoCesta {
+/** Um objeto novo a cada produto adicionado. */
+export interface AvisoDaCesta {
   nome: string | undefined
+  /** O + que a pessoa tocou, quando quem chamou informou. */
+  botao: HTMLElement | undefined
+}
+
+interface PropsAvisoCesta {
+  aviso: AvisoDaCesta
   aoAbrir: () => void
 }
 
 /** Aviso de que o produto entrou na comparação. Um por vez: o novo toma o lugar do anterior. */
-export function AvisoCesta({ nome, aoAbrir }: PropsAvisoCesta) {
+export function AvisoCesta({ aviso, aoAbrir }: PropsAvisoCesta) {
   const naHome = usePathname() === '/'
   const celular = useCelular()
   return naHome && celular ? (
-    <AvisoCompacto nome={nome} aoAbrir={aoAbrir} />
+    <AvisoCompacto aviso={aviso} aoAbrir={aoAbrir} />
   ) : (
-    <AvisoCompleto nome={nome} aoAbrir={aoAbrir} />
+    <AvisoCompleto nome={aviso.nome} aoAbrir={aoAbrir} />
   )
 }
 
-// Home no celular: barra inferior acima do avatar da Mavi (decisão do Sérgio em 02/01/2027). O avatar fica
-// a 16px da borda e tem 48px; os 72px deixam 8px entre os dois. Dali ela sobe até o vão livre mais perto.
-function AvisoCompacto({ nome, aoAbrir }: PropsAvisoCesta) {
+// Home no celular: barra fixa na base (decisão do Sérgio em 02/01/2027). Os 72px da direita são a coluna
+// do avatar da Mavi: 16 de margem, 48 dele e 8 de respiro. Ele sobe e desce nessa coluna e some com o card
+// à vista; com a coluna sempre reservada, a barra não o cobre nem muda de lugar.
+function AvisoCompacto({ aviso, aoAbrir }: PropsAvisoCesta) {
   const barraRef = useRef<HTMLDivElement>(null)
-  const { visivel, subida } = useLugarDoAviso(barraRef)
+  useRevelarBotaoTocado(barraRef, aviso)
   return (
     <div
       ref={barraRef}
       role="status"
       aria-live="polite"
       data-testid="aviso-compacto"
-      style={{ transform: `translateY(${-subida}px)` }}
-      className={`fixed inset-x-4 bottom-[calc(72px+env(safe-area-inset-bottom))] z-50 flex h-11 items-center justify-between gap-2 rounded-2xl bg-mavi-texto pl-4 pr-1 text-sm text-white max-[380px]:pl-3 max-[380px]:text-[13px] ${visivel ? '' : 'pointer-events-none opacity-0'}`}
+      className="fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-4 right-[72px] z-50 flex h-12 items-center justify-between gap-1 rounded-2xl bg-mavi-texto pl-3 pr-1 text-[13px] leading-[18px] text-white"
     >
-      <p className="whitespace-nowrap">
-        Adicionado para comparar{nome && <span className="sr-only">: {nome}</span>}
-      </p>
+      {/* em 360 e em 390 o texto quebra em duas linhas, que cabem na altura da barra */}
+      <p>Adicionado para comparar{aviso.nome && <span className="sr-only">: {aviso.nome}</span>}</p>
       <Link
         href={HREF_COMPARACAO}
         onClick={aoAbrir}
-        className="flex h-full shrink-0 items-center whitespace-nowrap rounded-2xl px-3 font-semibold text-mavi-primario"
+        className="flex h-full shrink-0 items-center whitespace-nowrap rounded-2xl px-2 font-semibold text-mavi-primario"
       >
         Ver comparação
       </Link>
@@ -52,7 +58,12 @@ function AvisoCompacto({ nome, aoAbrir }: PropsAvisoCesta) {
   )
 }
 
-function AvisoCompleto({ nome, aoAbrir }: PropsAvisoCesta) {
+interface PropsAvisoCompleto {
+  nome: string | undefined
+  aoAbrir: () => void
+}
+
+function AvisoCompleto({ nome, aoAbrir }: PropsAvisoCompleto) {
   return (
     <div
       role="status"

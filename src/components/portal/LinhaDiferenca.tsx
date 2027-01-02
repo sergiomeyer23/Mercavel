@@ -19,8 +19,7 @@ interface PropsLinhaDiferenca {
 }
 
 // Selo em cima e botão logo abaixo deixam, entre uma linha e outra, o vão onde o avatar da Mavi
-// encosta sem cobrir nada (use-lugar-livre.ts). Do preço maior até a linha seguinte há 48px, onde cabe a
-// barra "Adicionado para comparar" (use-lugar-do-aviso.ts). Mudou a altura daqui? Rode e2e/home-mobile*.
+// encosta sem cobrir nada (use-lugar-livre.ts). Mudou a altura daqui? Rode e2e/home-mobile*.
 export function LinhaDiferenca({ item, coletaDaSecao, agora, aoAbrir }: PropsLinhaDiferenca) {
   const { menor, maior } = item
   const proporcao = Math.round((menor.preco / maior.preco) * 1000) / 10
@@ -59,7 +58,6 @@ export function LinhaDiferenca({ item, coletaDaSecao, agora, aoAbrir }: PropsLin
         <div
           aria-hidden="true"
           data-testid="barra-proporcao"
-          data-decorativo
           className="mt-2 h-1.5 rounded-full bg-mavi-borda"
         >
           <div className="h-full rounded-full bg-mavi-primario" style={{ width: `${proporcao}%` }} />
@@ -111,8 +109,8 @@ function BotaoAdicionar({ id, nome }: { id: string; nome: string }) {
       type="button"
       aria-label={adicionado ? `${nome} já está na lista` : `Adicionar ${nome} para comparar`}
       data-adicionado={adicionado}
-      onClick={() => {
-        adicionar(id, nome)
+      onClick={(evento) => {
+        adicionar(id, nome, evento.currentTarget)
         registrarEvento('produto_adicionado_cesta', { produtoId: id, origem: 'home' })
       }}
       className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full"

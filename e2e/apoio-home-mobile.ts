@@ -205,6 +205,8 @@ export interface VarreduraDoAvatar {
   cobertos: string[]
   /** Rolagens com vão e sem o card da Mavi na tela em que o avatar sumiu. */
   sumicos: string[]
+  /** Rolagens sem o card da Mavi na tela em que o avatar não apareceu, com ou sem vão. */
+  ausencias: number[]
   /** Rolagens em que o avatar parou longe do canto. */
   saltos: string[]
   posicoes: number
@@ -214,7 +216,14 @@ export interface VarreduraDoAvatar {
 /** Desce a página inteira e confere o avatar parado em cada posição (H20). */
 export async function varrerAvatar(page: Page, passo: number): Promise<VarreduraDoAvatar> {
   const fim = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
-  const varredura: VarreduraDoAvatar = { cobertos: [], sumicos: [], saltos: [], posicoes: 0, visivelEm: 0 }
+  const varredura: VarreduraDoAvatar = {
+    cobertos: [],
+    sumicos: [],
+    ausencias: [],
+    saltos: [],
+    posicoes: 0,
+    visivelEm: 0,
+  }
   for (let y = 0; y <= fim; y += passo) {
     await page.evaluate((topo) => window.scrollTo({ top: topo, behavior: 'instant' }), y)
     await page.waitForTimeout(ESPERA_DO_AVATAR_MS)
@@ -222,6 +231,7 @@ export async function varrerAvatar(page: Page, passo: number): Promise<Varredura
     varredura.posicoes++
     varredura.cobertos.push(...cobertos.map((texto) => `y=${y}: ${texto}`))
     if (!visivel) {
+      if (!cardNaTela) varredura.ausencias.push(y)
       if (haVao && !cardNaTela) varredura.sumicos.push(`y=${y}`)
       continue
     }

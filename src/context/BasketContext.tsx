@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { AvisoCesta } from '../components/AvisoCesta'
+import type { AvisoDaCesta } from '../components/AvisoCesta'
 import { acharProduto, aoCarregarDados } from '../data'
 import { espelharProdutoNaListaAtual } from '../gondola/espelho-comparar'
 
@@ -14,7 +15,8 @@ export interface ItemCesta {
 interface CestaContexto {
   itens: ItemCesta[]
   qtdItens: number
-  adicionar: (productId: string, nomeOpcional?: string) => void
+  /** `botao` é o + tocado: a barra fixa da home não pode ficar em cima dele. */
+  adicionar: (productId: string, nomeOpcional?: string, botao?: HTMLElement) => void
   remover: (productId: string) => void
   mudarQtd: (productId: string, qtd: number) => void
   limpar: () => void
@@ -119,12 +121,12 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // compartilhado), ela já está em memória e é a da página que vale
   const itens = useSyncExternalStore(assinarCesta, cestaAtual, () => CESTA_VAZIA)
   // aviso rápido (popup) quando um produto entra na cesta
-  const [aviso, setAviso] = useState<{ nome: string | undefined } | null>(null)
+  const [aviso, setAviso] = useState<AvisoDaCesta | null>(null)
   const avisoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  function mostrarAviso(productId: string, nomeOpcional?: string) {
+  function mostrarAviso(productId: string, nomeOpcional?: string, botao?: HTMLElement) {
     const nome = nomeOpcional ?? acharProduto(productId)?.name
-    setAviso({ nome })
+    setAviso({ nome, botao })
     if (avisoTimer.current) clearTimeout(avisoTimer.current)
     avisoTimer.current = setTimeout(() => setAviso(null), 5000)
   }
@@ -145,7 +147,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
   // mesmo clique pode chamar essas funções várias vezes seguidas - o botão da
   // cesta de exemplo adiciona 8 produtos de uma vez. lendo "itens" direto, todas
   // as chamadas enxergariam a mesma lista velha e só a última valeria.
-  function adicionar(productId: string, nomeOpcional?: string) {
+  function adicionar(productId: string, nomeOpcional?: string, botao?: HTMLElement) {
     atualizarCesta((atual) => {
       const jaTem = atual.find((i) => i.productId === productId)
       if (!jaTem) {
@@ -156,7 +158,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
     // Sem nome conhecido (base ainda não baixada) não há o que escrever na lista da pessoa.
     const nome = nomeOpcional ?? acharProduto(productId)?.name
     if (nome) espelharProdutoNaListaAtual(productId, nome)
-    mostrarAviso(productId, nomeOpcional)
+    mostrarAviso(productId, nomeOpcional, botao)
   }
 
   function remover(productId: string) {
@@ -185,7 +187,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
     <CestaContext.Provider value={{ itens, qtdItens, adicionar, remover, mudarQtd, limpar, substituir }}>
       {children}
       {/* sem key: adicionar em sequência atualiza a mesma barra, em vez de montar outra */}
-      {aviso && <AvisoCesta nome={aviso.nome} aoAbrir={() => setAviso(null)} />}
+      {aviso && <AvisoCesta aviso={aviso} aoAbrir={() => setAviso(null)} />}
     </CestaContext.Provider>
   )
 }
