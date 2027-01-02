@@ -64,10 +64,13 @@ export function BarraDeAdicionar({ campoRef, resumo, sugerir, aoFocar, aoAdicion
   return (
     <>
       <div ref={sentinelaRef} aria-hidden="true" className="-mt-px h-px" />
-      <div data-barra-de-adicionar="" className="sticky top-0 z-30 bg-white px-4 pb-1 pt-1.5">
+      <div
+        data-barra-de-adicionar=""
+        className="sticky top-0 z-30 bg-white px-4 pb-1 pt-1.5 tela-baixa:pb-[3px] tela-baixa:pt-px"
+      >
         <form
           onSubmit={enviar}
-          className="flex h-14 items-center rounded-2xl border border-mavi-borda bg-[#F1F4F2] pr-1.5 has-[input:focus]:border-mavi-escuro has-[input:focus]:ring-2 has-[input:focus]:ring-mavi-primario/50"
+          className="flex h-14 items-center rounded-2xl border border-mavi-borda bg-[#F1F4F2] pr-1.5 has-[input:focus]:border-mavi-escuro has-[input:focus]:ring-2 has-[input:focus]:ring-mavi-primario/50 tela-baixa:h-[46px]"
         >
           <input
             ref={campoRef}

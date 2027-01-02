@@ -24,16 +24,16 @@ export function RodapeDaLista({ resumo, offline, recolhido, aoComparar, aoFechar
   return (
     <div
       data-rodape-da-lista=""
-      className={`fixed inset-x-0 bottom-0 z-40 rounded-t-2xl bg-white px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_20px_rgba(6,26,42,0.08)] ${recolhido ? 'hidden' : ''}`}
+      className={`fixed inset-x-0 bottom-0 z-40 rounded-t-2xl bg-white px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_20px_rgba(6,26,42,0.08)] tela-baixa:pb-[calc(6px+env(safe-area-inset-bottom))] tela-baixa:pt-1 ${recolhido ? 'hidden' : ''}`}
     >
       {!vazia && (
-        <div className="pb-2">
+        <div className="pb-2 tela-baixa:pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <p className="flex items-baseline gap-1.5">
               <span className="text-[13px] text-mavi-apoio">{resumo.rotuloTotal}</span>
               <span
                 data-testid="total-da-lista"
-                className="text-2xl font-extrabold leading-7 tabular-nums text-mavi-texto"
+                className="text-2xl font-extrabold leading-7 tabular-nums text-mavi-texto tela-baixa:leading-6"
               >
                 {brl(resumo.total)}
               </span>
@@ -62,7 +62,7 @@ interface PropsDoBotao extends Pick<PropsDoRodape, 'offline' | 'aoComparar' | 'a
 }
 
 const BOTAO =
-  'flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-mavi-escuro px-4 text-[17px] font-bold text-white disabled:bg-[#E1E7E3] disabled:text-mavi-apoio'
+  'flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-mavi-escuro px-4 text-[17px] font-bold text-white disabled:bg-[#E1E7E3] disabled:text-mavi-apoio tela-baixa:h-12'
 
 function BotaoDoRodape({ vazia, todosPegos, offline, aoComparar, aoFecharCompra }: PropsDoBotao) {
   if (vazia) {
