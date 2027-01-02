@@ -42,14 +42,16 @@ export default function RadarEconomia({
       </div>
 
       {diferencas.length > 0 && (
-        <ul className="mt-5 grid gap-3 sm:gap-4 md:grid-cols-2">
+        // No celular, este respiro e o selo acima do nome deixam só área vazia do 1º cartão atrás da
+        // pílula da Mavi quando a home abre com lista pendente (E05, 390×844).
+        <ul className="mt-8 grid gap-3 sm:mt-5 sm:gap-4 md:grid-cols-2">
           {diferencas.map((item) => (
             <li
               key={item.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
             >
               <div>
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-2">
                   <Link
                     to={`/produto/${item.id}`}
                     className="min-w-0 text-base font-bold leading-snug text-tinta-900 hover:text-marca-700"

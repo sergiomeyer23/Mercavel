@@ -69,6 +69,73 @@ export function IconeInfo({ className }: IconeProps) {
   )
 }
 
+export function IconeSeta({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} d="M4.5 12h15M13.5 6l6 6-6 6" />
+    </svg>
+  )
+}
+
+export function IconeVoltar({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} d="M19.5 12h-15M10.5 6l-6 6 6 6" />
+    </svg>
+  )
+}
+
+export function IconeEnviar({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} strokeWidth={2.2} d="M12 19.5v-15M5.5 11L12 4.5 18.5 11" />
+    </svg>
+  )
+}
+
+export function IconeAvancar({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} strokeWidth={2.2} d="M9 5.5l6.5 6.5L9 18.5" />
+    </svg>
+  )
+}
+
+export function IconeMais({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} strokeWidth={2.2} d="M12 5.5v13M5.5 12h13" />
+    </svg>
+  )
+}
+
+export function IconeMenos({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} strokeWidth={2.2} d="M5.5 12h13" />
+    </svg>
+  )
+}
+
+export function IconePrancheta({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <rect {...traco} x="5" y="4.5" width="14" height="16" rx="2" />
+      <path {...traco} d="M9 4.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4.5V6H9V4.5z" />
+      <path {...traco} d="M8.5 11l.8.8 1.5-1.6M8.5 15.5l.8.8 1.5-1.6M13 11.2h3M13 15.7h3" />
+    </svg>
+  )
+}
+
+export function IconeSalvo({ className }: IconeProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" className={className}>
+      <path {...traco} strokeWidth={2.2} d="M20.5 11a8.5 8.5 0 1 1-4.2-6.3" />
+      <path {...traco} strokeWidth={2.2} d="M8.5 11.5l3.2 3.2L20 6.5" />
+    </svg>
+  )
+}
+
 export function IconeCheck({ className }: IconeProps) {
   return (
     <svg {...base} viewBox="0 0 24 24" className={className}>

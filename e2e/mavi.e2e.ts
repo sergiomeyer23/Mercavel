@@ -12,19 +12,17 @@ test('Mavi monta a lista sem preço e só compara no clique', async ({ page }) =
   await expect(dialogo).toBeVisible()
 
   await dialogo.getByLabel('Sua lista ou pergunta para a Mavi').fill('Oi mavi')
-  await dialogo.getByRole('button', { name: 'Enviar' }).click()
+  await dialogo.getByRole('button', { name: 'Enviar mensagem' }).click()
   await expect(dialogo.getByText(/Que bom te ver por aqui/)).toBeVisible()
 
   await dialogo
     .getByLabel('Sua lista ou pergunta para a Mavi')
     .fill('arroz 5kg, feijão carioca 1kg, 2 leites, café 500g')
-  await dialogo.getByRole('button', { name: 'Enviar' }).click()
+  await dialogo.getByRole('button', { name: 'Enviar mensagem' }).click()
 
   await expect(dialogo.getByText(/(entrou|entraram|na lista)/)).toBeVisible()
-  await dialogo.getByRole('button', { name: 'Minha lista (4)' }).click()
-
-  await expect(dialogo.getByRole('heading', { name: 'Minha lista de compras', exact: true })).toBeVisible()
-  await expect(dialogo.getByText(/Sem preço por enquanto/)).toBeVisible()
+  await expect(dialogo.getByRole('heading', { name: 'Sua lista · 4 itens', exact: true })).toBeVisible()
+  await expect(dialogo.getByRole('link', { name: 'Lista · 4', exact: true })).toBeVisible()
   await expect(dialogo.getByText('Total da lista por mercado')).toHaveCount(0)
   await expect(dialogo.getByText(/R\$/)).toHaveCount(0)
 
@@ -41,13 +39,12 @@ test('Mavi monta a lista sem preço e só compara no clique', async ({ page }) =
   expect(listaMavi?.nome).toBe('Lista da Mavi')
   expect(listaMavi?.itens).toHaveLength(4)
 
-  await dialogo.getByRole('button', { name: 'Comparar preços nos mercados' }).click()
+  await dialogo.getByRole('button', { name: 'Comparar preços', exact: true }).click()
   await expect(dialogo.getByText('Menor preço de cada item')).toBeVisible()
   await expect(dialogo.getByText('Total da lista por mercado')).toBeVisible()
   await expect(dialogo.getByText(/Mais barato:/)).toBeVisible()
   await expect(dialogo.getByText(/Fonte:/).first()).toBeVisible()
   await expect(dialogo.getByText(/coletado em/).first()).toBeVisible()
-  await expect(dialogo.getByRole('link', { name: /Montar a lista/ })).toBeVisible()
 
   const cesta = await page.evaluate(() => JSON.parse(localStorage.getItem('cesta') ?? '[]') as unknown[])
   expect(cesta.length).toBeGreaterThan(0)

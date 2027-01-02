@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   abaInicialDaLista,
+  HREF_BOTAO_LISTA_TOPO,
+  HREF_COMPARAR_LISTA,
   parametroListaCompartilhada,
-  hrefBotaoListaTopo,
   rotuloAbaComparar,
   rotuloBotaoListaTopo,
   urlCompararItem,
@@ -75,13 +76,14 @@ describe('abaInicialDaLista e parametroListaCompartilhada', () => {
 describe('rótulos com contador de itens do catálogo', () => {
   it('mostra contagem apenas quando há itens', () => {
     expect(rotuloBotaoListaTopo(0)).toBe('Lista')
-    expect(rotuloBotaoListaTopo(3)).toBe('Lista (3)')
+    expect(rotuloBotaoListaTopo(3)).toBe('Lista · 3')
     expect(rotuloAbaComparar(0)).toBe('Comparar nos mercados')
     expect(rotuloAbaComparar(3)).toBe('Comparar nos mercados (3)')
   })
 
-  it('abre a comparação quando a cesta tem itens, senão a lista do mercado', () => {
-    expect(hrefBotaoListaTopo(0)).toBe('/lista')
-    expect(hrefBotaoListaTopo(3)).toBe('/lista?aba=comparar')
+  // Contrato mudado pelo Sérgio em 01/01/2027: o contador do topo é da lista, então leva a /lista.
+  it('o botão do topo abre a lista do mercado e a comparação tem endereço próprio', () => {
+    expect(HREF_BOTAO_LISTA_TOPO).toBe('/lista')
+    expect(HREF_COMPARAR_LISTA).toBe('/lista?aba=comparar')
   })
 })

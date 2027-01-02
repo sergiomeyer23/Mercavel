@@ -1,6 +1,6 @@
 'use client'
 
-import { MaviEntradaHome } from '../components/mavi/MaviAssistente'
+import { MaviEntradaHome } from '../components/mavi/MaviEntradaHome'
 import BarraDoPortal from '../components/portal/BarraDoPortal'
 import BuscaDoPortal from '../components/portal/BuscaDoPortal'
 import ContinuarListaHome from '../components/portal/ContinuarListaHome'
@@ -37,17 +37,18 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
   const atualizado = atualizadoEm ? formatarAtualizacao(atualizadoEm) : null
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f8f7] text-tinta-900">
+    // o respiro de baixo deixa o fim do rodapé alcançável acima do botão flutuante da Mavi
+    <div className="flex min-h-screen flex-col bg-white pb-[calc(6rem+env(safe-area-inset-bottom))] text-mavi-texto">
       <BarraDoPortal atualizado={atualizado} />
 
       <main id="conteudo" className="flex-1">
         {/* 2. Primeira tela: resultado e busca */}
-        <section className="border-b border-slate-200 bg-white">
+        <section className="border-b border-mavi-borda bg-gradient-to-b from-mavi-fundo to-white">
           <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-            <h1 className="max-w-2xl text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-tinta-900 sm:text-5xl">
+            <h1 className="max-w-2xl text-balance text-[34px] font-extrabold leading-[1.12] tracking-tight text-mavi-texto sm:text-5xl">
               Onde está mais barato em Cascavel hoje?
             </h1>
-            <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-mavi-apoio sm:text-lg">
               Compare o preço do mesmo produto nos mercados da cidade antes de sair de casa. De graça, sem cadastro.
             </p>
 
@@ -56,8 +57,6 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
             </div>
 
             <ContinuarListaHome />
-
-            <MaviEntradaHome />
 
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700">
               <IconeCheck className="h-4 w-4 shrink-0 text-marca-700" />
@@ -71,6 +70,10 @@ export default function Portal({ dados }: { dados: DadosPortal }) {
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           {/* 3. Onde a diferença está grande */}
           <RadarEconomia radar={radar} diferencas={diferencas} atualizadoEm={atualizado} />
+
+          {/* Abaixo da primeira tela de propósito: com este card à vista o flutuante recolhe, e a
+              referência aprovada pede a pílula inteira ao abrir a home. */}
+          <MaviEntradaHome />
 
           {/* 4. Como funciona */}
           <section aria-labelledby="como-funciona-titulo" className="border-t border-slate-200 py-8 sm:py-10">

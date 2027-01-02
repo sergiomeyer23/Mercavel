@@ -21,6 +21,17 @@ const config = {
         tinta: {
           900: '#0b1b2a',
         },
+        // tokens exatos do layout aprovado da Mavi (despacho de 01/01/2027)
+        mavi: {
+          primario: '#26C16D',
+          escuro: '#137A43',
+          claro: '#E3F5EA',
+          suave: '#EAF7EF',
+          texto: '#061A2A',
+          apoio: '#5B6B73',
+          borda: '#DFE9E1',
+          fundo: '#F2FAF4',
+        },
         // Bombavel: verde da Petrobras (#009444), com o amarelo (#FFCC00) e o azul (#0057B8) do Ipiranga
         bomba: {
           50: '#eafaf1',
@@ -49,6 +60,9 @@ const config = {
           800: '#991b1b',
           900: '#7f1d1d',
         },
+      },
+      boxShadow: {
+        mavi: '0 8px 24px rgba(6, 26, 42, 0.16)',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],

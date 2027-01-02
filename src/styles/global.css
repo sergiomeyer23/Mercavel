@@ -37,6 +37,36 @@
   }
 }
 
+/* painel da Mavi: sobe no celular, entra pela direita no desktop, e o fundo escurece */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mavi-subir {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes mavi-entrar-pela-direita {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes mavi-escurecer {
+    from {
+      opacity: 0;
+    }
+  }
+  .mavi-painel {
+    animation: mavi-subir 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mavi-fundo {
+    animation: mavi-escurecer 180ms ease-out;
+  }
+  @media (min-width: 1024px) {
+    .mavi-painel {
+      animation-name: mavi-entrar-pela-direita;
+    }
+  }
+}
+
 /* microinterações das marcas nos cartões da home: sacola sobe, bomba acelera, brilho do Medivel gira */
 @media (prefers-reduced-motion: no-preference) {
   .marca-viva,

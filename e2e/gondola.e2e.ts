@@ -123,12 +123,13 @@ test('unificação Cesta -> Lista: botão Lista no topo, comparar item individua
   await linkComparar.click()
   await expect(page).toHaveURL(/\/busca\?q=Arroz%205kg/)
 
-  // 3. Adicionar produto pela busca -> contador no topo abre a aba Comparar
+  // 3. Adicionar produto pela busca -> entra na lista atual (contador único: arroz + este) e na comparação
   await page.getByRole('button', { name: '+ comparar' }).first().click()
-  await expect(page.locator('header').getByRole('link', { name: 'Lista (1)' })).toBeVisible()
-  await page.locator('header').getByRole('link', { name: 'Lista (1)' }).click()
-  await expect(page).toHaveURL(/\/lista\?aba=comparar/)
+  await page.locator('header').getByRole('link', { name: 'Lista · 2', exact: true }).click()
+  await expect(page).toHaveURL(/\/lista$/)
   const abaComparar = page.getByRole('tab', { name: 'Comparar nos mercados (1)' })
+  await abaComparar.click()
+  await expect(page).toHaveURL(/\/lista\?aba=comparar/)
   await expect(abaComparar).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Total em cada supermercado' })).toBeVisible()
@@ -259,12 +260,12 @@ test('continuidade da lista na home (zero deslocamento em 360px) e backup/import
 
   await page.setViewportSize({ width: 360, height: 800 })
 
-  // 1. Sem lista: home exibe estado genérico e guarda a posição Y do campo de busca
+  // 1. Sem lista: home não mostra "Continuar lista" e guarda a posição Y do campo de busca
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   const buscaBoxAntes = await page.locator('input[type="search"]').first().boundingBox()
   expect(buscaBoxAntes).not.toBeNull()
-  await expect(page.getByRole('link', { name: 'Montar minha lista no mercado' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Continuar lista/ })).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
   // 2. Cria itens em /lista (1 pego, 2 pendentes) + testa backup com telemetria sem conteúdo
