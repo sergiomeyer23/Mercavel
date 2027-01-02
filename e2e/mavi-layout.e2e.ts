@@ -180,6 +180,33 @@ async function conferirSemRolagemLateral(page: Page): Promise<void> {
   expect(conteudo).toBeLessThanOrEqual(janela)
 }
 
+/** E05: trechos de texto, botões e campos da página que ficam atrás da pílula ou do selo dela. */
+async function listarCobertosPelaPilula(page: Page): Promise<string[]> {
+  return flutuante(page).evaluate((pilula) => {
+    const areas = [pilula, ...pilula.querySelectorAll('[data-testid="selo-mavi"]')].map((el) =>
+      el.getBoundingClientRect(),
+    )
+    const cobre = (r: DOMRect): boolean =>
+      r.width > 0 &&
+      r.height > 0 &&
+      areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top)
+    const cobertos: string[] = []
+    const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (textos.nextNode()) {
+      const no = textos.currentNode
+      if (!no.textContent?.trim() || pilula.contains(no)) continue
+      const trecho = document.createRange()
+      trecho.selectNodeContents(no)
+      if (Array.from(trecho.getClientRects()).some(cobre)) cobertos.push(no.textContent.trim())
+    }
+    for (const controle of Array.from(document.querySelectorAll('a, button, input'))) {
+      if (pilula.contains(controle) || !Array.from(controle.getClientRects()).some(cobre)) continue
+      cobertos.push(`<${controle.tagName.toLowerCase()}> ${controle.textContent?.trim()}`)
+    }
+    return cobertos
+  })
+}
+
 async function conferirContadorNaHome(page: Page, n: number): Promise<void> {
   await expect(page.locator('header').getByRole('link', { name: `Lista · ${n}`, exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: `Continuar lista: ${n} pendentes`, exact: true })).toBeVisible()
@@ -210,6 +237,8 @@ test.describe('390×844', () => {
     expect(pilula?.width).toBeGreaterThanOrEqual(156)
     await conferirSemRolagemLateral(page)
     await fotografar(page, 'estado01-390x844')
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    expect(await listarCobertosPelaPilula(page)).toEqual([])
 
     await flutuante(page).click()
     await expect(
@@ -323,6 +352,22 @@ test.describe('390×844', () => {
     await expect(comparar(page)).toBeInViewport({ ratio: 1 })
     await dialogo(page).getByText('+ Adicionar mais itens').scrollIntoViewIfNeeded()
     await expect(dialogo(page).getByText('+ Adicionar mais itens')).toBeInViewport()
+  })
+
+  // Só encolhe a janela para a área que sobra acima do teclado; não substitui o teste em iPhone real.
+  test('teclado aberto (simulado): campo inteiro à vista e última mensagem alcançável', async ({ page }) => {
+    await prepararCenario(page, DOIS_PENDENTES)
+    await page.goto('/')
+    await abrirComQuatroItens(page)
+    await page.setViewportSize({ width: 390, height: 500 })
+    const campo = dialogo(page).getByLabel('Sua lista ou pergunta para a Mavi')
+    await campo.focus()
+    await expect(campo).toBeFocused()
+    const ultimaMensagem = dialogo(page).getByText('Pronto, sua lista ficou assim:', { exact: true })
+    await ultimaMensagem.scrollIntoViewIfNeeded()
+    await expect(ultimaMensagem).toBeInViewport({ ratio: 1 })
+    await expect(campo).toBeInViewport({ ratio: 1 })
+    await fotografar(page, 'estado-teclado-390x500')
   })
 
   test('lista vazia: mensagem e chips, sem selo nem botão de continuar', async ({ page }) => {
