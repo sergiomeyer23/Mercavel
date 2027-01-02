@@ -7,7 +7,7 @@ const produtos = JSON.parse(readFileSync(new URL('../src/data/products.json', im
 }[]
 
 function botaoFlutuante(page: Page): Locator {
-  return page.getByRole('button', { name: 'Falar com a Mavi' })
+  return page.getByRole('button', { name: 'Abrir a Mavi para montar lista' })
 }
 
 function dialogoMavi(page: Page): Locator {
@@ -30,11 +30,12 @@ async function pedirArroz(page: Page): Promise<void> {
   await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
 }
 
-// Por CSS, e não por papel: no celular a conversa fica escondida enquanto a aba da lista está aberta.
 function bolhasDoChat(page: Page, autor: 'mavi' | 'pessoa'): Locator {
-  const canto = autor === 'mavi' ? 'rounded-bl-md' : 'rounded-br-md'
-  // px-4 separa a mensagem dos cards de opções, que têm o mesmo canto e usam p-4
-  return dialogoMavi(page).locator(`section[aria-label="Conversa com a Mavi"] div.${canto}.px-4`)
+  return dialogoMavi(page).locator(`[data-autor="${autor}"]`)
+}
+
+function contadorDoPainel(page: Page, n: number): Locator {
+  return dialogoMavi(page).getByRole('link', { name: `Lista · ${n}`, exact: true })
 }
 
 async function abrirListaComLeite(page: Page): Promise<void> {
@@ -42,9 +43,8 @@ async function abrirListaComLeite(page: Page): Promise<void> {
   await botaoFlutuante(page).click()
   await campoMavi(page).fill('leite')
   await dialogoMavi(page).getByRole('button', { name: 'Enviar' }).click()
-  await dialogoMavi(page).getByRole('button', { name: 'Minha lista (1)' }).click()
   await expect(
-    dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras', exact: true }),
+    dialogoMavi(page).getByRole('heading', { name: 'Sua lista · 1 item', exact: true }),
   ).toBeVisible()
 }
 
@@ -108,7 +108,8 @@ test.describe('celular', () => {
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page)).toHaveCount(1)
     await expect(dialogoMavi(page)).toBeVisible()
-    await expect(campoMavi(page)).toBeFocused()
+    // no toque o foco fica no diálogo: no campo, o teclado abriria por cima das opções
+    await expect(dialogoMavi(page)).toBeFocused()
     await campoMavi(page).fill('rascunho do mesmo chat')
 
     await dialogoMavi(page).getByRole('button', { name: 'Fechar a Mavi' }).click()
@@ -118,7 +119,7 @@ test.describe('celular', () => {
     await page.getByRole('button', { name: 'Montar com a Mavi' }).click()
     await expect(dialogoMavi(page)).toHaveCount(1)
     await expect(campoMavi(page)).toHaveValue('rascunho do mesmo chat')
-    await expect(campoMavi(page)).toBeFocused()
+    await expect(dialogoMavi(page)).toBeFocused()
   })
 
   test('/lista: a conversa continua depois de fechar com Escape e reabrir', async ({ page }) => {
@@ -140,15 +141,11 @@ test.describe('celular', () => {
     await page.goto('/')
     await botaoFlutuante(page).click()
     await pedirArroz(page)
-    await dialogoMavi(page).getByRole('button', { name: 'Minha lista (1)' }).click()
-    await dialogoMavi(page)
-      .getByRole('link', { name: /Montar a lista/ })
-      .click()
+    await contadorDoPainel(page, 1).click()
 
     await expect(page).toHaveURL(/\/lista$/)
     await expect(dialogoMavi(page)).toBeHidden()
     await botaoFlutuante(page).click()
-    await dialogoMavi(page).getByRole('button', { name: 'Conversa', exact: true }).click()
     await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
@@ -213,14 +210,17 @@ test.describe('celular', () => {
 
     await voltarParaPaginaDaMavi(page)
     const pagina = page.getByRole('main')
-    await expect(pagina.getByRole('button', { name: 'Minha lista (1)' })).toBeVisible()
+    await expect(pagina.getByRole('link', { name: 'Lista · 1', exact: true })).toBeVisible()
     await pagina.getByLabel('Sua lista ou pergunta para a Mavi').fill('café 500g')
     await pagina.getByRole('button', { name: 'Enviar' }).click()
-    await expect(pagina.getByRole('button', { name: 'Minha lista (2)' })).toBeVisible()
+    await expect(pagina.getByRole('link', { name: 'Lista · 2', exact: true })).toBeVisible()
 
     await avancarParaHome(page)
     await botaoFlutuante(page).click()
-    await expect(dialogoMavi(page).getByRole('button', { name: 'Minha lista (2)' })).toBeVisible()
+    await expect(contadorDoPainel(page, 2)).toBeVisible()
+    await expect(
+      dialogoMavi(page).getByRole('heading', { name: 'Sua lista · 2 itens', exact: true }),
+    ).toBeVisible()
     await expect(dialogoMavi(page).getByText(/Arroz entrou\./)).toBeVisible()
   })
 
@@ -229,17 +229,17 @@ test.describe('celular', () => {
     const bolhasAntes = await bolhasDoChat(page, 'mavi').count()
     expect(bolhasAntes).toBeGreaterThan(1)
 
-    const remover = dialogoMavi(page).getByRole('button', { name: /^Remover / })
+    // com 1 unidade, diminuir tira o item da lista
+    const remover = dialogoMavi(page).getByRole('button', { name: /^Diminuir quantidade de / })
     await remover.click()
     for (let tentativa = 0; tentativa < 10; tentativa++) {
       // o botão some junto com o item: não achar é o esperado
       await remover.click({ timeout: 200 }).catch(() => undefined)
     }
 
-    await expect(
-      dialogoMavi(page).getByRole('heading', { name: 'Minha lista de compras', exact: true }),
-    ).toBeVisible()
-    await expect(dialogoMavi(page).getByText(/Sua lista de compras está vazia/)).toBeVisible()
+    await expect(dialogoMavi(page).getByRole('heading', { name: /^Sua lista/ })).toHaveCount(0)
+    await expect(dialogoMavi(page).getByRole('link', { name: 'Lista', exact: true })).toBeVisible()
+    await expect(dialogoMavi(page).getByText('Comparar preços', { exact: true })).toHaveCount(0)
     await expect(remover).toHaveCount(0)
     await expect(bolhasDoChat(page, 'mavi').filter({ hasText: 'Sua lista está vazia' })).toHaveCount(0)
     await expect(bolhasDoChat(page, 'mavi')).toHaveCount(bolhasAntes)
@@ -248,7 +248,9 @@ test.describe('celular', () => {
   test('mudar a quantidade pelo + e pelo − não escreve no chat', async ({ page }) => {
     await abrirListaComLeite(page)
     const bolhasAntes = await bolhasDoChat(page, 'mavi').count()
-    const quantidade = dialogoMavi(page).locator('[aria-label="Quantidade"] span')
+    const quantidade = dialogoMavi(page)
+      .getByRole('group', { name: /^Quantidade de / })
+      .locator('span')
     const inicial = await quantidade.innerText()
 
     await dialogoMavi(page)
@@ -265,12 +267,12 @@ test.describe('celular', () => {
   test('a mesma mensagem enviada duas vezes seguidas vira um turno só', async ({ page }) => {
     await page.goto('/')
     await botaoFlutuante(page).click()
-    const sugestao = dialogoMavi(page).getByRole('button', { name: 'fralda', exact: true })
+    const sugestao = dialogoMavi(page).getByRole('button', { name: 'Arroz, feijão e leite', exact: true })
     await sugestao.evaluate((botao: HTMLButtonElement) => {
       botao.click()
       botao.click()
     })
-    await expect(sugestao).toBeEnabled()
+    await expect(sugestao).toHaveCount(0)
     await expect(bolhasDoChat(page, 'pessoa')).toHaveCount(1)
     await expect(bolhasDoChat(page, 'mavi')).toHaveCount(2)
   })
@@ -342,22 +344,19 @@ test.describe('celular', () => {
 test.describe('computador', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
 
-  test('o painel abre ancorado no canto inferior direito com conversa e lista lado a lado', async ({
-    page,
-  }) => {
+  test('o painel abre na lateral direita com 400px e a altura da tela', async ({ page }) => {
+    // sem animação: a caixa é medida já na posição final
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await botaoFlutuante(page).click()
     const painel = await caixa(dialogoMavi(page))
-    expect(painel.width).toBe(896)
-    expect(painel.y + painel.height).toBe(884)
-    // a trava de rolagem pode tirar a barra do navegador, por isso a margem é medida na tela visível
-    expect(painel.x + painel.width).toBe(
-      (await page.evaluate(() => document.documentElement.clientWidth)) - 16,
-    )
+    expect(painel.width).toBe(400)
+    expect(painel.y).toBe(0)
+    expect(painel.height).toBe(900)
+    // a trava de rolagem pode tirar a barra do navegador, por isso a borda é medida na tela visível
+    expect(painel.x + painel.width).toBe(await page.evaluate(() => document.documentElement.clientWidth))
     await expect(dialogoMavi(page).getByRole('region', { name: 'Conversa com a Mavi' })).toBeVisible()
-    await expect(
-      dialogoMavi(page).getByRole('complementary', { name: 'Sua lista montada pela Mavi' }),
-    ).toBeVisible()
+    await expect(campoMavi(page)).toBeFocused()
 
     await page.mouse.click(20, 20)
     await expect(dialogoMavi(page)).toBeHidden()

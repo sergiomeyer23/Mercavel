@@ -13,7 +13,6 @@ const ATALHOS_PADRAO = [
   { rotulo: 'leite', termo: 'leite' },
   { rotulo: 'café', termo: 'café' },
   { rotulo: 'fralda', termo: 'fralda' },
-  { rotulo: 'carne moída', termo: 'carne moída' },
 ]
 
 // Busca principal da home: envia direto para /busca?q=... sem baixar o índice na abertura.
@@ -68,9 +67,9 @@ export default function BuscaDoPortal({
       <form
         onSubmit={procurar}
         role="search"
-        className="flex w-full max-w-2xl items-center gap-1.5 rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-sm transition-colors focus-within:border-marca-500 focus-within:ring-4 focus-within:ring-marca-200"
+        className="flex w-full max-w-2xl h-16 items-center gap-1 rounded-[18px] border-2 border-mavi-borda bg-white p-1 shadow-sm transition-colors focus-within:border-mavi-primario focus-within:ring-4 focus-within:ring-mavi-claro"
       >
-        <IconeLupa className="ml-2.5 h-5 w-5 shrink-0 text-slate-500" />
+        <IconeLupa className="ml-3 h-5 w-5 shrink-0 text-mavi-apoio" />
         <input
           ref={campo}
           type="search"
@@ -83,12 +82,12 @@ export default function BuscaDoPortal({
             setBusca(e.target.value)
           }}
           aria-label="Buscar produto nos mercados de Cascavel"
-          placeholder="Busque um produto: arroz 5kg, leite, fralda..."
-          className="min-h-[48px] min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-tinta-900 placeholder:text-slate-500 focus:outline-none"
+          placeholder="Busque um produto"
+          className="h-[52px] min-w-0 flex-1 bg-transparent px-2 text-base text-mavi-texto placeholder:text-mavi-apoio focus:outline-none"
         />
         <button
           type="submit"
-          className="min-h-[48px] shrink-0 rounded-xl bg-marca-500 px-4 py-2.5 text-sm font-bold text-tinta-900 hover:bg-marca-400 sm:px-6 sm:text-base"
+          className="h-[52px] shrink-0 rounded-[14px] bg-mavi-primario px-4 text-base font-semibold text-white hover:brightness-95 sm:px-6"
         >
           Comparar
         </button>
@@ -101,7 +100,7 @@ export default function BuscaDoPortal({
               <button
                 type="button"
                 onClick={() => escolherAtalho(c.termo)}
-                className="min-h-[44px] rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-tinta-900 hover:border-marca-500 hover:bg-marca-50"
+                className="h-11 whitespace-nowrap rounded-full border border-mavi-borda bg-white px-3.5 text-base font-medium text-mavi-texto hover:border-mavi-primario hover:bg-mavi-suave"
               >
                 {c.rotulo}
               </button>

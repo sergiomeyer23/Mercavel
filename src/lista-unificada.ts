@@ -71,14 +71,14 @@ export function abaInicialDaLista(params: URLSearchParams): AbaDaLista {
   return 'mercado'
 }
 
-export function rotuloBotaoListaTopo(qtdItens: number): string {
-  return qtdItens > 0 ? `Lista (${qtdItens})` : 'Lista'
+/** N é sempre o número de pendentes da lista atual (gondola/lista-atual). */
+export function rotuloBotaoListaTopo(pendentes: number): string {
+  return pendentes > 0 ? `Lista · ${pendentes}` : 'Lista'
 }
 
-/** Com itens na cesta de comparação, o botão do topo abre a aba Comparar; vazia, a lista do mercado. */
-export function hrefBotaoListaTopo(qtdItens: number): string {
-  return qtdItens > 0 ? '/lista?aba=comparar' : '/lista'
-}
+/** O contador é da lista do mercado, então o botão do topo sempre abre ela. */
+export const HREF_BOTAO_LISTA_TOPO = '/lista'
+export const HREF_COMPARAR_LISTA = '/lista?aba=comparar'
 
 export function rotuloAbaComparar(qtdItens: number): string {
   return qtdItens > 0 ? `Comparar nos mercados (${qtdItens})` : 'Comparar nos mercados'

@@ -117,7 +117,9 @@ test('a cesta soma os itens, compara os mercados e sugere a divisão', async ({ 
   await expect(page).toHaveURL(/\/lista\?.*aba=comparar/)
   await expect(page.getByRole('heading', { name: 'Compare sua lista nos mercados' })).toBeVisible()
   await expect(page.getByText('2 produtos · 3 itens')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Lista \(3\)/ })).toBeVisible()
+  // Link compartilhado preenche só a comparação (os 3 itens da aba); a lista atual segue sem
+  // pendentes, então o topo mostra "Lista" sem número.
+  await expect(page.locator('header').getByRole('link', { name: 'Lista', exact: true })).toBeVisible()
   await expect(page.getByRole('tab', { name: 'Comparar nos mercados (3)' })).toHaveAttribute('aria-selected', 'true')
 
   const totais = page.getByRole('heading', { name: 'Total em cada supermercado' }).locator('..')
@@ -185,7 +187,7 @@ test('a home no celular (360px): sem estourar largura, atalho busca em um toque 
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
   await page.getByRole('button', { name: '+ comparar' }).first().click()
-  await expect(page.getByRole('link', { name: /Lista \(1\)/ })).toBeVisible()
+  await expect(page.locator('header').getByRole('link', { name: 'Lista · 1', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'arroz 5kg' }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz%205kg/)

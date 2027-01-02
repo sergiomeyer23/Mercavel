@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, useSyncExternal
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { acharProduto, aoCarregarDados } from '../data'
+import { espelharProdutoNaListaAtual } from '../gondola/espelho-comparar'
 
 export interface ItemCesta {
   productId: string
@@ -152,6 +153,9 @@ export function CestaProvider({ children }: { children: ReactNode }) {
       }
       return atual.map((i) => (i.productId === productId ? { ...i, qtd: i.qtd + 1 } : i))
     })
+    // Sem nome conhecido (base ainda não baixada) não há o que escrever na lista da pessoa.
+    const nome = nomeOpcional ?? acharProduto(productId)?.name
+    if (nome) espelharProdutoNaListaAtual(productId, nome)
     mostrarAviso(productId, nomeOpcional)
   }
 
@@ -185,7 +189,7 @@ export function CestaProvider({ children }: { children: ReactNode }) {
           key={aviso.chave}
           role="status"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto grid max-w-md grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl bg-[#111214] px-4 py-2 text-sm text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
+          className="fixed inset-x-4 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 mx-auto grid max-w-md grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl bg-[#111214] px-4 py-2 text-sm text-white shadow-2xl sm:inset-x-auto sm:right-6 sm:mx-0"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca-500 text-sm font-bold text-tinta-900">
             ✓

@@ -112,33 +112,75 @@ export function atualizarListaNoStore(mudar: (atual: ItemListaGenerica[]) => Ite
 
 export const ID_LISTA_MAVI = 'lista-mavi'
 
+const PREFIXO_ITEM_MAVI = 'mavi-'
+
+interface OpcoesSincronizarMavi {
+  /** A pessoa mexeu na lista pela Mavi: ela passa a ser a lista atual do site. */
+  tornarAtual?: boolean
+}
+
 // A Mavi monta a lista de compras do cliente: os itens dela vivem numa lista
 // própria da gôndola ("Lista da Mavi"), sem preço, para a pessoa abrir em
-// /lista, marcar o que pegou e comparar quando quiser. Não troca a lista
-// ativa sozinha nem apaga as outras listas; preserva "pego" e preço de
-// gôndola já marcados no mercado para o mesmo item.
-export function sincronizarListaMaviNoStore(itensNovos: ItemListaGenerica[]): boolean {
+// /lista, marcar o que pegou e comparar quando quiser. Não apaga as outras
+// listas; preserva "pego" e preço de gôndola já marcados para o mesmo item e
+// o que entrou nela por fora da conversa ("+ comparar" ou /lista).
+export function sincronizarListaMaviNoStore(
+  itensNovos: ItemListaGenerica[],
+  { tornarAtual = false }: OpcoesSincronizarMavi = {},
+): boolean {
   const atual = obterEstadoCliente()
   const agora = new Date().toISOString()
   const existente = atual.listas.find((l) => l.id === ID_LISTA_MAVI)
   if (!existente && atual.listas.length >= LIMITES_COMPRA.maxListas) return false
   const anteriores = new Map((existente?.itens ?? []).map((item) => [item.id, item]))
-  const itens = itensNovos.slice(0, LIMITES_COMPRA.maxItens).map((item) => {
+  const daMavi = itensNovos.map((item) => {
     const anterior = anteriores.get(item.id)
     return anterior
       ? { ...item, pego: anterior.pego, precoGondola: anterior.precoGondola, modoPreco: anterior.modoPreco }
       : item
   })
+  const avulsos = (existente?.itens ?? []).filter((item) => !item.id.startsWith(PREFIXO_ITEM_MAVI))
+  // Quem estava em outra lista e pediu item à Mavi está continuando aquela lista: os pendentes vêm
+  // junto (a original fica intacta), senão o contador cairia ao acrescentar um item.
+  const trazidos =
+    tornarAtual && atual.listaAtivaId !== ID_LISTA_MAVI
+      ? atual.itens.filter((item) => !item.pego && !anteriores.has(item.id))
+      : []
+  const itens = [...trazidos, ...avulsos, ...daMavi].slice(0, LIMITES_COMPRA.maxItens)
+  // Só abrir o painel não pode trocar a lista da pessoa, a não ser que a atual esteja vazia.
+  const listaAtivaId = tornarAtual || atual.itens.length === 0 ? ID_LISTA_MAVI : atual.listaAtivaId
   const listaMavi: ListaSalva = existente
     ? { ...existente, nome: 'Lista da Mavi', itens, atualizadaEm: agora }
     : { id: ID_LISTA_MAVI, nome: 'Lista da Mavi', criadaEm: agora, atualizadaEm: agora, itens }
   const proximasListas = existente
     ? atual.listas.map((l) => (l.id === ID_LISTA_MAVI ? listaMavi : l))
     : [...atual.listas, listaMavi]
-  salvarColecaoListas({ listaAtivaId: atual.listaAtivaId, listas: proximasListas })
-  cache = montarEstado(proximasListas, atual.listaAtivaId, atual.historico, atual.qtdPendentes)
+  salvarColecaoListas({ listaAtivaId, listas: proximasListas })
+  cache = montarEstado(proximasListas, listaAtivaId, atual.historico, atual.qtdPendentes)
   notificar()
   return true
+}
+
+/** "Começar do zero": a Lista da Mavi fica vazia e vira a atual; as outras listas não são tocadas. */
+export function esvaziarListaMaviNoStore(): void {
+  const atual = obterEstadoCliente()
+  const agora = new Date().toISOString()
+  const proximasListas = atual.listas.map((l) =>
+    l.id === ID_LISTA_MAVI ? { ...l, itens: [], atualizadaEm: agora } : l,
+  )
+  if (!proximasListas.some((l) => l.id === ID_LISTA_MAVI)) {
+    if (proximasListas.length >= LIMITES_COMPRA.maxListas) return
+    proximasListas.push({
+      id: ID_LISTA_MAVI,
+      nome: 'Lista da Mavi',
+      criadaEm: agora,
+      atualizadaEm: agora,
+      itens: [],
+    })
+  }
+  salvarColecaoListas({ listaAtivaId: ID_LISTA_MAVI, listas: proximasListas })
+  cache = montarEstado(proximasListas, ID_LISTA_MAVI, atual.historico, atual.qtdPendentes)
+  notificar()
 }
 
 export function selecionarListaNoStore(listaId: string) {

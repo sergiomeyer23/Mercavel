@@ -4,9 +4,10 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Link, NavLink, useNavigate } from '../navegacao'
 import type { FormEvent, ReactNode } from 'react'
-import { useCesta } from '../context/BasketContext'
-import { hrefBotaoListaTopo, rotuloBotaoListaTopo } from '../lista-unificada'
+import { useListaAtual } from '../gondola/lista-atual'
+import { HREF_BOTAO_LISTA_TOPO, rotuloBotaoListaTopo } from '../lista-unificada'
 import { LINK_AVISAR_ERRO } from '../contato'
+import { IconeLista } from './portal/Icones'
 import BrandLogo from './brand/BrandLogo'
 import BrandSymbol from './brand/BrandSymbol'
 import type { Brand } from './brand/brand-config'
@@ -66,13 +67,15 @@ const links: { to: string; texto: string; marca?: Brand }[] = [
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false)
-  const { qtdItens } = useCesta()
+  const { pendentes } = useListaAtual()
+  const rota = usePathname()
 
-  // a home (portal) tem topo, fundo e rodapé próprios: aqui não entra o cabeçalho claro
-  if (usePathname() === '/') return <>{children}</>
+  // a home (portal) tem topo, fundo e rodapé próprios, e a Mavi é tela cheia: sem cabeçalho claro
+  if (rota === '/' || rota === '/mavi') return <>{children}</>
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f8f7]">
+    // o respiro de baixo deixa o fim do rodapé alcançável acima do botão flutuante da Mavi
+    <div className="flex min-h-screen flex-col bg-[#f5f8f7] pb-[calc(6rem+env(safe-area-inset-bottom))]">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Pular para o conteúdo</a>
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-5xl px-4">
@@ -87,10 +90,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 
             <div className="ml-auto flex items-center gap-2 md:ml-0">
               <Link
-                to={hrefBotaoListaTopo(qtdItens)}
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-marca-500 px-3.5 py-2 text-sm font-bold text-tinta-900 hover:bg-marca-400"
+                to={HREF_BOTAO_LISTA_TOPO}
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-2xl bg-mavi-primario px-4 text-base font-semibold text-white hover:brightness-95"
               >
-                {rotuloBotaoListaTopo(qtdItens)}
+                <IconeLista className="h-5 w-5 shrink-0" />
+                {rotuloBotaoListaTopo(pendentes.length)}
               </Link>
               <button
                 type="button"
