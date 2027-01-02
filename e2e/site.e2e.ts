@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
 import type { Page } from 'playwright/test'
+import { simularFotosExternas } from './fotos-externas'
 
 // a base real, lida direto dos jsons, pra conferir as contas que a tela mostra
 interface Preco {
@@ -180,14 +181,17 @@ test('a home é estática e focada em mercados: abre sem baixar a base, mostra d
   await expect(page).toHaveURL(/\/medivel$/)
 })
 
-test('a home no celular (360px): sem estourar largura, atalho busca em um toque e + comparar atualiza o contador', async ({ page }) => {
+test('a home no celular (360px): sem estourar largura, atalho busca em um toque e o + atualiza o contador', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
+  await simularFotosExternas(page)
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Onde a diferença está grande' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
 
-  await page.getByRole('button', { name: '+ comparar' }).first().click()
-  await expect(page.locator('header').getByRole('link', { name: 'Lista · 1', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: /^Adicionar .+ para comparar$/ }).first().click()
+  await expect(
+    page.locator('header').getByRole('link', { name: 'Lista com 1 item pendente', exact: true }),
+  ).toBeVisible()
 
   await page.getByRole('button', { name: 'arroz 5kg' }).click()
   await expect(page).toHaveURL(/\/busca\?q=arroz%205kg/)

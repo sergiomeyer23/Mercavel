@@ -22,7 +22,19 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ')
 
+// Liga /?cenario=<nome>, a home com dados semeados dos testes visuais. Na Vercel fica sempre desligado:
+// preço de cenário não pode chegar à produção.
+const HARNESS_E2E = process.env.MERCAVEL_HARNESS_E2E === '1' && !process.env.VERCEL
+const EXTENSOES_DE_PAGINA = ['tsx', 'ts', 'jsx', 'js']
+
 const config: NextConfig = {
+  pageExtensions: HARNESS_E2E ? ['harness.tsx', ...EXTENSOES_DE_PAGINA] : EXTENSOES_DE_PAGINA,
+  async rewrites() {
+    if (!HARNESS_E2E) return []
+    // reescrita, e não link direto: o endereço continua "/", que é o que a Mavi e o aviso conferem
+    const cenario = { type: 'query' as const, key: 'cenario', value: '(?<cenario>[a-z-]+)' }
+    return { beforeFiles: [{ source: '/', has: [cenario], destination: '/harness-home/:cenario' }] }
+  },
   adapterPath: fileURLToPath(new URL('./scripts/adapter-lista-offline.mjs', import.meta.url)),
   // a raiz do projeto é esta pasta (há outro package-lock.json numa pasta acima, fora do repositório)
   turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },

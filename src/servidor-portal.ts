@@ -5,9 +5,18 @@ import estrela from './data/farmacia-precos-estrela.json'
 import saoJoao from './data/farmacia-precos-sao-joao.json'
 import precoPopular from './data/farmacia-precos-preco-popular.json'
 import pagueMenos from './data/farmacia-precos-pague-menos.json'
-import { resumoPrecos, ultimaAtualizacao as ultimaDaFarmacia, validarPrecosFarmacia } from './farmacia'
+import { ordenacoesDaHome } from './diferencas-home'
+import type { DiferencasDaHome } from './diferencas-home'
+import { resumoPrecos, validarPrecosFarmacia } from './farmacia'
+import type { ResumoDoMenu } from './links-do-site'
 import { validarPostos } from './postos'
-import { atualizadoEm, maioresDiferencasDoPortal, montarResumoPortal, radarDoPortal } from './resumo-portal'
+import {
+  atualizadoEm,
+  diferencasEntreMercados,
+  maioresDiferencasDoPortal,
+  montarResumoPortal,
+  radarDoPortal,
+} from './resumo-portal'
 import type { DiferencaPortal, RadarPortal, ResumoPortal } from './resumo-portal'
 import { coletasDoServidor, mercadosDoServidor, precosDoServidor, produtosDoServidor, resumoHomeNoServidor } from './servidor'
 import type { Ceia } from './natal/ceia'
@@ -21,9 +30,11 @@ export interface VideoDoPortal {
 export interface DadosPortal {
   resumo: ResumoPortal
   radar: RadarPortal
-  /** maiores diferenças de preço entre mercados na última coleta (para a seção "Onde a diferença está grande") */
+  /** maiores diferenças de preço entre mercados na última coleta (seção do desktop) */
   diferencas: DiferencaPortal[]
-  /** coleta mais recente (ISO), pra linha "Última atualização" */
+  /** as três ordenações da seção compacta do celular */
+  diferencasDaHome: DiferencasDaHome
+  /** coleta mais recente dos MERCADOS (ISO): é dela que saem os preços exibidos na home */
   atualizadoEm: string | null
   /** vídeo de fundo (mantido no tipo por compatibilidade; a home não usa vídeo na primeira tela) */
   video: VideoDoPortal | null
@@ -41,9 +52,14 @@ export function dadosDoPortalNoServidor(): DadosPortal {
     resumo: montarResumoPortal(resumoHomeNoServidor(), postos, resumoPrecos(precosFarmacia), nomes),
     radar: radarDoPortal(precosDoServidor, postos, precosFarmacia),
     diferencas: maioresDiferencasDoPortal(produtosDoServidor, precosDoServidor, nomes, 5),
-    atualizadoEm: atualizadoEm(coletasDoServidor, postos, ultimaDaFarmacia(precosFarmacia)),
+    diferencasDaHome: ordenacoesDaHome(diferencasEntreMercados(produtosDoServidor, precosDoServidor, nomes)),
+    atualizadoEm: atualizadoEm(coletasDoServidor, [], null),
     video: null,
     ceia: null,
     imagensDeNatal: {},
   }
+}
+
+export function resumoDoMenu({ mercavel, bombavel, medivel }: ResumoPortal): ResumoDoMenu {
+  return { produtos: mercavel.produtos, postos: bombavel.postos, precosDeFarmacia: medivel.precos }
 }

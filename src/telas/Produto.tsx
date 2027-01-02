@@ -229,6 +229,7 @@ export default function Produto({ produtoInicial, precosIniciais, relacionadosIn
             <CompartilharAchado
               cor="marca"
               nome={produto.name}
+              produtoId={produto.id}
               href={linkAchadoProduto({
                 id: produto.id,
                 nome: produto.name,

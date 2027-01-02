@@ -286,6 +286,8 @@ test.describe('celular', () => {
     expect(await origensDeAbertura(page)).toEqual(['home'])
 
     await dialogoMavi(page).getByRole('button', { name: 'Fechar a Mavi' }).click()
+    // com o card à vista o avatar da home some (exceção de 02/01/2027, ver mavi-layout.e2e.ts)
+    await page.evaluate(() => window.scrollTo(0, 0))
     await botaoFlutuante(page).click()
     await expect(dialogoMavi(page)).toBeVisible()
     expect(await origensDeAbertura(page)).toEqual(['home', 'widget'])

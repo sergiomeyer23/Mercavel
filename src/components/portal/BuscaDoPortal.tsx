@@ -67,9 +67,9 @@ export default function BuscaDoPortal({
       <form
         onSubmit={procurar}
         role="search"
-        className="flex w-full max-w-2xl h-16 items-center gap-1 rounded-[18px] border-2 border-mavi-borda bg-white p-1 shadow-sm transition-colors focus-within:border-mavi-primario focus-within:ring-4 focus-within:ring-mavi-claro"
+        className="flex w-full max-w-2xl h-[60px] md:h-16 items-center gap-1 rounded-[18px] border-2 border-mavi-borda bg-white p-1 shadow-sm transition-colors focus-within:border-mavi-primario focus-within:ring-4 focus-within:ring-mavi-claro"
       >
-        <IconeLupa className="ml-3 h-5 w-5 shrink-0 text-mavi-apoio" />
+        <IconeLupa className="ml-3 max-[380px]:ml-2 h-5 w-5 shrink-0 text-mavi-apoio" />
         <input
           ref={campo}
           type="search"
@@ -83,11 +83,11 @@ export default function BuscaDoPortal({
           }}
           aria-label="Buscar produto nos mercados de Cascavel"
           placeholder="Busque um produto"
-          className="h-[52px] min-w-0 flex-1 bg-transparent px-2 text-base text-mavi-texto placeholder:text-mavi-apoio focus:outline-none"
+          className="h-[52px] min-w-0 flex-1 bg-transparent px-2 max-[380px]:px-1 text-base text-mavi-texto placeholder:text-mavi-apoio focus:outline-none"
         />
         <button
           type="submit"
-          className="h-[52px] shrink-0 rounded-[14px] bg-mavi-primario px-4 text-base font-semibold text-white hover:brightness-95 sm:px-6"
+          className="h-12 shrink-0 rounded-[14px] bg-mavi-escuro px-4 max-[380px]:px-3 text-base font-semibold text-white hover:brightness-95 sm:px-6 md:h-[52px] md:bg-mavi-primario"
         >
           Comparar
         </button>

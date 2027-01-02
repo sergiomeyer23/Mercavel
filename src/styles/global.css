@@ -67,6 +67,19 @@
   }
 }
 
+/* menu do celular: entra da direita; sair é imediato, para voltar logo à página */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes menu-entrar {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  .menu-global {
+    animation: menu-entrar 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
 /* lista no celular: os controles do item aberto surgem no lugar, sem animar altura (a lista não pula) */
 @media (prefers-reduced-motion: no-preference) {
   .lista-editor {
