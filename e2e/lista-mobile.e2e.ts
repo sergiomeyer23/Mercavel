@@ -43,7 +43,7 @@ function contarItensVisiveis(page: Page): Promise<number> {
 
 for (const [largura, altura, minimo] of [
   [390, 844, 10],
-  [360, 740, 7],
+  [360, 740, 10],
 ] as const) {
   test(`fechada em ${largura}x${altura}: textos exatos, sem corte e sem elementos do site`, async ({
     page,

@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin.js'
+
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -69,7 +71,11 @@ const config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Lista do celular em tela baixa (360×740): o que cerca as linhas encolhe para caberem 10 itens.
+    // 780px fica entre os dois tamanhos de referência, 740 e 844, e deixa o 390×844 como está.
+    plugin(({ addVariant }) => addVariant('tela-baixa', '@media (max-height: 780px)')),
+  ],
 }
 
 export default config

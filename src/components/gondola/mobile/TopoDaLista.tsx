@@ -13,7 +13,7 @@ interface PropsCabecalho {
 
 export function CabecalhoDaLista({ aoCompartilhar, aoAbrirAcoes }: PropsCabecalho) {
   return (
-    <header className="flex h-14 items-center justify-between border-b border-mavi-borda pl-4 pr-1.5">
+    <header className="flex h-14 items-center justify-between border-b border-mavi-borda pl-4 pr-1.5 tela-baixa:h-[45px]">
       <Link to="/" aria-label="página inicial" className="flex min-h-[44px] items-center">
         <BrandLogo brand="mercavel" size={32} theme="light" />
       </Link>
@@ -50,16 +50,16 @@ interface PropsTitulo {
 export function TituloDaLista({ nome, resumo, aoTrocarLista }: PropsTitulo) {
   const { totalItens, pegos } = resumo
   return (
-    <div className="flex items-end justify-between gap-3 px-4 pb-0.5 pt-1.5">
+    <div className="flex items-end justify-between gap-3 px-4 pb-0.5 pt-1.5 tela-baixa:py-0">
       {/* O botão cobre nome e contagem: tocar em qualquer ponto do título abre a troca de lista. */}
       <div className="relative min-w-0">
         <div className="flex items-center gap-1">
-          <h1 className="line-clamp-2 break-words text-[28px] font-extrabold leading-8 tracking-tight text-mavi-texto">
+          <h1 className="line-clamp-2 break-words text-[28px] font-extrabold leading-8 tracking-tight text-mavi-texto tela-baixa:leading-7">
             {nome}
           </h1>
           <IconeChevronBaixo className="h-5 w-5 shrink-0 text-mavi-texto" />
         </div>
-        <p className="text-sm leading-5 text-mavi-apoio">{contarItens(totalItens)}</p>
+        <p className="text-sm leading-5 text-mavi-apoio tela-baixa:leading-4">{contarItens(totalItens)}</p>
         <button
           type="button"
           aria-label="Trocar de lista"

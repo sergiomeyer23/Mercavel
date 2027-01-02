@@ -84,7 +84,7 @@ export function ConteudoDaLista(props: PropsDoConteudo) {
           <div key={grupo.setor} className="pt-0.5 first:pt-0">
             <h2
               id={idDoRotulo}
-              className="inline-flex h-5 items-center rounded-l-[3px] rounded-r-lg border-l-4 border-mavi-primario bg-[#EAF1F5] px-2 align-top text-xs font-bold uppercase leading-5 tracking-wide text-mavi-texto"
+              className="inline-flex h-5 items-center rounded-l-[3px] rounded-r-lg border-l-4 border-mavi-primario bg-[#EAF1F5] px-2 align-top text-xs font-bold uppercase leading-5 tracking-wide text-mavi-texto tela-baixa:flex tela-baixa:h-4 tela-baixa:w-fit"
             >
               {grupo.nome}
             </h2>
